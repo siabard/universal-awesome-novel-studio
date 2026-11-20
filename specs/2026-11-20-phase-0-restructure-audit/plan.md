@@ -95,7 +95,7 @@
 
 ## 7. Claude Code 회귀 기준선 (P0-T06)
 
-- [ ] 7.1 기준선 실행 절차서 작성: `examples/mini-novel/_baseline/claude-code/RUNBOOK.md`
+- [x] 7.1 기준선 실행 절차서 작성: `examples/mini-novel/_baseline/claude-code/RUNBOOK.md`
   - 환경 기록 항목: Claude Code 버전, 모델 Claude Opus 5.5 (`claude-opus-5-5`)와 effort medium (Q6), 원본 커밋, 실험 플래그
   - 실행 디렉토리: `~/novels/ns-sandbox/baseline-claude/` (D4)
   - 사전 점검: 대화형 세션에서 `TeamCreate` 도구가 있는지 확인하고 결과를 기록한다. 없어도 그대로 진행한다 (Q10)
