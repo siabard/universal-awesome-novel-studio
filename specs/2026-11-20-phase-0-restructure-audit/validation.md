@@ -29,11 +29,11 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V2.1 | 미검증 표기 제거 | `grep -c "(검증)" specs/tech_stack.md` | `0`. 또는 남은 항목이 "미검증(사유)"로 바뀌고 사용자 승인 기록이 있음 | |
-| V2.2 | 근거 기록 | `host-capabilities.md` 열람 | 모든 셀에 확인 방법(명령 또는 조작)과 관찰 결과가 있음. 문서로만 확인한 항목은 그렇다고 표시됨 | |
-| V2.3 | `ns-` 이름 사용 가능성 | `host-capabilities.md` | Tier 1 호스트에서 `ns-probe` 스킬과 명령이 실제로 호출되었음 | |
-| V2.4 | 버전 기록 | `host-capabilities.md` | 호스트별 버전과 실측 날짜가 있음 | |
-| V2.5 | 실측 주체 기록 | `host-capabilities.md` | Antigravity 열은 사용자 실측 결과임이 표시되고 `antigravity-checklist.md`와 연결됨. OpenCode는 참고용(Tier 3)으로 표시됨 | |
+| V2.1 | 미검증 표기 제거 | `grep -c "(검증)" specs/tech_stack.md` | `0`. 또는 남은 항목이 "미검증(사유)"로 바뀌고 사용자 승인 기록이 있음 |  PASS 2026-11-20: 0건 |
+| V2.2 | 근거 기록 | `host-capabilities.md` 열람 | 모든 셀에 확인 방법(명령 또는 조작)과 관찰 결과가 있음. 문서로만 확인한 항목은 그렇다고 표시됨 |  PASS 2026-11-20: 확인/문서/미확인 구분 표기 |
+| V2.3 | `ns-` 이름 사용 가능성 | `host-capabilities.md` | Tier 1 호스트에서 `ns-probe` 스킬과 명령이 실제로 호출되었음 |  PASS 2026-11-20: Claude Code `/ns-probe-claude`, Pi `/skill:ns-probe-pi`·`/ns-cmd-pi` 네이티브 확장 |
+| V2.4 | 버전 기록 | `host-capabilities.md` | 호스트별 버전과 실측 날짜가 있음 |  PASS 2026-11-20 |
+| V2.5 | 실측 주체 기록 | `host-capabilities.md` | Antigravity 열은 사용자 실측 결과임이 표시되고 `antigravity-checklist.md`와 연결됨. OpenCode는 참고용(Tier 3)으로 표시됨 |  부분 2026-11-20: CLI는 에이전트 실측, IDE는 체크리스트 결과 대기. OpenCode 참고용 표시 완료 |
 
 ## V3. Pi 서브에이전트 평가 (P0-T03)
 

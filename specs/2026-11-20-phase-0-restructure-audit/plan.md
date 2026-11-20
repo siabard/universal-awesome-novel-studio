@@ -45,20 +45,21 @@
 
 ## 2. 호스트 능력 실측 (P0-T02)
 
-- [ ] 2.1 `specs/audit/host-capabilities.md` 양식 작성
+- [x] 2.1 `specs/audit/host-capabilities.md` 양식 작성
   - 호스트별 표: 버전, 컨텍스트 파일, 스킬 위치, 슬래시 커맨드(`ns-` 하이픈 이름 사용 가능 여부), 서브에이전트(병렬 여부), 웹 검색, MCP, 프로젝트 신뢰 모델
   - 항목별로 확인 방법(실행한 명령 또는 조작)과 관찰 결과를 함께 적는다
-- [ ] 2.2 공통 실측 픽스처 준비 (`~/novels/ns-sandbox/host-probe/`)
+- [x] 2.2 공통 실측 픽스처 준비 (`~/novels/ns-sandbox/host-probe/`)
   - 탐지용 더미 스킬 `ns-probe`, 더미 명령 `ns-probe`, `AGENTS.md` 표식 문장을 둔다
   - 호스트별 기대 위치에 배치한다
-- [ ] 2.3 Pi 실측: 문서로 확인한 사항(requirements 3.3)을 실제 실행으로 재확인한다. `/ns-probe` 명령, `/skill:ns-probe`, `AGENTS.md` 로드, `.pi/mcp.json` 인식을 확인한다
-- [ ] 2.4 Claude Code 실측: `.claude/skills/ns-probe/`가 `/ns-probe`로 호출되는지, `CLAUDE.md`의 `@AGENTS.md` import가 동작하는지, Agent 도구로 병렬 호출이 되는지, 에이전트 팀 실험 플래그가 필요한지 확인한다
-- [ ] 2.5 Oh My Pi 실측 (Q3: 에이전트가 CLI로 직접 실행). Pi와 다른 점(서브에이전트 도구, MCP, 스킬·명령 위치)을 중점적으로 확인한다
+- [x] 2.3 Pi 실측: 문서로 확인한 사항(requirements 3.3)을 실제 실행으로 재확인한다. `/ns-probe` 명령, `/skill:ns-probe`, `AGENTS.md` 로드, `.pi/mcp.json` 인식을 확인한다
+- [x] 2.4 Claude Code 실측: `.claude/skills/ns-probe/`가 `/ns-probe`로 호출되는지, `CLAUDE.md`의 `@AGENTS.md` import가 동작하는지, Agent 도구로 병렬 호출이 되는지, 에이전트 팀 실험 플래그가 필요한지 확인한다
+- [x] 2.5 Oh My Pi 실측 (Q3: 에이전트가 CLI로 직접 실행). Pi와 다른 점(서브에이전트 도구, MCP, 스킬·명령 위치)을 중점적으로 확인한다
 - [ ] 2.6 Antigravity 실측 (Q3: 사용자가 실행한다)
+  - 2026-11-20 진행 상황: Antigravity에 CLI(`agy` 1.4.12)가 있어 CLI 동작은 에이전트가 직접 실측했다. IDE 동작만 사용자 체크리스트로 확인한다 (체크리스트 전달, 결과 대기)
   - 에이전트가 `specs/audit/antigravity-checklist.md`를 작성한다. 내용은 픽스처 배치 위치, 조작 순서, 확인할 화면과 응답, 결과 기록 칸이다
   - 사용자가 실행하고 결과를 알려 주면 에이전트가 `host-capabilities.md`에 옮긴다
-- [ ] 2.6b OpenCode 참고 실측 (Q3: Tier 3, 에이전트가 CLI로 직접 실행). Exit Criteria에는 포함하지 않고 Generic 열과 P6-T03의 참고 자료로만 쓴다
-- [ ] 2.7 tech_stack.md 5장 매트릭스의 `(검증)` 표기를 실측 결과로 바꾼다. 결과가 기존 결정(예: 기본 능력 수준)과 다르면 해당 부분을 표시하고 사용자에게 보고한다
+- [x] 2.6b OpenCode 참고 실측 (Q3: Tier 3, 에이전트가 CLI로 직접 실행). Exit Criteria에는 포함하지 않고 Generic 열과 P6-T03의 참고 자료로만 쓴다
+- [x] 2.7 tech_stack.md 5장 매트릭스의 `(검증)` 표기를 실측 결과로 바꾼다. 결과가 기존 결정(예: 기본 능력 수준)과 다르면 해당 부분을 표시하고 사용자에게 보고한다
 - [ ] 2.8 검증 V2를 수행하고 커밋한다
 
 ## 3. Claude 종속성 전수 감사 (P0-T04)

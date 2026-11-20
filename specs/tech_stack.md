@@ -174,19 +174,22 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건
 
 ## 5. 호스트 매트릭스
 
-`(검증)` 표시는 P0에서 실제 동작을 확인해야 하는 항목이다. Pi 항목은 로컬 Pi 1.5.2 문서로 확인했다.
+2026-11-20 실측 결과다. 근거와 원자료는 [specs/audit/host-capabilities.md](audit/host-capabilities.md)에 있다. Antigravity 열은 CLI(`agy`) 실측값이며, IDE 동작은 사용자 실측([체크리스트](audit/antigravity-checklist.md)) 결과를 기다린다.
 
 | 항목 | Claude Code | Pi | Oh My Pi | Antigravity | Generic |
 |---|---|---|---|---|---|
 | 등급 | Tier 1 | Tier 1 | Tier 2 | Tier 2 | Tier 3 |
-| 컨텍스트 파일 | `CLAUDE.md` (`@AGENTS.md` import) | `AGENTS.md` | `AGENTS.md` (검증) | `.agent/rules/` 또는 `AGENTS.md` (검증) | `AGENTS.md` |
-| 스킬 위치 | `.claude/skills/ns-<name>/` | `.pi/skills/ns-<name>/` | (검증) | (검증) | `.agents/skills/ns-<name>/` |
-| 슬래시 커맨드 | 스킬 이름 `/ns-create` | `.pi/prompts/ns-create.md` -> `/ns-create` | (검증) | `.agent/workflows/ns-create.md` (검증) | 없음 (자연어 호출) |
-| 기본 능력 수준 | L2 | L0 (서브에이전트 확장 설치 시 L1/L2) | L2 기대 (검증) | L0 기대 (검증) | L0 |
-| 웹 검색 | 내장 | 없음 | (검증) | (검증) | 미정 |
-| MCP | 지원 | 내장 (`pi mcp`, `.pi/mcp.json`) | (검증) | 지원 (검증) | 미정 |
-| 특이사항 | 에이전트 팀은 실험 기능이라 쓰지 않음 | 프로젝트 파일 사용 시 project trust 승인 필요 | Pi 파생 | IDE 기반 | 동작 보장 없음 |
+| 실측 버전 | 2.1.322 | 1.5.2 | 19.0.1 | CLI 1.4.12 | (OpenCode 2.2.7 참고) |
+| 컨텍스트 파일 | `CLAUDE.md` (`AGENTS.md`는 읽지 않음, `@AGENTS.md` import 동작) | `AGENTS.md` | `AGENTS.md` | `AGENTS.md`, `GEMINI.md` | `AGENTS.md` |
+| 스킬 위치 | `.claude/skills/ns-<name>/` | `.pi/skills/ns-<name>/` 또는 `.agents/skills/` | `.omp/skills/` 또는 `.agents/skills/` (`.pi/`는 읽지 않음) | `.agent/skills/` 또는 `.agents/skills/` | `.agents/skills/ns-<name>/` |
+| 슬래시 커맨드 | 스킬 이름 `/ns-create` | `.pi/prompts/ns-create.md` -> `/ns-create` | `.omp/prompts/ns-create.md` -> `/ns-create` | 스킬 이름 `/ns-create` (CLI는 명령 파일을 확장하지 않음. IDE workflows는 확인 대기) | 없음 (자연어 호출) |
+| 기본 능력 수준 | L2 | L0 (서브에이전트 확장 설치 시 L1/L2, P0-T03) | L2 (`task`) | L2 (`invoke_subagent`, 비동기) | L0 |
+| 웹 검색 / 조회 | `WebSearch` / 없음 | 없음 / 없음 | `web_search` / 미확인 | `search_web` / 미확인 | 미정 |
+| 내용 검색 도구 | 없음 (Bash) | 없음 (bash) | `grep`, `glob` | 없음 (`run_command`) | 미정 |
+| MCP | 지원 (`claude mcp`) | 내장 (`pi mcp`, `.pi/mcp.json`) | 지원 (프로젝트 설정 허용, 파일명 확인 필요) | 지원 (`agy mcp`, 프로젝트 파일 위치 확인 필요) | 미정 |
+| 특이사항 | 에이전트 팀 도구(`TeamCreate` 등)가 실험 플래그를 켜도 없음 (print 모드) | 프로젝트 스킬·명령은 project trust 승인 필요 (`AGENTS.md`는 승인 없이 로드) | Pi와 설정 디렉토리가 다름 (`.omp/`) | CLI와 IDE가 별도 표면 | 동작 보장 없음 |
 
+- `.agents/skills/`는 Claude Code를 제외한 모든 실측 호스트가 읽는다. 공통 설치 위치로 쓸지는 P3에서 결정한다 (host-capabilities H-03).
 - 능력 수준은 `host.json`의 기본값을 쓰고, 설치 시 `--level`로 낮출 수 있다(MAY). 호스트 능력보다 높게 설정하면 안 된다(MUST NOT).
 - Pi의 L1/L2 경로(`subagent` 예제 확장, 또는 bash로 `pi -p` 서브프로세스 실행)는 P0에서 평가한다. 채택하더라도 **선택 사항**이어야 하며, 확장이 없어도 L0로 완주해야 한다(MUST).
 
