@@ -1,0 +1,4 @@
+[submodule "upstream/awesome-novel-studio"]
+	path = upstream/awesome-novel-studio
+	url = https://github.com/MJbae/awesome-novel-studio
+	branch = main

@@ -1,5 +1,17 @@
-.claude/settings.local.json
-_workspace/
+# OS
 .DS_Store
-claudedocs/
-.omx/
+
+# Node.js toolchain (tools/, P1 이후)
+node_modules/
+
+# ns build 산출물 (tech_stack.md 3장)
+dist/
+
+# 저장소 루트에서 실수로 하네스를 실행했을 때 생기는 작업 디렉토리 (원본 .gitignore에서 유지)
+# 루트에만 적용한다. examples/mini-novel/_baseline/**/_workspace/ 의 기준선 보고서는 커밋 대상이다.
+/_workspace/
+
+# Claude Code 개인 설정 (원본 .gitignore에서 유지. 이 저장소를 Claude Code로 개발할 때 생김)
+.claude/settings.local.json
+
+# 원본 .gitignore의 claudedocs/, .omx/ 는 원본 작성자의 개인 도구 산출물이라 제외했다.

@@ -1,0 +1,108 @@
+# Phase 0 Validation — 검증 방법과 머지 판정
+
+> 관련 문서: [requirements.md](requirements.md) · [plan.md](plan.md)
+> 모든 검증은 로컬에서 수행한다(ADR-0008). 명령은 저장소 루트에서 실행한다고 가정한다.
+> 결과는 각 항목의 "결과" 칸에 날짜와 함께 기록한다 (PASS / FAIL / N/A + 메모).
+
+## V0. 사전 작업 (plan 그룹 0)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V0.1 | 원본 잔여물이 추적되지 않음 | `git ls-files agents skills .claude-plugin .claude index.html .nojekyll README_KO.md` | 출력 없음 | PASS 2026-11-20 |
+| V0.2 | 남긴 파일 | `git ls-files -- ':!specs'` | `.gitignore`, `LICENSE`만 출력 (P0-T01 전 기준) | N/A 2026-11-20: P0-T01 전 기준 항목. T01 후에는 V1.6으로 대체 |
+| V0.3 | 삭제분 복원 가능 | `git show c1ea295 --stat` | 스냅샷 파일 목록이 보인다 | PASS 2026-11-20 |
+
+## V1. 원본 서브모듈 (P0-T01)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V1.1 | 서브모듈 등록 | `git config -f .gitmodules --get-regexp 'submodule\..*'` | `path = upstream/awesome-novel-studio`, `url = https://github.com/MJbae/awesome-novel-studio`, `branch = main` | PASS 2026-11-20 |
+| V1.2 | 고정 커밋 | `git submodule status` | 접두 문자(`-`, `+`, `U`) 없이 `snapshot-vs-upstream.md`에 기록한 커밋이 출력됨 | PASS 2026-11-20: `bb72065` |
+| V1.3 | 서브모듈 무변경 | `git -C upstream/awesome-novel-studio status --porcelain` | 출력 없음 | PASS 2026-11-20 |
+| V1.4 | 스냅샷 대조 | `git archive c1ea295 \| tar -x -C /tmp/ns-snap` 후 `diff -r -x .git -x specs /tmp/ns-snap upstream/awesome-novel-studio` | 차이 없음. 차이가 있으면 그 내용이 `snapshot-vs-upstream.md`에 모두 기록되어 있음 | PASS 2026-11-20: 차이 없음 |
+| V1.5 | 새 clone 재현 | `git clone --recurse-submodules <저장소 경로> /tmp/ns-clone-test` 후 `ls /tmp/ns-clone-test/upstream/awesome-novel-studio/skills` | 스킬 10개 디렉토리가 보임 | |
+| V1.6 | 루트에 원본 파일 없음 | `git ls-files \| grep -E '^(agents\|skills\|\.claude-plugin)/'` | 출력 없음 | PASS 2026-11-20 |
+| V1.7 | 라이선스 고지 | `NOTICE` 열람 | 원본 이름, URL, Apache-2.0, 원본 저작권 표기가 있음 | PASS 2026-11-20 |
+| V1.8 | `.gitignore` | 열람 | `dist/`, `node_modules/`이 있고, 원본에서 남긴 항목마다 이유 주석이 있음 | PASS 2026-11-20 |
+
+## V2. 호스트 능력 실측 (P0-T02)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V2.1 | 미검증 표기 제거 | `grep -c "(검증)" specs/tech_stack.md` | `0`. 또는 남은 항목이 "미검증(사유)"로 바뀌고 사용자 승인 기록이 있음 | |
+| V2.2 | 근거 기록 | `host-capabilities.md` 열람 | 모든 셀에 확인 방법(명령 또는 조작)과 관찰 결과가 있음. 문서로만 확인한 항목은 그렇다고 표시됨 | |
+| V2.3 | `ns-` 이름 사용 가능성 | `host-capabilities.md` | Tier 1 호스트에서 `ns-probe` 스킬과 명령이 실제로 호출되었음 | |
+| V2.4 | 버전 기록 | `host-capabilities.md` | 호스트별 버전과 실측 날짜가 있음 | |
+| V2.5 | 실측 주체 기록 | `host-capabilities.md` | Antigravity 열은 사용자 실측 결과임이 표시되고 `antigravity-checklist.md`와 연결됨. OpenCode는 참고용(Tier 3)으로 표시됨 | |
+
+## V3. Pi 서브에이전트 평가 (P0-T03)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V3.1 | 두 후보 실험 | `pi-subagent-options.md` | (a), (b) 각각 실행 명령, 관찰 결과, 평가 항목 점수가 있음 | |
+| V3.2 | ADR | `ls specs/decisions/0012-*.md`, `decisions/README.md` 목록 | ADR-0012가 있고 목록에 등록됨. 상태가 `채택`임 | |
+| V3.3 | 원칙 준수 | ADR-0012 본문 | 채택 시 L0 폴백 유지와 런타임 의존 영향이 명시되어 있음 | |
+| V3.4 | 사용자 환경 무변경 | 실험 전후로 `ls -la ~/.pi/agent/extensions` 출력과 `shasum ~/.pi/agent/settings.json` 값을 비교 | 사용자 전역 Pi 설정에 변화 없음 (Q7 (a) 채택 시) | |
+
+## V4. Claude 종속성 감사 (P0-T04)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V4.1 | 재현성 | 문서에 적힌 grep 명령을 다시 실행 | 유형별 건수가 문서 집계표와 같음 (정독으로 제거한 오탐 수는 따로 표기) | |
+| V4.2 | 누락 없음 | `grep -rnoE 'CLAUDE_PLUGIN_ROOT\|TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|TaskGet\|subagent_type\|run_in_background\|Agent\(' upstream/awesome-novel-studio --include=*.md \| wc -l` | 문서의 해당 유형 항목 수 이상. 모든 일치 위치가 문서에 있음 | |
+| V4.3 | 배정 완료 | 표에서 처리 계층 또는 담당 작업 열이 빈 행 수 | `0` | |
+| V4.4 | 작업 ID 유효성 | 담당 작업 열의 ID가 roadmap.md에 존재 | 모두 존재 | |
+| V4.5 | 깨진 상대참조 | 문서 열람 | `bootstrap`, `character`, `plot-hook`의 `references/genre-dna-framework.md` 항목이 있음 | |
+
+## V5. 소규모 적합성 (P0-T05)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V5.1 | 규칙별 판정 | `mini-scale-analysis.md` | 모든 규칙에 영향 판정과 처리 방침이 있음 | |
+| V5.2 | 오버레이 최소화 | 같은 문서 | 오버레이로 처리하는 항목마다 사용자 승인 기록이 있음 | |
+| V5.3 | 입력 확정 | 같은 문서 | 골든 시나리오 입력(Q5: 회귀 + 전문가물 / 문피아 / 회귀한 지방 소도시 약사가 동네 약국을 살린다)과 5화용 `novel-config.md` 초안이 있음 | |
+
+## V6. 회귀 기준선 (P0-T06)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V6.1 | 산출물 구조 | `ls examples/mini-novel/_baseline/claude-code/{novel-config.md,design,episode,revision}` | 모두 존재 | |
+| V6.2 | 에피소드 수 | `ls examples/mini-novel/_baseline/claude-code/episode/ep00[1-5].md \| wc -l` | `5` | |
+| V6.3 | 설계 문서 | `design/` 열람 | 부트스트랩, 캐릭터시트, 플롯훅가이드가 있음 | |
+| V6.4 | 판정 기록 | `revision/fix_plan.md`와 `RUN_LOG.md` | 5화 모두 윤문 판정 기록이 있고, create 단계의 PASS/REWRITE 결과가 로그에 있음 | |
+| V6.5 | 환경 기록 | `RUN_LOG.md` | Claude Code 버전, 모델 `claude-opus-5-5`, effort medium, 원본 커밋(V1.2와 같음), 실험 플래그, 실행 날짜가 있음 | |
+| V6.6 | 무결성 목록 | `MANIFEST.md` | 모든 파일의 해시가 있고, `shasum -a 256`으로 다시 계산한 값과 같음 | |
+| V6.7 | 샌드박스 분리 | `git status --short` | 저장소에 `examples/` 외의 생성물(예: `AGENTS.md`, `.pi/`, `_workspace/`)이 없음 | |
+
+## 공통 검증 (모든 커밋 전)
+
+| ID | 확인 내용 | 방법 | 기대 결과 |
+|---|---|---|---|
+| C1 | 서브모듈 무변경 | V1.3 | 출력 없음 |
+| C2 | 문서 링크 | `specs/` 아래 모든 `.md`의 상대 링크가 실존하는지 확인 (스크립트 또는 수동) | 깨진 링크 0 |
+| C3 | 문자 규칙 | 새로 쓴 문서에 유니코드 그림문자가 없는지 확인 | 0건 |
+| C4 | 사용자 파일 보호 | `git diff --stat specs/histories.md` | 에이전트가 만든 변경 없음 (사용자 편집분만 존재) |
+
+## 머지 판정 (`master` 병합 가능 여부)
+
+다음을 **모두** 만족하면 병합할 수 있다.
+
+- [ ] M1. V0 ~ V6의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다
+- [ ] M2. 공통 검증 C1 ~ C4를 통과했다
+- [ ] M3. roadmap.md P0 Exit Criteria를 충족한다
+  - 원본이 서브모듈로 분리되어 있다
+  - 호스트 매트릭스에 `(검증)` 항목이 없다
+  - 종속성 목록의 모든 항목에 처리 계층과 작업 ID가 배정되어 있다
+  - 기준선 스냅샷이 있다
+- [ ] M4. roadmap.md의 P0-T01 ~ P0-T06이 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
+- [x] M5. requirements.md 5장의 미결 사항(Q1 ~ Q8)이 모두 답변되어 반영되었다 (2026-11-20)
+- [ ] M6. 헌장(mission, tech_stack)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다. 변경 예: 매트릭스 갱신, ADR-0012 추가
+- [ ] M7. 사용자의 최종 승인을 받았다
+
+병합 방식: `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 후 `git submodule status`로 서브모듈 상태를 다시 확인한다.
+
+판정 기록:
+
+| 날짜 | 판정 | 메모 |
+|---|---|---|
+| | | |

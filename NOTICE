@@ -1,0 +1,19 @@
+Awesome Novel Studio - Universal Agent Edition
+Copyright 2026 Yeonho Jang
+
+This project ports "Awesome Novel Studio" so that it runs on multiple
+AI agent hosts (Claude Code, Pi, Oh My Pi, Antigravity and others).
+
+This project includes the original work as an unmodified git submodule
+at upstream/awesome-novel-studio/, and distributes files derived from it
+(core/ and installed outputs) that have been modified by the port
+pipeline (tools/, port/) of this project.
+
+Original work:
+  Awesome Novel Studio (novel-studio)
+  https://github.com/MJbae/awesome-novel-studio
+  Copyright 2026 baemanjin
+  Licensed under the Apache License, Version 2.0
+
+The original work and this project are both licensed under the Apache
+License, Version 2.0. See the LICENSE file for the full license text.
