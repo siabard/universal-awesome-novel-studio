@@ -75,8 +75,8 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - DoD: `node tools/ns.ts --help`가 동작하고 `npm run typecheck`와 `npm test`가 통과한다.
   - 의존: 없음
 - [ ] **P1-T02** frontmatter 파서와 원본 로더
-  - 산출물: 서브모듈의 마크다운 28개를 읽는 로더, 원본 커밋과 버전 조회(`git`, `plugin.json`), `ns upstream status`
-  - DoD: 원본 28개 파일의 frontmatter를 모두 파싱하고 단위 테스트가 있다. 서브모듈 작업 트리에 변경이 있으면 오류를 낸다.
+  - 산출물: 서브모듈의 마크다운 38개(에이전트 18, `SKILL.md` 10, references 10)를 읽는 로더, 원본 커밋과 버전 조회(`git`, `plugin.json`), `ns upstream status`
+  - DoD: frontmatter가 있는 28개 파일(에이전트 18, `SKILL.md` 10)의 frontmatter를 모두 파싱하고 단위 테스트가 있다. 서브모듈 작업 트리에 변경이 있으면 오류를 낸다.
   - 의존: P1-T01, P0-T01
 - [ ] **P1-T03** 포팅 엔진 골격
   - 산출물: 단계 파이프라인(로드 -> 규칙 -> 구조 변환 -> 오버레이 -> 사후 검사), `core/` 출력, `port/upstream.lock.json`, `core/PORTED_FROM.md`, `--dry-run`(재생성 결과를 커밋된 `core/`와 비교)
@@ -84,7 +84,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - 의존: P1-T02
 - [ ] **P1-T04** 금지 토큰 목록과 사후 검사
   - 산출물: `port/forbidden-tokens.ts`, 사후 검사 단계
-  - DoD: 남아 있는 금지 토큰을 파일:줄로 보고하고 `port`를 실패시킨다. 지금 시점에서는 실패하는 것이 정상이며, 남은 토큰 수가 P0-T04 목록과 맞는다.
+  - DoD: 남아 있는 금지 토큰을 파일:줄로 보고하고 `port`를 실패시킨다. 지금 시점에서는 실패하는 것이 정상이며, 남은 토큰 수가 P0-T04 목록과 맞는다. 목록에는 tech_stack 4.7의 보강 토큰(P0-T04 F-07)을 포함한다. 토큰이 없는 의미상 대상 구간(F-06, "에이전트 팀" 선언 등)은 오버레이 목록으로 관리하고, 문구 토큰으로 추가할지 이 작업에서 결정한다.
   - 의존: P1-T03, P0-T04
 
 ### P1-B. 1계층 규칙
@@ -94,7 +94,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - 의존: P1-T03
 - [ ] **P1-T06** 규칙 `tool-names`와 능력 용어집
   - 산출물: `protocol/capabilities.md`, 규칙 모듈
-  - DoD: 종속성 목록의 도구 이름 항목이 모두 처리되었다. 용어집에 Tier 1·2 호스트 매핑이 있다.
+  - DoD: 종속성 목록의 도구 이름 항목이 모두 처리되었다. 용어집에 Tier 1·2 호스트 매핑이 있다. 용어집은 셸 실행(shell)과 검색 카운트(search.count) 능력을 포함하고, 원본의 "Claude Code 내장 Grep 도구만 사용, Bash 금지" 지시는 "검색 카운트 능력으로 센다. 스크립트 작성·실행은 금지하되 단일 `grep -c` 명령은 허용"으로 중립화한다(P0-T04 F-03, F-04, P0-T02 H-04).
   - 의존: P1-T03, P0-T02
 - [ ] **P1-T07** 규칙 `writing-rules`와 템플릿
   - 산출물: 규칙 모듈, `templates/WRITING_RULES.md`
@@ -127,7 +127,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - 의존: P0-T02
 - [ ] **P2-T02** 호출 블록 규약
   - 산출물: `protocol/invocation.md` (`ns-invoke` 스키마, 필드 의미, 변수 치환 규칙, 레벨별 렌더링 의미론)
-  - DoD: 원본의 모든 호출 패턴(병렬 fan-out, 순차, REWRITE 재시도 루프, 백그라운드 실행)을 이 스키마로 표현할 수 있다.
+  - DoD: 원본의 모든 호출 패턴(병렬 fan-out, 순차, REWRITE 재시도 루프, 백그라운드 실행)을 이 스키마로 표현할 수 있다. 원본의 두 호출 표기, 즉 형식 A(프롬프트 원문이 있는 `Agent("role"): prompt:`)와 형식 B(`**Agent N: role**` 아래 "프롬프트에 포함할 정보" 명세)를 모두 담는다(P0-T04 F-01).
   - 의존: P2-T01
 - [ ] **P2-T03** 블랙보드 규약
   - 산출물: `protocol/blackboard.md` (`_status/`, `_handoff/` 형식, 완료 판정, 재시도와 실패 처리, 세션 중단 후 재개 규칙)
@@ -138,7 +138,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 - [ ] **P2-T04** 오버레이 엔진
   - 산출물: 제목 앵커 구간 추출, `upstream_sha256` 검증, 구간 교체, `ns port --accept <overlay>`
-  - DoD: 원본 구간이 바뀌면 `port`가 실패하고 해당 오버레이와 원본 diff를 보여 준다. 픽스처 기반 단위 테스트가 있다.
+  - DoD: 원본 구간이 바뀌면 `port`가 실패하고 해당 오버레이와 원본 diff를 보여 준다. 픽스처 기반 단위 테스트가 있다. 제목보다 작은 블록 단위 앵커(예: `create` Step 1의 배경 실행 대기 블록, OV-23)를 지원할지 결정하고 기록한다(P0-T04 F-05).
   - 의존: P1-T03
 - [ ] **P2-T05** 구조 변환 `agent-call -> ns-invoke`
   - DoD: 원본의 `Agent("<role>"): prompt: ...` 패턴을 파싱해 `ns-invoke`로 바꾸고, 프롬프트 본문을 한 글자도 바꾸지 않는다(테스트로 확인). 병렬 여부를 판단할 수 없는 패턴은 실패로 보고한다.
@@ -149,7 +149,8 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 - [ ] **P2-T06** 파이프라인형 스킬: `polish`, `create`, `rewrite`, `propose`
   - DoD: 네 스킬의 서브에이전트 호출이 모두 `ns-invoke`로 바뀐다. 자동 변환이 안 되는 구간(`run_in_background` 문구, REWRITE 최대 2회 루프 설명 등)은 최소 범위의 오버레이로 처리한다. 재시도 조건과 판정 게이트가 원본과 같다.
   - 의존: P2-T04, P2-T05, P2-T03
-- [ ] **P2-T07** 팀형 스킬: `design-big` 오버레이
+- [ ] **P2-T07** 팀형 스킬: `design-big`과 관련 에이전트 정의 오버레이
+  - 범위: `skills/design-big/SKILL.md`와 에이전트 정의 4개의 팀 통신 섹션(`concept-builder`, `character-architect`, `plot-hook-engineer`의 `## 팀 통신 프로토콜`, `domain-researcher`의 `## 협업`)이다(P0-T04 F-02, OV-16 ~ OV-19). 에이전트 쪽은 핸드오프 파일 작성 규약(`protocol/blackboard.md`)을 가리키게 한다
   - DoD: `TeamCreate`와 `SendMessage` 흐름(concept-builder -> character-architect -> plot-hook-engineer의 의존 핸드오프)을 블랙보드 핸드오프와 순차·병렬 `ns-invoke`로 다시 구성한다. 팀 종료와 정리 절차를 제거하거나 대체한다. 최종 산출물(부트스트랩, 캐릭터시트, 플롯훅가이드, `novel-config.md`)이 원본과 같다.
   - 의존: P2-T04, P2-T03
 - [ ] **P2-T08** 팀형 스킬: `design-small` 오버레이
@@ -160,7 +161,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 - [ ] **P2-T09** 웹 리서치 폴백 (ADR-0006)
   - 산출물: `protocol/research-fallback.md`, `domain-researcher`와 `genre-dna-framework.md`의 웹 검색 지시를 이 절차 참조로 바꾸는 오버레이 또는 규칙
-  - DoD: 절차 순서는 (1) 호스트 웹 검색 (2) 설정된 MCP 검색 도구 (3) 사용자에게 MCP 설치 여부 질문(호스트별 설치 안내 링크) (4) 수동 리서치 모드(`_workspace/00_research/`에 자료 투입) 또는 리서치 생략 경고다. 사용자 체크포인트 없이 자동 실행하던 원본 동작은 (1)(2)가 가능한 경우에만 유지한다.
+  - DoD: 절차 순서는 (1) 호스트 웹 검색 (2) 설정된 MCP 검색 도구 (3) 사용자에게 MCP 설치 여부 질문(호스트별 설치 안내 링크) (4) 수동 리서치 모드(`_workspace/00_research/`에 자료 투입) 또는 리서치 생략 경고다. 검색은 되지만 페이지 조회가 안 되는 호스트(Claude Code 2.1.322는 `WebFetch` 없음, P0-T02 H-06)에서는 검색 결과 스니펫만으로 진행하는 단계를 둔다. 호스트별 MCP 설치 안내는 설정 파일 경로 대신 각 호스트의 CLI 명령(`claude mcp add`, `pi mcp add`, `agy mcp add` 등)으로 쓴다. 사용자 체크포인트 없이 자동 실행하던 원본 동작은 (1)(2)가 가능한 경우에만 유지한다.
   - 의존: P2-T04, P0-T02
 
 **Exit Criteria**: `ns port`가 성공한다(남은 금지 토큰 0건). 오버레이 목록과 각 오버레이의 사유가 `core/PORTED_FROM.md`에 기록되어 있다.
@@ -189,7 +190,8 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - DoD: 렌더링 결과의 호출 지시가 원본 Claude Code 호출 방식과 의미상 같다.
   - 의존: P3-T01
 - [ ] **P3-T04** `hosts/oh-my-pi/` 어댑터
-  - 의존: P3-T02, P0-T02
+  - 범위: Oh My Pi는 `.pi/`를 읽지 않으므로 Pi 어댑터를 재사용하지 않는다. `.omp/skills/`(또는 `.agents/skills/`)와 `.omp/prompts/`로 설치하고, L2는 `task` 도구로 렌더링한다(P0-T02 H-01)
+  - 의존: P3-T01, P0-T02
 - [ ] **P3-T05** `hosts/antigravity/` 어댑터
   - 의존: P3-T01, P0-T02
 - [ ] **P3-T06** `hosts/generic/` 어댑터 (`.agents/skills/ns-<name>/` + `AGENTS.md`, L0)
@@ -198,7 +200,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 ### P3-C. 설치 수명주기와 명령
 
 - [ ] **P3-T07** `install`
-  - DoD: `.novel-studio/`와 호스트 디렉토리를 만들고 `install.json`을 기록한다. 기존 `AGENTS.md`는 마커 블록만 갱신한다. `WRITING_RULES.md`는 없을 때만 만든다. 두 번 실행해도 결과가 같다(멱등).
+  - DoD: `.novel-studio/`와 호스트 디렉토리를 만들고 `install.json`을 기록한다. 비 Claude 호스트의 스킬을 공통 위치 `.agents/skills/`에 둘지 호스트 전용 위치에 둘지 결정하고 ADR로 남긴다(P0-T02 H-03, 한 디렉토리에 여러 호스트를 설치할 때의 중복 인식 포함). 기존 `AGENTS.md`는 마커 블록만 갱신한다. `WRITING_RULES.md`는 없을 때만 만든다. 두 번 실행해도 결과가 같다(멱등).
   - 의존: P3-T02
 - [ ] **P3-T08** `update` / `uninstall`
   - DoD: 해시 비교로 사용자가 고친 파일을 보호한다(`.new` 생성). `uninstall`은 소설 산출물을 절대 건드리지 않는다. 두 동작 모두 테스트로 확인한다.

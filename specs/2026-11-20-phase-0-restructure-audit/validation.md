@@ -33,7 +33,7 @@
 | V2.2 | 근거 기록 | `host-capabilities.md` 열람 | 모든 셀에 확인 방법(명령 또는 조작)과 관찰 결과가 있음. 문서로만 확인한 항목은 그렇다고 표시됨 |  PASS 2026-11-20: 확인/문서/미확인 구분 표기 |
 | V2.3 | `ns-` 이름 사용 가능성 | `host-capabilities.md` | Tier 1 호스트에서 `ns-probe` 스킬과 명령이 실제로 호출되었음 |  PASS 2026-11-20: Claude Code `/ns-probe-claude`, Pi `/skill:ns-probe-pi`·`/ns-cmd-pi` 네이티브 확장 |
 | V2.4 | 버전 기록 | `host-capabilities.md` | 호스트별 버전과 실측 날짜가 있음 |  PASS 2026-11-20 |
-| V2.5 | 실측 주체 기록 | `host-capabilities.md` | Antigravity 열은 사용자 실측 결과임이 표시되고 `antigravity-checklist.md`와 연결됨. OpenCode는 참고용(Tier 3)으로 표시됨 |  부분 2026-11-20: CLI는 에이전트 실측, IDE는 체크리스트 결과 대기. OpenCode 참고용 표시 완료 |
+| V2.5 | 실측 주체 기록 | `host-capabilities.md` | Antigravity 열은 사용자 실측 결과임이 표시되고 `antigravity-checklist.md`와 연결됨. OpenCode는 참고용(Tier 3)으로 표시됨 | PASS 2026-11-20: CLI 에이전트 실측, IDE 사용자 실측(host-capabilities 2.1). OpenCode 참고용 표시 |
 
 ## V3. Pi 서브에이전트 평가 (P0-T03)
 
@@ -68,9 +68,9 @@
 |---|---|---|---|---|
 | V6.1 | 산출물 구조 | `ls examples/mini-novel/_baseline/claude-code/{novel-config.md,design,episode,revision}` | 모두 존재 | |
 | V6.2 | 에피소드 수 | `ls examples/mini-novel/_baseline/claude-code/episode/ep00[1-5].md \| wc -l` | `5` | |
-| V6.3 | 설계 문서 | `design/` 열람 | 부트스트랩, 캐릭터시트, 플롯훅가이드가 있음 | |
+| V6.3 | 설계 문서 | `design/` 열람, `novel-config.md`의 EP 범위 표 | 부트스트랩, 캐릭터시트, 플롯훅가이드와 작은 설계(EP001-EP025) 산출물이 있고, EP 범위 표에 세부 플롯 가이드 경로가 들어 있음 (Q9) | |
 | V6.4 | 판정 기록 | `revision/fix_plan.md`와 `RUN_LOG.md` | 5화 모두 윤문 판정 기록이 있고, create 단계의 PASS/REWRITE 결과가 로그에 있음 | |
-| V6.5 | 환경 기록 | `RUN_LOG.md` | Claude Code 버전, 모델 `claude-opus-5-5`, effort medium, 원본 커밋(V1.2와 같음), 실험 플래그, 실행 날짜가 있음 | |
+| V6.5 | 환경 기록 | `RUN_LOG.md` | Claude Code 버전, 모델 `claude-opus-5-5`, effort medium, 원본 커밋(V1.2와 같음), 실험 플래그, 실행 날짜, `TeamCreate` 사전 점검 결과와 팀 대체 경로(Q10)가 있음 | |
 | V6.6 | 무결성 목록 | `MANIFEST.md` | 모든 파일의 해시가 있고, `shasum -a 256`으로 다시 계산한 값과 같음 | |
 | V6.7 | 샌드박스 분리 | `git status --short` | 저장소에 `examples/` 외의 생성물(예: `AGENTS.md`, `.pi/`, `_workspace/`)이 없음 | |
 

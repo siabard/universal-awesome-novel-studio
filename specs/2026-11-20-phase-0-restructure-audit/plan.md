@@ -54,13 +54,13 @@
 - [x] 2.3 Pi 실측: 문서로 확인한 사항(requirements 3.3)을 실제 실행으로 재확인한다. `/ns-probe` 명령, `/skill:ns-probe`, `AGENTS.md` 로드, `.pi/mcp.json` 인식을 확인한다
 - [x] 2.4 Claude Code 실측: `.claude/skills/ns-probe/`가 `/ns-probe`로 호출되는지, `CLAUDE.md`의 `@AGENTS.md` import가 동작하는지, Agent 도구로 병렬 호출이 되는지, 에이전트 팀 실험 플래그가 필요한지 확인한다
 - [x] 2.5 Oh My Pi 실측 (Q3: 에이전트가 CLI로 직접 실행). Pi와 다른 점(서브에이전트 도구, MCP, 스킬·명령 위치)을 중점적으로 확인한다
-- [ ] 2.6 Antigravity 실측 (Q3: 사용자가 실행한다)
+- [x] 2.6 Antigravity 실측 (Q3: 사용자가 실행한다)
   - 2026-11-20 진행 상황: Antigravity에 CLI(`agy` 1.4.12)가 있어 CLI 동작은 에이전트가 직접 실측했다. IDE 동작만 사용자 체크리스트로 확인한다 (체크리스트 전달, 결과 대기)
   - 에이전트가 `specs/audit/antigravity-checklist.md`를 작성한다. 내용은 픽스처 배치 위치, 조작 순서, 확인할 화면과 응답, 결과 기록 칸이다
   - 사용자가 실행하고 결과를 알려 주면 에이전트가 `host-capabilities.md`에 옮긴다
 - [x] 2.6b OpenCode 참고 실측 (Q3: Tier 3, 에이전트가 CLI로 직접 실행). Exit Criteria에는 포함하지 않고 Generic 열과 P6-T03의 참고 자료로만 쓴다
 - [x] 2.7 tech_stack.md 5장 매트릭스의 `(검증)` 표기를 실측 결과로 바꾼다. 결과가 기존 결정(예: 기본 능력 수준)과 다르면 해당 부분을 표시하고 사용자에게 보고한다
-- [ ] 2.8 검증 V2를 수행하고 커밋한다
+- [x] 2.8 검증 V2를 수행하고 커밋한다
 
 ## 3. Claude 종속성 전수 감사 (P0-T04)
 
@@ -90,15 +90,16 @@
 
 ## 6. 중간 커밋과 리뷰
 
-- [ ] 6.1 그룹 1~5의 결과를 커밋한 뒤 사용자에게 보고하고 리뷰를 받는다 (Q8)
-- [ ] 6.2 리뷰 결과를 반영한다. 특히 기준선 입력과 절차를 확정한다
+- [x] 6.1 그룹 1~5의 결과를 커밋한 뒤 사용자에게 보고하고 리뷰를 받는다 (Q8)
+- [x] 6.2 리뷰 결과를 반영한다. 특히 기준선 입력과 절차를 확정한다 (requirements 5.1: Q9 ~ Q12)
 
 ## 7. Claude Code 회귀 기준선 (P0-T06)
 
 - [ ] 7.1 기준선 실행 절차서 작성: `examples/mini-novel/_baseline/claude-code/RUNBOOK.md`
   - 환경 기록 항목: Claude Code 버전, 모델 Claude Opus 5.5 (`claude-opus-5-5`)와 effort medium (Q6), 원본 커밋, 실험 플래그
   - 실행 디렉토리: `~/novels/ns-sandbox/baseline-claude/` (D4)
-  - 단계: `claude --plugin-dir <repo>/upstream/awesome-novel-studio` -> `/propose`(Q5 입력, 기획안 선택 기준 명시) -> `/design-big` -> `novel-config.md` 5화 설정 반영(5.4) -> `/create EP001-EP005` -> `/polish`
+  - 사전 점검: 대화형 세션에서 `TeamCreate` 도구가 있는지 확인하고 결과를 기록한다. 없어도 그대로 진행한다 (Q10)
+  - 단계: `claude --plugin-dir <repo>/upstream/awesome-novel-studio` -> `/propose`(Q5 입력, 기획안 선택 기준 명시) -> `/design-big` -> `novel-config.md` 검토 포인트 확인(mini-scale 5장) -> `/design-small` EP001-EP025 (Q9) -> `/create EP001-EP005` -> `/polish`
   - 각 단계에서 관찰할 것: 판정 게이트 결과, 오류, 소요 시간
 - [ ] 7.2 기준선 실행 안내 (Q4: 사용자가 Claude Code 대화형으로 실행)
   - 실행 직전에 에이전트가 RUNBOOK을 바탕으로 사용자에게 자세히 설명한다. 설명할 내용은 사전 환경 설정(모델·effort 지정, 에이전트 팀 실험 플래그 등 환경 변수), 샌드박스 디렉토리 준비, 실행 명령, 단계별 입력 예문, 기획안 선택 기준, 각 단계에서 확인할 판정과 산출물, 중단·오류 시 대처, 산출물 수집 방법이다

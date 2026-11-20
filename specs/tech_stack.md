@@ -139,9 +139,15 @@ reason: "TeamCreate/SendMessage를 블랙보드 핸드오프로 대체 (ADR-0003
 |---|---|---|
 | 파일 읽기 (read) | Read | read |
 | 파일 쓰기/수정 (write/edit) | Write / Edit | write / edit |
-| 파일 탐색 (find) | Glob | bash (`find`/`ls`) |
-| 내용 검색 (search) | Grep | bash (`grep`/`rg`) |
-| 웹 검색·조회 (web) | WebSearch / WebFetch | 없음 -> MCP 또는 폴백 (ADR-0006) |
+| 파일 탐색 (find) | Bash (`find`/`ls`) | bash (`find`/`ls`) |
+| 내용 검색 (search) | Bash (`grep`/`rg`) | bash (`grep`/`rg`) |
+| 검색 카운트 (search.count) | Bash 단일 `grep -c` | bash 단일 `grep -c` |
+| 셸 실행 (shell) | Bash | bash |
+| 웹 검색 (web.search) | WebSearch | 없음 -> MCP 또는 폴백 (ADR-0006) |
+| 웹 조회 (web.fetch) | 없음 -> 검색 스니펫으로 진행 | 없음 -> MCP 또는 폴백 (ADR-0006) |
+
+- 위 매핑은 2026-11-20 실측 기준이다(Claude Code 2.1.322에는 `Grep`, `Glob`, `WebFetch` 도구가 없다). 전체 호스트 매핑은 P1-T06에서 `protocol/capabilities.md`로 확정한다.
+- 원본의 "Claude Code 내장 Grep 도구만 사용하고 Bash는 금지" 지시는 "검색 카운트(search.count) 능력으로 센다. 스크립트 작성·실행은 금지하되 단일 `grep -c` 명령은 허용"으로 중립화한다. 원 의도인 정확한 카운트와 임의 스크립트 금지를 보존하기 위해서다([audit/claude-dependencies.md](audit/claude-dependencies.md) F-03).
 
 ### 4.5 호출 블록 (Invocation Block)
 - `core/`에서 서브에이전트 호출은 ` ```ns-invoke ` 펜스 블록으로만 표현한다(MUST).
@@ -170,11 +176,11 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건
 - 신규 규약: 그룹 상태 파일 `_workspace/_status/<group>.md` (역할별 `pending|done|failed`)와 핸드오프 파일 `_workspace/_handoff/<from>__<to>.md`. 이 둘이 `SendMessage`를 대체한다.
 
 ### 4.7 금지 토큰 (`core/` 대상, `port` 사후 검사와 `ns check`)
-`CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `subagent_type`, `run_in_background`, `Agent(`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다.
+`CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `TaskOutput`, `subagent_type`, `agent_type`, `general-purpose`, `run_in_background`, `Agent(`, `Agent 도구`, `Read(//**)`, `.claude/`, `Claude Code`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다.
 
 ## 5. 호스트 매트릭스
 
-2026-11-20 실측 결과다. 근거와 원자료는 [specs/audit/host-capabilities.md](audit/host-capabilities.md)에 있다. Antigravity 열은 CLI(`agy`) 실측값이며, IDE 동작은 사용자 실측([체크리스트](audit/antigravity-checklist.md)) 결과를 기다린다.
+2026-11-20 실측 결과다. 근거와 원자료는 [specs/audit/host-capabilities.md](audit/host-capabilities.md)에 있다. Antigravity 열은 CLI(`agy`)를 에이전트가, IDE(Antigravity.app)를 사용자가 실측한 값이다([체크리스트](audit/antigravity-checklist.md)).
 
 | 항목 | Claude Code | Pi | Oh My Pi | Antigravity | Generic |
 |---|---|---|---|---|---|
@@ -182,12 +188,12 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건
 | 실측 버전 | 2.1.322 | 1.5.2 | 19.0.1 | CLI 1.4.12 | (OpenCode 2.2.7 참고) |
 | 컨텍스트 파일 | `CLAUDE.md` (`AGENTS.md`는 읽지 않음, `@AGENTS.md` import 동작) | `AGENTS.md` | `AGENTS.md` | `AGENTS.md`, `GEMINI.md` | `AGENTS.md` |
 | 스킬 위치 | `.claude/skills/ns-<name>/` | `.pi/skills/ns-<name>/` 또는 `.agents/skills/` | `.omp/skills/` 또는 `.agents/skills/` (`.pi/`는 읽지 않음) | `.agent/skills/` 또는 `.agents/skills/` | `.agents/skills/ns-<name>/` |
-| 슬래시 커맨드 | 스킬 이름 `/ns-create` | `.pi/prompts/ns-create.md` -> `/ns-create` | `.omp/prompts/ns-create.md` -> `/ns-create` | 스킬 이름 `/ns-create` (CLI는 명령 파일을 확장하지 않음. IDE workflows는 확인 대기) | 없음 (자연어 호출) |
+| 슬래시 커맨드 | 스킬 이름 `/ns-create` | `.pi/prompts/ns-create.md` -> `/ns-create` | `.omp/prompts/ns-create.md` -> `/ns-create` | 스킬 이름 `/ns-create` (CLI·IDE 공통). `.agent/workflows/ns-create.md`는 IDE에서만 `/` 자동완성에 나타나고 CLI print 모드에서는 확장되지 않음 | 없음 (자연어 호출) |
 | 기본 능력 수준 | L2 | L0 기본. `--level L1/L2`로 `pi -p` 서브프로세스 경로 사용 ([ADR-0012](decisions/0012-pi-subagent-path.md)) | L2 (`task`) | L2 (`invoke_subagent`, 비동기) | L0 |
 | 웹 검색 / 조회 | `WebSearch` / 없음 | 없음 / 없음 | `web_search` / 미확인 | `search_web` / 미확인 | 미정 |
 | 내용 검색 도구 | 없음 (Bash) | 없음 (bash) | `grep`, `glob` | 없음 (`run_command`) | 미정 |
-| MCP | 지원 (`claude mcp`) | 내장 (`pi mcp`, `.pi/mcp.json`) | 지원 (프로젝트 설정 허용, 파일명 확인 필요) | 지원 (`agy mcp`, 프로젝트 파일 위치 확인 필요) | 미정 |
-| 특이사항 | 에이전트 팀 도구(`TeamCreate` 등)가 실험 플래그를 켜도 없음 (print 모드) | 프로젝트 스킬·명령은 project trust 승인 필요 (`AGENTS.md`는 승인 없이 로드) | Pi와 설정 디렉토리가 다름 (`.omp/`) | CLI와 IDE가 별도 표면 | 동작 보장 없음 |
+| MCP | 지원 (`claude mcp`) | 내장 (`pi mcp`, `.pi/mcp.json`) | 지원 (프로젝트 설정 허용, 파일명 확인 필요) | 지원 (`agy mcp add`, 사용자 전역 설정만 있음. 프로젝트 범위 옵션 없음) | 미정 |
+| 특이사항 | 에이전트 팀 도구(`TeamCreate` 등)가 실험 플래그를 켜도 없음 (print 모드) | 프로젝트 스킬·명령은 project trust 승인 필요 (`AGENTS.md`는 승인 없이 로드) | Pi와 설정 디렉토리가 다름 (`.omp/`) | CLI와 IDE가 별도 표면 (설정 디렉토리 `~/.gemini/antigravity-cli/`와 `~/.gemini/antigravity/`). 규칙 파일(`.agent/rules/`)은 frontmatter `trigger: always_on`이 있어야 로드 | 동작 보장 없음 |
 
 - `.agents/skills/`는 Claude Code를 제외한 모든 실측 호스트가 읽는다. 공통 설치 위치로 쓸지는 P3에서 결정한다 (host-capabilities H-03).
 - 능력 수준은 `host.json`의 기본값을 쓰고, 설치 시 `--level`로 낮출 수 있다(MAY). 호스트 능력보다 높게 설정하면 안 된다(MUST NOT).

@@ -111,12 +111,21 @@ P0-T04는 이 표를 파일:줄 단위의 전수 목록으로 확정한다.
 | Q7 | Pi 확장 실험 위치 | `~/novels/ns-sandbox/pi-subagent/` 아래 프로젝트 로컬 `.pi/extensions/`. 사용자 전역 `~/.pi/agent/`는 바꾸지 않는다 | plan 4.1, validation V3.4 |
 | Q8 | P0-T06 포함 여부 | 이 브랜치에 포함한다. T06 전에 T01~T05 결과를 먼저 커밋하고 사용자 리뷰를 받는다 | plan 6 |
 
+### 5.1 중간 리뷰 결정 (2026-11-20, plan 그룹 6)
+
+| ID | 질문 | 결정 | 반영 위치 |
+|---|---|---|---|
+| Q9 | 골든 경로에 작은 설계를 넣을까? (mini-scale S-1) | 넣는다. `propose` -> `design-big` -> `design-small EP001-EP025` -> `create EP001-EP005` -> `polish` | mini-scale-analysis 6장, plan 7.1, validation V6.3 |
+| Q10 | 대화형 Claude Code에도 `TeamCreate`가 없으면? (host-capabilities H-05) | 그대로 실행하고, Claude가 대체 수단으로 진행한 방식과 결과를 `RUN_LOG.md`에 기록한다. 원본의 현재 실사용 결과를 기준선으로 삼는다 | plan 7.1~7.2, validation V6.5 |
+| Q11 | 헌장·로드맵 반영 제안 (F-01, F-02, F-03/H-04, F-04, F-07, F-10, H-01) | 모두 반영한다. 블록 앵커(F-05), 공통 스킬 위치(H-03), 웹 조회 부재(H-06)도 해당 작업의 DoD에 넣었다 | roadmap P1-T02, P1-T04, P1-T06, P2-T02, P2-T04, P2-T07, P2-T09, P3-T04, P3-T07, tech_stack 4.4, 4.7 |
+| Q12 | Antigravity IDE 실측 | 사용자가 체크리스트를 수행했다. 설정 메뉴(MCP, Rules/Workflows)는 찾지 못해 에이전트가 CLI로 보완 확인했다 | host-capabilities 2.1 |
+
 ## 6. 제약과 위험
 
 | 위험 | 영향 | 대응 |
 |---|---|---|
 | 스냅샷과 같은 트리의 원본 커밋이 없음 | 기준선 버전이 모호해진다 | 가장 가까운 커밋에 고정하고 차이를 `snapshot-vs-upstream.md`에 기록한다 (Q1 결정) |
-| Claude Code 에이전트 팀 기능의 실험 플래그나 버전에 따라 원본 design-big이 실패 | 기준선 확보 불가 | 실패 내용을 그대로 기록하고 사용자와 대안을 협의한다(예: 기준선을 design-big 이후 단계부터 확보) |
+| Claude Code 2.1.322에 `TeamCreate`가 없음 (print 모드 실측, H-05) | 원본 design-big·design-small이 팀 없이 진행되어 원본 의도와 다른 실행 경로가 된다 | Q10 결정: 그대로 실행하고 대체 경로를 기록한다. 실행이 완전히 막히면 내용을 기록하고 사용자와 협의한다 |
 | Antigravity 실측이 사용자 일정에 묶임 | P0-T02 완료가 늦어질 수 있다 | 다른 호스트 실측과 그룹 3~5를 먼저 진행한다. 실측이 불가능해지면 해당 열을 "미검증(사유)"로 표기하고 사용자 승인을 받는다 |
 | 원본 프롬프트가 5화 규모에서 동작하지 않음 | 골든 프로젝트와 튜토리얼 설계 변경 | P0-T05에서 먼저 분석하고 T06 입력 설계에 반영한다 |
 | 네트워크 의존 | 서브모듈 추가와 새 clone 검증에 GitHub 접근 필요 | 2026-11-20 접근 가능 확인. 실패 시 작업 보류 |
