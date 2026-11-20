@@ -20,7 +20,7 @@
 | V1.2 | 고정 커밋 | `git submodule status` | 접두 문자(`-`, `+`, `U`) 없이 `snapshot-vs-upstream.md`에 기록한 커밋이 출력됨 | PASS 2026-11-20: `bb72065` |
 | V1.3 | 서브모듈 무변경 | `git -C upstream/awesome-novel-studio status --porcelain` | 출력 없음 | PASS 2026-11-20 |
 | V1.4 | 스냅샷 대조 | `git archive c1ea295 \| tar -x -C /tmp/ns-snap` 후 `diff -r -x .git -x specs /tmp/ns-snap upstream/awesome-novel-studio` | 차이 없음. 차이가 있으면 그 내용이 `snapshot-vs-upstream.md`에 모두 기록되어 있음 | PASS 2026-11-20: 차이 없음 |
-| V1.5 | 새 clone 재현 | `git clone --recurse-submodules <저장소 경로> /tmp/ns-clone-test` 후 `ls /tmp/ns-clone-test/upstream/awesome-novel-studio/skills` | 스킬 10개 디렉토리가 보임 | |
+| V1.5 | 새 clone 재현 | `git clone --recurse-submodules <저장소 경로> /tmp/ns-clone-test` 후 `ls /tmp/ns-clone-test/upstream/awesome-novel-studio/skills` | 스킬 10개 디렉토리가 보임 | PASS 2026-11-20: 커밋 `2ca1b88` 기준, 서브모듈 `bb72065` 체크아웃 확인 |
 | V1.6 | 루트에 원본 파일 없음 | `git ls-files \| grep -E '^(agents\|skills\|\.claude-plugin)/'` | 출력 없음 | PASS 2026-11-20 |
 | V1.7 | 라이선스 고지 | `NOTICE` 열람 | 원본 이름, URL, Apache-2.0, 원본 저작권 표기가 있음 | PASS 2026-11-20 |
 | V1.8 | `.gitignore` | 열람 | `dist/`, `node_modules/`이 있고, 원본에서 남긴 항목마다 이유 주석이 있음 | PASS 2026-11-20 |
@@ -48,11 +48,11 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V4.1 | 재현성 | 문서에 적힌 grep 명령을 다시 실행 | 유형별 건수가 문서 집계표와 같음 (정독으로 제거한 오탐 수는 따로 표기) | |
-| V4.2 | 누락 없음 | `grep -rnoE 'CLAUDE_PLUGIN_ROOT\|TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|TaskGet\|subagent_type\|run_in_background\|Agent\(' upstream/awesome-novel-studio --include=*.md \| wc -l` | 문서의 해당 유형 항목 수 이상. 모든 일치 위치가 문서에 있음 | |
-| V4.3 | 배정 완료 | 표에서 처리 계층 또는 담당 작업 열이 빈 행 수 | `0` | |
-| V4.4 | 작업 ID 유효성 | 담당 작업 열의 ID가 roadmap.md에 존재 | 모두 존재 | |
-| V4.5 | 깨진 상대참조 | 문서 열람 | `bootstrap`, `character`, `plot-hook`의 `references/genre-dna-framework.md` 항목이 있음 | |
+| V4.1 | 재현성 | 문서에 적힌 grep 명령을 다시 실행 | 유형별 건수가 문서 집계표와 같음 (정독으로 제거한 오탐 수는 따로 표기) |  PASS 2026-11-20: 유형 11종 줄 수 일치 (명령 표기는 오탐 1줄 제외 명시) |
+| V4.2 | 누락 없음 | `grep -rnoE 'CLAUDE_PLUGIN_ROOT\|TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|TaskGet\|subagent_type\|run_in_background\|Agent\(' upstream/awesome-novel-studio --include=*.md \| wc -l` | 문서의 해당 유형 항목 수 이상. 모든 일치 위치가 문서에 있음 |  PASS 2026-11-20: 출현 120건, 119줄 모두 목록에 있음 |
+| V4.3 | 배정 완료 | 표에서 처리 계층 또는 담당 작업 열이 빈 행 수 | `0` |  PASS 2026-11-20: 286행 중 빈 칸 0 |
+| V4.4 | 작업 ID 유효성 | 담당 작업 열의 ID가 roadmap.md에 존재 | 모두 존재 |  PASS 2026-11-20: 8개 작업 ID 모두 존재 |
+| V4.5 | 깨진 상대참조 | 문서 열람 | `bootstrap`, `character`, `plot-hook`의 `references/genre-dna-framework.md` 항목이 있음 |  PASS 2026-11-20: D-063, D-064, D-222 |
 
 ## V5. 소규모 적합성 (P0-T05)
 
