@@ -73,12 +73,12 @@
 
 ## 4. Pi 서브에이전트 경로 평가 (P0-T03)
 
-- [ ] 4.1 후보 (a): Pi `subagent` 예제 확장을 `~/novels/ns-sandbox/pi-subagent/.pi/extensions/`에 프로젝트 로컬로 설치한다 (Q7: 전역 `~/.pi/agent/`는 바꾸지 않음). 병렬 2개 역할 호출, 결과 파일 쓰기, 컨텍스트 격리를 시험한다
-- [ ] 4.2 후보 (b): bash로 `pi -p --no-session` 서브프로세스 2개를 동시에 실행한다. 역할 파일 주입(`--append-system-prompt` 또는 `@file`), 결과 파일 쓰기, 종료 코드를 시험한다
-- [ ] 4.3 평가표 작성 (`specs/audit/pi-subagent-options.md`): 병렬성, 컨텍스트 격리, 설치 부담, 런타임 의존(ADR-0004 원칙 5), project trust 영향, 실패 처리, L1/L2 등급 판정
-- [ ] 4.4 `specs/decisions/0012-pi-subagent-path.md` 작성(채택이든 기각이든). `decisions/README.md` 목록을 갱신한다
-- [ ] 4.5 결론에 따라 tech_stack.md 5장의 Pi 기본 능력 수준 설명을 갱신한다
-- [ ] 4.6 검증 V3를 수행하고 커밋한다
+- [x] 4.1 후보 (a): Pi `subagent` 예제 확장을 `~/novels/ns-sandbox/pi-subagent/.pi/extensions/`에 프로젝트 로컬로 설치한다 (Q7: 전역 `~/.pi/agent/`는 바꾸지 않음). 병렬 2개 역할 호출, 결과 파일 쓰기, 컨텍스트 격리를 시험한다
+- [x] 4.2 후보 (b): bash로 `pi -p --no-session` 서브프로세스 2개를 동시에 실행한다. 역할 파일 주입(`--append-system-prompt` 또는 `@file`), 결과 파일 쓰기, 종료 코드를 시험한다
+- [x] 4.3 평가표 작성 (`specs/audit/pi-subagent-options.md`): 병렬성, 컨텍스트 격리, 설치 부담, 런타임 의존(ADR-0004 원칙 5), project trust 영향, 실패 처리, L1/L2 등급 판정
+- [x] 4.4 `specs/decisions/0012-pi-subagent-path.md` 작성(채택이든 기각이든). `decisions/README.md` 목록을 갱신한다
+- [x] 4.5 결론에 따라 tech_stack.md 5장의 Pi 기본 능력 수준 설명을 갱신한다
+- [x] 4.6 검증 V3를 수행하고 커밋한다
 
 ## 5. 소규모(5화) 적합성 분석 (P0-T05)
 

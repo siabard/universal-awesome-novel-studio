@@ -183,7 +183,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건
 | 컨텍스트 파일 | `CLAUDE.md` (`AGENTS.md`는 읽지 않음, `@AGENTS.md` import 동작) | `AGENTS.md` | `AGENTS.md` | `AGENTS.md`, `GEMINI.md` | `AGENTS.md` |
 | 스킬 위치 | `.claude/skills/ns-<name>/` | `.pi/skills/ns-<name>/` 또는 `.agents/skills/` | `.omp/skills/` 또는 `.agents/skills/` (`.pi/`는 읽지 않음) | `.agent/skills/` 또는 `.agents/skills/` | `.agents/skills/ns-<name>/` |
 | 슬래시 커맨드 | 스킬 이름 `/ns-create` | `.pi/prompts/ns-create.md` -> `/ns-create` | `.omp/prompts/ns-create.md` -> `/ns-create` | 스킬 이름 `/ns-create` (CLI는 명령 파일을 확장하지 않음. IDE workflows는 확인 대기) | 없음 (자연어 호출) |
-| 기본 능력 수준 | L2 | L0 (서브에이전트 확장 설치 시 L1/L2, P0-T03) | L2 (`task`) | L2 (`invoke_subagent`, 비동기) | L0 |
+| 기본 능력 수준 | L2 | L0 기본. `--level L1/L2`로 `pi -p` 서브프로세스 경로 사용 ([ADR-0012](decisions/0012-pi-subagent-path.md)) | L2 (`task`) | L2 (`invoke_subagent`, 비동기) | L0 |
 | 웹 검색 / 조회 | `WebSearch` / 없음 | 없음 / 없음 | `web_search` / 미확인 | `search_web` / 미확인 | 미정 |
 | 내용 검색 도구 | 없음 (Bash) | 없음 (bash) | `grep`, `glob` | 없음 (`run_command`) | 미정 |
 | MCP | 지원 (`claude mcp`) | 내장 (`pi mcp`, `.pi/mcp.json`) | 지원 (프로젝트 설정 허용, 파일명 확인 필요) | 지원 (`agy mcp`, 프로젝트 파일 위치 확인 필요) | 미정 |
@@ -191,7 +191,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건
 
 - `.agents/skills/`는 Claude Code를 제외한 모든 실측 호스트가 읽는다. 공통 설치 위치로 쓸지는 P3에서 결정한다 (host-capabilities H-03).
 - 능력 수준은 `host.json`의 기본값을 쓰고, 설치 시 `--level`로 낮출 수 있다(MAY). 호스트 능력보다 높게 설정하면 안 된다(MUST NOT).
-- Pi의 L1/L2 경로(`subagent` 예제 확장, 또는 bash로 `pi -p` 서브프로세스 실행)는 P0에서 평가한다. 채택하더라도 **선택 사항**이어야 하며, 확장이 없어도 L0로 완주해야 한다(MUST).
+- Pi의 L1/L2는 bash로 `pi -p` 서브프로세스를 띄우는 방식으로 렌더링한다([ADR-0012](decisions/0012-pi-subagent-path.md), 평가: [audit/pi-subagent-options.md](audit/pi-subagent-options.md)). 이 경로는 **선택 사항**이며, 기본값 L0로도 완주해야 한다(MUST). 기본값은 P4-T06 스모크 결과로 다시 결정한다.
 
 ## 6. 설치 산출물 레이아웃 (소설 디렉토리)
 

@@ -23,3 +23,4 @@
 | [0009](0009-slash-command-policy.md) | 슬래시 커맨드 정책 | 대체됨(-> 0011) |
 | [0010](0010-upstream-submodule-port-pipeline.md) | 원본 서브모듈 분리와 변환(Port) 파이프라인 | 채택 |
 | [0011](0011-slash-command-ns-prefix.md) | 슬래시 커맨드와 노출 이름에 `ns-` 접두사 일괄 적용 | 채택 |
+| [0012](0012-pi-subagent-path.md) | Pi의 L1/L2 경로: `pi -p` 서브프로세스 | 채택 |

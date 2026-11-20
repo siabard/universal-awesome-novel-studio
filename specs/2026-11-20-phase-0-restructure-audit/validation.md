@@ -39,10 +39,10 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V3.1 | 두 후보 실험 | `pi-subagent-options.md` | (a), (b) 각각 실행 명령, 관찰 결과, 평가 항목 점수가 있음 | |
-| V3.2 | ADR | `ls specs/decisions/0012-*.md`, `decisions/README.md` 목록 | ADR-0012가 있고 목록에 등록됨. 상태가 `채택`임 | |
-| V3.3 | 원칙 준수 | ADR-0012 본문 | 채택 시 L0 폴백 유지와 런타임 의존 영향이 명시되어 있음 | |
-| V3.4 | 사용자 환경 무변경 | 실험 전후로 `ls -la ~/.pi/agent/extensions` 출력과 `shasum ~/.pi/agent/settings.json` 값을 비교 | 사용자 전역 Pi 설정에 변화 없음 (Q7 (a) 채택 시) | |
+| V3.1 | 두 후보 실험 | `pi-subagent-options.md` | (a), (b) 각각 실행 명령, 관찰 결과, 평가 항목 점수가 있음 |  PASS 2026-11-20: (a) 19.6초, (b) 21.2초, 둘 다 병렬 |
+| V3.2 | ADR | `ls specs/decisions/0012-*.md`, `decisions/README.md` 목록 | ADR-0012가 있고 목록에 등록됨. 상태가 `채택`임 |  PASS 2026-11-20: ADR-0012 채택, 목록 등록 |
+| V3.3 | 원칙 준수 | ADR-0012 본문 | 채택 시 L0 폴백 유지와 런타임 의존 영향이 명시되어 있음 |  PASS 2026-11-20: L0 기본 유지, CLI 공개 옵션만 의존 명시 |
+| V3.4 | 사용자 환경 무변경 | 실험 전후로 `ls -la ~/.pi/agent/extensions` 출력과 `shasum ~/.pi/agent/settings.json` 값을 비교 | 사용자 전역 Pi 설정에 변화 없음 (Q7 (a) 채택 시) |  PASS 2026-11-20: `~/.pi/agent/extensions`, `agents` 없음 유지, settings.json 해시 935d35d 동일 |
 
 ## V4. Claude 종속성 감사 (P0-T04)
 
