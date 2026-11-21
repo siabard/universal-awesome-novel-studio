@@ -130,10 +130,10 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V11.1 | 명령 생성 (roadmap DoD) | 노출 이름 검사 테스트 | Tier 1(Claude Code, Pi)에서 `/ns-propose`, `/ns-design`, `/ns-design-big`, `/ns-design-small`, `/ns-bootstrap`, `/ns-character`, `/ns-plot-hook`, `/ns-create`, `/ns-polish`, `/ns-rewrite`, `/ns-lint`, `/ns-revise`가 모두 생성됨. Tier 2도 Q5 방식대로 생성됨 | |
-| V11.2 | 접두사 없는 노출 이름 0건 (roadmap DoD, Q6) | 노출 이름 검사, 5개 호스트 × 지원 수준 | 위반 0건. 위반 픽스처 3종은 각각 실패 | |
-| V11.3 | 인자 전달 (roadmap DoD) | plan 11.2, `specs/audit/p3-host-load.md` | Claude Code와 Pi에서 `/ns-create EP001-EP005`의 `EP001-EP005`가 스킬에 전달됨 | |
-| V11.4 | 명령 표 일치 | `node --test tools/test/templates.test.ts` | `AGENTS.md` 블록 표 == 생성된 명령 목록 | |
+| V11.1 | 명령 생성 (roadmap DoD) | 노출 이름 검사 테스트 | Tier 1(Claude Code, Pi)에서 `/ns-propose`, `/ns-design`, `/ns-design-big`, `/ns-design-small`, `/ns-bootstrap`, `/ns-character`, `/ns-plot-hook`, `/ns-create`, `/ns-polish`, `/ns-rewrite`, `/ns-lint`, `/ns-revise`가 모두 생성됨. Tier 2도 Q5 방식대로 생성됨 | PASS (2026-11-21). Tier 1·2 모두 12개 노출(방식은 Q5 표). `exposure.test.ts`, `templates.test.ts` |
+| V11.2 | 접두사 없는 노출 이름 0건 (roadmap DoD, Q6) | 노출 이름 검사, 5개 호스트 × 지원 수준 | 위반 0건. 위반 픽스처 3종은 각각 실패 | PASS (2026-11-21). 5개 호스트 × 지원 수준 × stub/copy 26조합 0건. 위반 픽스처 3종은 각각 실패 |
+| V11.3 | 인자 전달 (roadmap DoD) | plan 11.2, `specs/audit/p3-host-load.md` | Claude Code와 Pi에서 `/ns-create EP001-EP005`의 `EP001-EP005`가 스킬에 전달됨 | PASS (2026-11-21). `p3-host-load.md` 6장. Tier 2도 확인 |
+| V11.4 | 명령 표 일치 | `node --test tools/test/templates.test.ts` | `AGENTS.md` 블록 표 == 생성된 명령 목록 | PASS (2026-11-21) |
 
 ## V12. Phase 종료 검사 (roadmap P3 Exit Criteria)
 

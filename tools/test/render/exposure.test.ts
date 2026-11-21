@@ -79,3 +79,23 @@ test('컨텍스트 블록: 마커 손상은 실패 (D15)', () => {
   assert.throws(() => upsertBlock(`${BLOCK}${BLOCK}`, BLOCK, 'A'), /begin 2개, end 2개/);
   assert.throws(() => upsertBlock('<!-- novel-studio:end -->\n<!-- novel-studio:begin -->\n', BLOCK, 'A'), /end 마커가 begin 마커보다 앞/);
 });
+
+test('노출 이름 검사: 실제 호스트 5개 × 지원 수준 × stub/copy 모두 위반 0건 (V11.1, V11.2)', async () => {
+  const { LEVELS, levelRank, loadHosts } = await import('../../lib/render/hosts.ts');
+  const { repoSources } = await import('../../lib/render/tree.ts');
+  const { REPO_ROOT } = await import('../helpers.ts');
+  const repo = repoSources(REPO_ROOT);
+  const hosts = loadHosts(repo.hostsDir);
+  assert.deepEqual(hosts.map((h) => h.id), ['antigravity', 'claude-code', 'generic', 'oh-my-pi', 'pi']);
+  let n = 0;
+  for (const h of hosts) {
+    for (const level of LEVELS.filter((l) => levelRank(l) <= levelRank(h.maxLevel))) {
+      for (const mode of ['stub', 'copy'] as const) {
+        const r = renderTree(repo, { host: h, level, mode });
+        assert.deepEqual(checkExposure(r.tree, h), [], `${h.id} ${level} ${mode}`);
+        n++;
+      }
+    }
+  }
+  assert.equal(n, 2 * (3 + 3 + 1 + 3 + 3));
+});

@@ -75,3 +75,26 @@ test('AGENTS.block.md: 역할 작업 지시를 받은 자식 프로세스는 그
   assert.match(block, /^- `\[역할 정의\]` 문단으로 시작하는 역할 작업 지시를 받아 실행 중이면\(서브에이전트, 자식 프로세스\), 이 블록의 명령과 절차를 따르지 말고 그 작업 지시만 따른다\./m);
   assert.match(block, /작업 지시의 첫 단계로 `\.novel-studio\/agents\/<역할>\.md`를 읽게 한다/);
 });
+
+test('AGENTS.md 블록의 명령 표 == 호스트별로 생성된 명령 (Phase 3 plan 11.3, V11.4)', async () => {
+  const { loadHosts } = await import('../lib/render/hosts.ts');
+  const { renderTree, repoSources } = await import('../lib/render/tree.ts');
+  const table = [...block.matchAll(/^\| `\/(ns-[a-z-]+)` \|/gm)].map((m) => m[1]!).sort();
+  assert.equal(table.length, 12);
+  const repo = repoSources(REPO_ROOT);
+  for (const h of loadHosts(repo.hostsDir)) {
+    const tree = renderTree(repo, { host: h, level: h.defaultLevel, mode: 'stub' }).tree;
+    const exposed = new Set<string>();
+    for (const p of tree.keys()) {
+      const skill = new RegExp(`^${h.skillsDir.replace('.', '\\.')}/(ns-[a-z-]+)/SKILL\\.md$`).exec(p);
+      if (skill && h.commands.skillNames) exposed.add(skill[1]!);
+      const dir = h.commands.filesDir;
+      if (dir && p.startsWith(`${dir}/`)) exposed.add(p.slice(dir.length + 1).replace(/\.md$/, ''));
+    }
+    if (h.id === 'generic') {
+      assert.equal(exposed.size, 0, '명령이 없는 호스트');
+      continue;
+    }
+    assert.deepEqual([...exposed].sort(), table, h.id);
+  }
+});

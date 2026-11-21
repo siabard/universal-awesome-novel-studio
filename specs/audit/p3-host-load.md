@@ -144,3 +144,16 @@
   - `- 호스트: Generic (AGENTS.md)`, `- 능력 수준: L0 — 서브에이전트 없이 이 에이전트가 역할을 차례로 수행한다.` 인용
 - 명령 파일은 만들지 않는다. 자연어 호출 안내는 `AGENTS.md` 블록의 호스트 안내(`hosts/generic/notes.md`)에 있다.
 - 실행(스텁 -> 본문 읽기, L0 역할 연기)은 확인하지 않았다. Tier 3 전용 어댑터는 P6-T03이다.
+
+## 6. 인자 전달 요약 (P3-T09, plan 11.2)
+
+`/ns-create EP001-EP005`(와 나머지 11개 명령)의 인자가 호스트가 확장한 내용에 들어 있는지를 도구를 끈 상태의 기록으로 확인했다. 픽스처는 `ns build` 출력이다. 빈 디렉토리 `install` 결과와 바이트 단위로 같으므로(`tools/test/install.test.ts`, D1) 따로 `install`하지 않았다.
+
+| 호스트 | 경로 | 인자 | 근거 |
+|---|---|---|---|
+| Pi 1.5.2 (Tier 1) | `.pi/prompts/ns-<name>.md` -> `/ns-<name>` | `$ARGUMENTS` -> `EP001-EP005` (12개) | 1.2 |
+| Pi 1.5.2 | `/skill:ns-<name>` | 스킬 블록 뒤에 따로 붙음 (`$ARGUMENTS` 미치환 -> 스텁에 인자 줄 없음) | 1.2, 1.3 |
+| Claude Code 2.1.330 (Tier 1) | 스킬 이름 `/ns-<name>`, 별칭 `.claude/commands/` | `$ARGUMENTS` -> `EP001-EP005` (12개) | 2.2 |
+| Oh My Pi 19.0.1 (Tier 2) | `.omp/prompts/ns-<name>.md` | `$ARGUMENTS` -> `EP001-EP005` (12개) | 3.2 |
+| Antigravity CLI 1.5.13 (Tier 2) | 스킬 이름 `/ns-<name>` (별칭 스킬 포함) | 전달됨, `$ARGUMENTS` 미치환 (스텁에 인자 줄 없음) | 4.2 |
+| Generic | 없음 (자연어 요청) | 해당 없음 | 5장 |
