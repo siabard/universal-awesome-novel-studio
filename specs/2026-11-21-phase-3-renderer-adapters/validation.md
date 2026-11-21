@@ -97,10 +97,10 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V8.1 | 산출물 구조 | `find dist/generic -type f` | `.agents/skills/ns-<name>/` 10개, `AGENTS.md`, 명령 파일 없음 | |
-| V8.2 | L0 전용 | `node tools/ns.ts build --host generic --level L1; echo $?` | 종료 코드 `2` | |
-| V8.3 | 자연어 호출 안내 | `dist/generic/AGENTS.md` | 명령 대신 스킬 이름으로 요청하는 방법이 있음 | |
-| V8.4 | MCP 안내 | `dist/generic/.novel-studio/protocol/research-fallback.md` | 공통 문구로 채워짐, 자리표시자 없음 | |
+| V8.1 | 산출물 구조 | `find dist/generic -type f` | `.agents/skills/ns-<name>/` 10개, `AGENTS.md`, 명령 파일 없음 | PASS (2026-11-21). `.agents/skills` 10, 명령 파일 없음 |
+| V8.2 | L0 전용 | `node tools/ns.ts build --host generic --level L1; echo $?` | 종료 코드 `2` | PASS (2026-11-21) |
+| V8.3 | 자연어 호출 안내 | `dist/generic/AGENTS.md` | 명령 대신 스킬 이름으로 요청하는 방법이 있음 | PASS (2026-11-21). `hosts/generic/notes.md`. OpenCode 2.2.7 참고 실측은 `p3-host-load.md` 5장 |
+| V8.4 | MCP 안내 | `dist/generic/.novel-studio/protocol/research-fallback.md` | 공통 문구로 채워짐, 자리표시자 없음 | PASS (2026-11-21) |
 
 ## V9. `install` (P3-T07)
 

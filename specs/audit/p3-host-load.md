@@ -135,3 +135,12 @@
 
 - IDE `/` 자동완성에 `ns-` 스킬 12개가 보이는지, 별칭 스킬 description이 자동 선택을 방해하지 않는지
 - IDE에서 L2 `invoke_subagent` 병렬 실행(P0 IDE 실측에는 `swarm`도 보였다. 렌더링은 `invoke_subagent`만 쓴다)
+
+## 5. Generic (P3-T06, 2026-11-21) — OpenCode 2.2.7 참고 실측 (Tier 3, 보장 없음)
+
+- 픽스처: `node tools/ns.ts build --host generic --out ~/novels/ns-sandbox/p3/generic-load` (L0 전용).
+- 질의 1 방식(`opencode run "도구를 쓰지 마라. ... JSON 하나로만"`, 기본 모델 `tidepool-alpha-free`, 응답까지 약 3분 30초):
+  - 스킬: `ns-bootstrap` ~ `ns-rewrite` 10개가 사용자 전역 스킬들과 함께 보임(`.agents/skills/`)
+  - `- 호스트: Generic (AGENTS.md)`, `- 능력 수준: L0 — 서브에이전트 없이 이 에이전트가 역할을 차례로 수행한다.` 인용
+- 명령 파일은 만들지 않는다. 자연어 호출 안내는 `AGENTS.md` 블록의 호스트 안내(`hosts/generic/notes.md`)에 있다.
+- 실행(스텁 -> 본문 읽기, L0 역할 연기)은 확인하지 않았다. Tier 3 전용 어댑터는 P6-T03이다.

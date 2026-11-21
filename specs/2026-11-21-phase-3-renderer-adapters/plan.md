@@ -174,10 +174,10 @@
 
 ## 8. Generic 어댑터 (P3-T06)
 
-- [ ] 8.1 `hosts/generic/host.json`: L0 전용, 스킬 `.agents/skills/`, 명령 없음, `notes.md`(명령 대신 "ns-<name> 스킬을 실행해 줘" 같은 자연어 호출법)
-- [ ] 8.2 어댑터: `.agents/skills/ns-<name>/` 10개, `AGENTS.md` 블록. `mcp-install.md`가 없으므로 `{{MCP_INSTALL_GUIDE}}`는 공통 문구(`templates/render/mcp-install-generic.md`, 그룹 1.4: "호스트 문서의 MCP 서버 등록 방법을 따른다")로 채운다
-- [ ] 8.3 테스트(트리, L0 스냅샷, `--level L1` 사용법 오류). OpenCode(2.2.7)로 인식 목록만 참고 실측하고 기록한다(Tier 3, 보장 없음)
-- [ ] 8.4 검증 V8을 수행하고 커밋한다 (`feat(P3-T06): ...`)
+- [x] 8.1 `hosts/generic/host.json`: L0 전용, 스킬 `.agents/skills/`, 명령 없음, `notes.md`(명령 대신 "ns-<name> 스킬을 실행해 줘" 같은 자연어 호출법)
+- [x] 8.2 어댑터: `.agents/skills/ns-<name>/` 10개, `AGENTS.md` 블록. `mcp-install.md`가 없으므로 `{{MCP_INSTALL_GUIDE}}`는 공통 문구(`templates/render/mcp-install-generic.md`, 그룹 1.4: "호스트 문서의 MCP 서버 등록 방법을 따른다")로 채운다
+- [x] 8.3 테스트(트리, L0 스냅샷, `--level L1` 사용법 오류). OpenCode(2.2.7)로 인식 목록만 참고 실측하고 기록한다(Tier 3, 보장 없음)
+- [x] 8.4 검증 V8을 수행하고 커밋한다 (`feat(P3-T06): ...`)
 
 ## 9. `install` (P3-T07)
 

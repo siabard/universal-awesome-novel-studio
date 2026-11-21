@@ -57,9 +57,9 @@ for (const hostId of ['testhost', 'testproc']) {
 }
 // 어댑터가 생긴 실제 호스트 (그룹 3, 4, 6 ~ 8에서 하나씩 더한다)
 const repo = repoSources(REPO_ROOT);
-for (const hostId of ['pi', 'claude-code', 'oh-my-pi', 'antigravity']) {
+for (const hostId of ['pi', 'claude-code', 'oh-my-pi', 'antigravity', 'generic']) {
   const host = loadHost(repo.hostsDir, hostId);
-  for (const level of LEVELS) {
+  for (const level of LEVELS.filter((l) => LEVELS.indexOf(l) <= LEVELS.indexOf(host.maxLevel))) {
     variants.push({ label: `${hostId} ${level}`, opts: { host, level, mode: 'stub' }, src: repo });
   }
 }
