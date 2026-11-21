@@ -75,14 +75,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V7.1 | 호출 블록 | ``grep -cE '^`{3,4}ns-invoke' core/skills/{polish,create,rewrite,propose}/SKILL.md`` | `polish` 3, `create` 3, `rewrite` 3, `propose` 2 | |
-| V7.2 | 유예 항목 | `port/deferred-tokens.json`에서 `task == "P2-T06"` | 0건 | |
-| V7.3 | 토큰 아닌 표기 | `grep -nE '\*\*Agent [0-9]+:\|배경 (실행\|에이전트)\|Agent [0-9]+(회\|개)' core/skills` | 출력 없음. 보강 토큰 `agent-heading`, `background-agent`, `agent-n-call`이 `port/forbidden-tokens.ts`에 있음 | |
-| V7.4 | 판정 게이트·재시도 (roadmap DoD) | `git diff <G6> -- core/skills` 정독 | `polish` REVISE 최대 1회, `create` REWRITE 절차(누적 횟수, verdict 삭제), `rewrite` REWRITE 최대 2회, 트리밍 재시도(상한 1회, 하한 2회) 문구가 원본과 같음 | |
-| V7.5 | 산출물 경로 | 호출 지점 표 `outputs`와 원본 줄 대조 | 모든 경로가 원본과 같음 | |
-| V7.6 | diff 범위 | `git diff --stat <G6> -- core`와 전수 정독 | 바뀐 곳이 호출 블록, 호출 문구 표 대상 줄, OV-23 구간뿐 | |
-| V7.7 | OV-23 | `core/skills/create/SKILL.md` Step 1 열람 | 배경 실행·`TaskOutput`·자동 완료 알림 표현 없음. "sleep 폴링 금지"와 그 이유 보존. 다음 단계 진행 조건이 "두 출력 파일 존재 + 그룹 완료" | |
-| V7.8 | 재현성 | `npm run port:dry; echo $?` | 종료 코드 `0` | |
+| V7.1 | 호출 블록 | ``grep -cE '^`{3,4}ns-invoke' core/skills/{polish,create,rewrite,propose}/SKILL.md`` | `polish` 3, `create` 3, `rewrite` 3, `propose` 2 || PASS 2026-11-21. polish 3, create 3, rewrite 3, propose 2 |
+| V7.2 | 유예 항목 | `port/deferred-tokens.json`에서 `task == "P2-T06"` | 0건 || PASS 2026-11-21. P2-T06 항목 0건 (10개 항목, 토큰 31개 삭제) |
+| V7.3 | 토큰 아닌 표기 | `grep -nE '\*\*Agent [0-9]+:\|배경 (실행\|에이전트)\|Agent [0-9]+(회\|개)' core/skills` | 출력 없음. 보강 토큰 `agent-heading`, `background-agent`, `agent-n-call`이 `port/forbidden-tokens.ts`에 있음 || PASS 2026-11-21. grep 출력 없음. agent-heading, background-agent, agent-n-call 추가(양성·음성 테스트) |
+| V7.4 | 판정 게이트·재시도 (roadmap DoD) | `git diff <G6> -- core/skills` 정독 | `polish` REVISE 최대 1회, `create` REWRITE 절차(누적 횟수, verdict 삭제), `rewrite` REWRITE 최대 2회, 트리밍 재시도(상한 1회, 하한 2회) 문구가 원본과 같음 || PASS 2026-11-21. REVISE 최대 1회, REWRITE 최대 2회, create 누적 횟수·verdict 삭제, 트리밍 1회·보정 2회 문구가 원본과 같음. 판정 키워드 줄 대조 결과 차이는 블록 안 들여쓰기와 P1 writing-rules뿐 |
+| V7.5 | 산출물 경로 | 호출 지점 표 `outputs`와 원본 줄 대조 | 모든 경로가 원본과 같음 || PASS 2026-11-21. call-sites.ts 출력 경로가 원본 줄(주석)과 같음. agent-call.test V6.2에서 블록 outputs == 표 |
+| V7.6 | diff 범위 | `git diff --stat <G6> -- core`와 전수 정독 | 바뀐 곳이 호출 블록, 호출 문구 표 대상 줄, OV-23 구간뿐 || PASS 2026-11-21. 4개 스킬과 PORTED_FROM.md만 바뀜. 바뀐 곳은 호출 블록, 호출 문구 4줄, OV-23 구간 |
+| V7.7 | OV-23 | `core/skills/create/SKILL.md` Step 1 열람 | 배경 실행·`TaskOutput`·자동 완료 알림 표현 없음. "sleep 폴링 금지"와 그 이유 보존. 다음 단계 진행 조건이 "두 출력 파일 존재 + 그룹 완료" || PASS 2026-11-21. 비동기 실행·출력 조회 도구·자동 알림 표현 없음, sleep 폴링 금지와 이유 보존, 진행 조건은 두 출력 파일 + 그룹 완료 |
+| V7.8 | 재현성 | `npm run port:dry; echo $?` | 종료 코드 `0` || PASS 2026-11-21. port:dry 종료 코드 0 |
 
 ## V8. `design-big`과 에이전트 정의 (P2-T07)
 

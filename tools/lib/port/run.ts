@@ -7,6 +7,7 @@ import type { Overlay } from './overlay.ts';
 import { compareOutput, writeOutput, type OutputDiff, type Target } from './output.ts';
 import { runPipeline, type PipelineResult } from './pipeline.ts';
 import { PORTED_FROM, renderPortedFrom } from './ported-from.ts';
+import { scanTokens, type ForbiddenTokenDef } from './postcheck.ts';
 import { formatIssue, type Issue, type Postcheck, type Rule } from './types.ts';
 
 export interface PortOptions {
@@ -23,6 +24,8 @@ export interface PortOptions {
   overlays?: readonly Overlay[];
   /** 오버레이 파일 읽기 오류 */
   overlayErrors?: readonly Issue[];
+  /** PORTED_FROM.md에도 금지 토큰이 없어야 한다 (core/ 전체 대상, tech_stack 4.7). 생략하면 검사하지 않는다 */
+  portedFromTokens?: readonly ForbiddenTokenDef[];
   dryRun: boolean;
 }
 
@@ -94,7 +97,7 @@ export function runPort(opts: PortOptions): PortOutcome {
     deferred,
     fork: { version: opts.forkVersion },
     overlays: Object.fromEntries(
-      Object.entries(result.overlays).map(([id, { reason: _reason, ...rest }]): [string, LockOverlay] => [id, rest]),
+      Object.entries(result.overlays).map(([id, { reason: _reason, lines: _lines, ...rest }]): [string, LockOverlay] => [id, rest]),
     ),
     rules: Object.fromEntries(result.ruleCounts.map((r) => [r.id, r.count])),
     ...(result.transformCounts.some((t) => t.count > 0)
@@ -127,6 +130,17 @@ export function runPort(opts: PortOptions): PortOutcome {
     files: result.files,
   }));
   const lockText = serializeLock(lock);
+  const pfHits = scanTokens([{ path: PORTED_FROM, content: tree.get(PORTED_FROM)! }], opts.portedFromTokens ?? []);
+  if (pfHits.length > 0) {
+    return {
+      ok: false,
+      errors: pfHits.map((h) => `${PORTED_FROM}:${h.line}:${h.col} [${h.token}] 생성한 PORTED_FROM.md에 금지 토큰이 있다: ${h.excerpt}`),
+      warnings,
+      result,
+      lock,
+      diffs: [],
+    };
+  }
 
   if (opts.dryRun) {
     const diffs = compareOutput(tree, lockText, opts.target);

@@ -21,12 +21,7 @@ const NEUTRAL_DOCS = ['capability-levels.md', 'invocation.md', 'blackboard.md'];
 const read = (name: string) => fs.readFileSync(path.join(PROTOCOL, name), 'utf8');
 
 /** D16-2 보강 예정 토큰. port/forbidden-tokens.ts에 들어가기 전에도 프로토콜 문서에는 쓰지 않는다 */
-const PLANNED_TOKENS = [
-  { id: 'agent-heading', pattern: /\*\*Agent [0-9]+:/g, description: '' },
-  { id: 'subagent-heading', pattern: /\*\*서브에이전트:/g, description: '' },
-  { id: 'background-agent', pattern: /배경 (?:실행|에이전트)/g, description: '' },
-  { id: 'agent-n-call', pattern: /Agent [0-9]+(?:회|개)/g, description: '' },
-];
+const PLANNED_TOKENS = [{ id: 'subagent-heading', pattern: /\*\*서브에이전트:/g, description: '' }];
 
 for (const name of NEUTRAL_DOCS) {
   test(`${name}: 금지 토큰 0건 (D17)`, () => {

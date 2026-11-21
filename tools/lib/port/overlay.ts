@@ -38,6 +38,8 @@ export interface Overlay {
 /** lock과 PORTED_FROM.md에 남기는 적용 기록 (D15) */
 export interface OverlayRecord {
   anchor: string;
+  /** 원본(서브모듈) 파일에서 바꾼 구간의 줄 범위 (예: "157-162"). PORTED_FROM.md 표시용, lock에는 쓰지 않는다 */
+  lines: string;
   blockEnd?: string;
   blockStart?: string;
   reason: string;
@@ -264,8 +266,10 @@ export function applyOverlays(input: ApplyInput): ApplyResult {
     const list = byTarget.get(ov.target) ?? [];
     list.push({ ov, region });
     byTarget.set(ov.target, list);
+    const lastLine = orig.line + current.replace(/\n$/, '').split('\n').length - 1;
     records[ov.id] = {
       anchor: ov.anchor,
+      lines: `${orig.line}-${lastLine}`,
       ...(ov.blockStart !== undefined ? { blockStart: ov.blockStart, blockEnd: ov.blockEnd! } : {}),
       reason: ov.reason,
       sha256: actual,

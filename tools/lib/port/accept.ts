@@ -67,9 +67,12 @@ export function acceptOverlay(opts: AcceptOptions): AcceptOutcome {
   }
   const previous = commit ? readAtCommit(opts.upstreamDir, commit, ov.target) : undefined;
   const label = commit ? `lock 커밋 ${commit.slice(0, 7)}` : 'lock 없음';
+  const placeholder = /^0{64}$/.test(ov.upstreamSha256);
   const lines = [
     `${ov.id} (${ov.file}): ${ov.target}`,
-    ...regionDiff(ov, text, previous, label).map((l) => `  ${l}`),
+    ...(placeholder
+      ? ['  새 오버레이: 원본 구간 해시를 처음 기록한다']
+      : regionDiff(ov, text, previous, label).map((l) => `  ${l}`)),
     `  기존 sha256: ${ov.upstreamSha256}`,
     `  새 sha256:   ${hash}`,
   ];

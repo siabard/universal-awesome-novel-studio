@@ -82,17 +82,15 @@ export function renderPortedFrom({
     lines.push('없음');
   } else {
     lines.push(
-      '원본 구간을 손으로 쓴 본문으로 바꾼 곳이다 (`port/overlays/`). 해시는 원본(서브모듈) 구간의 sha256이다.',
+      '원본 구간을 손으로 쓴 본문으로 바꾼 곳이다. 앵커와 본문은 `port/overlays/<대상>/<ID>.md`, 해시는 원본(서브모듈) 구간의 sha256이다.',
+      '구간은 원본 파일의 줄 범위다 (앵커 원문은 이 파일에 옮기지 않는다. 원본 표현이 금지 토큰을 포함할 수 있기 때문이다).',
       '',
       '| 오버레이 | 대상 | 구간 | 작업 | 원본 구간 sha256 | 사유 |',
       '|---|---|---|---|---|---|',
     );
     for (const id of overlays) {
       const r = records[id]!;
-      const where =
-        r.blockStart === undefined
-          ? `\`${r.anchor}\``
-          : `\`${r.anchor}\` 안 \`${r.blockStart}\` ~ \`${r.blockEnd}\``;
+      const where = `${r.blockStart === undefined ? '제목 구간' : '블록'} 원본 ${r.lines.replace('-', ' ~ ')}행`;
       lines.push(`| \`${id}\` | \`${r.target}\` | ${cell(where)} | ${r.task} | \`${r.sha256}\` | ${cell(r.reason)} |`);
     }
   }

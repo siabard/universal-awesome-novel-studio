@@ -70,63 +70,70 @@ description: "타겟 장르, 컨셉, 타겟 플랫폼을 입력하면 3개의 �
 
 domain-researcher 서브에이전트를 호출하여 자동 리서치를 수행한다. 사용자 대기 없이 즉시 진행한다.
 
-**서브에이전트: domain-researcher**
-- subagent_type: `general-purpose`
 - 리서치 항목:
   - **R1 장르 DNA**: 해당 장르의 필수 공식, 독자 기대, 성공 패턴 분석
   - **R2 플랫폼 전략**: 타겟 플랫폼의 유료 전환 구조, 독자 성향, 인기작 패턴
   - **R5 기존작 분석**: 유사 장르/소재의 기존 웹소설을 분석하여 차별화 포인트 도출
 
-- 프롬프트:
-```
-당신은 domain-researcher 서브에이전트입니다.
-다음 리서치를 수행하세요:
+```ns-invoke
+group: propose-research
+mode: sequential
+needs: [web.search]
+roles:
+  - role: domain-researcher
+    outputs: ["_workspace/00_research/R1_장르DNA.md", "_workspace/00_research/R2_플랫폼전략.md", "_workspace/00_research/R5_기존작분석.md"]
+    prompt: |
+      당신은 domain-researcher 서브에이전트입니다.
+      다음 리서치를 수행하세요:
 
-1. R1 장르 DNA 분석:
-   - 장르: {장르}
-   - 분석 항목: 필수 서사 공식, 독자 기대 패턴, 성공작의 공통 요소, 차별화 가능 지점
-   - `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`를 읽고 프레임워크 숙지
+      1. R1 장르 DNA 분석:
+         - 장르: {장르}
+         - 분석 항목: 필수 서사 공식, 독자 기대 패턴, 성공작의 공통 요소, 차별화 가능 지점
+         - `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`를 읽고 프레임워크 숙지
 
-2. R2 플랫폼 전략 분석:
-   - 플랫폼: {플랫폼}
-   - 분석 항목: 유료 전환 구조, 독자 성향, 인기 장르 분포, 무료/유료 구간 전략
+      2. R2 플랫폼 전략 분석:
+         - 플랫폼: {플랫폼}
+         - 분석 항목: 유료 전환 구조, 독자 성향, 인기 장르 분포, 무료/유료 구간 전략
 
-3. R5 기존작 분석:
-   - 장르: {장르}, 소재: {컨셉}
-   - 분석 항목: 유사 소재 기존작 상위 10개, 각 작품의 셀링포인트와 구조, 독자 반응(칭찬/불만), 공통 클리셰, 차별화 성공 사례, 미개척 영역
-   - 3개 안의 차별화를 위해 기존작과의 빈틈(gap)을 명확히 도출할 것
+      3. R5 기존작 분석:
+         - 장르: {장르}, 소재: {컨셉}
+         - 분석 항목: 유사 소재 기존작 상위 10개, 각 작품의 셀링포인트와 구조, 독자 반응(칭찬/불만), 공통 클리셰, 차별화 성공 사례, 미개척 영역
+         - 3개 안의 차별화를 위해 기존작과의 빈틈(gap)을 명확히 도출할 것
 
-출력:
-- _workspace/00_research/R1_장르DNA.md
-- _workspace/00_research/R2_플랫폼전략.md
-- _workspace/00_research/R5_기존작분석.md
+      출력:
+      - _workspace/00_research/R1_장르DNA.md
+      - _workspace/00_research/R2_플랫폼전략.md
+      - _workspace/00_research/R5_기존작분석.md
 ```
 
 ### Phase 3: 제안 생성 (서브에이전트)
 
 proposal-generator 서브에이전트를 호출하여 3개의 차별화된 설계안을 생성한다.
 
-**서브에이전트: proposal-generator**
-- subagent_type: `general-purpose`
-- 프롬프트:
-```
-당신은 proposal-generator 서브에이전트입니다.
-`{{NS_ROOT}}/agents/proposal-generator.md`를 읽고 역할과 출력 구조를 숙지하세요.
+```ns-invoke
+group: propose-proposals
+mode: sequential
+roles:
+  - role: proposal-generator
+    outputs: ["_workspace/01_proposals.md"]
+    prompt: |
+      당신은 proposal-generator 서브에이전트입니다.
+      `{{NS_ROOT}}/agents/proposal-generator.md`를 읽고 역할과 출력 구조를 숙지하세요.
 
-다음 문서를 읽으세요:
-- _workspace/00_research/R1_장르DNA.md
-- _workspace/00_research/R2_플랫폼전략.md
-- _workspace/00_research/R5_기존작분석.md
+      다음 문서를 읽으세요:
+      - _workspace/00_research/R1_장르DNA.md
+      - _workspace/00_research/R2_플랫폼전략.md
+      - _workspace/00_research/R5_기존작분석.md
 
-사용자 입력:
-- 장르: {장르}
-- 컨셉: {컨셉}
-- 플랫폼: {플랫폼}
+      사용자 입력:
+      - 장르: {장르}
+      - 컨셉: {컨셉}
+      - 플랫폼: {플랫폼}
 
-`{{NS_ROOT}}/agents/proposal-generator.md`에 정의된 출력 구조와 작업 원칙에 따라 3개의 차별화된 웹소설 설계안을 작성하세요.
-R5 기존작 분석 결과를 반드시 참조하여 기존작과의 차별화를 명시하세요.
+      `{{NS_ROOT}}/agents/proposal-generator.md`에 정의된 출력 구조와 작업 원칙에 따라 3개의 차별화된 웹소설 설계안을 작성하세요.
+      R5 기존작 분석 결과를 반드시 참조하여 기존작과의 차별화를 명시하세요.
 
-출력: _workspace/01_proposals.md
+      출력: _workspace/01_proposals.md
 ```
 
 ### Phase 4: 사용자 제시 및 선택

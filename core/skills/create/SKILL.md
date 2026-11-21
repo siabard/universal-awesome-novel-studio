@@ -154,85 +154,91 @@ novel-config.md가 없으면 에러를 출력하고 종료한다.
 
 ### Step 1: Phase 1 — 에피소드 설계 (병렬)
 
-두 에이전트를 **병렬로** (한 메시지에 Agent 2회 호출) 실행한다. `run_in_background: true`로 배경 실행한다.
+두 에이전트를 **병렬로** 실행한다. 아래 블록이 두 역할을 하나의 `parallel` 그룹으로 기술하며, 실제로 동시에 실행하는지는 능력 수준(`{{NS_ROOT}}/protocol/capability-levels.md`)을 따른다.
 
-> ⚠️ **Phase 1 대기 방법 — 절대 금지/필수 준수**:
-> - **금지**: TaskOutput 사용 (팀 네임스페이스 충돌으로 "No task found" 오류 발생)
+> [경고] **Phase 1 대기 방법 — 절대 금지/필수 준수**:
 > - **금지**: 셸 실행(shell)으로 sleep 폴링 (`sleep N && ls` 반복 금지 — 불필요한 대기 + 승인 요청 유발)
-> - **필수**: 배경 에이전트는 완료 시 시스템이 **자동으로 알려준다**. 두 에이전트 모두 완료 알림을 받은 후 Phase 2로 진행한다.
+> - **필수**: 두 역할의 출력 파일(`01_episode-architect_blueprint_EP{NNN}.md`, `02_continuity-bridge_report_EP{NNN}.md`)이 모두 생기고 그룹 상태가 완료(`{{NS_ROOT}}/protocol/blackboard.md`)가 된 뒤 Phase 2로 진행한다.
 
 > ⚠️ **에이전트 공통 경로 제한 지시** (episode-architect, continuity-bridge 프롬프트에 반드시 포함):
 > "아래 명시된 파일 경로만 읽어라. design/ 디렉토리를 파일 탐색(find)으로 훑거나,
 > 명시되지 않은 파일을 스스로 찾아 읽으려 시도하지 마라.
 > 필요한 모든 파일 경로는 이 프롬프트에 포함되어 있다."
 
-**Agent 1: episode-architect**
-- subagent_type: `general-purpose`
-- `run_in_background: true`
-- 프롬프트에 포함할 정보:
-  - 에이전트 정의 파일 경로 → 읽으라고 지시
-  - EP 번호
-  - 읽을 설정문서 경로 (novel-config.md에 정의된 경로를 사용):
-    - 부트스트랩: `{CONFIG.bootstrap}` (novel-config.md의 bootstrap 경로)
-    - 플롯가이드: `{PLOT_DOC}` (Step 0.4에서 ep_range_table로 결정된 경로)
-    - 캐릭터시트 core: `{CONFIG.character_core}` (novel-config.md의 character_core 경로)
-    - 캐릭터시트 detail: `{CHAR_DETAIL_EP}` (ep_range_table 세부 캐릭터 시트 우선, 없으면 공통 character_detail)
-  - novel-config.md의 가드레일, 커스텀 축
-  - **목표 분량 명시** (반드시 포함):
-    ```
-    blueprint 헤더의 '목표 분량' 항목은 반드시 아래 값을 사용한다:
-    - 초안 목표(draft_chars): {CREATE_CFG.draft_chars}자
-    플랫폼 상식(문피아 3,000~4,000자 등) 기반의 자체 추론을 절대 사용하지 말 것.
-    novel-config.md의 [create] 섹션 값이 없을 경우 기본값 8,000~10,000자 사용.
-    ```
-  - 경로 제한 지시 (위 공통 지시 포함)
-  - **허용 경로 화이트리스트** (프롬프트에 반드시 포함):
-    ```
-    이 작업에서 읽을 수 있는 파일은 아래 목록이 전부다.
-    목록에 없는 파일은 어떤 이유로든 읽지 마라:
-    0. {{NS_ROOT}}/agents/episode-architect.md (자신의 에이전트 정의)
-    1. {CONFIG.bootstrap}
-    2. {PLOT_DOC}
-    3. {CONFIG.character_core}
-    4. {CHAR_DETAIL_EP}
-    5. novel-config.md
-    위 6개 파일 외의 읽기 시도는 경로 제한 위반이다.
-    ```
-  - 출력 경로: `{WORK_DIR}/_workspace/01_episode-architect_blueprint_EP{NNN}.md`
-
-**Agent 2: continuity-bridge**
-- subagent_type: `general-purpose`
-- `run_in_background: true`
-- 프롬프트에 포함할 정보:
-  - 에이전트 정의 파일 경로 → 읽으라고 지시
-  - EP 번호
-  - 읽을 문서 경로:
-    - 이전 N화: `{EPISODE_DIR}/ep{N-2}.md`, `{EPISODE_DIR}/ep{N-1}.md`
-    - alive-tracker: `{WORK_DIR}/alive-tracker.md` (존재 시)
-    - delta-tracker: `{DESIGN_DIR}/delta_tracker_*.md` (존재 시)
-    - verification: `{DESIGN_DIR}/verification_*.md` (존재 시)
-  - EP001 창작 시: 이전 에피소드 대신 부트스트랩 초기 상태를 요약하라고 지시
-  - 경로 제한 지시 (위 공통 지시 포함)
-  - 출력 경로: `{WORK_DIR}/_workspace/02_continuity-bridge_report_EP{NNN}.md`
+````ns-invoke
+group: create-p1-ep{NNN}
+mode: parallel
+roles:
+  - role: episode-architect
+    outputs: ["{WORK_DIR}/_workspace/01_episode-architect_blueprint_EP{NNN}.md"]
+    brief: |
+      - 에이전트 정의 파일 경로 → 읽으라고 지시
+      - EP 번호
+      - 읽을 설정문서 경로 (novel-config.md에 정의된 경로를 사용):
+        - 부트스트랩: `{CONFIG.bootstrap}` (novel-config.md의 bootstrap 경로)
+        - 플롯가이드: `{PLOT_DOC}` (Step 0.4에서 ep_range_table로 결정된 경로)
+        - 캐릭터시트 core: `{CONFIG.character_core}` (novel-config.md의 character_core 경로)
+        - 캐릭터시트 detail: `{CHAR_DETAIL_EP}` (ep_range_table 세부 캐릭터 시트 우선, 없으면 공통 character_detail)
+      - novel-config.md의 가드레일, 커스텀 축
+      - **목표 분량 명시** (반드시 포함):
+        ```
+        blueprint 헤더의 '목표 분량' 항목은 반드시 아래 값을 사용한다:
+        - 초안 목표(draft_chars): {CREATE_CFG.draft_chars}자
+        플랫폼 상식(문피아 3,000~4,000자 등) 기반의 자체 추론을 절대 사용하지 말 것.
+        novel-config.md의 [create] 섹션 값이 없을 경우 기본값 8,000~10,000자 사용.
+        ```
+      - 경로 제한 지시 (위 공통 지시 포함)
+      - **허용 경로 화이트리스트** (프롬프트에 반드시 포함):
+        ```
+        이 작업에서 읽을 수 있는 파일은 아래 목록이 전부다.
+        목록에 없는 파일은 어떤 이유로든 읽지 마라:
+        0. {{NS_ROOT}}/agents/episode-architect.md (자신의 에이전트 정의)
+        1. {CONFIG.bootstrap}
+        2. {PLOT_DOC}
+        3. {CONFIG.character_core}
+        4. {CHAR_DETAIL_EP}
+        5. novel-config.md
+        위 6개 파일 외의 읽기 시도는 경로 제한 위반이다.
+        ```
+      - 출력 경로: `{WORK_DIR}/_workspace/01_episode-architect_blueprint_EP{NNN}.md`
+  - role: continuity-bridge
+    outputs: ["{WORK_DIR}/_workspace/02_continuity-bridge_report_EP{NNN}.md"]
+    brief: |
+      - 에이전트 정의 파일 경로 → 읽으라고 지시
+      - EP 번호
+      - 읽을 문서 경로:
+        - 이전 N화: `{EPISODE_DIR}/ep{N-2}.md`, `{EPISODE_DIR}/ep{N-1}.md`
+        - alive-tracker: `{WORK_DIR}/alive-tracker.md` (존재 시)
+        - delta-tracker: `{DESIGN_DIR}/delta_tracker_*.md` (존재 시)
+        - verification: `{DESIGN_DIR}/verification_*.md` (존재 시)
+      - EP001 창작 시: 이전 에피소드 대신 부트스트랩 초기 상태를 요약하라고 지시
+      - 경로 제한 지시 (위 공통 지시 포함)
+      - 출력 경로: `{WORK_DIR}/_workspace/02_continuity-bridge_report_EP{NNN}.md`
+````
 
 ### Step 2: Phase 2 — 에피소드 집필 (순차)
 
 Phase 1 완료 후 episode-creator를 실행한다.
 
-**Agent 3: episode-creator**
-- subagent_type: `general-purpose`
-- 프롬프트에 포함할 정보:
-  - 에이전트 정의 파일 경로 → 읽으라고 지시
-  - 읽을 문서:
-    - `{WORK_DIR}/_workspace/01_episode-architect_blueprint_EP{NNN}.md`
-    - `{WORK_DIR}/_workspace/02_continuity-bridge_report_EP{NNN}.md`
-    - 캐릭터시트 core + detail + dialogue DNA
-    - novel-config.md의 가드레일
-  - `{CREATE_CFG}` 설정 (목표 글자수, 대화 비율 등)
-  - 출력 경로: `{EPISODE_DIR}/ep{NNN}.md`
-  - 상세 집필 원칙이 필요하면 `{{NS_ROOT}}/skills/create/references/creation-principles.md`를 읽으라고 지시
-  - **스크립트 금지 지시**: "집필 완료 후 셸·python3 스크립트를 실행하지 마라. 글자수·대화비율·장면수 집계는 quality-verifier가 수행한다. 파일 저장 후 셀프체크(있었다/고 있었다/것이었다 검색 카운트)를 수행한 뒤 종료하라."
-  - 경로 제한 지시 (Step 1의 공통 지시 포함)
+```ns-invoke
+group: create-p2-ep{NNN}
+mode: sequential
+roles:
+  - role: episode-creator
+    outputs: ["{EPISODE_DIR}/ep{NNN}.md", "{WORK_DIR}/_workspace/_replies/create-p2-ep{NNN}/episode-creator.md"]
+    brief: |
+      - 에이전트 정의 파일 경로 → 읽으라고 지시
+      - 읽을 문서:
+        - `{WORK_DIR}/_workspace/01_episode-architect_blueprint_EP{NNN}.md`
+        - `{WORK_DIR}/_workspace/02_continuity-bridge_report_EP{NNN}.md`
+        - 캐릭터시트 core + detail + dialogue DNA
+        - novel-config.md의 가드레일
+      - `{CREATE_CFG}` 설정 (목표 글자수, 대화 비율 등)
+      - 출력 경로: `{EPISODE_DIR}/ep{NNN}.md`
+      - 상세 집필 원칙이 필요하면 `{{NS_ROOT}}/skills/create/references/creation-principles.md`를 읽으라고 지시
+      - **스크립트 금지 지시**: "집필 완료 후 셸·python3 스크립트를 실행하지 마라. 글자수·대화비율·장면수 집계는 quality-verifier가 수행한다. 파일 저장 후 셀프체크(있었다/고 있었다/것이었다 검색 카운트)를 수행한 뒤 종료하라."
+      - 경로 제한 지시 (Step 1의 공통 지시 포함)
+```
 
 **재작성 모드** (REWRITE 후 재실행 시):
 - 추가 프롬프트:
@@ -288,36 +294,42 @@ episode-creator는 6000-10000자 초안을 작성한다. 오케스트레이터�
 
 ### Step 3: Phase 3 — 품질 검증 (순차)
 
-**Agent 4: quality-verifier** (CREATE 모드)
-- subagent_type: `general-purpose`
-- 프롬프트에 포함할 정보:
-  - 에이전트 정의 파일 경로 → 읽으라고 지시
-  - CREATE 모드로 동작하라고 지시 (창작 품질 검증 — 아래 8축 적용):
-    ```
-    CREATE 모드 검증 8축 (구조적 정합성 중심 — polish의 문체·표현 레벨 교정과 구분):
-    1. PLOT_BEAT — 설계도의 플롯 비트가 에피소드에 모두 반영되었는가
-    2. TIMELINE — 시간 마커·날짜·나이가 설정문서 및 이전 에피소드와 일치하는가
-    3. NUMBER — 핵심 수치(면적·자금·수확량 등)가 설정문서와 일치하는가
-    4. GUARDRAIL — novel-config.md의 보존 가드레일을 위반하지 않았는가
-    5. CONTINUITY — continuity-bridge 보고서의 미해결 복선/관계 상태가 반영되었는가
-    6. HOOK — 오프닝/엔딩 훅 강도가 설정된 목표치 이상인가
-    7. CHAR_VOICE — 등장인물의 대사가 캐릭터 보이스표/대화 DNA와 일관되는가
-    8. CUSTOM — novel-config.md의 커스텀 축 위반이 없는가
-    ```
-    > **polish와의 관계**: create의 quality-verifier는 구조적 정합성(플롯·수치·가드레일)을 검증한다.
-    > polish는 문장 품질(금지표현·침묵패턴·번역투·모바일 가독성·캐릭터 생동감)을 교정한다.
-    > 따라서 create PASS 에피소드도 polish를 거쳐야 최종 품질에 도달한다.
-  - **재검증 지시** (REWRITE 후 재실행 시 반드시 포함):
-    "기존 verdict 파일이 있더라도 절대 읽지 마라. 에피소드 원문 파일을 가장 먼저 읽고,
-     모든 검증축을 처음부터 수행하라. 결과를 verdict 파일에 새로 덮어써라."
-  - 경로 제한 지시 (Step 1의 공통 지시 포함)
-  - 읽을 문서:
-    - `{EPISODE_DIR}/ep{NNN}.md` (창작된 에피소드)
-    - `{WORK_DIR}/_workspace/01_episode-architect_blueprint_EP{NNN}.md`
-    - `{WORK_DIR}/_workspace/02_continuity-bridge_report_EP{NNN}.md`
-    - 설정문서 (부트스트랩, 캐릭터시트, 플롯가이드)
-    - novel-config.md (가드레일, 수치 검증 우선순위, 커스텀 축)
-  - 출력 경로: `{WORK_DIR}/_workspace/04_quality-verifier_verdict_EP{NNN}.md`
+````ns-invoke
+group: create-p3-ep{NNN}
+mode: sequential
+roles:
+  - role: quality-verifier
+    note: "CREATE 모드"
+    outputs: ["{WORK_DIR}/_workspace/04_quality-verifier_verdict_EP{NNN}.md"]
+    brief: |
+      - 에이전트 정의 파일 경로 → 읽으라고 지시
+      - CREATE 모드로 동작하라고 지시 (창작 품질 검증 — 아래 8축 적용):
+        ```
+        CREATE 모드 검증 8축 (구조적 정합성 중심 — polish의 문체·표현 레벨 교정과 구분):
+        1. PLOT_BEAT — 설계도의 플롯 비트가 에피소드에 모두 반영되었는가
+        2. TIMELINE — 시간 마커·날짜·나이가 설정문서 및 이전 에피소드와 일치하는가
+        3. NUMBER — 핵심 수치(면적·자금·수확량 등)가 설정문서와 일치하는가
+        4. GUARDRAIL — novel-config.md의 보존 가드레일을 위반하지 않았는가
+        5. CONTINUITY — continuity-bridge 보고서의 미해결 복선/관계 상태가 반영되었는가
+        6. HOOK — 오프닝/엔딩 훅 강도가 설정된 목표치 이상인가
+        7. CHAR_VOICE — 등장인물의 대사가 캐릭터 보이스표/대화 DNA와 일관되는가
+        8. CUSTOM — novel-config.md의 커스텀 축 위반이 없는가
+        ```
+        > **polish와의 관계**: create의 quality-verifier는 구조적 정합성(플롯·수치·가드레일)을 검증한다.
+        > polish는 문장 품질(금지표현·침묵패턴·번역투·모바일 가독성·캐릭터 생동감)을 교정한다.
+        > 따라서 create PASS 에피소드도 polish를 거쳐야 최종 품질에 도달한다.
+      - **재검증 지시** (REWRITE 후 재실행 시 반드시 포함):
+        "기존 verdict 파일이 있더라도 절대 읽지 마라. 에피소드 원문 파일을 가장 먼저 읽고,
+         모든 검증축을 처음부터 수행하라. 결과를 verdict 파일에 새로 덮어써라."
+      - 경로 제한 지시 (Step 1의 공통 지시 포함)
+      - 읽을 문서:
+        - `{EPISODE_DIR}/ep{NNN}.md` (창작된 에피소드)
+        - `{WORK_DIR}/_workspace/01_episode-architect_blueprint_EP{NNN}.md`
+        - `{WORK_DIR}/_workspace/02_continuity-bridge_report_EP{NNN}.md`
+        - 설정문서 (부트스트랩, 캐릭터시트, 플롯가이드)
+        - novel-config.md (가드레일, 수치 검증 우선순위, 커스텀 축)
+      - 출력 경로: `{WORK_DIR}/_workspace/04_quality-verifier_verdict_EP{NNN}.md`
+````
 
 ### Step 4: 판정 분기
 

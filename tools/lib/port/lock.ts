@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import type { OverlayRecord } from './overlay.ts';
 
 /** lock에 남기는 오버레이 기록. 사유는 PORTED_FROM.md에만 둔다 */
-export type LockOverlay = Omit<OverlayRecord, 'reason'>;
+export type LockOverlay = Omit<OverlayRecord, 'reason' | 'lines'>;
 
 export const LOCK_PATH = 'port/upstream.lock.json';
 

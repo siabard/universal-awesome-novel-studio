@@ -4,7 +4,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { forbiddenTokens } from '../../port/forbidden-tokens.ts';
 import { rules } from '../../port/rules/index.ts';
-import { buildPostchecks, DEFERRED_PATH, readDeferred } from '../lib/port/config.ts';
+import { buildPostchecks, DEFERRED_PATH, loadRepoConfig, readDeferred } from '../lib/port/config.ts';
 import { runPipeline } from '../lib/port/pipeline.ts';
 import {
   forbiddenTokenCheck,
@@ -50,6 +50,11 @@ test('금지 토큰: 토큰별 양성 사례', () => {
     ['/design-big 실행 후 /design-small', ['command-unprefixed', 'command-unprefixed']],
     ["'/lint', '/revise'로 실행", ['command-unprefixed', 'command-unprefixed']],
     ['## 실행 모드: 에이전트 팀', ['agent-team']],
+    ['**Agent 1: episode-architect**', ['agent-heading']],
+    ['`run_in_background: true`로 배경 실행한다', ['background-agent', 'run-in-background']],
+    ['배경 에이전트는 완료 시', ['background-agent']],
+    ['(한 메시지에 Agent 2회 호출)', ['agent-n-call']],
+    ['Phase 1 (분석 — Agent 2개 병렬 호출)', ['agent-n-call']],
   ];
   for (const [src, want] of cases) assert.deepEqual(ids(src).sort(), want.sort(), src);
 });
@@ -69,6 +74,7 @@ test('금지 토큰: 음성 사례', () => {
     'ep{N}/polish',
     '$/create',
     'Agent 1: episode-architect',
+    '**에이전트 1**, Agent 정의, 배경 설명, 배경색, Agents 2개, Agent2개',
     '팀원, 리더, 에이전트 구성',
     '.claude-plugin/plugin.json',
     'my_agent_type',
@@ -167,11 +173,14 @@ test('실제 원본: 빈 유예 목록이면 실패하고, 출현 수는 저장�
   const files = loadUpstream(path.join(REPO_ROOT, UPSTREAM_PATH));
   const deferred = readDeferred(path.join(REPO_ROOT, DEFERRED_PATH));
   const total = deferred.reduce((n, e) => n + e.count, 0);
-  const empty = runPipeline({ files, rules, postchecks: buildPostchecks({ deferred: [] }) });
+  // 규칙·구조 변환·오버레이를 모두 거친 결과가 유예 목록과 맞아야 한다 (P2부터)
+  const { transforms, overlays } = loadRepoConfig(REPO_ROOT);
+  const full = { files, rules, transforms, overlays };
+  const empty = runPipeline({ ...full, postchecks: buildPostchecks({ deferred: [] }) });
   const tokenErrors = empty.errors.filter((e) => forbiddenTokens.some((t) => t.id === e.id));
   assert.equal(tokenErrors.length, total);
   assert.ok(tokenErrors.every((e) => /^[a-z/A-Z0-9_.-]+:\d+:\d+ \[[a-z-]+\] /.test(formatIssue(e))));
-  const withList = runPipeline({ files, rules, postchecks: buildPostchecks({ deferred }) });
+  const withList = runPipeline({ ...full, postchecks: buildPostchecks({ deferred }) });
   assert.deepEqual(withList.errors.filter((e) => e.id !== 'ns-root-links').map(formatIssue), []);
 });
 

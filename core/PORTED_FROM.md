@@ -26,9 +26,23 @@
 | 4 | `writing-rules` | 집필 규칙 파일 기본값을 `WRITING_RULES.md`로 바꾸고 기본값 정의 줄에 폴백 문구를 넣는다 (ADR-0007) | 20 |
 | 5 | `command-prefix` | 명령 표기에 `ns-` 접두사를 붙인다 (경로와 일반 텍스트 제외) | 49 |
 
+## 구조 변환
+
+`ns-invoke` 블록 11개, 역할 호출 16개.
+
+| 순서 | 변환 | 설명 | 적용 횟수 |
+|---|---|---|---|
+| 1 | `agent-call` | 원본 역할 호출(형식 A, B1, B2)을 ns-invoke 블록으로 바꾼다. 수는 바꾼 역할 수 | 16 |
+| 2 | `call-phrase` | 호출 블록 주변의 호출 방식 문구를 중립 문구로 바꾼다 (호출 문구 표) | 4 |
+
 ## 오버레이
 
-없음
+원본 구간을 손으로 쓴 본문으로 바꾼 곳이다. 앵커와 본문은 `port/overlays/<대상>/<ID>.md`, 해시는 원본(서브모듈) 구간의 sha256이다.
+구간은 원본 파일의 줄 범위다 (앵커 원문은 이 파일에 옮기지 않는다. 원본 표현이 금지 토큰을 포함할 수 있기 때문이다).
+
+| 오버레이 | 대상 | 구간 | 작업 | 원본 구간 sha256 | 사유 |
+|---|---|---|---|---|---|
+| `OV-23` | `skills/create/SKILL.md` | 블록 원본 157 ~ 162행 | P2-T06 | `68d92fa4cc064d5a3e5ae200b650c80febd5aa8bfb7fc06024f24ffbbc0ffac9` | 비동기 실행과 완료 알림 대기, 출력 조회 도구 금지는 특정 호스트의 호출 방식이다. 병렬 의도는 아래 ns-invoke 블록의 mode: parallel이 담고, 다음 단계 진행 조건을 출력 파일과 그룹 상태로 바꾼다. 호스트와 무관한 sleep 폴링 금지와 그 이유는 보존한다 (audit F-05, D-072 ~ D-076) |
 
 ## 금지 토큰 유예 현황
 
@@ -36,11 +50,10 @@
 
 | 담당 작업 | 개수 |
 |---|---|
-| P2-T06 | 31 |
 | P2-T07 | 41 |
 | P2-T08 | 50 |
 | P2-T09 | 9 |
-| 합계 | 131 |
+| 합계 | 100 |
 
 ## 파일 해시 (sha256)
 
@@ -68,20 +81,20 @@
 | `agents/story-analyst.md` | `c2aaccee52e83d46d5cf88aedcbb6ccea4f0b331609d9c6eeee414c3e683a653` |
 | `skills/bootstrap/SKILL.md` | `32a4c18e984ea8e26e4651c442abe6fbe30f6aceeb1abd6aaaf9c0a2c272ffd7` |
 | `skills/character/SKILL.md` | `c0ad0008ea5c85a218e87d90b6e84c539c6e578887e8eaea3e05f2ab1a9fe275` |
-| `skills/create/SKILL.md` | `8144002959df7e4f823e77e68facb87450bb522aba473c54925ec14758cb74b8` |
+| `skills/create/SKILL.md` | `c200e09f28110e724ab36ae1c59e822c74c3dce77a69772d0595ff2c6178d37d` |
 | `skills/create/references/creation-principles.md` | `b878c8a84df0ae6be9f7f294e3398955783c7c07724e0e40f444631674d2a092` |
 | `skills/design-big/SKILL.md` | `c1471003998e47ca744792719af0b987ca2861bb85d42ff8b8ac87d8106a54ae` |
 | `skills/design-small/SKILL.md` | `cca3b8210e874fef32dd8deeba40cf905615ad2737eba6bae9fb5dad084ceee4` |
 | `skills/design/SKILL.md` | `232f3acdeace9920193d92bd91d39e5563ae122a4df0752723d73c16ee179dcf` |
 | `skills/design/references/genre-dna-framework.md` | `706713711634b05d7dd7a08071979e8cb483cd35bad21577edb6f389276286de` |
 | `skills/plot-hook/SKILL.md` | `359efb51bb3924021a0447d9dbc133f111a13ae1c5d06e7463e4bc30d7c0740b` |
-| `skills/polish/SKILL.md` | `420a2810ef0e9d831acbf92acac86278b106200827061fedd10e0ebec6977a3b` |
+| `skills/polish/SKILL.md` | `883ef70296185c1d773e626a56dcb2a649fb353c38e012593ffd6e53bc41a818` |
 | `skills/polish/references/12-axes.md` | `c97df61dd9d088d6e65f069da3b5dec5188a3f0bcf614b9f78e689a2a73ab9f8` |
 | `skills/polish/references/design-document-map.md` | `fd8e8550f68ceb03b60d05ccd78ce849c9122617641c2597c9ab025bc132003c` |
 | `skills/polish/references/numeric-source-priority.md` | `e1e11f1b8b9a2e52baee3e0c395a7db6fdaf285d85ff27bb5c7fdcf5fc60eb18` |
 | `skills/polish/references/project-config-template.md` | `c4e6077d4a7dfd920cecac546c190b11d03f7e26e0bb90b19dbc8e7c72d9ab9b` |
-| `skills/propose/SKILL.md` | `675deb6d3715675fdeed454650823a0184b146eaef94d61ee6bff1eddb6e8d68` |
-| `skills/rewrite/SKILL.md` | `decbb16e41d9d7213cc647d3958026da3f454bb08e7f4632a3782f6c1b24c5bf` |
+| `skills/propose/SKILL.md` | `1c4bb921bc729dbd04cfe05938fb9d378487438abbc274d991995e5d3a2133ce` |
+| `skills/rewrite/SKILL.md` | `215fb433d06d2e872235631aaff1ef46a397702946ad1b0ada73aea26836a904` |
 | `skills/rewrite/references/character-dialogue-dna.md` | `dca2b96d815fcee3c18034dc65859a4023e0787b00441dc17b42db08f4b5fabe` |
 | `skills/rewrite/references/character-embodiment-rubric.md` | `3b8d968616b1002518fe5726dd01da2a331ea3faf3f7599fb9e5208b2255c491` |
 | `skills/rewrite/references/design-document-map.md` | `c8dfe5daec887e85512e8e694446dc623c9af42ae20400ee0f61b6f32efaad8c` |

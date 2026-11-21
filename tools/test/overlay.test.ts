@@ -299,7 +299,8 @@ test('port: 오버레이를 적용하고 lock과 PORTED_FROM.md에 기록한다 
     'OV-02': { anchor: '## B 절', blockEnd: '끝 줄', blockStart: '시작 줄', sha256: H(BLOCK), target: 'skills/demo/SKILL.md', task: 'P2-T04' },
   });
   const pf = fs.readFileSync(path.join(root, 'core', PORTED_FROM), 'utf8');
-  assert.ok(pf.includes(`| \`OV-02\` | \`skills/demo/SKILL.md\` | \`## B 절\` 안 \`시작 줄\` ~ \`끝 줄\` | P2-T04 | \`${H(BLOCK)}\` | 블록 시험 |`));
+  assert.ok(pf.includes(`| \`OV-02\` | \`skills/demo/SKILL.md\` | 블록 원본 24 ~ 26행 | P2-T04 | \`${H(BLOCK)}\` | 블록 시험 |`), pf);
+  assert.ok(!pf.includes('시작 줄'), 'PORTED_FROM.md에 구간 원문을 옮기지 않는다');
   assert.ok(r.result!.stages.some((s) => s.stage === '오버레이' && s.summary === '1개 적용'));
 
   const first = snapshot(root);
@@ -385,4 +386,16 @@ test('규칙 적용 뒤 내용에 오버레이를 적용한다 (D10)', () => {
   const r = runPort(opts({ rules: [upper] }));
   assert.equal(r.ok, true, r.errors.join('\n'));
   assert.ok(fs.readFileSync(path.join(root, 'core/skills/demo/SKILL.md'), 'utf8').includes('B 내용\n바뀐 블록\n'));
+});
+
+test('PORTED_FROM.md에 금지 토큰이 생기면 port가 실패한다', () => {
+  const { opts } = setup(
+    ovFile(
+      { id: 'OV-02', target: 'skills/demo/SKILL.md', anchor: '## B 절', block_start: '시작 줄', block_end: '끝 줄', upstream_sha256: H(BLOCK), reason: 'TeamCreate 대체', task: 'P2-T04' },
+      '바뀐 블록\n',
+    ),
+  );
+  const r = runPort(opts({ portedFromTokens: [{ id: 'team-create', pattern: /TeamCreate/g, description: '' }] }));
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join('\n'), /PORTED_FROM\.md:\d+:\d+ \[team-create\]/);
 });

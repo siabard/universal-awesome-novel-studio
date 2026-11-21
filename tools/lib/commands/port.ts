@@ -3,6 +3,7 @@
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { EXIT_FAIL, EXIT_OK, UsageError, type CommandContext, type ExitCode } from '../cli.ts';
+import { forbiddenTokens } from '../../../port/forbidden-tokens.ts';
 import { acceptOverlay } from '../port/accept.ts';
 import { loadRepoConfig } from '../port/config.ts';
 import { LOCK_PATH } from '../port/lock.ts';
@@ -47,6 +48,7 @@ export async function run({ args, io, root }: CommandContext): Promise<ExitCode>
     postchecks: config.postchecks,
     overlays: config.overlays,
     overlayErrors: config.overlayErrors,
+    portedFromTokens: forbiddenTokens,
     dryRun,
   });
 

@@ -17,7 +17,7 @@ description: "에피소드 재작성(rewrite) 스킬. 설정문서(캐릭터시�
 ## 팀 구조: 생성-검증(Producer-Reviewer) 패턴
 
 ```
-Phase 1 (분석 — Agent 2개 병렬 호출)
+Phase 1 (분석 — 2개 역할 병렬 호출)
          ┌→ [revision-analyst]    ── 설정문서↔에피소드 괴리 분석 ─┐
 [에피소드] ┤                                                       ├→ [괴리 보고서 + 재작성 설계서]
          └→ [character-sculptor]  ── 캐릭터 입체성 진단           ─┘
@@ -239,166 +239,180 @@ rewrite-plan.md에서 최상단 미완료(`[ ]`) 항목을 가져온다.
 
 ### Step 2: Phase 1 — 병렬 분석 (Fan-out)
 
-**Agent 도구를 사용하여 2개 에이전트를 한 번의 메시지에 동시 호출한다.**
+**2개 역할을 동시에 호출한다.** (호출 방식은 아래 블록과 `{{NS_ROOT}}/protocol/invocation.md`를 따른다)
 
-```
-[동시 호출 — 하나의 응답에 2개 Agent 도구 호출]
+```ns-invoke
+group: rewrite-p1-ep{NNN}
+mode: parallel
+roles:
+  - role: revision-analyst
+    outputs: ["{REWRITE_WORK_DIR}/_workspace/_replies/rewrite-p1-ep{NNN}/revision-analyst.md"]
+    prompt: |
+      EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 설정문서↔에피소드 괴리 분석 수행.
 
-Agent("revision-analyst"):
-  prompt: "EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 설정문서↔에피소드 괴리 분석 수행.
+      필수 읽기:
+      - {EPISODE_DIR}/ep{NNN}.md (대상 에피소드 전문)
+      - {EPISODE_DIR}/ep{NNN-1}.md (직전 에피소드 — 연속성 확인)
+      - {WRITING_RULES} (집필 규칙)
+      - {PLOT_DOC} (해당 EP 비트·확정 수치 확인)
+      - {BOOTSTRAP} (세계관·수치 규칙)
+      - {CHAR_CORE} (캐릭터 핵심 정의·생년·고유 설정)
 
-           필수 읽기:
-           - {EPISODE_DIR}/ep{NNN}.md (대상 에피소드 전문)
-           - {EPISODE_DIR}/ep{NNN-1}.md (직전 에피소드 — 연속성 확인)
-           - {WRITING_RULES} (집필 규칙)
-           - {PLOT_DOC} (해당 EP 비트·확정 수치 확인)
-           - {BOOTSTRAP} (세계관·수치 규칙)
-           - {CHAR_CORE} (캐릭터 핵심 정의·생년·고유 설정)
+      ★ 커스텀 축 검증 (novel-config.md에 정의된 경우):
+      {CUSTOM_AXES}
+      커스텀 축이 정의되어 있으면 해당 레이어를 함께 검증한다.
 
-           ★ 커스텀 축 검증 (novel-config.md에 정의된 경우):
-           {CUSTOM_AXES}
-           커스텀 축이 정의되어 있으면 해당 레이어를 함께 검증한다.
+      ★ 시간·수치 교차검증 (3단계 프로토콜 — 필수):
+      [1단계] 대상 EP + 직전 EP에서 모든 시간 마커를 추출.
+      명시적 날짜, 상대적 시간, 경과 시간을 모두 수집.
+      상대적 시간은 해당 장면의 명시적 날짜 기준으로 절대 날짜로 변환.
+      [2단계] 같은 사건/약속/예고에 대한 시간 참조가 인접 화에서 모순되는지 확인.
+      [3단계] 같은 대상의 수치(프로젝트 핵심 수치)가 EP 간 일관되는지 확인.
+      EP 내 산술(나눗셈·곱셈·합산)이 맞는지도 검증.
+      불일치 발견 시 [TIMELINE] 또는 [NUMBER] 태그 + 등급 부여.
 
-           ★ 시간·수치 교차검증 (3단계 프로토콜 — 필수):
-           [1단계] 대상 EP + 직전 EP에서 모든 시간 마커를 추출.
-           명시적 날짜, 상대적 시간, 경과 시간을 모두 수집.
-           상대적 시간은 해당 장면의 명시적 날짜 기준으로 절대 날짜로 변환.
-           [2단계] 같은 사건/약속/예고에 대한 시간 참조가 인접 화에서 모순되는지 확인.
-           [3단계] 같은 대상의 수치(프로젝트 핵심 수치)가 EP 간 일관되는지 확인.
-           EP 내 산술(나눗셈·곱셈·합산)이 맞는지도 검증.
-           불일치 발견 시 [TIMELINE] 또는 [NUMBER] 태그 + 등급 부여.
+      Revision Analysis Report 형식으로 출력.
+      괴리 항목별로 [CRITICAL/MAJOR/MINOR] 등급 부여.
+  - role: character-sculptor
+    outputs: ["{REWRITE_WORK_DIR}/_workspace/06_character-sculptor_report_EP{NNN}.md"]
+    prompt: |
+      EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 캐릭터 입체성 진단 수행.
 
-           Revision Analysis Report 형식으로 출력.
-           괴리 항목별로 [CRITICAL/MAJOR/MINOR] 등급 부여."
+      필수 읽기:
+      - {EPISODE_DIR}/ep{NNN}.md (대상 에피소드 전문)
+      - {EPISODE_DIR}/ep{NNN-1}.md (직전 에피소드 — 비언어 반복 대조용)
+      - {CHAR_CORE} (캐릭터 핵심 정의)
+      - {CHAR_DETAIL} (보이스표·비언어·경악·관계 변화표·호칭 규칙)
+      - {WRITING_RULES} (캐릭터 보이스·비언어 태그)
+      - {REWRITE_WORK_DIR}/alive-tracker.md (관계 아크 현황)
+      - {DIALOGUE_DNA} (대화 DNA 가이드)
 
-Agent("character-sculptor"):
-  prompt: "EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 캐릭터 입체성 진단 수행.
+      출력 경로: {REWRITE_WORK_DIR}/_workspace/06_character-sculptor_report_EP{NNN}.md
 
-           필수 읽기:
-           - {EPISODE_DIR}/ep{NNN}.md (대상 에피소드 전문)
-           - {EPISODE_DIR}/ep{NNN-1}.md (직전 에피소드 — 비언어 반복 대조용)
-           - {CHAR_CORE} (캐릭터 핵심 정의)
-           - {CHAR_DETAIL} (보이스표·비언어·경악·관계 변화표·호칭 규칙)
-           - {WRITING_RULES} (캐릭터 보이스·비언어 태그)
-           - {REWRITE_WORK_DIR}/alive-tracker.md (관계 아크 현황)
-           - {DIALOGUE_DNA} (대화 DNA 가이드)
+      ★ 강화된 진단 기준 (7개 차원):
+      1. 비언어가 서술 흐름에 녹아있는가? (태그 직결 vs 인과순서)
+      2. 비언어 강도가 사건의 무게에 비례하는가? (5단계: 미약~압도)
+      3. 화 내 동일 비언어 2회 초과 여부
+      4. 직전 EP과 동일 표현 연속 반복 여부
+      5. 같은 감탄사 화당 1회 초과 여부
+      6. 3명+ 동시 반응 시 전원 동일 감정 여부
+      7. 대화 톤이 캐릭터 아크 단계에 맞는가
+      8. 조연 대사에 개인적 맥락(경험·기억·이해관계)이 실려있는가
 
-           출력 경로: {REWRITE_WORK_DIR}/_workspace/06_character-sculptor_report_EP{NNN}.md
+      ★ 대화 DNA 진단 (⑦번 차원):
+      9. 대사의 사고 패턴이 캐릭터 DNA와 정합하는가?
+      10. 같은 캐릭터의 같은 사고경로가 화당 3회 이상 반복되지 않는가?
+      11. 대사의 화자를 다른 캐릭터로 교체했을 때 어색한가? (교체 불가성)
+      12. 정보 전달 대사에도 개인 맥락이 실려있는가? (기능 대사 검출)
 
-           ★ 강화된 진단 기준 (7개 차원):
-           1. 비언어가 서술 흐름에 녹아있는가? (태그 직결 vs 인과순서)
-           2. 비언어 강도가 사건의 무게에 비례하는가? (5단계: 미약~압도)
-           3. 화 내 동일 비언어 2회 초과 여부
-           4. 직전 EP과 동일 표현 연속 반복 여부
-           5. 같은 감탄사 화당 1회 초과 여부
-           6. 3명+ 동시 반응 시 전원 동일 감정 여부
-           7. 대화 톤이 캐릭터 아크 단계에 맞는가
-           8. 조연 대사에 개인적 맥락(경험·기억·이해관계)이 실려있는가
-
-           ★ 대화 DNA 진단 (⑦번 차원):
-           9. 대사의 사고 패턴이 캐릭터 DNA와 정합하는가?
-           10. 같은 캐릭터의 같은 사고경로가 화당 3회 이상 반복되지 않는가?
-           11. 대사의 화자를 다른 캐릭터로 교체했을 때 어색한가? (교체 불가성)
-           12. 정보 전달 대사에도 개인 맥락이 실려있는가? (기능 대사 검출)
-
-           Character Sculpture Report 형식으로 출력.
-           등장 캐릭터별로 입체성 점수 부여."
+      Character Sculpture Report 형식으로 출력.
+      등장 캐릭터별로 입체성 점수 부여.
 ```
 
 ### Step 3: Phase 2 — 재작성 실행 (Fan-in → 순차)
 
 2개 보고서가 돌아오면 통합하여 episode-rewriter 호출:
 
-```
-Agent("episode-rewriter"):
-  prompt: "아래 2개 분석 보고서를 기반으로 {EPISODE_DIR}/ep{NNN}.md를 재작성.
+```ns-invoke
+group: rewrite-p2-ep{NNN}
+mode: sequential
+roles:
+  - role: episode-rewriter
+    outputs: ["{EPISODE_DIR}/ep{NNN}.md", "{REWRITE_WORK_DIR}/_workspace/_replies/rewrite-p2-ep{NNN}/episode-rewriter.md"]
+    prompt: |
+      아래 2개 분석 보고서를 기반으로 {EPISODE_DIR}/ep{NNN}.md를 재작성.
 
-           필수 읽기:
-           - {EPISODE_DIR}/ep{NNN}.md (현재 에피소드 전문)
-           - {EPISODE_DIR}/ep{NNN-1}.md (직전 에피소드 — 연속성 + 비언어/대화 반복 확인)
-           - {EPISODE_DIR}/ep{NNN+1}.md (다음 에피소드 — 연속성, 있을 경우)
-           - {WRITING_RULES} (집필 규칙 바이블)
-           - {PLOT_DOC} (해당 EP 비트·확정 수치)
-           - {CHAR_CORE} (캐릭터 핵심)
-           - {CHAR_DETAIL} (보이스표·비언어·경악·관계 변화표)
-           - {BOOTSTRAP} (세계관)
-           - {REWRITE_WORK_DIR}/alive-tracker.md (관계 아크 현황)
-           - {DIALOGUE_DNA} (대화 DNA 가이드)
+      필수 읽기:
+      - {EPISODE_DIR}/ep{NNN}.md (현재 에피소드 전문)
+      - {EPISODE_DIR}/ep{NNN-1}.md (직전 에피소드 — 연속성 + 비언어/대화 반복 확인)
+      - {EPISODE_DIR}/ep{NNN+1}.md (다음 에피소드 — 연속성, 있을 경우)
+      - {WRITING_RULES} (집필 규칙 바이블)
+      - {PLOT_DOC} (해당 EP 비트·확정 수치)
+      - {CHAR_CORE} (캐릭터 핵심)
+      - {CHAR_DETAIL} (보이스표·비언어·경악·관계 변화표)
+      - {BOOTSTRAP} (세계관)
+      - {REWRITE_WORK_DIR}/alive-tracker.md (관계 아크 현황)
+      - {DIALOGUE_DNA} (대화 DNA 가이드)
 
-           ★ Phase 1 분석 보고서 (파일로 읽기):
-           - {REWRITE_WORK_DIR}/_workspace/06_character-sculptor_report_EP{NNN}.md
+      ★ Phase 1 분석 보고서 (파일로 읽기):
+      - {REWRITE_WORK_DIR}/_workspace/06_character-sculptor_report_EP{NNN}.md
 
-           [Revision Analysis Report]
-           {revision-analyst 출력}
+      [Revision Analysis Report]
+      {revision-analyst 출력}
 
-           [Character Sculpture Report — 위 파일의 내용도 참조]
-           {character-sculptor 출력}
+      [Character Sculpture Report — 위 파일의 내용도 참조]
+      {character-sculptor 출력}
 
-           ★ 캐릭터 입체성 서술 원칙 (필수 준수):
-           1. 비언어를 태그 직결로 쓰지 않는다. 인과의 순서(자극→신체→행동→대사)를 따른다.
-           2. 비언어 강도를 사건 무게에 비례시킨다 (미약~압도 5단계).
-           3. 같은 캐릭터의 동일 비언어는 화당 2회 이하. 직전 EP에서 사용된 표현은 변주한다.
-           4. 조연 대사에 개인적 맥락(경험·기억·이해관계) 1줄 이상.
-           5. 3명+ 동시 반응 시 최소 1명은 다른 감정으로 반응.
-           6. 대화 톤을 캐릭터 아크 단계에 맞춘다 (alive-tracker 참조).
+      ★ 캐릭터 입체성 서술 원칙 (필수 준수):
+      1. 비언어를 태그 직결로 쓰지 않는다. 인과의 순서(자극→신체→행동→대사)를 따른다.
+      2. 비언어 강도를 사건 무게에 비례시킨다 (미약~압도 5단계).
+      3. 같은 캐릭터의 동일 비언어는 화당 2회 이하. 직전 EP에서 사용된 표현은 변주한다.
+      4. 조연 대사에 개인적 맥락(경험·기억·이해관계) 1줄 이상.
+      5. 3명+ 동시 반응 시 최소 1명은 다른 감정으로 반응.
+      6. 대화 톤을 캐릭터 아크 단계에 맞춘다 (alive-tracker 참조).
 
-           ★ 대화 DNA 원칙 (필수 준수 — {DIALOGUE_DNA} 참조):
-           7. 대사 작성 3단계: ①누구의 DNA인가 → ②어떤 상황 유형인가 → ③교체 불가 검증.
-           8. 같은 캐릭터의 같은 사고경로 화당 2회까지. 3회째는 다른 경로로 변주.
-           9. 정보 전달 대사에도 캐릭터 DNA를 통과시킨다. 기능 대사 금지.
-           10. 대사 전후에 행동·시선·공간 서술을 넣는다. 대본식 대화 나열 금지.
-           11. 침묵 묘사는 질감이 있어야 한다. "침묵했다" 대신 공간·감각·행동으로 표현.
+      ★ 대화 DNA 원칙 (필수 준수 — {DIALOGUE_DNA} 참조):
+      7. 대사 작성 3단계: ①누구의 DNA인가 → ②어떤 상황 유형인가 → ③교체 불가 검증.
+      8. 같은 캐릭터의 같은 사고경로 화당 2회까지. 3회째는 다른 경로로 변주.
+      9. 정보 전달 대사에도 캐릭터 DNA를 통과시킨다. 기능 대사 금지.
+      10. 대사 전후에 행동·시선·공간 서술을 넣는다. 대본식 대화 나열 금지.
+      11. 침묵 묘사는 질감이 있어야 한다. "침묵했다" 대신 공간·감각·행동으로 표현.
 
-           ★ 보존 가드레일 (절대 훼손 금지):
-           {GUARD_RAILS}
-           {REWRITE_GUARD_RAILS}
+      ★ 보존 가드레일 (절대 훼손 금지):
+      {GUARD_RAILS}
+      {REWRITE_GUARD_RAILS}
 
-           {WRITING_RULES}의 에피소드 집필 프로세스를 따라 재작성.
-           재작성 결과를 {EPISODE_DIR}/ep{NNN}.md에 저장.
-           Rewrite Execution Report 형식으로 출력."
+      {WRITING_RULES}의 에피소드 집필 프로세스를 따라 재작성.
+      재작성 결과를 {EPISODE_DIR}/ep{NNN}.md에 저장.
+      Rewrite Execution Report 형식으로 출력.
 ```
 
 ### Step 4: Phase 3 — 검증 (순차)
 
-```
-Agent("quality-verifier"):
-  prompt: "EP{NNN}의 재작성 결과를 검증하라. (REWRITE 모드)
+```ns-invoke
+group: rewrite-p3-ep{NNN}
+mode: sequential
+roles:
+  - role: quality-verifier
+    outputs: ["{REWRITE_WORK_DIR}/_workspace/_replies/rewrite-p3-ep{NNN}/quality-verifier.md"]
+    prompt: |
+      EP{NNN}의 재작성 결과를 검증하라. (REWRITE 모드)
 
-           필수 읽기:
-           - {EPISODE_DIR}/ep{NNN}.md (재작성된 에피소드 전문)
-           - {EPISODE_DIR}/ep{NNN-1}.md (직전 에피소드)
-           - {WRITING_RULES} (집필 규칙)
-           - {PLOT_DOC} (해당 EP 비트·확정 수치)
-           - {CHAR_CORE} (캐릭터 핵심)
-           - {CHAR_DETAIL} (보이스표·비언어·경악·관계 변화표)
+      필수 읽기:
+      - {EPISODE_DIR}/ep{NNN}.md (재작성된 에피소드 전문)
+      - {EPISODE_DIR}/ep{NNN-1}.md (직전 에피소드)
+      - {WRITING_RULES} (집필 규칙)
+      - {PLOT_DOC} (해당 EP 비트·확정 수치)
+      - {CHAR_CORE} (캐릭터 핵심)
+      - {CHAR_DETAIL} (보이스표·비언어·경악·관계 변화표)
 
-           [Rewrite Execution Report]
-           {episode-rewriter 출력}
+      [Rewrite Execution Report]
+      {episode-rewriter 출력}
 
-           7개 카테고리 QA 실행:
-           1. ★수치일관성 (3단계 교차검증): 모든 시간 마커 추출 → 상대시간을 절대날짜로 변환
-              → 인접 EP와 같은 사건의 시간 참조 대조 → 모든 수치 인접 EP 대조
-              → EP 내 산술 검증. [TIMELINE]/[NUMBER] 태그 잔존 시 FAIL.
-           2. 시간순서
-           3. 캐릭터보이스
-           4. 문체/금지표현
-           5. 개연성
-           6. 훅/페이싱
-           7. ★커스텀 축 정합성 — novel-config.md에 정의된 커스텀 축 최종 확인
+      7개 카테고리 QA 실행:
+      1. ★수치일관성 (3단계 교차검증): 모든 시간 마커 추출 → 상대시간을 절대날짜로 변환
+         → 인접 EP와 같은 사건의 시간 참조 대조 → 모든 수치 인접 EP 대조
+         → EP 내 산술 검증. [TIMELINE]/[NUMBER] 태그 잔존 시 FAIL.
+      2. 시간순서
+      3. 캐릭터보이스
+      4. 문체/금지표현
+      5. 개연성
+      6. 훅/페이싱
+      7. ★커스텀 축 정합성 — novel-config.md에 정의된 커스텀 축 최종 확인
 
-           ★ 보존 가드레일 확인:
-           {GUARD_RAILS}
-           {REWRITE_GUARD_RAILS}
+      ★ 보존 가드레일 확인:
+      {GUARD_RAILS}
+      {REWRITE_GUARD_RAILS}
 
-           캐릭터 입체성 최종 확인.
+      캐릭터 입체성 최종 확인.
 
-           ★ 캐릭터 서술 품질 검증 (필수):
-           1. 비언어 태그 직결 3건+ → REWRITE
-           2. 동일 비언어 화당 3회+ 또는 3화 연속 반복 → REWRITE
-           3. 전원 동일 감정 반응 장면 1건+ → REWRITE
-           4. 직전 EP와 비언어 반복을 grep으로 대조한다.
+      ★ 캐릭터 서술 품질 검증 (필수):
+      1. 비언어 태그 직결 3건+ → REWRITE
+      2. 동일 비언어 화당 3회+ 또는 3화 연속 반복 → REWRITE
+      3. 전원 동일 감정 반응 장면 1건+ → REWRITE
+      4. 직전 EP와 비언어 반복을 grep으로 대조한다.
 
-           Verification Report 형식으로 PASS/REWRITE 판정."
+      Verification Report 형식으로 PASS/REWRITE 판정.
 ```
 
 - **PASS** → Step 5로

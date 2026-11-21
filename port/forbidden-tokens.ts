@@ -46,4 +46,8 @@ export const forbiddenTokens: readonly ForbiddenToken[] = [
     description: '접두사 없는 명령 표기. /ns-<name>을 쓴다 (ADR-0011)',
   },
   { id: 'agent-team', pattern: /에이전트 팀/g, description: 'Claude Code 에이전트 팀 실행 모드 선언 (audit F-06)' },
+  // Phase 2 D16-2: 금지 토큰이 아니던 호출 표기. core/ 출현이 0건이 된 작업에서 넣는다 (P2-T06)
+  { id: 'agent-heading', pattern: /\*\*Agent [0-9]+:/g, description: '원본 형식 B 호출 제목. ns-invoke 블록으로 대체' },
+  { id: 'background-agent', pattern: /배경 (?:실행|에이전트)/g, description: '배경 실행 호출 방식. ns-invoke mode: parallel과 능력 수준으로 대체' },
+  { id: 'agent-n-call', pattern: /Agent [0-9]+(?:회|개)/g, description: '호출 횟수 표기(Agent N회 호출, Agent N개). 역할 수로 쓴다' },
 ];

@@ -150,19 +150,19 @@
 
 ## 7. 파이프라인형 스킬: `polish`, `create`, `rewrite`, `propose` (P2-T06)
 
-- [ ] 7.1 호출 지점 표의 P2-T06 항목(11개 그룹, 16개 역할)을 켠다. `npm run port`로 `core/`를 재생성한다
-- [ ] 7.2 OV-23 블록 오버레이 (`port/overlays/skills-create/OV-23.md`)
+- [x] 7.1 호출 지점 표의 P2-T06 항목(11개 그룹, 16개 역할)을 켠다. `npm run port`로 `core/`를 재생성한다
+- [x] 7.2 OV-23 블록 오버레이 (`port/overlays/skills-create/OV-23.md`)
   - 대상: `create` Step 1의 157 ~ 162행(병렬·배경 실행 문장과 대기 방법 인용 블록)
   - 대체 의도: "두 역할을 아래 블록대로 실행한다(병렬 여부는 능력 수준을 따른다). 두 역할의 출력 파일이 모두 생기고 그룹 상태가 완료가 된 뒤 Phase 2로 진행한다." 원본의 금지 사항 중 호스트와 무관한 것("셸 실행(shell)으로 sleep 폴링 금지 — 불필요한 대기 + 승인 요청 유발")은 보존한다
   - `reason`, `task: P2-T06`
-- [ ] 7.3 유예 목록에서 담당이 `P2-T06`인 항목을 모두 지운다
-- [ ] 7.4 금지 토큰 보강(D16-2) 1차: `agent-heading`, `background-agent`, `agent-n-call`을 `port/forbidden-tokens.ts`에 넣는다(이 시점 `core/` 출현 0건 확인). `subagent-heading`은 `design-big`·`design-small` Phase 1.5가 남아 있으므로 그룹 9 이후에 넣는다
-- [ ] 7.5 `core/` diff 전수 검토 (`git diff <그룹 6 커밋> -- core`)
+- [x] 7.3 유예 목록에서 담당이 `P2-T06`인 항목을 모두 지운다
+- [x] 7.4 금지 토큰 보강(D16-2) 1차: `agent-heading`, `background-agent`, `agent-n-call`을 `port/forbidden-tokens.ts`에 넣는다(이 시점 `core/` 출현 0건 확인). `subagent-heading`은 `design-big`·`design-small` Phase 1.5가 남아 있으므로 그룹 9 이후에 넣는다
+- [x] 7.5 `core/` diff 전수 검토 (`git diff <그룹 6 커밋> -- core`)
   - 판정 게이트와 재시도 조건이 원본과 같다: `polish` PASS/REVISE(최대 1회), `create` PASS/REWRITE(누적 횟수, verdict 삭제 절차), `rewrite` PASS/REWRITE(최대 2회), `create` 트리밍 재시도 횟수(상한 1회, 하한 2회)
   - 산출물 경로가 원본과 같다(호출 지점 표의 `outputs`와 원본 줄 대조)
   - 바뀐 줄이 호출 블록, 호출 문구 표 대상 줄, OV-23 구간뿐이다
   - 결과를 커밋 메시지 본문에 요약한다
-- [ ] 7.6 검증 V7을 수행하고 커밋한다 (`feat(P2-T06): ...`)
+- [x] 7.6 검증 V7을 수행하고 커밋한다 (`feat(P2-T06): ...`)
 
 ## 8. 팀형 스킬 `design-big`과 에이전트 정의 4개 (P2-T07)
 

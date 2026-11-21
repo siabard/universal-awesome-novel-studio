@@ -1,23 +1,35 @@
 {
   "deferred": {
     "byTask": {
-      "P2-T06": 31,
       "P2-T07": 41,
       "P2-T08": 50,
       "P2-T09": 9
     },
-    "total": 131
+    "total": 100
   },
   "fork": {
     "version": "0.0.0"
   },
-  "overlays": {},
+  "overlays": {
+    "OV-23": {
+      "anchor": "### Step 1: Phase 1 — 에피소드 설계 (병렬)",
+      "blockEnd": "> - **필수**: 배경 에이전트는 완료 시 시스템이 **자동으로 알려준다**. 두 에이전트 모두 완료 알림을 받은 후 Phase 2로 진행한다.",
+      "blockStart": "두 에이전트를 **병렬로** (한 메시지에 Agent 2회 호출) 실행한다. `run_in_background: true`로 배경 실행한다.",
+      "sha256": "68d92fa4cc064d5a3e5ae200b650c80febd5aa8bfb7fc06024f24ffbbc0ffac9",
+      "target": "skills/create/SKILL.md",
+      "task": "P2-T06"
+    }
+  },
   "rules": {
     "command-prefix": 49,
     "cross-skill-ref": 6,
     "ns-root": 51,
     "tool-names": 53,
     "writing-rules": 20
+  },
+  "transforms": {
+    "agent-call": 16,
+    "call-phrase": 4
   },
   "upstream": {
     "commit": "bb720652a3ef0aadebe731309a4bc8d21a686aa4",

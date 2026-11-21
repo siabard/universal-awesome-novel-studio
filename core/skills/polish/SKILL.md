@@ -16,7 +16,7 @@ description: "웹소설 윤문 스킬. 6명의 전문 에이전트를 병렬/순
 ## 팀 구성
 
 ```
-Phase 1 (병렬 진단 — Agent 도구로 4개 동시 호출)
+Phase 1 (병렬 진단 — 4개 역할 동시 호출)
          ┌→ [rule-checker]       ── BANNED, VOICE, TITLE, SILENCE, TRANS ─┐
 [에피소드] ├→ [story-analyst]       ── SCENE, LOGIC, UNIFORM (+커스텀)     ─┤
          ├→ [platform-optimizer]  ── HOOK, OPENING, MOBILE, SUMMARY       ─┼→ [진단 통합]
@@ -216,7 +216,7 @@ EP001은 직전 화 없이, EP002는 직전 1화만으로 진행한다.
 
 ### Step 2: Phase 1 — 병렬 진단 (Fan-out)
 
-**Agent 도구를 사용하여 4개 에이전트를 한 번의 메시지에 동시 호출한다.**
+**4개 역할을 동시에 호출한다.** (호출 방식은 아래 블록과 `{{NS_ROOT}}/protocol/invocation.md`를 따른다)
 
 **보고서 저장 규칙**: 각 에이전트의 진단 보고서를 `_workspace/`에 파일로 저장한다.
 Phase 2의 revision-executor가 보고서 파일을 직접 읽어 컨텍스트 전달 부담을 줄인다.
@@ -228,91 +228,97 @@ Phase 2의 revision-executor가 보고서 파일을 직접 읽어 컨텍스트 �
 | platform-optimizer | `{WORK_DIR}/_workspace/07_platform-optimizer_report_ep{NNN}.md` |
 | alive-enhancer | `{WORK_DIR}/_workspace/07_alive-enhancer_report_ep{NNN}.md` |
 
-```
-[동시 호출 — 하나의 응답에 4개 Agent 도구 호출]
+```ns-invoke
+group: polish-p1-ep{NNN}
+mode: parallel
+roles:
+  - role: rule-checker
+    outputs: ["{WORK_DIR}/_workspace/07_rule-checker_report_ep{NNN}.md"]
+    prompt: |
+      EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 규칙 검증 5축 진단 수행.
+      직전 2화({EPISODE_DIR}/ep{NNN-2}.md, {EPISODE_DIR}/ep{NNN-1}.md)도 전문 정독하여
+      호칭·금지표현·침묵 패턴이 직전 화와 겹치거나 충돌하는지 확인.
 
-Agent("rule-checker"):
-  prompt: "EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 규칙 검증 5축 진단 수행.
-           직전 2화({EPISODE_DIR}/ep{NNN-2}.md, {EPISODE_DIR}/ep{NNN-1}.md)도 전문 정독하여
-           호칭·금지표현·침묵 패턴이 직전 화와 겹치거나 충돌하는지 확인.
+      ★ 설정문서 로드 (novel-config.md 기준):
+      - {CHAR_DETAIL} — 보이스표(종결어미·길이·패턴), 호칭 규칙표(화자×청자)
+      - {CHAR_CORE} — 주인공 감정 표현 규칙 (크랙 문법 등)
 
-           ★ 설정문서 로드 (novel-config.md 기준):
-           - {CHAR_DETAIL} — 보이스표(종결어미·길이·패턴), 호칭 규칙표(화자×청자)
-           - {CHAR_CORE} — 주인공 감정 표현 규칙 (크랙 문법 등)
+      침묵 패턴 예외 캐릭터: {SILENCE_EXCEPT}
 
-           침묵 패턴 예외 캐릭터: {SILENCE_EXCEPT}
+      에이전트 정의(rule-checker.md)의 축별 체크리스트와 등급 기준을 따라
+      {{NS_ROOT}}/skills/polish/references/12-axes.md 축1~5 참조하여 진단.
+      각 축의 grep 패턴으로 기계적 검출 후 정독으로 오탐 제거.
+      VOICE는 설정문서 보이스표, TITLE은 호칭 규칙표와 1:1 대조.
+      Rule Check Report 형식으로 출력.
+  - role: story-analyst
+    outputs: ["{WORK_DIR}/_workspace/07_story-analyst_report_ep{NNN}.md"]
+    prompt: |
+      EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 SCENE + LOGIC + UNIFORM 3축 진단 수행.
+      {{NS_ROOT}}/skills/polish/references/12-axes.md 축6·7·9 기준 참조.
+      직전 2화({EPISODE_DIR}/ep{NNN-2}.md, {EPISODE_DIR}/ep{NNN-1}.md)도 전문 정독.
 
-           에이전트 정의(rule-checker.md)의 축별 체크리스트와 등급 기준을 따라
-           {{NS_ROOT}}/skills/polish/references/12-axes.md 축1~5 참조하여 진단.
-           각 축의 grep 패턴으로 기계적 검출 후 정독으로 오탐 제거.
-           VOICE는 설정문서 보이스표, TITLE은 호칭 규칙표와 1:1 대조.
-           Rule Check Report 형식으로 출력."
+      ★ 설정문서 로드 (novel-config.md 기준 — 수치·시간·설정 정본):
+      - {PLOT_DOC} — 해당 EP의 확정 수치 (면적·자금·수확량·인원·시간대)
+      - {BOOTSTRAP} — 매크로 수치 정본
+      - {CHAR_CORE} — 캐릭터 나이(생년 기준), 고유 설정 정본
+      - {VERIFY} — 검증 완료 수치 (있을 경우)
 
-Agent("story-analyst"):
-  prompt: "EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 SCENE + LOGIC + UNIFORM 3축 진단 수행.
-           {{NS_ROOT}}/skills/polish/references/12-axes.md 축6·7·9 기준 참조.
-           직전 2화({EPISODE_DIR}/ep{NNN-2}.md, {EPISODE_DIR}/ep{NNN-1}.md)도 전문 정독.
+      ★★★ LOGIC 축은 반드시 서브카테고리를 독립 수행 ★★★
 
-           ★ 설정문서 로드 (novel-config.md 기준 — 수치·시간·설정 정본):
-           - {PLOT_DOC} — 해당 EP의 확정 수치 (면적·자금·수확량·인원·시간대)
-           - {BOOTSTRAP} — 매크로 수치 정본
-           - {CHAR_CORE} — 캐릭터 나이(생년 기준), 고유 설정 정본
-           - {VERIFY} — 검증 완료 수치 (있을 경우)
+      [TIMELINE] 시간 정합성 — 3단계 프로토콜 (생략 불가):
+        1단계: 대상 EP + 직전 2화에서 모든 시간 마커 추출. 상대 시간은 절대 날짜로 변환.
+        2단계: 같은 사건/약속에 대한 시간 참조가 EP 간 모순되는지 확인.
+        3단계: 추출 결과를 표로 출력. '문제 없음'이라도 표는 반드시 출력.
 
-           ★★★ LOGIC 축은 반드시 서브카테고리를 독립 수행 ★★★
+      [NUMBER] 수치 정합성:
+        대상 EP에서 모든 숫자+단위 추출 → 직전 2화에서 같은 대상 grep 대조.
+        EP 내 산술(나눗셈·곱셈·합산) 직접 계산 검증.
+        추출 결과를 표로 출력.
 
-           [TIMELINE] 시간 정합성 — 3단계 프로토콜 (생략 불가):
-             1단계: 대상 EP + 직전 2화에서 모든 시간 마커 추출. 상대 시간은 절대 날짜로 변환.
-             2단계: 같은 사건/약속에 대한 시간 참조가 EP 간 모순되는지 확인.
-             3단계: 추출 결과를 표로 출력. '문제 없음'이라도 표는 반드시 출력.
+      [PLAUSIBILITY] 개연성:
+        캐릭터 반응 모순, 비용 누락, 시대 고증 위반 검출.
 
-           [NUMBER] 수치 정합성:
-             대상 EP에서 모든 숫자+단위 추출 → 직전 2화에서 같은 대상 grep 대조.
-             EP 내 산술(나눗셈·곱셈·합산) 직접 계산 검증.
-             추출 결과를 표로 출력.
+      {CUSTOM_AXES_PROMPT}
 
-           [PLAUSIBILITY] 개연성:
-             캐릭터 반응 모순, 비용 누락, 시대 고증 위반 검출.
+      에이전트 정의(story-analyst.md)의 출력 형식을 정확히 따라
+      TIMELINE 추출 표, NUMBER 추출 표, 교차대조 결과를 반드시 포함한
+      Story Analysis Report를 출력하라.
+  - role: platform-optimizer
+    outputs: ["{WORK_DIR}/_workspace/07_platform-optimizer_report_ep{NNN}.md"]
+    prompt: |
+      EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 플랫폼 최적화 4축+특화 진단 수행.
+      직전 2화({EPISODE_DIR}/ep{NNN-2}.md, {EPISODE_DIR}/ep{NNN-1}.md)도 읽기.
+      직전 EP 마지막 500자 → 현재 EP 첫 1,000자 연결 자연스러움 확인.
 
-           {CUSTOM_AXES_PROMPT}
+      ★ 설정문서 로드 (novel-config.md 기준):
+      - {PLOT_DOC} — 해당 EP의 훅 유형·감정강도·비트 구조
+      - {PLOT_MACRO} — 핵심 전환 포인트 (있을 경우)
+      - {GUIDE} — 모바일 최적화 원칙 (있을 경우)
 
-           에이전트 정의(story-analyst.md)의 출력 형식을 정확히 따라
-           TIMELINE 추출 표, NUMBER 추출 표, 교차대조 결과를 반드시 포함한
-           Story Analysis Report를 출력하라."
+      ★ 플랫폼별 기준:
+      - novel-config.md의 target_platform은 문피아, 네이버시리즈, 카카오페이지, 리디, 조아라, 노벨피아 중 하나여야 함
+      - novel-config.md의 target_platform에 해당하는 플랫폼 가이드 참조
+      - _workspace/platform-guide-{platform}.md가 있으면 해당 파일의 기준 적용
 
-Agent("platform-optimizer"):
-  prompt: "EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 플랫폼 최적화 4축+특화 진단 수행.
-           직전 2화({EPISODE_DIR}/ep{NNN-2}.md, {EPISODE_DIR}/ep{NNN-1}.md)도 읽기.
-           직전 EP 마지막 500자 → 현재 EP 첫 1,000자 연결 자연스러움 확인.
+      에이전트 정의(platform-optimizer.md)의 축별 체크리스트를 따라
+      {{NS_ROOT}}/skills/polish/references/12-axes.md 축8·10·11·12 참조하여 진단.
+      HOOK·OPENING·MOBILE·SUMMARY 각각 정량 측정(훅 강도, 대화 비율 등).
+      HOOK 유형은 설정문서의 해당 EP 훅 유형과 대조하여 평가.
+      핵심 전환 포인트 해당 시 훅 강도 4+ 필수.
+      Platform Optimization Report 형식으로 출력.
+  - role: alive-enhancer
+    outputs: ["{WORK_DIR}/_workspace/07_alive-enhancer_report_ep{NNN}.md"]
+    prompt: |
+      EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 캐릭터 생동감 4축 진단 수행.
+      직전 2화({EPISODE_DIR}/ep{NNN-2}.md, {EPISODE_DIR}/ep{NNN-1}.md)도 읽어
+      동일 비언어 표현이 직전 화에서 반복 사용되는지 확인.
 
-           ★ 설정문서 로드 (novel-config.md 기준):
-           - {PLOT_DOC} — 해당 EP의 훅 유형·감정강도·비트 구조
-           - {PLOT_MACRO} — 핵심 전환 포인트 (있을 경우)
-           - {GUIDE} — 모바일 최적화 원칙 (있을 경우)
+      ★ 설정문서 로드 (novel-config.md 기준):
+      - {CHAR_CORE} — 조연별 고유 긴장점, 주요 관계 곡선
+      - {CHAR_DETAIL} — 비언어 태그 팔레트, 호칭 규칙, 관계 변화표
 
-           ★ 플랫폼별 기준:
-           - novel-config.md의 target_platform은 문피아, 네이버시리즈, 카카오페이지, 리디, 조아라, 노벨피아 중 하나여야 함
-           - novel-config.md의 target_platform에 해당하는 플랫폼 가이드 참조
-           - _workspace/platform-guide-{platform}.md가 있으면 해당 파일의 기준 적용
-
-           에이전트 정의(platform-optimizer.md)의 축별 체크리스트를 따라
-           {{NS_ROOT}}/skills/polish/references/12-axes.md 축8·10·11·12 참조하여 진단.
-           HOOK·OPENING·MOBILE·SUMMARY 각각 정량 측정(훅 강도, 대화 비율 등).
-           HOOK 유형은 설정문서의 해당 EP 훅 유형과 대조하여 평가.
-           핵심 전환 포인트 해당 시 훅 강도 4+ 필수.
-           Platform Optimization Report 형식으로 출력."
-
-Agent("alive-enhancer"):
-  prompt: "EP{NNN} ({EPISODE_DIR}/ep{NNN}.md)에 대해 캐릭터 생동감 4축 진단 수행.
-           직전 2화({EPISODE_DIR}/ep{NNN-2}.md, {EPISODE_DIR}/ep{NNN-1}.md)도 읽어
-           동일 비언어 표현이 직전 화에서 반복 사용되는지 확인.
-
-           ★ 설정문서 로드 (novel-config.md 기준):
-           - {CHAR_CORE} — 조연별 고유 긴장점, 주요 관계 곡선
-           - {CHAR_DETAIL} — 비언어 태그 팔레트, 호칭 규칙, 관계 변화표
-
-           alive-tracker.md에서 조연별 마지막 관계 이벤트 확인.
-           Alive Enhancement Report 형식으로 출력."
+      alive-tracker.md에서 조연별 마지막 관계 이벤트 확인.
+      Alive Enhancement Report 형식으로 출력.
 ```
 
 **커스텀 축 프롬프트 삽입 ({CUSTOM_AXES_PROMPT})**:
@@ -331,88 +337,98 @@ novel-config.md에 "커스텀 진단 축" 섹션이 있으면, story-analyst 프
 
 4개 보고서가 돌아오면 통합하여 revision-executor 호출:
 
-```
-Agent("revision-executor"):
-  prompt: "아래 4개 진단 보고서를 통합하여 {EPISODE_DIR}/ep{NNN}.md를 교정.
-           교정 전 직전 2화를 반드시 읽어 중복 내용 제거 및 연속성 보장을 확인하라.
+```ns-invoke
+group: polish-p2-ep{NNN}
+mode: sequential
+roles:
+  - role: revision-executor
+    outputs: ["{EPISODE_DIR}/ep{NNN}.md", "{WORK_DIR}/fix_plan.md", "{WORK_DIR}/_workspace/_replies/polish-p2-ep{NNN}/revision-executor.md"]
+    prompt: |
+      아래 4개 진단 보고서를 통합하여 {EPISODE_DIR}/ep{NNN}.md를 교정.
+      교정 전 직전 2화를 반드시 읽어 중복 내용 제거 및 연속성 보장을 확인하라.
 
-           ★ 설정문서 로드 (novel-config.md 기준):
-           - {PLOT_DOC} — 해당 EP의 확정 수치·비트
-           - {BOOTSTRAP} — 매크로 수치 정본
-           - {CHAR_CORE} — 주인공 고유 설정, 나이(생년 기준)
-           - {CHAR_DETAIL} — 보이스표·호칭표·비언어 태그
+      ★ 설정문서 로드 (novel-config.md 기준):
+      - {PLOT_DOC} — 해당 EP의 확정 수치·비트
+      - {BOOTSTRAP} — 매크로 수치 정본
+      - {CHAR_CORE} — 주인공 고유 설정, 나이(생년 기준)
+      - {CHAR_DETAIL} — 보이스표·호칭표·비언어 태그
 
-           ★ Phase 1 진단 보고서 (파일로 읽기):
-           - {WORK_DIR}/_workspace/07_rule-checker_report_ep{NNN}.md
-           - {WORK_DIR}/_workspace/07_story-analyst_report_ep{NNN}.md
-           - {WORK_DIR}/_workspace/07_platform-optimizer_report_ep{NNN}.md
-           - {WORK_DIR}/_workspace/07_alive-enhancer_report_ep{NNN}.md
+      ★ Phase 1 진단 보고서 (파일로 읽기):
+      - {WORK_DIR}/_workspace/07_rule-checker_report_ep{NNN}.md
+      - {WORK_DIR}/_workspace/07_story-analyst_report_ep{NNN}.md
+      - {WORK_DIR}/_workspace/07_platform-optimizer_report_ep{NNN}.md
+      - {WORK_DIR}/_workspace/07_alive-enhancer_report_ep{NNN}.md
 
-           위 4개 파일을 읽은 후, 아래 보고서도 참조하라:
+      위 4개 파일을 읽은 후, 아래 보고서도 참조하라:
 
-           [Rule Check Report — 위 파일 참조]
-           {rule-checker 출력 요약}
+      [Rule Check Report — 위 파일 참조]
+      {rule-checker 출력 요약}
 
-           [Story Analysis Report — 위 파일 참조]
-           {story-analyst 출력 요약}
+      [Story Analysis Report — 위 파일 참조]
+      {story-analyst 출력 요약}
 
-           [Platform Optimization Report — 위 파일 참조]
-           {platform-optimizer 출력 요약}
+      [Platform Optimization Report — 위 파일 참조]
+      {platform-optimizer 출력 요약}
 
-           [Alive Enhancement Report — 위 파일 참조]
-           {alive-enhancer 출력 요약}
+      [Alive Enhancement Report — 위 파일 참조]
+      {alive-enhancer 출력 요약}
 
-           ★★★ 교정 우선순위 (에이전트 정의 참조) ★★★
-           1순위: [TIMELINE] CRITICAL, [NUMBER] CRITICAL — 직전 2화 grep 후 정본 확인하여 수정
-           2순위: BANNED, LOGIC(개연성), 커스텀 축 CRITICAL
-           3순위: TITLE, VOICE, SILENCE, TRANS
-           4순위: HOOK, OPENING, SCENE, ALIVE, SUMMARY, MOBILE, UNIFORM
+      ★★★ 교정 우선순위 (에이전트 정의 참조) ★★★
+      1순위: [TIMELINE] CRITICAL, [NUMBER] CRITICAL — 직전 2화 grep 후 정본 확인하여 수정
+      2순위: BANNED, LOGIC(개연성), 커스텀 축 CRITICAL
+      3순위: TITLE, VOICE, SILENCE, TRANS
+      4순위: HOOK, OPENING, SCENE, ALIVE, SUMMARY, MOBILE, UNIFORM
 
-           시간·수치 교정 시 특별 규칙:
-           - 정본 확인: novel-config.md의 수치 교차검증 정본 우선순위를 따른다
-           - 파급 확인: 수치 변경 시 같은 EP 내 참조 문장도 함께 수정
-           - 산술 재검증: 수정 후 관련 계산이 맞는지 직접 확인
-           - 새 시간 마커 도입 시 직전 2화 타임라인과 모순 없는지 확인
+      시간·수치 교정 시 특별 규칙:
+      - 정본 확인: novel-config.md의 수치 교차검증 정본 우선순위를 따른다
+      - 파급 확인: 수치 변경 시 같은 EP 내 참조 문장도 함께 수정
+      - 산술 재검증: 수정 후 관련 계산이 맞는지 직접 확인
+      - 새 시간 마커 도입 시 직전 2화 타임라인과 모순 없는지 확인
 
-           보존 가드레일: {GUARD_RAILS}
-           [ADJACENT] 태그 항목은 우선 교정 대상이다.
-           교정 후 fix_plan.md를 업데이트하라."
+      보존 가드레일: {GUARD_RAILS}
+      [ADJACENT] 태그 항목은 우선 교정 대상이다.
+      교정 후 fix_plan.md를 업데이트하라.
 ```
 
 ### Step 4: Phase 3 — 교정 검증 (순차)
 
-```
-Agent("revision-reviewer"):
-  prompt: "EP{NNN}의 교정 결과를 검증하라.
-           교정된 {EPISODE_DIR}/ep{NNN}.md를 전문 정독하라.
-           직전 2화도 반드시 참조하라.
+```ns-invoke
+group: polish-p3-ep{NNN}
+mode: sequential
+roles:
+  - role: revision-reviewer
+    outputs: ["{WORK_DIR}/_workspace/_replies/polish-p3-ep{NNN}/revision-reviewer.md"]
+    prompt: |
+      EP{NNN}의 교정 결과를 검증하라.
+      교정된 {EPISODE_DIR}/ep{NNN}.md를 전문 정독하라.
+      직전 2화도 반드시 참조하라.
 
-           ★ 설정문서 로드 (novel-config.md 기준):
-           - {PLOT_DOC} — 해당 EP의 확정 수치·비트
-           - {BOOTSTRAP} — 매크로 수치 정본
-           - {CHAR_CORE} — 주인공 고유 설정 정본
-           - {CHAR_DETAIL} — 보이스표·비언어 확인
+      ★ 설정문서 로드 (novel-config.md 기준):
+      - {PLOT_DOC} — 해당 EP의 확정 수치·비트
+      - {BOOTSTRAP} — 매크로 수치 정본
+      - {CHAR_CORE} — 주인공 고유 설정 정본
+      - {CHAR_DETAIL} — 보이스표·비언어 확인
 
-           [Revision Execution Report]
-           {revision-executor 출력}
+      [Revision Execution Report]
+      {revision-executor 출력}
 
-           ★★★ 7대 검증 수행 ★★★
+      ★★★ 7대 검증 수행 ★★★
 
-           1. 과교정: 자연스러운 표현을 기계적으로 바꿔 어색해진 곳
-           2. 신규 오류: 교정으로 인해 새로 발생한 수치 불일치, 호칭 오류, 문맥 단절
-           3. ★TIMELINE/NUMBER 최종 검증:
-              교정된 EP에서 시간 마커와 숫자+단위를 재추출하여 직전 2화와 교차대조.
-              [TIMELINE] CRITICAL 잔존 → REVISE
-              [NUMBER] CRITICAL 잔존 → REVISE
-              교정으로 인한 신규 시간·수치 불일치 → REVISE
-              산술 오류 잔존 → REVISE
-              검증 결과를 표 형식으로 출력
-           4. 커스텀 축 최종 확인 (novel-config.md에 커스텀 축이 있으면)
-           5. 보존 가드레일: {GUARD_RAILS}
-           6. 훅 최종 확인
-           7. 분량 ±15% 이내
+      1. 과교정: 자연스러운 표현을 기계적으로 바꿔 어색해진 곳
+      2. 신규 오류: 교정으로 인해 새로 발생한 수치 불일치, 호칭 오류, 문맥 단절
+      3. ★TIMELINE/NUMBER 최종 검증:
+         교정된 EP에서 시간 마커와 숫자+단위를 재추출하여 직전 2화와 교차대조.
+         [TIMELINE] CRITICAL 잔존 → REVISE
+         [NUMBER] CRITICAL 잔존 → REVISE
+         교정으로 인한 신규 시간·수치 불일치 → REVISE
+         산술 오류 잔존 → REVISE
+         검증 결과를 표 형식으로 출력
+      4. 커스텀 축 최종 확인 (novel-config.md에 커스텀 축이 있으면)
+      5. 보존 가드레일: {GUARD_RAILS}
+      6. 훅 최종 확인
+      7. 분량 ±15% 이내
 
-           PASS/REVISE 판정."
+      PASS/REVISE 판정.
 ```
 
 - **PASS** → Step 5로
