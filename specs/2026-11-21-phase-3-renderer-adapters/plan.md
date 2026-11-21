@@ -156,11 +156,12 @@
 
 ## 6. Oh My Pi 어댑터 (P3-T04)
 
-- [ ] 6.1 조사: `omp --help`와 print 모드 실측으로 `task` 도구의 인자(범용 서브에이전트로 프롬프트를 전달하는 방법, 병렬 호출 방법, `wait`), 스킬 이름 명령과 `.omp/prompts/` 명령이 같은 이름일 때의 표시를 확인한다. 결과를 `specs/audit/p3-host-load.md`에 기록
-- [ ] 6.2 `hosts/oh-my-pi/host.json`, `render/` L1·L2 조각(`task`, 범용 서브에이전트, D12), `notes.md`
-- [ ] 6.3 어댑터: `.omp/skills/ns-<name>/` 10개, `.omp/prompts/` 명령(Q5. 6.1에서 중복 표시가 확인되면 별칭 2개만)
-- [ ] 6.4 테스트와 실측(`dist/oh-my-pi`를 샌드박스로 복사해 인식 목록 확인). L2 렌더링을 확정하지 못하면 기본 수준을 낮추고 사유를 기록한다(requirements 6장)
-- [ ] 6.5 검증 V6을 수행하고 커밋한다 (`feat(P3-T04): ...`)
+- [x] 6.1 조사: `omp --help`와 print 모드 실측으로 `task` 도구의 인자(범용 서브에이전트로 프롬프트를 전달하는 방법, 병렬 호출 방법, `wait`), 스킬 이름 명령과 `.omp/prompts/` 명령이 같은 이름일 때의 표시를 확인한다. 결과를 `specs/audit/p3-host-load.md`에 기록
+- [x] 6.2 `hosts/oh-my-pi/host.json`, `render/` L1·L2 조각(`task`, 범용 서브에이전트, D12), `notes.md`
+- [x] 6.3 어댑터: `.omp/skills/ns-<name>/` 10개, `.omp/prompts/` 명령(Q5. 6.1에서 중복 표시가 확인되면 별칭 2개만)
+- [x] 6.4 테스트와 실측(`dist/oh-my-pi`를 샌드박스로 복사해 인식 목록 확인). L2 렌더링을 확정하지 못하면 기본 수준을 낮추고 사유를 기록한다(requirements 6장)
+  - 구현 메모 (2026-11-21): 명령 파일 12개 유지(스킬 이름 명령은 도구 없이 확장되지 않음), `skillArgsToken: null`. L2 기능 실측은 omp 기본 공급자 429(월 지출 한도)로 못 했다. 도구 정의와 P0-T02 병렬 실측을 근거로 기본 L2 유지, 실행 확인은 P4-T07 (`p3-host-load.md` 3장)
+- [x] 6.5 검증 V6을 수행하고 커밋한다 (`feat(P3-T04): ...`)
 
 ## 7. Antigravity 어댑터 (P3-T05)
 

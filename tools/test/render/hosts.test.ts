@@ -28,7 +28,7 @@ test('저장소 host.json 5개: 기본·최대 수준과 위치 (D11, ADR-0013)'
     antigravity: null,
     'claude-code': '$ARGUMENTS',
     generic: null,
-    'oh-my-pi': '$ARGUMENTS',
+    'oh-my-pi': null,
     pi: null,
   });
   assert.deepEqual(by['generic']!.commands, { skillNames: false, filesDir: null, files: 'none', aliasSkills: false });

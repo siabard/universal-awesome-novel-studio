@@ -66,3 +66,37 @@
 
 - 도구를 켠 실행에서 스텁 -> 본문 읽기, 한 응답 N개 범용 서브에이전트 호출, 서브에이전트가 첫 단계로 역할 파일을 읽는지
 - `/ns-` 자동완성 목록 (대화형, 사용자 체크리스트)
+
+## 3. Oh My Pi (P3-T04, 2026-11-21, omp 19.0.1)
+
+### 3.1 조사: `task`·`wait` 도구 (plan 6.1)
+
+방법: `omp -p --no-session "도구를 쓰지 마라. ... 서브에이전트 도구와 대기 도구의 정의를 그대로 옮겨라"` (`~/novels/ns-sandbox/p3/omp-probe/`). 모델이 받은 도구 정의를 옮긴 것이다. 요점:
+
+| 도구 | 인자·동작 |
+|---|---|
+| `task` | 필수 `context`(공유 문맥 문자열), `tasks[]`. 항목은 필수 `task`(자기 완결 지시), `solutionSpace`(문제의 열린 정도), 선택 `agent`, `name`(CamelCase 32자 이하, 생략하면 자동), `tools`. "Spawn `tasks[]` concurrently; IDs return immediately. Results auto-deliver; NEVER poll." `agent`를 생략하면 기본 `task`(범용, "General-purpose subagent with full capabilities"). 그 밖의 종류: `scout`(읽기 전용), `reviewer`, `security-reviewer`, `sonic` |
+| `wait` | 인자 없음. 자기가 시작한 작업의 결과가 올 때까지 막는다. "Wait only when blocked with nothing else to do" |
+
+렌더링(`hosts/oh-my-pi/render/`): L2 `parallel`은 `task` 한 번 호출에 역할 N개를 `tasks`로 넣고(동시 실행), `agent`는 생략(범용, D12), `task` = 작업 지시 전체, `solutionSpace` = "정해진 산출물: 작업 지시의 [출력] 파일", 최상위 `context`는 짧은 공통 문장. 기다릴 것만 남으면 `wait`. `sequential`과 L1은 역할마다 `task`를 따로 호출(`tasks` 1개).
+
+### 3.2 로드 실측 (plan 6.4)
+
+픽스처: `node tools/ns.ts build --host oh-my-pi --out ~/novels/ns-sandbox/p3/omp-load` (L2). 확장 판정은 `omp -p --no-session --mode json --no-tools`의 첫 user 메시지로 한다(Pi와 같은 이벤트 형식). omp의 JSON 이벤트에는 시스템 프롬프트가 없어, 스킬 목록과 컨텍스트 파일은 P0-T02 3.2의 질의 1 방식(도구를 켜고 "도구를 쓰지 마라")으로 확인했다.
+
+| 항목 | 결과 |
+|---|---|
+| 스킬 | `ns-bootstrap` ~ `ns-rewrite` 10개 (질의 1) |
+| 컨텍스트 파일 | `- 호스트: Oh My Pi`, `- 능력 수준: L2 — 역할을 \`task\` 도구의 범용 서브에이전트로...`를 그대로 인용 |
+| 명령 12개 (`.omp/prompts/`) | `--no-tools`에서 12개 모두 첫 user 메시지가 명령 파일 본문, `$ARGUMENTS` -> `EP001-EP005`. `ns-lint`·`ns-revise`는 별칭 본문. stderr 경고 없음 |
+| 같은 이름의 스킬과 명령 | `/ns-create`는 명령 파일로 확장된다(스킬 래퍼 없음) |
+| 스킬 이름 명령 | 명령 파일을 지운 사본(`omp-skillonly`)에서 `/ns-create EP001-EP005`, `/skill:ns-create EP001-EP005`는 `--no-tools`에서 확장되지 않고 글자 그대로 전달된다. P0-T02 결과(H 표 "도구 없이는 확장 안 됨, 모델이 읽어 수행")와 같다 |
+
+결정(Q5, plan 6.3):
+- **명령 파일 12개를 유지한다.** 스킬 이름 명령은 Pi·Claude Code처럼 호스트가 확장하는 것이 아니라 모델이 스킬을 읽어 수행하는 것이므로, 인자를 확실히 전달하는 경로는 명령 파일이다. 대화형 `/` 자동완성에 같은 이름이 두 번 보이는지는 print 모드로 확인할 수 없어 사용자 체크리스트(P4-T07)로 넘긴다.
+- `skillArgsToken`은 `null`로 했다. 스킬 스텁의 `$ARGUMENTS`는 치환되지 않기 때문이다.
+
+### 3.3 확인하지 못한 것
+
+- **L2 기능 실측.** 위 형식으로 `task`에 2개 작업(각 `sleep 8`)을 넣는 실행이 omp 기본 모델 공급자의 오류로 실패했다: `Google API error (429): Your project has exceeded its monthly spending cap`. 다른 공급자 인증이 없어 바꿔 실행할 수 없었다.
+- 대신 쓴 근거: (1) 도구 정의(3.1) (2) P0-T02의 병렬 실측(host-capabilities.md 3.3: `task`로 두 서브에이전트 구간이 겹침). 그래서 기본 수준은 L2로 둔다. 렌더링된 형식(`agent` 생략, `solutionSpace`, `context`)으로 실제 실행하는 확인은 공급자 한도가 풀린 뒤 P4-T07 스모크에서 한다.

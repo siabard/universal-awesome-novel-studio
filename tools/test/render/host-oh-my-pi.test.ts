@@ -1,0 +1,66 @@
+// Oh My Pi 어댑터 (P3-T04, Phase 3 D12, Q5, H-01, validation V6)
+
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { checkExposure, postcheckTree } from '../../lib/render/exposure.ts';
+import { loadHost, type Level } from '../../lib/render/hosts.ts';
+import { renderTree, repoSources } from '../../lib/render/tree.ts';
+import { REPO_ROOT } from '../helpers.ts';
+import { matchSnapshot } from './helpers.ts';
+
+const src = repoSources(REPO_ROOT);
+const host = loadHost(src.hostsDir, 'oh-my-pi');
+const render = (level: Level) => renderTree(src, { host, level, mode: 'stub' });
+
+function section(content: string, group: string): string {
+  const esc = group.replace(/[{}]/g, '\\$&');
+  const m = new RegExp(`(?:\\*\\*리서치 사전 점검\\*\\*[^\\n]*\\n\\n)?<!-- ns-invoke group=${esc} [\\s\\S]*?<!-- /ns-invoke -->\\n`).exec(content);
+  assert.ok(m, group);
+  return m[0];
+}
+
+test('Oh My Pi: 산출물 구조, .pi/ 없음 (V6.2, V6.4)', () => {
+  for (const level of ['L0', 'L1', 'L2'] as const) {
+    const r = render(level);
+    assert.deepEqual(postcheckTree(r.tree, host, r.installJson), [], level);
+    assert.deepEqual(checkExposure(r.tree, host), [], level);
+    const paths = [...r.tree.keys()];
+    assert.equal(paths.filter((p) => /^\.omp\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, 10);
+    assert.equal(paths.filter((p) => /^\.omp\/prompts\/ns-[a-z-]+\.md$/.test(p)).length, 12);
+    assert.ok(!paths.some((p) => p.startsWith('.pi/') || p.startsWith('.agents/') || p.startsWith('.claude/')));
+    assert.deepEqual(paths.filter((p) => !p.startsWith('.')), ['AGENTS.md', 'WRITING_RULES.md']);
+  }
+  // 스킬 이름은 도구 없이 확장되지 않으므로 스텁에 인자 줄이 없다 (p3-host-load.md 3장)
+  const r = render('L2');
+  assert.ok(!r.tree.get('.omp/skills/ns-create/SKILL.md')!.content.includes('$ARGUMENTS'));
+  assert.ok(r.tree.get('.omp/prompts/ns-create.md')!.content.includes('사용자가 명령 뒤에 준 인자: $ARGUMENTS'));
+  const rf = r.tree.get('.novel-studio/protocol/research-fallback.md')!.content;
+  assert.ok(!rf.includes('<!--'));
+});
+
+test('Oh My Pi: L2는 task 한 번 호출에 tasks N개, 기본 에이전트 (V6.3)', () => {
+  const r = render('L2');
+  const polish = r.tree.get('.novel-studio/skills/polish/SKILL.md')!.content;
+  const p1 = section(polish, 'polish-p1-ep{NNN}');
+  assert.ok(p1.includes('`task` 도구를 **한 번** 호출해 아래 4개 역할을 `tasks` 배열에 선언 순서대로 넣는다.'));
+  assert.ok(p1.includes('`agent`는 쓰지 않는다(기본 범용 서브에이전트)'));
+  assert.ok(p1.includes('기다릴 것만 남으면 `wait`를 호출한다'));
+  assert.equal(p1.match(/\(`task` 도구, 기본 에이전트\)/g)?.length, 4);
+  const p2 = section(polish, 'polish-p2-ep{NNN}');
+  assert.ok(p2.includes('`tasks`에는 그 역할 하나만 넣는다'));
+  const l1 = section(render('L1').tree.get('.novel-studio/skills/polish/SKILL.md')!.content, 'polish-p1-ep{NNN}');
+  assert.ok(l1.includes('한 번의 호출에 여러 역할을 넣지 않는다.'));
+});
+
+test('Oh My Pi: 대표 블록 스냅샷 L2', () => {
+  const r = render('L2');
+  const parts = ['# 스냅샷: Oh My Pi L2 대표 블록 (실제 core/)', ''];
+  for (const [skill, group] of [
+    ['polish', 'polish-p1-ep{NNN}'],
+    ['create', 'create-p1-ep{NNN}'],
+    ['propose', 'propose-research'],
+  ] as const) {
+    parts.push(`## ${skill} / ${group}`, '', section(r.tree.get(`.novel-studio/skills/${skill}/SKILL.md`)!.content, group));
+  }
+  matchSnapshot('oh-my-pi.L2.md', parts.join('\n'));
+});
