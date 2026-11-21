@@ -166,8 +166,8 @@
 
 ## 8. 팀형 스킬 `design-big`과 에이전트 정의 4개 (P2-T07)
 
-- [ ] 8.1 호출 지점 표의 `design-big` Phase 1.5 항목(domain-researcher, `needs: [web.search]`)을 켠다
-- [ ] 8.2 오버레이 작성 (`port/overlays/skills-design-big/`) — D22
+- [x] 8.1 호출 지점 표의 `design-big` Phase 1.5 항목(domain-researcher, `needs: [web.search]`)을 켠다
+- [x] 8.2 오버레이 작성 (`port/overlays/skills-design-big/`) — D22
   - OV-01 `## 실행 모드: 에이전트 팀` -> 실행 모드를 "서브에이전트 순차 실행 + 블랙보드"로 바꾸고 `protocol/capability-levels.md` 참조
   - OV-02 `## 에이전트 구성` -> "팀원" 표현을 "역할"로, `TeamCreate` 언급을 "Phase 2 전에"로. 표의 에이전트 파일 경로와 출력은 그대로
   - OV-03 `### Phase 2: 팀 구성` -> 리서치 파일 확인(파일 탐색 능력), 순차 `ns-invoke` 그룹 3개. 각 역할 `prompt`는 원본 팀원 프롬프트에서 통신 지시만 바꾼 것: "SendMessage하세요" -> "`_workspace/_handoff/<from>__<to>.md`에 쓰세요"(Q5), "SendMessage를 수신하면" -> "핸드오프 파일과 산출물을 읽고". `Read` 표기는 능력 용어로. `TaskCreate` 블록은 그룹 순서 설명으로 대체
@@ -175,13 +175,13 @@
   - OV-05 `### Phase 4: 통합 검증 및 정리` -> 1번(대기)과 5·6번(종료 요청, TeamDelete)만 바꾼다: 그룹 상태 확인, 조정 요청 처리(Q6), 상태 파일 마감. 일관성 체크리스트, 복사 표, 경로 일관성 원칙, 7·8번은 원본 그대로
   - OV-06 `## 데이터 흐름` -> 흐름도의 `TeamCreate(...)` 줄만 바꾼다
   - OV-07 `### 에러 흐름` -> 5번 "유휴 알림 수신 -> SendMessage로 상태 확인 -> 1회 재시도"를 "출력 파일 없음/역할 실패 확인 -> 1회 재시도"로
-- [ ] 8.3 에이전트 정의 오버레이 (`port/overlays/agents-*/`) — D23
+- [x] 8.3 에이전트 정의 오버레이 (`port/overlays/agents-*/`) — D23
   - OV-16 `concept-builder` `## 팀 통신 프로토콜`, OV-17 `character-architect`, OV-18 `plot-hook-engineer`: 항목(누구에게 무엇을)은 그대로, 수단은 핸드오프 파일. "브로드캐스트", "알림"은 "관련 역할 앞으로 핸드오프 파일 작성"
   - OV-19 `domain-researcher` `## 협업`: 마지막 줄("SendMessage로 리서치를 요청하면")을 "오케스트레이터가 `ns-invoke`로 카테고리를 지정해 호출하면"으로
-- [ ] 8.4 원본 대조 검토표 작성: OV-03의 팀원 프롬프트 3개를 원본과 줄 단위로 대조해, 바뀐 줄이 통신·도구 지시뿐인지 표로 남긴다 (`specs/audit/overlay-review-design.md`, 그룹 9와 공용)
-- [ ] 8.5 유예 목록에서 `P2-T07` 항목을 모두 지운다
-- [ ] 8.6 `core/` diff 검토: 최종 산출물 경로(`_workspace/01 ~ 03_*`, `{DESIGN_DIR}/{작품가제}_*.md`), `novel-config.md` 초안 생성(Phase 5), 에러 핸들링 표가 원본과 같음
-- [ ] 8.7 검증 V8을 수행하고 커밋한다 (`feat(P2-T07): ...`)
+- [x] 8.4 원본 대조 검토표 작성: OV-03의 팀원 프롬프트 3개를 원본과 줄 단위로 대조해, 바뀐 줄이 통신·도구 지시뿐인지 표로 남긴다 (`specs/audit/overlay-review-design.md`, 그룹 9와 공용)
+- [x] 8.5 유예 목록에서 `P2-T07` 항목을 모두 지운다
+- [x] 8.6 `core/` diff 검토: 최종 산출물 경로(`_workspace/01 ~ 03_*`, `{DESIGN_DIR}/{작품가제}_*.md`), `novel-config.md` 초안 생성(Phase 5), 에러 핸들링 표가 원본과 같음
+- [x] 8.7 검증 V8을 수행하고 커밋한다 (`feat(P2-T07): ...`)
 
 ## 9. 팀형 스킬 `design-small` (P2-T08)
 

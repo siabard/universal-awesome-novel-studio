@@ -1,16 +1,85 @@
 {
   "deferred": {
     "byTask": {
-      "P2-T07": 41,
       "P2-T08": 50,
       "P2-T09": 9
     },
-    "total": 100
+    "total": 59
   },
   "fork": {
     "version": "0.0.0"
   },
   "overlays": {
+    "OV-01": {
+      "anchor": "## 실행 모드: 에이전트 팀",
+      "sha256": "2177b49e167d7e6b97daa2289b2b2f5d24205179f8896ce82bd0368c5fa10dac",
+      "target": "skills/design-big/SKILL.md",
+      "task": "P2-T07"
+    },
+    "OV-02": {
+      "anchor": "## 에이전트 구성",
+      "sha256": "ddde2766b19903bc0981b80fa30bc42c4abd6de0ff4c75048cb69e3a275a5bb6",
+      "target": "skills/design-big/SKILL.md",
+      "task": "P2-T07"
+    },
+    "OV-03": {
+      "anchor": "### Phase 2: 팀 구성",
+      "sha256": "5039d9ecd5626b719bb9c91e6439a239663c05df3897165e1e2200d19e7aebd3",
+      "target": "skills/design-big/SKILL.md",
+      "task": "P2-T07"
+    },
+    "OV-04": {
+      "anchor": "### Phase 3: 큰 설계 수행",
+      "sha256": "14e8d6476bec9f71e7cb4380d17dcd8d2a0a7c4b48566867feef2275fc114492",
+      "target": "skills/design-big/SKILL.md",
+      "task": "P2-T07"
+    },
+    "OV-05": {
+      "anchor": "### Phase 4: 통합 검증 및 정리",
+      "sha256": "fba2aa4bc7e2af9f42bb7080d09ab319f9a50fbaffa5a7e3ee8e61ebc5e7f148",
+      "target": "skills/design-big/SKILL.md",
+      "task": "P2-T07"
+    },
+    "OV-06": {
+      "anchor": "## 데이터 흐름",
+      "blockEnd": "Phase 2: TeamCreate(\"design-big-team\") — 리서치 결과 포함",
+      "blockStart": "Phase 2: TeamCreate(\"design-big-team\") — 리서치 결과 포함",
+      "sha256": "2e71e6fc5edd7fcbcdd3108f27f67f16a41aeb59296c8e2f6d4a4a560f51a50f",
+      "target": "skills/design-big/SKILL.md",
+      "task": "P2-T07"
+    },
+    "OV-07": {
+      "anchor": "### 에러 흐름",
+      "blockEnd": "5. 리더가 유휴 알림 수신 → SendMessage로 상태 확인 → 1회 재시도",
+      "blockStart": "5. 리더가 유휴 알림 수신 → SendMessage로 상태 확인 → 1회 재시도",
+      "sha256": "5eee0c8337cf7267036eeb3963cefdecf633d661ac31ff36ba84971fa1743722",
+      "target": "skills/design-big/SKILL.md",
+      "task": "P2-T07"
+    },
+    "OV-16": {
+      "anchor": "## 팀 통신 프로토콜",
+      "sha256": "33e66569f9997bf06ab7531a4e6227dad553c10e788529f32b17684f31df27a5",
+      "target": "agents/concept-builder.md",
+      "task": "P2-T07"
+    },
+    "OV-17": {
+      "anchor": "## 팀 통신 프로토콜",
+      "sha256": "faad82da78ba8b959c29f77f13fc5ffe851238e27abc62193b7b67d0405565c7",
+      "target": "agents/character-architect.md",
+      "task": "P2-T07"
+    },
+    "OV-18": {
+      "anchor": "## 팀 통신 프로토콜",
+      "sha256": "e15475830e5dac847a89b2ce9940e735e675c2695e5deaf3c4ba82fd53142ae7",
+      "target": "agents/plot-hook-engineer.md",
+      "task": "P2-T07"
+    },
+    "OV-19": {
+      "anchor": "## 협업",
+      "sha256": "b23612ffe372b5b626d48bfecbf2c4a922376f3e4cbe7dd062b7fffbb1313b51",
+      "target": "agents/domain-researcher.md",
+      "task": "P2-T07"
+    },
     "OV-23": {
       "anchor": "### Step 1: Phase 1 — 에피소드 설계 (병렬)",
       "blockEnd": "> - **필수**: 배경 에이전트는 완료 시 시스템이 **자동으로 알려준다**. 두 에이전트 모두 완료 알림을 받은 후 Phase 2로 진행한다.",
@@ -28,7 +97,7 @@
     "writing-rules": 20
   },
   "transforms": {
-    "agent-call": 16,
+    "agent-call": 17,
     "call-phrase": 4
   },
   "upstream": {

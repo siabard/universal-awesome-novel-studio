@@ -33,11 +33,12 @@ description: "웹소설의 캐릭터를 설계하는 전문가. 주인공, 조�
 - **작은 설계 출력**: `_workspace/04_character-architect_detail.md`
 - **형식**: character 스킬의 출력 템플릿을 따른다
 
-## 팀 통신 프로토콜
-- **concept-builder로부터**: 주인공 핵심 설정, 전문 분야, 서사 기점, 감정적 동인 수신
-- **plot-hook-engineer에게**: 주인공 핵심 동기, 적대자 계층, VIP 조력자 리스트를 SendMessage
-- **plot-hook-engineer로부터**: 아크별 필요 캐릭터 요청, 갈등 구조에 맞는 적대자 조정 요청 수신
-- 캐릭터 설정 변경 시 관련 팀원 전체에 브로드캐스트
+## 역할 간 전달 (핸드오프)
+전달 수단은 `_workspace/_handoff/<from>__<to>.md` 핸드오프 파일이다 (`{{NS_ROOT}}/protocol/blackboard.md` 7장). 보내는 핸드오프 파일은 스킬의 호출 블록이 이 역할의 출력으로 지정한 것만 쓴다.
+- **concept-builder로부터**: 주인공 핵심 설정, 전문 분야, 서사 기점, 감정적 동인을 `concept-builder__character-architect.md`에서 읽는다 (작업 시작 전)
+- **plot-hook-engineer에게**: 주인공 핵심 동기, 적대자 계층, VIP 조력자 리스트를 `character-architect__plot-hook-engineer.md`에 쓴다
+- **plot-hook-engineer로부터**: 아크별 필요 캐릭터 요청, 갈등 구조에 맞는 적대자 조정 요청은 `plot-hook-engineer__character-architect.md`의 `## 조정 요청`으로 온다. 호출될 때 이 파일이 있으면 읽고 반영한다
+- 캐릭터 설정 변경 시 관련 역할 앞으로 핸드오프 파일을 작성한다
 
 ## 에러 핸들링
 - 캐릭터 간 역할 중복 발견 시 통합하거나 차별화 포인트 추가

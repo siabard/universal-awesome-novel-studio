@@ -88,14 +88,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V8.1 | 유예 항목 | `task == "P2-T07"` | 0건 | |
-| V8.2 | 팀 표현 0건 | `grep -nE 'TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|TaskGet\|에이전트 팀\|유휴' core/skills/design-big core/agents/{concept-builder,character-architect,plot-hook-engineer,domain-researcher}.md` | 출력 없음 | |
-| V8.3 | 핸드오프 순서 (roadmap DoD) | `core/skills/design-big/SKILL.md` Phase 2 ~ 3 | 순차 `ns-invoke` 그룹 3개가 concept-builder -> character-architect -> plot-hook-engineer 순서. 핸드오프 파일 경로가 `blackboard.md` 규약과 같음. 전달 항목이 원본 SendMessage 항목과 같음 | |
-| V8.4 | 프롬프트 보존 | `specs/audit/overlay-review-design.md` | OV-03 팀원 프롬프트 3개의 바뀐 줄이 통신·도구 지시뿐이고, 나머지 줄은 바이트 단위로 같음 | |
-| V8.5 | 정리 절차 대체 (roadmap DoD) | Phase 4 열람 | 종료 요청과 `TeamDelete`가 상태 파일 마감으로 대체됨. 일관성 체크리스트 10항목, 복사 표, 경로 일관성 원칙이 원본과 같음 | |
-| V8.6 | 최종 산출물 (roadmap DoD, 정적) | Phase 4 ~ 5와 원본 대조 | 산출물 3종 경로(`{DESIGN_DIR}/{작품가제}_부트스트랩.md` 등)와 `novel-config.md` 초안 템플릿이 원본과 같음. 실행 결과 비교는 P4 (Q12) | |
-| V8.7 | 에이전트 정의 (F-02) | OV-16 ~ OV-19 적용 결과 | 전달 항목(누구에게 무엇을)이 원본과 같고 수단만 핸드오프 파일. `{{NS_ROOT}}/protocol/blackboard.md` 참조 있음, 링크 검사 통과 | |
-| V8.8 | 오버레이 기록 | `core/PORTED_FROM.md` 오버레이 표 | OV-01 ~ OV-07, OV-16 ~ OV-19가 대상, 앵커, 해시, 작업, 사유와 함께 있음 | |
+| V8.1 | 유예 항목 | `task == "P2-T07"` | 0건 || PASS 2026-11-21. P2-T07 항목 0건 (14개 항목, 토큰 41개 삭제) |
+| V8.2 | 팀 표현 0건 | `grep -nE 'TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|TaskGet\|에이전트 팀\|유휴' core/skills/design-big core/agents/{concept-builder,character-architect,plot-hook-engineer,domain-researcher}.md` | 출력 없음 || PASS 2026-11-21. grep 출력 없음 |
+| V8.3 | 핸드오프 순서 (roadmap DoD) | `core/skills/design-big/SKILL.md` Phase 2 ~ 3 | 순차 `ns-invoke` 그룹 3개가 concept-builder -> character-architect -> plot-hook-engineer 순서. 핸드오프 파일 경로가 `blackboard.md` 규약과 같음. 전달 항목이 원본 SendMessage 항목과 같음 || PASS 2026-11-21. design-big-concept -> design-big-character -> design-big-plot. 핸드오프 경로 _workspace/_handoff/<from>__<to>.md. 전달 항목은 원본 메시지 항목 그대로(검토표) |
+| V8.4 | 프롬프트 보존 | `specs/audit/overlay-review-design.md` | OV-03 팀원 프롬프트 3개의 바뀐 줄이 통신·도구 지시뿐이고, 나머지 줄은 바이트 단위로 같음 || PASS 2026-11-21. specs/audit/overlay-review-design.md: 프롬프트 3개 48줄 중 바뀐 20줄이 경로 변수 9, 도구 표기 6, 통신 지시 5. 나머지 28줄 바이트 동일 |
+| V8.5 | 정리 절차 대체 (roadmap DoD) | Phase 4 열람 | 종료 요청과 `TeamDelete`가 상태 파일 마감으로 대체됨. 일관성 체크리스트 10항목, 복사 표, 경로 일관성 원칙이 원본과 같음 || PASS 2026-11-21. 1·5·6번만 상태 확인·상태 파일 마감으로, 2번은 도구 표기만. 체크리스트 10항목·복사 표·경로 일관성 원칙·7·8번 동일(조정 요청 처리 한 줄 추가, Q6) |
+| V8.6 | 최종 산출물 (roadmap DoD, 정적) | Phase 4 ~ 5와 원본 대조 | 산출물 3종 경로(`{DESIGN_DIR}/{작품가제}_부트스트랩.md` 등)와 `novel-config.md` 초안 템플릿이 원본과 같음. 실행 결과 비교는 P4 (Q12) || PASS 2026-11-21. Phase 5, 완료 안내, 에러 핸들링 표는 원본 대비 P1 규칙 치환만 다름. 산출물 경로 _workspace/01~03_*와 복사 표 동일 |
+| V8.7 | 에이전트 정의 (F-02) | OV-16 ~ OV-19 적용 결과 | 전달 항목(누구에게 무엇을)이 원본과 같고 수단만 핸드오프 파일. `{{NS_ROOT}}/protocol/blackboard.md` 참조 있음, 링크 검사 통과 || PASS 2026-11-21. OV-16~19 전달 항목 동일, 수단만 핸드오프 파일. blackboard.md 참조, ns-root-links 통과 |
+| V8.8 | 오버레이 기록 | `core/PORTED_FROM.md` 오버레이 표 | OV-01 ~ OV-07, OV-16 ~ OV-19가 대상, 앵커, 해시, 작업, 사유와 함께 있음 || PASS 2026-11-21. PORTED_FROM.md 오버레이 표에 OV-01~07, OV-16~19 (구간 줄 범위, 작업, 해시, 사유) |
 
 ## V9. `design-small` (P2-T08)
 

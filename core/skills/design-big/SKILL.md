@@ -7,17 +7,19 @@ description: "웹소설의 큰 설계(전체 소설)를 수행하는 오케스�
 
 웹소설의 전체 소설 설계를 수행한다. AI가 장르 DNA 프레임워크로 뼈대를 세우고, domain-researcher 서브에이전트가 자동 리서치로 전문 분야의 살을 붙이는 구조.
 
-## 실행 모드: 에이전트 팀
+## 실행 모드: 서브에이전트 순차 실행 + 블랙보드
+
+세 설계 역할(concept-builder -> character-architect -> plot-hook-engineer)을 의존 순서대로 하나씩 실행하고, 역할 사이의 정보는 `_workspace/` 아래 파일로 넘긴다. 실행 방식은 `{{NS_ROOT}}/protocol/capability-levels.md`, 파일 규약은 `{{NS_ROOT}}/protocol/blackboard.md`를 따른다.
 
 ## 에이전트 구성
 
-| 팀원 | 에이전트 파일 | 역할 | 스킬 | 출력 |
+| 에이전트 | 에이전트 파일 | 역할 | 스킬 | 출력 |
 |------|-------------|------|------|------|
 | concept-builder | `{{NS_ROOT}}/agents/concept-builder.md` | 부트스트랩 설계 | bootstrap | 부트스트랩 문서 |
 | character-architect | `{{NS_ROOT}}/agents/character-architect.md` | 캐릭터 설계 | character | 캐릭터 시트 |
 | plot-hook-engineer | `{{NS_ROOT}}/agents/plot-hook-engineer.md` | 플롯/훅 설계 | plot-hook | 플롯 훅 가이드 |
 
-**domain-researcher는 팀원이 아닌 서브에이전트**로, Phase 1.5에서 팀 구성(TeamCreate) 전에 실행된다.
+**domain-researcher는 설계 역할이 아닌 리서치 역할**로, Phase 1.5에서 설계 역할 호출(Phase 2) 전에 실행된다.
 
 ## 공유 레퍼런스
 
@@ -89,161 +91,169 @@ description: "웹소설의 큰 설계(전체 소설)를 수행하는 오케스�
 
 > domain-researcher 서브에이전트를 호출하여 전문 분야 리서치를 자동 수행한다. 사용자 대기 없이 즉시 진행한다.
 
-**서브에이전트: domain-researcher**
-- subagent_type: `general-purpose`
 - 리서치 항목:
   - **R3 업계/직업 구조**: 해당 전문 분야의 조직 구조, 커리어 패스, 권력 계층
   - **R4 사건 연표**: 해당 분야/시대의 주요 사건, 전환점, 업계 변화
   - **R5 기존작 분석**: 유사 장르/소재의 기존 웹소설 분석, 차별화 가능점
   - **R6 갈등 사례**: 해당 분야의 실제 갈등/사건 사례, 빌런 모티프
 
-- 프롬프트:
-```
-당신은 domain-researcher 서브에이전트입니다.
-다음 리서치를 수행하세요:
+```ns-invoke
+group: design-big-research
+mode: sequential
+needs: [web.search]
+roles:
+  - role: domain-researcher
+    outputs: ["_workspace/00_research/R3_업계구조.md", "_workspace/00_research/R4_사건연표.md", "_workspace/00_research/R5_기존작분석.md", "_workspace/00_research/R6_갈등사례.md"]
+    prompt: |
+      당신은 domain-researcher 서브에이전트입니다.
+      다음 리서치를 수행하세요:
 
-1. R3 업계/직업 구조:
-   - 전문 분야: {전문 분야}
-   - 분석 항목: 조직 구조, 직급 체계, 커리어 패스, 권력 관계, 핵심 역량
+      1. R3 업계/직업 구조:
+         - 전문 분야: {전문 분야}
+         - 분석 항목: 조직 구조, 직급 체계, 커리어 패스, 권력 관계, 핵심 역량
 
-2. R4 사건 연표:
-   - 시대: {서사 기점 시대}~현재
-   - 분석 항목: 업계 주요 사건, 사회적 전환점, 기술 변화, 위기와 기회
+      2. R4 사건 연표:
+         - 시대: {서사 기점 시대}~현재
+         - 분석 항목: 업계 주요 사건, 사회적 전환점, 기술 변화, 위기와 기회
 
-3. R5 기존작 분석:
-   - 장르: {장르}
-   - 분석 항목: 유사 작품 리스트, 성공 요인, 독자 반응, 차별화 빈 공간
+      3. R5 기존작 분석:
+         - 장르: {장르}
+         - 분석 항목: 유사 작품 리스트, 성공 요인, 독자 반응, 차별화 빈 공간
 
-4. R6 갈등 사례:
-   - 분야: {전문 분야}
-   - 분석 항목: 실제 갈등/비리/사건, 빌런 모티프로 활용 가능한 패턴
+      4. R6 갈등 사례:
+         - 분야: {전문 분야}
+         - 분석 항목: 실제 갈등/비리/사건, 빌런 모티프로 활용 가능한 패턴
 
-출력:
-- _workspace/00_research/R3_업계구조.md
-- _workspace/00_research/R4_사건연표.md
-- _workspace/00_research/R5_기존작분석.md
-- _workspace/00_research/R6_갈등사례.md
+      출력:
+      - _workspace/00_research/R3_업계구조.md
+      - _workspace/00_research/R4_사건연표.md
+      - _workspace/00_research/R5_기존작분석.md
+      - _workspace/00_research/R6_갈등사례.md
 ```
 
 - 리서치 결과는 `_workspace/00_research/`에 저장
 - 리서치 완료 후 즉시 Phase 2로 진행 (사용자 대기 없음)
 
-### Phase 2: 팀 구성
+### Phase 2: 설계 역할 호출
 
-리더는 TeamCreate 전에 `_workspace/00_research/` 내 리서치 결과 파일의 존재 여부를 Glob으로 확인한다.
+오케스트레이터는 설계 역할을 호출하기 전에 `_workspace/00_research/` 내 리서치 결과 파일의 존재 여부를 파일 탐색(find)으로 확인한다.
 
-```
-TeamCreate(
-  team_name: "design-big-team",
-  members: [
-    {
-      name: "concept-builder",
-      agent_type: "general-purpose",
-      prompt: "당신은 concept-builder 에이전트입니다.
-        {{NS_ROOT}}/agents/concept-builder.md를 읽고 역할을 숙지하세요.
-        {{NS_ROOT}}/skills/bootstrap/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
-        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
-        프로젝트 루트의 참고 문서도 읽으세요 (존재 시).
+세 설계 역할을 아래 순서의 `sequential` 그룹 3개로 실행한다. 앞 그룹이 완료(출력 파일과 핸드오프 파일 존재)된 뒤 다음 그룹을 실행한다. 역할 사이의 전달은 핸드오프 파일(`_workspace/_handoff/<from>__<to>.md`, `{{NS_ROOT}}/protocol/blackboard.md`)로 한다.
 
-        ★ 자동 리서치 결과 (존재하는 파일만 Read):
-        - _workspace/00_research/R3_업계구조.md → 반영: 세계관 > 업계 조직도, 주인공 배경 > 커리어 패스
-        - _workspace/00_research/R4_사건연표.md → 반영: 핵심 역량 모듈(미래 지식 연표) 구체화
-        - _workspace/00_research/R5_기존작분석.md → 반영: 기존 작품 대비 포지셔닝, 셀링포인트 차별화
-        - _workspace/00_research/R6_갈등사례.md → 반영: 세계관 > 사회적 맥락, 핵심 역량 모듈 > 서사적 기능
-        (파일이 없으면 genre-dna 기반으로 진행하되, 보고서에 '리서치 자료 미반영: [카테고리명]' 명시)
+| 순서 | 그룹 | 작업 | 역할 | 의존 |
+|---|---|---|---|---|
+| 1 | `design-big-concept` | 부트스트랩 문서 작성 | concept-builder | 없음 |
+| 2 | `design-big-character` | 캐릭터 시트 작성 (큰 설계) | character-architect | 1 |
+| 3 | `design-big-plot` | 플롯/훅 가이드 작성 (큰 설계) | plot-hook-engineer | 1, 2 |
 
-        사용자의 소설 컨셉: {사용자 입력 요약}
-        부트스트랩 문서를 작성하여 _workspace/01_concept-builder_bootstrap.md에 저장하세요.
-        작성 완료 후 다음 정보를 SendMessage하세요:
-        - character-architect에게: (1)주인공 핵심 설정 (2)전문 분야 특성 (3)서사 기점 (4)세계관의 사회 구조
-        - plot-hook-engineer에게: (1)핵심 역량 모듈 요약 (2)유료 전환 전략 (3)50화 단위 아크 골격 (4)스케일 확대 로드맵"
-    },
-    {
-      name: "character-architect",
-      agent_type: "general-purpose",
-      prompt: "당신은 character-architect 에이전트입니다.
-        {{NS_ROOT}}/agents/character-architect.md를 읽고 역할을 숙지하세요.
-        {{NS_ROOT}}/skills/character/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
-        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+```ns-invoke
+group: design-big-concept
+mode: sequential
+roles:
+  - role: concept-builder
+    outputs: ["_workspace/01_concept-builder_bootstrap.md", "_workspace/_handoff/concept-builder__character-architect.md", "_workspace/_handoff/concept-builder__plot-hook-engineer.md"]
+    prompt: |
+      당신은 concept-builder 에이전트입니다.
+      {{NS_ROOT}}/agents/concept-builder.md를 읽고 역할을 숙지하세요.
+      {{NS_ROOT}}/skills/bootstrap/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
+      {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+      프로젝트 루트의 참고 문서도 읽으세요 (존재 시).
 
-        ★ 자동 리서치 결과 (존재하는 파일만 Read):
-        - _workspace/00_research/R3_업계구조.md → 반영: 빌런 > 직급/소속/권한, 조력자 > 업계 내 위치
-        - _workspace/00_research/R6_갈등사례.md → 반영: 빌런 > 동기와 행동 패턴, 갈등 유형의 현실적 근거
-        (파일이 없으면 genre-dna 캐릭터 프레임워크 기반으로 진행하되, 보고서에 미반영 카테고리 명시)
+      ★ 자동 리서치 결과 (존재하는 파일만 읽기):
+      - _workspace/00_research/R3_업계구조.md → 반영: 세계관 > 업계 조직도, 주인공 배경 > 커리어 패스
+      - _workspace/00_research/R4_사건연표.md → 반영: 핵심 역량 모듈(미래 지식 연표) 구체화
+      - _workspace/00_research/R5_기존작분석.md → 반영: 기존 작품 대비 포지셔닝, 셀링포인트 차별화
+      - _workspace/00_research/R6_갈등사례.md → 반영: 세계관 > 사회적 맥락, 핵심 역량 모듈 > 서사적 기능
+      (파일이 없으면 genre-dna 기반으로 진행하되, 보고서에 '리서치 자료 미반영: [카테고리명]' 명시)
 
-        concept-builder로부터 SendMessage를 수신하면,
-        _workspace/01_concept-builder_bootstrap.md를 Read하여 전체 부트스트랩을 숙지한 뒤
-        큰 설계 캐릭터 시트를 작성하세요.
-        출력: _workspace/02_character-architect_sheet.md
-        작성 완료 후 plot-hook-engineer에게 다음을 SendMessage하세요:
-        (1)주인공 핵심 동기 (2)적대자 계층 전체 (3)VIP 조력자 리스트와 등장 시점 (4)로맨스 라인 설정"
-    },
-    {
-      name: "plot-hook-engineer",
-      agent_type: "general-purpose",
-      prompt: "당신은 plot-hook-engineer 에이전트입니다.
-        {{NS_ROOT}}/agents/plot-hook-engineer.md를 읽고 역할을 숙지하세요.
-        {{NS_ROOT}}/skills/plot-hook/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
-        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
-
-        ★ 자동 리서치 결과 (존재하는 파일만 Read):
-        - _workspace/00_research/R4_사건연표.md → 반영: 핵심 역량 모듈 활용 타임라인 > 실제 사건 매핑
-        - _workspace/00_research/R6_갈등사례.md → 반영: 아크별 갈등 구조, 빌런 대결의 현실적 패턴
-        (파일이 없으면 genre-dna 서사 공식 기반으로 진행하되, 보고서에 미반영 카테고리 명시)
-
-        concept-builder와 character-architect 양쪽에서 SendMessage를 모두 수신하면,
-        _workspace/01_concept-builder_bootstrap.md와 _workspace/02_character-architect_sheet.md를
-        Read하여 전체 내용을 숙지한 뒤 큰 설계 플롯/훅 가이드를 작성하세요.
-        출력: _workspace/03_plot-hook-engineer_guide.md"
-    }
-  ]
-)
+      사용자의 소설 컨셉: {사용자 입력 요약}
+      부트스트랩 문서를 작성하여 _workspace/01_concept-builder_bootstrap.md에 저장하세요.
+      작성 완료 후 다음 정보를 핸드오프 파일에 쓰세요:
+      - character-architect에게 (_workspace/_handoff/concept-builder__character-architect.md): (1)주인공 핵심 설정 (2)전문 분야 특성 (3)서사 기점 (4)세계관의 사회 구조
+      - plot-hook-engineer에게 (_workspace/_handoff/concept-builder__plot-hook-engineer.md): (1)핵심 역량 모듈 요약 (2)유료 전환 전략 (3)50화 단위 아크 골격 (4)스케일 확대 로드맵
 ```
 
-작업 등록:
+```ns-invoke
+group: design-big-character
+mode: sequential
+roles:
+  - role: character-architect
+    outputs: ["_workspace/02_character-architect_sheet.md", "_workspace/_handoff/character-architect__plot-hook-engineer.md"]
+    prompt: |
+      당신은 character-architect 에이전트입니다.
+      {{NS_ROOT}}/agents/character-architect.md를 읽고 역할을 숙지하세요.
+      {{NS_ROOT}}/skills/character/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
+      {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+
+      ★ 자동 리서치 결과 (존재하는 파일만 읽기):
+      - _workspace/00_research/R3_업계구조.md → 반영: 빌런 > 직급/소속/권한, 조력자 > 업계 내 위치
+      - _workspace/00_research/R6_갈등사례.md → 반영: 빌런 > 동기와 행동 패턴, 갈등 유형의 현실적 근거
+      (파일이 없으면 genre-dna 캐릭터 프레임워크 기반으로 진행하되, 보고서에 미반영 카테고리 명시)
+
+      concept-builder의 핸드오프 파일(_workspace/_handoff/concept-builder__character-architect.md)을 읽고,
+      _workspace/01_concept-builder_bootstrap.md를 읽어 전체 부트스트랩을 숙지한 뒤
+      큰 설계 캐릭터 시트를 작성하세요.
+      출력: _workspace/02_character-architect_sheet.md
+      작성 완료 후 plot-hook-engineer에게 다음을 핸드오프 파일(_workspace/_handoff/character-architect__plot-hook-engineer.md)에 쓰세요:
+      (1)주인공 핵심 동기 (2)적대자 계층 전체 (3)VIP 조력자 리스트와 등장 시점 (4)로맨스 라인 설정
 ```
-TaskCreate(tasks: [
-  { title: "부트스트랩 문서 작성", assignee: "concept-builder" },
-  { title: "캐릭터 시트 작성 (큰 설계)", assignee: "character-architect",
-    depends_on: ["부트스트랩 문서 작성"] },
-  { title: "플롯/훅 가이드 작성 (큰 설계)", assignee: "plot-hook-engineer",
-    depends_on: ["부트스트랩 문서 작성", "캐릭터 시트 작성 (큰 설계)"] }
-])
+
+```ns-invoke
+group: design-big-plot
+mode: sequential
+roles:
+  - role: plot-hook-engineer
+    outputs: ["_workspace/03_plot-hook-engineer_guide.md"]
+    prompt: |
+      당신은 plot-hook-engineer 에이전트입니다.
+      {{NS_ROOT}}/agents/plot-hook-engineer.md를 읽고 역할을 숙지하세요.
+      {{NS_ROOT}}/skills/plot-hook/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
+      {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+
+      ★ 자동 리서치 결과 (존재하는 파일만 읽기):
+      - _workspace/00_research/R4_사건연표.md → 반영: 핵심 역량 모듈 활용 타임라인 > 실제 사건 매핑
+      - _workspace/00_research/R6_갈등사례.md → 반영: 아크별 갈등 구조, 빌런 대결의 현실적 패턴
+      (파일이 없으면 genre-dna 서사 공식 기반으로 진행하되, 보고서에 미반영 카테고리 명시)
+
+      concept-builder와 character-architect 양쪽의 핸드오프 파일(_workspace/_handoff/concept-builder__plot-hook-engineer.md, _workspace/_handoff/character-architect__plot-hook-engineer.md)을 모두 읽고,
+      _workspace/01_concept-builder_bootstrap.md와 _workspace/02_character-architect_sheet.md를
+      읽어 전체 내용을 숙지한 뒤 큰 설계 플롯/훅 가이드를 작성하세요.
+      출력: _workspace/03_plot-hook-engineer_guide.md
 ```
 
 ### Phase 3: 큰 설계 수행
 
-**실행 방식:** 파이프라인 + 부분 병렬
+**실행 방식:** 파이프라인 (의존 순서대로 순차 실행, Phase 2의 그룹 순서)
 
 1. concept-builder가 부트스트랩 문서 작성
-2. concept-builder → character-architect, plot-hook-engineer에게 SendMessage (핵심 설정 공유)
+2. concept-builder → character-architect, plot-hook-engineer 앞으로 핸드오프 파일 작성 (핵심 설정 공유)
 3. character-architect가 캐릭터 시트 작성 (concept-builder의 설정 기반)
-4. character-architect → plot-hook-engineer에게 SendMessage (적대자 계층, VIP 리스트)
+4. character-architect → plot-hook-engineer 앞으로 핸드오프 파일 작성 (적대자 계층, VIP 리스트)
 5. plot-hook-engineer가 플롯/훅 가이드 작성 (부트스트랩 + 캐릭터 시트 기반)
 
-**팀원 간 통신 규칙:**
-- concept-builder는 부트스트랩 완성 시 양쪽 팀원에게 핵심 설정 SendMessage
-- character-architect는 캐릭터 시트 완성 시 plot-hook-engineer에게 SendMessage
-- 설정 모순 발견 시 해당 팀원에게 직접 SendMessage로 조정 요청
-- 각 팀원은 파일 저장 완료 시 리더에게 알림
+**역할 간 전달 규칙** (`{{NS_ROOT}}/protocol/blackboard.md` 7장):
+- concept-builder는 부트스트랩 완성 시 두 역할 앞으로 핵심 설정 핸드오프 파일을 쓴다
+- character-architect는 캐릭터 시트 완성 시 plot-hook-engineer 앞으로 핸드오프 파일을 쓴다
+- 설정 모순 발견 시 해당 역할 앞 핸드오프 파일(`_workspace/_handoff/<자기>__<해당 역할>.md`)의 `## 조정 요청`에 쓴다. 앞 역할은 다시 호출하지 않고 오케스트레이터가 Phase 4에서 처리한다
+- 각 역할은 출력 파일 저장으로 완료를 알린다 (그룹 상태 파일은 오케스트레이터가 쓴다)
 
 **산출물 저장:**
 
-| 팀원 | 출력 경로 |
+| 역할 | 출력 경로 |
 |------|----------|
 | concept-builder | `_workspace/01_concept-builder_bootstrap.md` |
 | character-architect | `_workspace/02_character-architect_sheet.md` |
 | plot-hook-engineer | `_workspace/03_plot-hook-engineer_guide.md` |
 
-**리더 모니터링:**
-- TaskGet으로 전체 진행률 확인
-- 팀원 유휴 시 자동 알림 수신
-- 특정 팀원이 막히면 SendMessage로 개입
+**오케스트레이터 모니터링:**
+- 그룹 상태 파일(`_workspace/_status/design-big-*.md`)로 전체 진행 확인
+- 역할 호출이 끝나면 바로 출력 파일을 확인한다
+- 출력이 없으면 실패로 기록하고 에러 핸들링 표에 따라 재시도한다
 
 ### Phase 4: 통합 검증 및 정리
 
-1. 모든 팀원 작업 완료 대기 (TaskGet으로 상태 확인)
-2. 각 팀원의 산출물을 Read로 수집
+1. 세 그룹의 완료 확인 (그룹 상태 파일 `_workspace/_status/design-big-*.md`와 출력 파일)
+2. 각 역할의 산출물을 읽어 수집
 3. **일관성 검증 체크리스트** (부트스트랩 문서가 source of truth):
    - [ ] 주인공 직업/나이/서사 기점이 부트스트랩↔캐릭터 시트에서 일치하는가
    - [ ] 주인공의 과거/배경 설정이 부트스트랩↔캐릭터 시트에서 일치하는가
@@ -256,6 +266,7 @@ TaskCreate(tasks: [
    - [ ] 적대자의 직급/행동이 업계 구조 리서치와 정합하는가
    - [ ] 실제 갈등 사례에서 영감을 받은 아크가 최소 1개 이상인가
    - 모순 발견 시: 부트스트랩 기준으로 다른 문서를 수정하고, 수정 내역을 결과 보고에 포함
+   - 핸드오프 파일(`_workspace/_handoff/*.md`)의 `## 조정 요청`도 이 단계에서 같은 기준으로 처리하고, 처리 내용을 그 파일의 `## 처리 결과`와 결과 보고에 포함
 
 4. 최종 산출물을 `{DESIGN_DIR}`에 복사 (novel-config.md의 경로와 일치시킴):
 
@@ -269,9 +280,9 @@ TaskCreate(tasks: [
    > Phase 5에서 config에 `design/{작품가제}_*.md`로 기록하므로, 여기서도 `design/` 하위에 저장한다.
    > `{DESIGN_DIR}` 디렉토리가 없으면 생성한다 (기본값: `design/`).
 
-5. 팀원들에게 종료 요청 (SendMessage)
-6. **TeamDelete("design-big-team")** — 팀 해산
-   > 이후 design-small 실행 시 팀 충돌 방지. 반드시 실행한다.
+5. 역할 종료 요청은 필요 없다 (역할은 호출이 끝나면 종료된다)
+6. **그룹 상태 파일 마감** — `_workspace/_status/design-big-*.md`의 `updated:`를 완료로 적는다
+   > 다음 design-small 실행이 이 기록으로 상태를 판단한다. 반드시 실행한다.
 7. `_workspace/` 디렉토리 보존 (사후 검증용)
 8. 사용자에게 결과 요약 보고
 
@@ -380,7 +391,7 @@ Phase 1: 컨셉 분석 → _workspace/00_concept_analysis.md
     ↓ (제안서 존재 시 자동 로드)
 Phase 1.5: domain-researcher 서브에이전트 → _workspace/00_research/ (R3~R6)
     ↓ (사용자 대기 없음)
-Phase 2: TeamCreate("design-big-team") — 리서치 결과 포함
+Phase 2: 설계 그룹 3개 순차 실행 준비 — 리서치 결과 포함
     ↓
 Phase 3: concept-builder → character-architect → plot-hook-engineer
     ↓
@@ -410,6 +421,6 @@ Phase 4: 통합 검증 → 산출물 3종
 2. 리더가 1회 재시도 → 재실패
 3. genre-dna 프레임워크 기반으로 Phase 2 진행, 보고서에 "자동 리서치 미반영" 명시
 4. Phase 3에서 plot-hook-engineer 에러로 중지
-5. 리더가 유휴 알림 수신 → SendMessage로 상태 확인 → 1회 재시도
+5. 오케스트레이터가 출력 파일 없음(역할 실패)을 확인 → 1회 재시도
 6. 재시도 실패 시 리더가 부트스트랩 + 캐릭터 시트 기반 기본 플롯 가이드 직접 작성
 7. 최종 보고서에 "plot-hook-engineer 자동 생성 — 수동 검토 권장" 명시

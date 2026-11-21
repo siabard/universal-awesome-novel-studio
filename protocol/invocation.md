@@ -350,15 +350,19 @@ roles:
 
 ### 10.6 의존 순서가 있는 순차 그룹과 핸드오프: `design-big` Phase 2 ~ 3
 
-원본은 세 설계 역할을 한 팀으로 묶고 메시지로 핵심 설정을 넘겼다. 정본은 이를 의존 순서대로 **그룹 3개**로 나눈다. 앞 역할이 핸드오프 파일을 `outputs`에 쓰고, 뒤 역할은 그 파일을 `reads`로 받는다([blackboard.md 7장](blackboard.md#7-핸드오프-파일)).
+원본은 세 설계 역할을 한 팀으로 묶고 메시지로 핵심 설정을 넘겼다. 정본은 이를 의존 순서대로 **그룹 3개**로 나눈다. 앞 역할이 핸드오프 파일을 `outputs`로 쓰고, 뒤 역할의 프롬프트가 그 파일을 먼저 읽게 한다([blackboard.md 7장](blackboard.md#7-핸드오프-파일)). 프롬프트가 핸드오프 파일을 직접 가리키므로 `reads`는 쓰지 않았다.
 
 ```ns-invoke
 group: design-big-concept
 mode: sequential
 roles:
   - role: concept-builder
-    outputs: ["{DESIGN_DIR}/{작품가제}_부트스트랩.md", "_workspace/_handoff/concept-builder__character-architect.md", "_workspace/_handoff/concept-builder__plot-hook-engineer.md"]
+    outputs: ["_workspace/01_concept-builder_bootstrap.md", "_workspace/_handoff/concept-builder__character-architect.md", "_workspace/_handoff/concept-builder__plot-hook-engineer.md"]
     prompt: |
+      당신은 concept-builder 에이전트입니다.
+      (...)
+      작성 완료 후 다음 정보를 핸드오프 파일에 쓰세요:
+      - character-architect에게 (_workspace/_handoff/concept-builder__character-architect.md): (1)주인공 핵심 설정 (2)전문 분야 특성 (3)서사 기점 (4)세계관의 사회 구조
       (...)
 ```
 
@@ -367,10 +371,27 @@ group: design-big-character
 mode: sequential
 roles:
   - role: character-architect
-    reads: ["_workspace/_handoff/concept-builder__character-architect.md"]
-    outputs: ["{DESIGN_DIR}/{작품가제}_캐릭터시트.md", "_workspace/_handoff/character-architect__plot-hook-engineer.md"]
+    outputs: ["_workspace/02_character-architect_sheet.md", "_workspace/_handoff/character-architect__plot-hook-engineer.md"]
     prompt: |
+      당신은 character-architect 에이전트입니다.
+      (...)
+      concept-builder의 핸드오프 파일(_workspace/_handoff/concept-builder__character-architect.md)을 읽고,
+      _workspace/01_concept-builder_bootstrap.md를 읽어 전체 부트스트랩을 숙지한 뒤
+      큰 설계 캐릭터 시트를 작성하세요.
       (...)
 ```
 
-그다음 `design-big-plot` 그룹(`plot-hook-engineer`, 두 핸드오프 파일을 `reads`로)이 이어진다. 실제 경로와 프롬프트는 P2-T07에서 원본에 맞춰 확정한다.
+그다음 `design-big-plot` 그룹(`plot-hook-engineer`, 두 핸드오프 파일을 읽은 뒤 작성)이 이어진다.
+
+`reads`를 쓰는 경우의 예 (프롬프트가 파일을 가리키지 않을 때. 렌더러가 `[읽을 파일]` 문단을 붙인다):
+
+```ns-invoke
+group: example-with-reads
+mode: sequential
+roles:
+  - role: plot-hook-engineer
+    reads: ["_workspace/_handoff/orchestrator__plot-hook-engineer.md"]
+    outputs: ["_workspace/03_plot-hook-engineer_guide.md"]
+    prompt: |
+      (...)
+```

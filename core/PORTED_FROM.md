@@ -28,11 +28,11 @@
 
 ## 구조 변환
 
-`ns-invoke` 블록 11개, 역할 호출 16개.
+`ns-invoke` 블록 15개, 역할 호출 20개.
 
 | 순서 | 변환 | 설명 | 적용 횟수 |
 |---|---|---|---|
-| 1 | `agent-call` | 원본 역할 호출(형식 A, B1, B2)을 ns-invoke 블록으로 바꾼다. 수는 바꾼 역할 수 | 16 |
+| 1 | `agent-call` | 원본 역할 호출(형식 A, B1, B2)을 ns-invoke 블록으로 바꾼다. 수는 바꾼 역할 수 | 17 |
 | 2 | `call-phrase` | 호출 블록 주변의 호출 방식 문구를 중립 문구로 바꾼다 (호출 문구 표) | 4 |
 
 ## 오버레이
@@ -42,6 +42,17 @@
 
 | 오버레이 | 대상 | 구간 | 작업 | 원본 구간 sha256 | 사유 |
 |---|---|---|---|---|---|
+| `OV-01` | `skills/design-big/SKILL.md` | 제목 구간 원본 10 ~ 10행 | P2-T07 | `2177b49e167d7e6b97daa2289b2b2f5d24205179f8896ce82bd0368c5fa10dac` | 팀 실행 모드 선언을 서브에이전트 순차 실행과 파일 블랙보드로 바꾼다. 팀 기능은 모든 호스트에서 쓰지 않는다 (ADR-0003). 제목도 바꾼다 |
+| `OV-02` | `skills/design-big/SKILL.md` | 제목 구간 원본 12 ~ 20행 | P2-T07 | `ddde2766b19903bc0981b80fa30bc42c4abd6de0ff4c75048cb69e3a275a5bb6` | 표의 팀원 열 이름을 에이전트로, 팀 구성 언급을 설계 역할 호출로 바꾼다. 에이전트 파일 경로와 출력은 그대로 |
+| `OV-03` | `skills/design-big/SKILL.md` | 제목 구간 원본 131 ~ 212행 | P2-T07 | `5039d9ecd5626b719bb9c91e6439a239663c05df3897165e1e2200d19e7aebd3` | 팀 생성과 작업 등록을 의존 순서의 순차 ns-invoke 그룹 3개로 바꾼다. 팀원 프롬프트는 통신 지시(메시지 전송·수신 -> 핸드오프 파일 쓰기·읽기)와 도구 표기만 바꾸고 나머지 줄은 그대로 옮긴다 (Q5, specs/audit/overlay-review-design.md). 제목도 바꾼다 |
+| `OV-04` | `skills/design-big/SKILL.md` | 제목 구간 원본 214 ~ 241행 | P2-T07 | `14e8d6476bec9f71e7cb4380d17dcd8d2a0a7c4b48566867feef2275fc114492` | 메시지 핸드오프와 작업 조회·유휴 알림 모니터링을 핸드오프 파일과 그룹 상태 파일로 바꾼다. 조정 요청은 핸드오프 파일의 조정 요청 절로 남기고 Phase 4에서 처리한다 (Q6) |
+| `OV-05` | `skills/design-big/SKILL.md` | 제목 구간 원본 243 ~ 276행 | P2-T07 | `fba2aa4bc7e2af9f42bb7080d09ab319f9a50fbaffa5a7e3ee8e61ebc5e7f148` | 작업 조회 대기, 종료 메시지, 팀 해산(1, 5, 6번)을 그룹 상태 확인과 상태 파일 마감으로 바꾸고 조정 요청 처리를 더한다 (Q6). 2번은 도구 표기만 바꾼다. 일관성 체크리스트, 복사 표, 경로 일관성 원칙, 7·8번은 그대로 |
+| `OV-06` | `skills/design-big/SKILL.md` | 블록 원본 383 ~ 383행 | P2-T07 | `2e71e6fc5edd7fcbcdd3108f27f67f16a41aeb59296c8e2f6d4a4a560f51a50f` | 흐름도의 팀 생성 줄만 설계 그룹 순차 실행으로 바꾼다 |
+| `OV-07` | `skills/design-big/SKILL.md` | 블록 원본 413 ~ 413행 | P2-T07 | `5eee0c8337cf7267036eeb3963cefdecf633d661ac31ff36ba84971fa1743722` | 유휴 알림과 메시지 상태 확인을 출력 파일 확인으로 바꾼다. 재시도 횟수(1회)는 그대로 |
+| `OV-16` | `agents/concept-builder.md` | 제목 구간 원본 34 ~ 37행 | P2-T07 | `33e66569f9997bf06ab7531a4e6227dad553c10e788529f32b17684f31df27a5` | 넘길 항목(누구에게 무엇을)은 그대로 두고 전달 수단만 메시지에서 핸드오프 파일로 바꾼다 (D23, audit F-02). 제목도 바꾼다 |
+| `OV-17` | `agents/character-architect.md` | 제목 구간 원본 36 ~ 40행 | P2-T07 | `faad82da78ba8b959c29f77f13fc5ffe851238e27abc62193b7b67d0405565c7` | 넘길 항목(누구에게 무엇을)은 그대로 두고 전달 수단만 메시지에서 핸드오프 파일로 바꾼다 (D23, audit F-02). 제목도 바꾼다. 브로드캐스트는 관련 역할 앞 핸드오프 파일 작성으로 바꾼다 |
+| `OV-18` | `agents/plot-hook-engineer.md` | 제목 구간 원본 38 ~ 42행 | P2-T07 | `e15475830e5dac847a89b2ce9940e735e675c2695e5deaf3c4ba82fd53142ae7` | 넘길 항목(누구에게 무엇을)은 그대로 두고 전달 수단만 메시지에서 핸드오프 파일로 바꾼다 (D23, audit F-02). 제목도 바꾼다. 알림은 관련 역할 앞 핸드오프 파일 작성으로 바꾼다 |
+| `OV-19` | `agents/domain-researcher.md` | 제목 구간 원본 206 ~ 212행 | P2-T07 | `b23612ffe372b5b626d48bfecbf2c4a922376f3e4cbe7dd062b7fffbb1313b51` | 리서치 요청 수단을 메시지에서 오케스트레이터의 ns-invoke 호출로 바꾼다. 결과 제공 대상 목록은 그대로 |
 | `OV-23` | `skills/create/SKILL.md` | 블록 원본 157 ~ 162행 | P2-T06 | `68d92fa4cc064d5a3e5ae200b650c80febd5aa8bfb7fc06024f24ffbbc0ffac9` | 비동기 실행과 완료 알림 대기, 출력 조회 도구 금지는 특정 호스트의 호출 방식이다. 병렬 의도는 아래 ns-invoke 블록의 mode: parallel이 담고, 다음 단계 진행 조건을 출력 파일과 그룹 상태로 바꾼다. 호스트와 무관한 sleep 폴링 금지와 그 이유는 보존한다 (audit F-05, D-072 ~ D-076) |
 
 ## 금지 토큰 유예 현황
@@ -50,10 +61,9 @@
 
 | 담당 작업 | 개수 |
 |---|---|
-| P2-T07 | 41 |
 | P2-T08 | 50 |
 | P2-T09 | 9 |
-| 합계 | 100 |
+| 합계 | 59 |
 
 ## 파일 해시 (sha256)
 
@@ -62,16 +72,16 @@
 | 파일 | sha256 |
 |---|---|
 | `agents/alive-enhancer.md` | `904bee2ef5257d4b0610f9266aa94ba3a15c271d90e1f9d25f0fee46740b8d81` |
-| `agents/character-architect.md` | `0c9047c59445f08fda6c2da3c6700e51bac4a563c70dbadf65bd74e0366a38f1` |
+| `agents/character-architect.md` | `59507625ef13e9eb35b50c18183d0bc07f3e7c2b46fe808e1eff0bf8dd1d159a` |
 | `agents/character-sculptor.md` | `571cc48529fb673aa14fc77196e23730dd2f23bd7ec59895f4c7fab17e234492` |
-| `agents/concept-builder.md` | `b79897c29f5b1f7b0ec39f7e20facfc1dd2ba74829275aec07546abd2ea59c52` |
+| `agents/concept-builder.md` | `4ffee6970da9244107ce598ff0c89c1bb00eec438eb054ed2814f218a13d8919` |
 | `agents/continuity-bridge.md` | `35d3c066ce749d7fae3d037b907908ed3b150f6c42790373ea822f9bf266a2eb` |
-| `agents/domain-researcher.md` | `f409e24392adf2127242e45fd415405cf07ee23cddd81fa6fab41c2260c4bda6` |
+| `agents/domain-researcher.md` | `ca825010973546f886ac77c40bea4e43515f255e41cd59fd638ae502d544e236` |
 | `agents/episode-architect.md` | `1aeae63d76244dec222bdb5d77a39a0735d7dbed0d1863c6e441ba41ceb69810` |
 | `agents/episode-creator.md` | `31dbbc8c58f43d89cd52dc371255b9594b6033106b0e07c5325a19c594527b3b` |
 | `agents/episode-rewriter.md` | `574c1abfe0b10cdb442123409857dd0964c4eb5cad2cf616ee34c8831917b950` |
 | `agents/platform-optimizer.md` | `2b0b99265ff0a1174e067d89445ea9e2aec695f8626ed1398c064deff2f2f2eb` |
-| `agents/plot-hook-engineer.md` | `2a3f0e6f37af9762361150901455177d023ec641f60f7e290e76eacc2235f05d` |
+| `agents/plot-hook-engineer.md` | `df676eb90308120e22d3f3b7710da290425eae590b6a1f475e4894644bad30d0` |
 | `agents/proposal-generator.md` | `fb78800352f4890a68d6929eebc2477a879603a7c4fb44279d0c0ca6b59f3ca1` |
 | `agents/quality-verifier.md` | `e0ab6e30f38c2fb82aa24e174c78dfd92ece4c231f81b4c4b8862753f9297470` |
 | `agents/revision-analyst.md` | `07af0383a86e9d759d35854107da6ae01046154f1b09030dbd3a26d8f4918b76` |
@@ -83,7 +93,7 @@
 | `skills/character/SKILL.md` | `c0ad0008ea5c85a218e87d90b6e84c539c6e578887e8eaea3e05f2ab1a9fe275` |
 | `skills/create/SKILL.md` | `c200e09f28110e724ab36ae1c59e822c74c3dce77a69772d0595ff2c6178d37d` |
 | `skills/create/references/creation-principles.md` | `b878c8a84df0ae6be9f7f294e3398955783c7c07724e0e40f444631674d2a092` |
-| `skills/design-big/SKILL.md` | `c1471003998e47ca744792719af0b987ca2861bb85d42ff8b8ac87d8106a54ae` |
+| `skills/design-big/SKILL.md` | `d847c19c8910c60ad0f0a4bb7433d7e476a4af7f46ce093d9c3b04f52f14c641` |
 | `skills/design-small/SKILL.md` | `cca3b8210e874fef32dd8deeba40cf905615ad2737eba6bae9fb5dad084ceee4` |
 | `skills/design/SKILL.md` | `232f3acdeace9920193d92bd91d39e5563ae122a4df0752723d73c16ee179dcf` |
 | `skills/design/references/genre-dna-framework.md` | `706713711634b05d7dd7a08071979e8cb483cd35bad21577edb6f389276286de` |

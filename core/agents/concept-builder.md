@@ -31,10 +31,11 @@ description: "웹소설의 작품 컨셉, 세계관, 장르 설정, 핵심 역�
 - **출력**: `_workspace/01_concept-builder_bootstrap.md`
 - **형식**: bootstrap 스킬의 출력 템플릿을 따른다
 
-## 팀 통신 프로토콜
-- **character-architect에게**: 주인공 핵심 설정, 전문 분야 특성, 서사 기점 정보, 감정적 동인을 SendMessage
-- **plot-hook-engineer에게**: 핵심 역량 모듈, 유료 전환 전략, 50화 단위 아크 골격을 SendMessage
-- **두 팀원으로부터**: 설정 모순이나 수정 요청 수신 → 부트스트랩 문서 업데이트
+## 역할 간 전달 (핸드오프)
+전달 수단은 `_workspace/_handoff/<from>__<to>.md` 핸드오프 파일이다 (`{{NS_ROOT}}/protocol/blackboard.md` 7장). 보내는 핸드오프 파일은 스킬의 호출 블록이 이 역할의 출력으로 지정한 것만 쓴다.
+- **character-architect에게**: 주인공 핵심 설정, 전문 분야 특성, 서사 기점 정보, 감정적 동인을 `concept-builder__character-architect.md`에 쓴다
+- **plot-hook-engineer에게**: 핵심 역량 모듈, 유료 전환 전략, 50화 단위 아크 골격을 `concept-builder__plot-hook-engineer.md`에 쓴다
+- **두 역할로부터**: 설정 모순이나 수정 요청은 `<역할>__concept-builder.md`의 `## 조정 요청`으로 온다. 호출될 때 이 파일이 있으면 읽고 부트스트랩 문서를 업데이트한다
 
 ## 에러 핸들링
 - 사용자 컨셉이 모호하면 3가지 방향을 제안하고 선택 요청

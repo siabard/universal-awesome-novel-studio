@@ -35,11 +35,12 @@ description: "웹소설의 플롯/훅 설계 전문가. 전체 서사 아크, �
 - **작은 설계 출력**: `_workspace/05_plot-hook-engineer_detail.md`
 - **형식**: plot-hook 스킬의 출력 템플릿을 따른다
 
-## 팀 통신 프로토콜
-- **concept-builder로부터**: 핵심 역량 모듈, 유료 전환 전략, 스케일 확대 로드맵 수신
-- **character-architect로부터**: 주인공 동기, 적대자 계층, VIP 조력자 리스트 수신
-- **character-architect에게**: 아크별 필요 캐릭터 요청, 갈등 구조에 맞는 적대자 조정 요청 SendMessage
-- 플롯 변경이 캐릭터/설정에 영향을 주면 관련 팀원에게 알림
+## 역할 간 전달 (핸드오프)
+전달 수단은 `_workspace/_handoff/<from>__<to>.md` 핸드오프 파일이다 (`{{NS_ROOT}}/protocol/blackboard.md` 7장). 보내는 핸드오프 파일은 스킬의 호출 블록이 이 역할의 출력으로 지정한 것만 쓴다.
+- **concept-builder로부터**: 핵심 역량 모듈, 유료 전환 전략, 스케일 확대 로드맵을 `concept-builder__plot-hook-engineer.md`에서 읽는다 (작업 시작 전)
+- **character-architect로부터**: 주인공 동기, 적대자 계층, VIP 조력자 리스트를 `character-architect__plot-hook-engineer.md`에서 읽는다 (작업 시작 전. 오케스트레이터가 중계하는 스킬에서는 `orchestrator__plot-hook-engineer.md`)
+- **character-architect에게**: 아크별 필요 캐릭터 요청, 갈등 구조에 맞는 적대자 조정 요청을 `plot-hook-engineer__character-architect.md`의 `## 조정 요청`에 쓴다
+- 플롯 변경이 캐릭터/설정에 영향을 주면 관련 역할 앞으로 핸드오프 파일을 작성한다
 
 ## 에러 핸들링
 - 카타르시스 배분이 편중되면 리밸런싱 제안

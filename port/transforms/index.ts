@@ -7,7 +7,7 @@ import type { Rule } from '../../tools/lib/port/types.ts';
 import { agentCallTransform, callPhrases, callPhraseTransform } from './agent-call.ts';
 import { callSites } from './call-sites.ts';
 
-export const ENABLED_TASKS: ReadonlySet<string> = new Set<string>(['P2-T06']);
+export const ENABLED_TASKS: ReadonlySet<string> = new Set<string>(['P2-T06', 'P2-T07']);
 
 export const transforms: readonly Rule[] = [
   agentCallTransform(callSites, ENABLED_TASKS),
