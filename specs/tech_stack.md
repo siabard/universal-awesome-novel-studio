@@ -201,7 +201,8 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 - 재시도는 원본 스킬의 에러 핸들링을 따르고, 프로토콜이 재시도 정책을 추가하지 않는다. 같은 그룹의 상태 파일이 있으면 완료된 역할은 건너뛰고 나머지만 실행한다(재개). 이 사실을 사용자에게 한 줄로 알린다.
 - 핸드오프(Phase 2 Q5, Q6): 보내는 역할(또는 오케스트레이터)이 원본이 지정한 전달 항목을 핸드오프 파일에 쓰고, 받는 역할은 자기 작업 전에 읽는다. 뒤 역할이 앞 역할에게 보내는 조정 요청은 같은 파일의 `## 조정 요청` 절에 쓰고, 오케스트레이터가 통합 검증 단계에서 처리한다(역할 재호출 없음).
 - 컨텍스트 파일(Phase 2 Q7): `design-small`의 리더 사전 로드(R7·R8 리서치, 큰 설계 요약)는 프롬프트에 붙여 넣지 않고 오케스트레이터가 `_workspace/00_design-small_context_{N}~{M}화.md`에 쓴다. 역할은 이 파일을 읽는다.
-- Pi의 L1/L2 작업 지시 파일 `_workspace/_tasks/<group>/<role>.md`(ADR-0012)도 블랙보드의 일부다. 새 경로는 `_status/`, `_handoff/`, `_tasks/`, `00_design-small_context_*`로 한정한다.
+- Pi의 L1/L2 작업 지시 파일 `_workspace/_tasks/<group>/<role>.md`(ADR-0012)도 블랙보드의 일부다. 새 경로는 `_status/`, `_handoff/`, `_tasks/`, `_replies/`, `00_design-small_context_*`로 한정한다.
+- 응답 파일(Phase 2 D27): 원본에서 역할이 대답으로만 돌려주던 판정·실행 보고서는 역할이 `_workspace/_replies/<group>/<role>.md`에 쓴다. 첫 줄은 `# <role> 응답 (<group>, attempt N)`이고 해당 역할의 `outputs`에 명시한다. 출력이 모두 호출 전부터 있던 파일인 역할은 반드시 둔다. 완료 판정은 첫 줄의 `attempt`도 확인한다.
 
 ### 4.7 금지 토큰 (`core/` 대상, `port` 사후 검사와 `ns check`)
 `CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `TaskOutput`, `subagent_type`, `agent_type`, `general-purpose`, `run_in_background`, `Agent(`, `Agent 도구`, `Read(//**)`, `.claude/`, `Claude Code`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다. `에이전트 팀` 문구도 포함한다(audit F-06).

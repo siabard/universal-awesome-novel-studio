@@ -77,7 +77,7 @@
 ## 3. 블랙보드 규약 (P2-T03)
 
 - [x] 3.1 `protocol/blackboard.md` 작성
-  - `_workspace/` 디렉토리 목록: 원본 경로(`00_research/`, `0N_<role>_*.md` 등)는 그대로이고 새로 추가하는 것은 `_status/`, `_handoff/`, `_tasks/`(ADR-0012, Pi L1/L2), `00_design-small_context_{N}~{M}화.md`(Q7)뿐이다
+  - `_workspace/` 디렉토리 목록: 원본 경로(`00_research/`, `0N_<role>_*.md` 등)는 그대로이고 새로 추가하는 것은 `_status/`, `_handoff/`, `_tasks/`(ADR-0012, Pi L1/L2), `_replies/`(D27, 리뷰 1 승인), `00_design-small_context_{N}~{M}화.md`(Q7)뿐이다
   - 상태 파일(Q11): 경로 `_workspace/_status/<group>.md`(실행 시점 변수를 채운 그룹 ID), 형식, 예시. 쓰는 주체는 오케스트레이터(D18)
   - 완료 판정: `done_when: all_outputs_exist` = 모든 역할의 `outputs` 파일이 있고 비어 있지 않음. 상태가 `done`이어도 파일이 없으면 미완료
   - 재시도와 실패(D18): 프로토콜은 재시도 정책을 추가하지 않는다. 원본 스킬의 에러 핸들링 표를 따른다. 실패한 역할은 `failed`, 재시도 시 `attempt` 증가
@@ -91,8 +91,8 @@
 
 ## 4. 중간 리뷰 1: 규약 (Q12)
 
-- [ ] 4.1 사용자에게 보고: 규약 3종 요약, `ns-invoke` 예시(형식 A/B1/B2, 병렬·순차), 같은 그룹의 L2/L1/L0 실행 단계 비교, 상태 파일과 핸드오프 파일 예시, `design-big` 재구성 개요(D22)
-- [ ] 4.2 리뷰 결과를 반영한다. 스키마나 파일 형식이 바뀌면 requirements.md D 항목과 tech_stack 0.4 변경분도 함께 고친다
+- [x] 4.1 사용자에게 보고: 규약 3종 요약, `ns-invoke` 예시(형식 A/B1/B2, 병렬·순차), 같은 그룹의 L2/L1/L0 실행 단계 비교, 상태 파일과 핸드오프 파일 예시, `design-big` 재구성 개요(D22)
+- [x] 4.2 리뷰 결과를 반영한다. 스키마나 파일 형식이 바뀌면 requirements.md D 항목과 tech_stack 0.4 변경분도 함께 고친다
 
 ## 5. 오버레이 엔진 (P2-T04)
 
