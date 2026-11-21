@@ -62,7 +62,7 @@
 
 ## 2. 호출 블록 규약 (P2-T02)
 
-- [ ] 2.1 `protocol/invocation.md` 작성
+- [x] 2.1 `protocol/invocation.md` 작성
   - 블록 형식: 펜스 정보 문자열 `ns-invoke`, 본문이 ```` ``` ````를 포함하면 백틱 4개 펜스(D3)
   - 문법: 허용하는 YAML 부분집합(D3)과 금지 사항(앵커·별칭, 여러 문서, 중첩 맵 등)
   - 필드 표(D2): 이름, 필수 여부, 타입, 의미, 예. `prompt`와 `brief`의 차이(F-01 형식 A/B1/B2)
@@ -72,7 +72,7 @@
   - 제어 흐름(D8, Q3): 블록은 호출 1회만 기술한다. 산문의 재호출 지시는 같은 그룹 재실행 + `attempt` 증가
   - 원본 호출 패턴 대응 예시 4종(roadmap DoD): 병렬 fan-out(`polish` Phase 1), 순차(`polish` Phase 2), REWRITE 재시도 루프(`rewrite` Phase 2 ~ 3), 배경 실행(`create` Phase 1 -> `parallel`). 형식 A, B1, B2 예시를 하나씩 포함한다
   - `needs`(D2, Q8): 선언된 능력이 필요한 그룹은 실행 전에 사전 점검을 한다. 상세는 "P2-T09에서 작성"으로 두고 T09에서 `research-fallback.md` 링크를 건다
-- [ ] 2.2 검증 V2를 수행하고 커밋한다
+- [x] 2.2 검증 V2를 수행하고 커밋한다
 
 ## 3. 블랙보드 규약 (P2-T03)
 
