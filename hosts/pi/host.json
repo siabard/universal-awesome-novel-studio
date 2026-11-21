@@ -8,6 +8,7 @@
   "skillsDir": ".pi/skills",
   "commands": { "skillNames": false, "filesDir": ".pi/prompts", "files": "all", "aliasSkills": false },
   "argsToken": "$ARGUMENTS",
+  "skillArgsToken": null,
   "contextFiles": ["AGENTS.md"],
   "childModelOptions": true
 }

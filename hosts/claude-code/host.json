@@ -7,6 +7,7 @@
   "skillsDir": ".claude/skills",
   "commands": { "skillNames": true, "filesDir": ".claude/commands", "files": "aliases", "aliasSkills": false },
   "argsToken": "$ARGUMENTS",
+  "skillArgsToken": "$ARGUMENTS",
   "contextFiles": ["AGENTS.md", "CLAUDE.md"],
   "childModelOptions": false
 }

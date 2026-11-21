@@ -29,8 +29,10 @@ export interface HostConfig {
   levelReason?: string;
   skillsDir: string;
   commands: HostCommands;
-  /** 명령 인자 자리표시자 (`$ARGUMENTS`). 없으면 null */
+  /** 명령 파일의 인자 자리표시자 (`$ARGUMENTS`). 없으면 null */
   argsToken: string | null;
+  /** 스킬 본문에서 치환되는 인자 자리표시자. 호스트가 스킬에서 치환하지 않으면 null (스텁에 인자 줄을 넣지 않는다) */
+  skillArgsToken: string | null;
   /** 마커 블록을 넣는 컨텍스트 파일. AGENTS.md는 필수 */
   contextFiles: string[];
   /** 자식 프로세스 모델 옵션(--model, --thinking)을 받는가 */
@@ -54,6 +56,7 @@ const KEYS = [
   'skillsDir',
   'commands',
   'argsToken',
+  'skillArgsToken',
   'contextFiles',
   'childModelOptions',
 ] as const;
@@ -144,6 +147,10 @@ export function validateHostConfig(data: unknown, file: string, dirName: string)
     fail('argsToken', `null 또는 $로 시작하는 대문자 이름: ${JSON.stringify(argsToken)}`);
   }
   if (commands.filesDir !== null && argsToken === null) fail('argsToken', '명령 파일을 만드는 호스트는 인자 자리표시자가 필요하다');
+  const skillArgsToken = o['skillArgsToken'];
+  if (skillArgsToken !== null && (typeof skillArgsToken !== 'string' || !/^\$[A-Z_]+$/.test(skillArgsToken))) {
+    fail('skillArgsToken', `null 또는 $로 시작하는 대문자 이름: ${JSON.stringify(skillArgsToken)}`);
+  }
 
   const contextFiles = o['contextFiles'];
   if (!Array.isArray(contextFiles) || contextFiles.length === 0) fail('contextFiles', '비어 있지 않은 배열이어야 한다');
@@ -166,6 +173,7 @@ export function validateHostConfig(data: unknown, file: string, dirName: string)
     skillsDir,
     commands,
     argsToken: argsToken as string | null,
+    skillArgsToken: skillArgsToken as string | null,
     contextFiles: cf as string[],
     childModelOptions: childModelOptions as boolean,
   };

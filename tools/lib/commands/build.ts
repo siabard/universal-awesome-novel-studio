@@ -80,7 +80,8 @@ export async function run({ args, io, root }: CommandContext): Promise<ExitCode>
   writeTree(out, result);
 
   for (const w of warnings) io.err(`경고: ${w}`);
-  const shown = path.relative(process.cwd(), out) || '.';
+  const relOut = path.relative(process.cwd(), out);
+  const shown = relOut === '' ? '.' : relOut.startsWith('..') ? out : relOut;
   io.out(`[build] 호스트 ${opts.host.id} (${opts.host.name}), 능력 수준 ${opts.level}, 모드 ${opts.mode}`);
   io.out(`[build] 파일 ${result.tree.size + 1}개 -> ${shown}`);
   io.out('[사후 검사] 설치 시점 변수 0건, 노출 이름 위반 0건');

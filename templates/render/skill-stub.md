@@ -4,7 +4,7 @@ name: {{EXPOSED_NAME}}
 description: {{DESCRIPTION}}
 ---
 
-`{{NS_ROOT}}/skills/{{SKILL}}/SKILL.md`를 읽고 그 절차를 따른다.
+프로젝트 루트(작업 디렉토리)의 `{{NS_ROOT}}/skills/{{SKILL}}/SKILL.md`를 읽고 그 절차를 따른다.
 {{ARGS_LINE}}
 
 {{PREFIX_NOTE}}

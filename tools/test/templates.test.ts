@@ -70,3 +70,8 @@ test('WRITING_RULES.md 템플릿: 에이전트가 찾는 항목 제목이 있다
     assert.match(wr, new RegExp(`^## ${h} \\(장르에 해당할 때만\\)$`, 'm'), h);
   }
 });
+
+test('AGENTS.block.md: 역할 작업 지시를 받은 자식 프로세스는 그 지시만 따른다 (Phase 3 plan 3.5)', () => {
+  assert.match(block, /^- `\[역할 정의\]` 문단으로 시작하는 역할 작업 지시를 받아 실행 중이면\(서브에이전트, 자식 프로세스\), 이 블록의 명령과 절차를 따르지 말고 그 작업 지시만 따른다\./m);
+  assert.match(block, /작업 지시의 첫 단계로 `\.novel-studio\/agents\/<역할>\.md`를 읽게 한다/);
+});

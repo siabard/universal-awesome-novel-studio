@@ -46,13 +46,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V3.1 | 산출물 구조 | `find dist/pi -type f` | `.novel-studio/`(agents 18, skills 10 + references, protocol 5), `.pi/skills/ns-<name>/SKILL.md` 10개, `.pi/prompts/ns-<name>.md` 12개, `AGENTS.md`, `WRITING_RULES.md`, `.novel-studio/install.json` | |
-| V3.2 | 스텁 (D13) | 테스트 | `name` == 디렉토리 이름(`ns-` 접두사), description == 원본 frontmatter, 본문이 `.novel-studio/skills/<name>/SKILL.md`를 가리키고 `$ARGUMENTS` 포함 | |
-| V3.3 | L2 명령 템플릿 (D23, ADR-0012, ADR-0014) | `polish-p1` L2 스냅샷 | 역할 4개의 작업 지시 파일 경로, `--append-system-prompt` 없음, 작업 지시 파일 첫 문단이 역할 정의 문단, `@<task>`, `.log`·`.exit`, `&`와 `wait`, 병렬 실행 안내. `install.json`에 모델이 있을 때만 `--model`/`--thinking` | |
-| V3.4 | L0 기본 | `dist/pi/.novel-studio/install.json`, 렌더링 스킬 | `level: L0`, L0 알림과 역할 연기 지시 | |
-| V3.5 | trust 안내 (H-07) | `dist/pi/AGENTS.md` | 승인 전에는 명령·스킬이 동작하지 않는다는 안내가 있음 | |
-| V3.6 | 로드 실측 (roadmap DoD) | plan 3.7, `specs/audit/p3-host-load.md` | trust 승인 후 스킬 10개·명령 12개 인식, 경고 없음. `-nt`에서 `/ns-propose` 확장 확인. L2 빌드도 로드 경고 없음 | |
-| V3.7 | 노출 이름 | 노출 이름 검사 | 위반 0건 | |
+| V3.1 | 산출물 구조 | `find dist/pi -type f` | `.novel-studio/`(agents 18, skills 10 + references, protocol 5), `.pi/skills/ns-<name>/SKILL.md` 10개, `.pi/prompts/ns-<name>.md` 12개, `AGENTS.md`, `WRITING_RULES.md`, `.novel-studio/install.json` | PASS (2026-11-21). 68개 파일(install.json 포함): agents 18, skills 10 + references 10, protocol 5, `.pi/skills` 10, `.pi/prompts` 12, `AGENTS.md`, `WRITING_RULES.md` (`host-pi.test.ts`) |
+| V3.2 | 스텁 (D13) | 테스트 | `name` == 디렉토리 이름(`ns-` 접두사), description == 원본 frontmatter, 본문이 `.novel-studio/skills/<name>/SKILL.md`를 가리키고 `$ARGUMENTS` 포함 | PASS (2026-11-21). 단 Pi 스킬 스텁에는 `$ARGUMENTS`를 넣지 않는다(Pi 스킬은 인자를 치환하지 않고 뒤에 붙임, `p3-host-load.md` 1.3). 명령 파일 12개는 `$ARGUMENTS` 포함 |
+| V3.3 | L2 명령 템플릿 (D23, ADR-0012, ADR-0014) | `polish-p1` L2 스냅샷 | 역할 4개의 작업 지시 파일 경로, `--append-system-prompt` 없음, 작업 지시 파일 첫 문단이 역할 정의 문단, `@<task>`, `.log`·`.exit`, `&`와 `wait`, 병렬 실행 안내. `install.json`에 모델이 있을 때만 `--model`/`--thinking` | PASS (2026-11-21). 스냅샷 `pi.L2.md`, `host-pi.test.ts`. sequential 그룹은 `&` 없이 한 줄씩 |
+| V3.4 | L0 기본 | `dist/pi/.novel-studio/install.json`, 렌더링 스킬 | `level: L0`, L0 알림과 역할 연기 지시 | PASS (2026-11-21) |
+| V3.5 | trust 안내 (H-07) | `dist/pi/AGENTS.md` | 승인 전에는 명령·스킬이 동작하지 않는다는 안내가 있음 | PASS (2026-11-21) |
+| V3.6 | 로드 실측 (roadmap DoD) | plan 3.7, `specs/audit/p3-host-load.md` | trust 승인 후 스킬 10개·명령 12개 인식, 경고 없음. `-nt`에서 `/ns-propose` 확장 확인. L2 빌드도 로드 경고 없음 | PASS (2026-11-21). `specs/audit/p3-host-load.md` 1장. trust 승인(`-a`) 후 스킬 10개(system sections), 명령 12개 확장, stderr 없음, L2 빌드 같음 |
+| V3.7 | 노출 이름 | 노출 이름 검사 | 위반 0건 | PASS (2026-11-21). L0/L1/L2, 모델 있음·없음 모두 0건 |
 
 ## V4. Claude Code 어댑터 (P3-T03)
 

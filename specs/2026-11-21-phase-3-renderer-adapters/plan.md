@@ -117,21 +117,23 @@
 
 ## 3. Pi 어댑터 (P3-T02)
 
-- [ ] 3.1 `hosts/pi/host.json`: 기본 L0, 최대 L2, `childModelOptions: true`, 스킬 `.pi/skills/`, 명령 `.pi/prompts/`, `$ARGUMENTS`
-- [ ] 3.2 `hosts/pi/render/`: L1·L2 조각 (D23)
+- [x] 3.1 `hosts/pi/host.json`: 기본 L0, 최대 L2, `childModelOptions: true`, 스킬 `.pi/skills/`, 명령 `.pi/prompts/`, `$ARGUMENTS`
+- [x] 3.2 `hosts/pi/render/`: L1·L2 조각 (D23)
   - 작업 지시 파일 쓰기 지시(`_tasks/<group>/<role>.md`, 펜스 내용 전체), 명령 템플릿(`--append-system-prompt` 없음, 작업 지시 파일이 역할 정의 문단으로 시작, ADR-0014. `--model`/`--thinking`은 `install.json` 값이 있을 때만), 병렬 실행 안내, `.exit`·`.log` 파일 위치, 완료 판정 지시
   - 셸 명령은 렌더러가 완성해서 넣는다. 오케스트레이터가 채울 것은 실행 시점 변수(`{NNN}` 등)뿐이다
-- [ ] 3.3 어댑터: `.pi/skills/ns-<name>/SKILL.md` 스텁 10개, `.pi/prompts/ns-<name>.md` 12개(별칭 포함, Q5)
-- [ ] 3.4 `hosts/pi/notes.md`: project trust 안내(H-07: 승인 전에는 `/ns-*`와 스킬이 동작하지 않음, `AGENTS.md`는 로드됨), L1/L2 사용법(`install --level L2 --model ...`)
-- [ ] 3.5 `templates/AGENTS.block.md`에 역할 작업 지시를 받은 자식 프로세스용 한 줄을 더한다(requirements 6장 위험). `tools/test/templates.test.ts` 기대값 갱신
-- [ ] 3.6 테스트: `dist/pi` 트리 구조, 스텁 frontmatter(`name` = 디렉토리 이름, description = 원본), 명령 12개, L0/L2 스냅샷(대표 블록 3개), 명령 템플릿에 `--model`이 있는 경우와 없는 경우, 노출 이름 검사
-- [ ] 3.7 Pi 실측 (DoD "경고 없이 로드")
+  - 구현 메모 (2026-11-21): `run-L2.md`(parallel, `&` + `wait`), `run-L2-sequential.md`·`run-L1.md`(역할마다 하나씩), `exec-L2.md`·`exec-L2-sequential.md`·`exec-L1.md`(명령 한 줄, 경로는 큰따옴표), `role-L1.md`·`role-L2.md`(작업 지시 파일 경로 표시), `notice-no-model.md`, `level-note-L1.md`·`level-note-L2.md`
+- [x] 3.3 어댑터: `.pi/skills/ns-<name>/SKILL.md` 스텁 10개, `.pi/prompts/ns-<name>.md` 12개(별칭 포함, Q5)
+- [x] 3.4 `hosts/pi/notes.md`: project trust 안내(H-07: 승인 전에는 `/ns-*`와 스킬이 동작하지 않음, `AGENTS.md`는 로드됨), L1/L2 사용법(`install --level L2 --model ...`)
+- [x] 3.5 `templates/AGENTS.block.md`에 역할 작업 지시를 받은 자식 프로세스용 한 줄을 더한다(requirements 6장 위험). `tools/test/templates.test.ts` 기대값 갱신
+- [x] 3.6 테스트: `dist/pi` 트리 구조, 스텁 frontmatter(`name` = 디렉토리 이름, description = 원본), 명령 12개, L0/L2 스냅샷(대표 블록 3개), 명령 템플릿에 `--model`이 있는 경우와 없는 경우, 노출 이름 검사
+- [x] 3.7 Pi 실측 (DoD "경고 없이 로드")
   - `node tools/ns.ts build --host pi --out dist/pi`를 `~/novels/ns-sandbox/p3/pi-load/`로 복사하고 git 저장소로 초기화한다
   - trust 승인 후(`-a`) print 모드로 인식 목록(P0-T02 3.2의 질의 1)을 확인: 스킬 `ns-*` 10개, 명령 12개. stderr에 경고가 없는지 본다
   - `-nt`로 `/ns-propose`가 명령 본문으로 확장되는지(도구 없이) 확인한다
   - L2 빌드(`--level L2`)도 같은 방식으로 로드만 확인한다. 실행은 그룹 12에서 한다
   - 결과를 `specs/audit/p3-host-load.md`에 기록한다(호스트별 절)
-- [ ] 3.8 검증 V3을 수행하고 커밋한다 (`feat(P3-T02): ...`)
+  - 구현 메모 (2026-11-21): 판정은 `--mode json`의 확장된 user 메시지와 system `sections`로 했다(모델 답에 기대지 않음). 명령 12개 확장·인자 전달, 스킬 10개, 경고 없음. 발견 2건으로 `host.json`에 `skillArgsToken`을 더하고(Pi 스킬은 `$ARGUMENTS`를 치환하지 않고 인자를 뒤에 붙인다), 스텁·명령 문구를 "프로젝트 루트(작업 디렉토리)의 `.novel-studio/...`"로 고쳤다(Pi가 스킬 참조를 스킬 디렉토리 기준이라고 알린다). 공통 조각 변경이므로 V1을 다시 수행했다(스냅샷 변경 없음)
+- [x] 3.8 검증 V3을 수행하고 커밋한다 (`feat(P3-T02): ...`)
 
 ## 4. Claude Code 어댑터 (P3-T03)
 

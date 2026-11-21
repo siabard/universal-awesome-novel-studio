@@ -240,7 +240,9 @@ export function renderTree(src: Sources, opts: RenderOptions): RenderResult {
   const blockTemplate = readText(blockTemplatePath);
   const table = commandTable(blockTemplate);
   const prefixNote = fillFragment(frags.get('prefix-note.md'), install);
-  const argsLine = host.argsToken ? fillFragment(frags.get('args.md'), { ...install, ARGS_TOKEN: host.argsToken }) : '';
+  const argsLineFor = (token: string | null) => (token ? fillFragment(frags.get('args.md'), { ...install, ARGS_TOKEN: token }) : '');
+  const argsLine = argsLineFor(host.argsToken);
+  const skillArgsLine = argsLineFor(host.skillArgsToken);
   for (const name of skillNames) {
     const exposed = `${PREFIX}${name}`;
     const r = rendered.get(name)!;
@@ -253,7 +255,7 @@ export function renderTree(src: Sources, opts: RenderOptions): RenderResult {
         EXPOSED_NAME: exposed,
         DESCRIPTION: r.description,
         SKILL: name,
-        ARGS_LINE: argsLine,
+        ARGS_LINE: skillArgsLine,
         PREFIX_NOTE: prefixNote,
       });
       put(p, withNewline(stub));
@@ -267,7 +269,7 @@ export function renderTree(src: Sources, opts: RenderOptions): RenderResult {
         EXPOSED_NAME: c.exposed,
         TARGET_EXPOSED: target.exposed,
         SKILL: c.skill,
-        ARGS_LINE: argsLine,
+        ARGS_LINE: skillArgsLine,
         PREFIX_NOTE: prefixNote,
       });
       put(`${host.skillsDir}/${c.exposed}/SKILL.md`, withNewline(stub));

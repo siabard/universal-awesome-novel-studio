@@ -7,6 +7,7 @@
   "skillsDir": ".testproc/skills",
   "commands": { "skillNames": false, "filesDir": ".testproc/prompts", "files": "all", "aliasSkills": false },
   "argsToken": "$ARGUMENTS",
+  "skillArgsToken": "$ARGUMENTS",
   "contextFiles": ["AGENTS.md"],
   "childModelOptions": true
 }

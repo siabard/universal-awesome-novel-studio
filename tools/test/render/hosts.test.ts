@@ -24,6 +24,13 @@ test('저장소 host.json 5개: 기본·최대 수준과 위치 (D11, ADR-0013)'
   assert.deepEqual(by['claude-code']!.commands, { skillNames: true, filesDir: '.claude/commands', files: 'aliases', aliasSkills: false });
   assert.deepEqual(by['pi']!.commands, { skillNames: false, filesDir: '.pi/prompts', files: 'all', aliasSkills: false });
   assert.deepEqual(by['antigravity']!.commands, { skillNames: true, filesDir: null, files: 'none', aliasSkills: true });
+  assert.deepEqual(Object.fromEntries(hosts.map((h) => [h.id, h.skillArgsToken])), {
+    antigravity: null,
+    'claude-code': '$ARGUMENTS',
+    generic: null,
+    'oh-my-pi': '$ARGUMENTS',
+    pi: null,
+  });
   assert.deepEqual(by['generic']!.commands, { skillNames: false, filesDir: null, files: 'none', aliasSkills: false });
   // .agents/skills/는 Generic만 (ADR-0013)
   assert.deepEqual(hosts.filter((h) => h.skillsDir === '.agents/skills').map((h) => h.id), ['generic']);
@@ -47,6 +54,7 @@ test('검사 오류는 파일 경로와 키를 적는다', () => {
     ['aliasSkills 조건', (o) => ((o['commands'] as Record<string, unknown>)['aliasSkills'] = true), /commands\.aliasSkills/],
     ['명령 파일에는 argsToken', (o) => (o['argsToken'] = null), /argsToken: 명령 파일을 만드는 호스트는/],
     ['AGENTS.md 필수', (o) => (o['contextFiles'] = ['CLAUDE.md']), /contextFiles: AGENTS\.md가 있어야 한다/],
+    ['skillArgsToken 형식', (o) => (o['skillArgsToken'] = 'ARGS'), /skillArgsToken: null 또는/],
     ['childModelOptions 타입', (o) => (o['childModelOptions'] = 'yes'), /childModelOptions: true 또는 false/],
   ];
   for (const [label, mutate, re] of cases) {

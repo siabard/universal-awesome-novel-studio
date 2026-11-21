@@ -8,6 +8,7 @@
   "skillsDir": ".agents/skills",
   "commands": { "skillNames": false, "filesDir": null, "files": "none", "aliasSkills": false },
   "argsToken": null,
+  "skillArgsToken": null,
   "contextFiles": ["AGENTS.md"],
   "childModelOptions": false
 }
