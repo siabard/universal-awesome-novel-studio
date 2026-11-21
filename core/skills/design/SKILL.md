@@ -62,4 +62,4 @@ description: "웹소설의 통합 설계 라우터. 큰 설계와 작은 설계�
 
 ## 공유 레퍼런스
 
-`references/genre-dna-framework.md`는 이 라우터 하위에 위치하며, design-big과 design-small에서 공용으로 참조한다.
+`{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`는 이 라우터 하위에 위치하며, design-big과 design-small에서 공용으로 참조한다.

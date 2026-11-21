@@ -8,7 +8,7 @@ description: "웹소설의 캐릭터 시트를 단독으로 생성한다. 전체
 웹소설의 캐릭터 시트를 생성한다. 큰 설계와 작은 설계 두 가지 모드로 동작한다.
 
 ## 사전 조건
-- `references/genre-dna-framework.md`의 캐릭터 프레임워크 숙지
+- `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`의 캐릭터 프레임워크 숙지
 - concept-builder의 부트스트랩 문서 참조 (세계관, 직업, 서사 기점)
 
 ---

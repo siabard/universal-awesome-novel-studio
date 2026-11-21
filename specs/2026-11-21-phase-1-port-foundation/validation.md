@@ -58,13 +58,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V5.1 | 경로 변수 0건 | `grep -rc 'CLAUDE_PLUGIN_ROOT' core \| grep -v ':0$'` | 출력 없음 (roadmap DoD) | |
-| V5.2 | 상대참조 형식 | `grep -rnE "[\`'\"( ]references/" core/skills` | 출력 없음 (Q5: 상대참조 5곳 모두 `{{NS_ROOT}}` 경로) | |
-| V5.3 | 링크 실존 | `port` 사후 검사(D13) 보고 | `{{NS_ROOT}}` 링크 깨짐 0건 | |
-| V5.4 | 깨진 참조 해소 | `grep -n 'genre-dna-framework' core/skills/{bootstrap,character,plot-hook}/SKILL.md` | 세 곳 모두 `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md` | |
-| V5.5 | 적용 횟수 | lock의 `rules` | `ns-root` 51, `cross-skill-ref` 5 | |
-| V5.6 | diff 범위 | `git diff --stat <그룹 4 커밋> -- core/agents core/skills`와 `git diff` 전수 검토 | 바뀐 줄이 경로 변수 줄과 상대참조 줄뿐 | |
-| V5.7 | 단위 테스트 | `node --test tools/test/rules/` | 통과 | |
+| V5.1 | 경로 변수 0건 | `grep -rc 'CLAUDE_PLUGIN_ROOT' core \| grep -v ':0$'` | 출력 없음 (roadmap DoD) | PASS 2026-11-21: 출력 없음 (`PORTED_FROM.md`의 규칙 설명에 남던 1건은 설명 문구를 고쳐 해소. 규칙 설명 금지 토큰 테스트 추가) |
+| V5.2 | 상대참조 형식 | `grep -rnE "[\`'\"( ]references/" core/skills` | 출력 없음 (Q5: 상대참조 5곳 모두 `{{NS_ROOT}}` 경로) | PASS 2026-11-21: 출력 없음 |
+| V5.3 | 링크 실존 | `port` 사후 검사(D13) 보고 | `{{NS_ROOT}}` 링크 깨짐 0건 | PASS 2026-11-21: `ns-root-links` 통과 (링크 깨짐 0건) |
+| V5.4 | 깨진 참조 해소 | `grep -n 'genre-dna-framework' core/skills/{bootstrap,character,plot-hook}/SKILL.md` | 세 곳 모두 `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md` | PASS 2026-11-21: 세 곳 모두 `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md` |
+| V5.5 | 적용 횟수 | lock의 `rules` | `ns-root` 51, `cross-skill-ref` 5 | PASS(차이 있음) 2026-11-21: `ns-root` 51, `cross-skill-ref` **6**. 기대값 5는 감사가 백틱 없는 상대참조 `skills/polish/SKILL.md:93`(`references/project-config-template.md`, 같은 스킬 실존)을 놓친 값이다. Q5-A(상대참조 모두 고정 경로)와 V5.2에 따라 6곳 모두 바꾼다 |
+| V5.6 | diff 범위 | `git diff --stat <그룹 4 커밋> -- core/agents core/skills`와 `git diff` 전수 검토 | 바뀐 줄이 경로 변수 줄과 상대참조 줄뿐 | PASS 2026-11-21: 22개 파일 57줄 변경 = 경로 변수 51줄 + 상대참조 6줄. 그 밖의 변경 없음 |
+| V5.7 | 단위 테스트 | `node --test tools/test/rules/` | 통과 | PASS 2026-11-21: 규칙 테스트 10개 통과 (ns-root 2, cross-skill-ref 6, 레지스트리 2) |
 
 ## V6. 규칙 `tool-names`와 능력 용어집 (P1-T06)
 

@@ -85,7 +85,7 @@ domain-researcher 서브에이전트를 호출하여 자동 리서치를 수행�
 1. R1 장르 DNA 분석:
    - 장르: {장르}
    - 분석 항목: 필수 서사 공식, 독자 기대 패턴, 성공작의 공통 요소, 차별화 가능 지점
-   - `${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md`를 읽고 프레임워크 숙지
+   - `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`를 읽고 프레임워크 숙지
 
 2. R2 플랫폼 전략 분석:
    - 플랫폼: {플랫폼}
@@ -111,7 +111,7 @@ proposal-generator 서브에이전트를 호출하여 3개의 차별화된 설�
 - 프롬프트:
 ```
 당신은 proposal-generator 서브에이전트입니다.
-`${CLAUDE_PLUGIN_ROOT}/agents/proposal-generator.md`를 읽고 역할과 출력 구조를 숙지하세요.
+`{{NS_ROOT}}/agents/proposal-generator.md`를 읽고 역할과 출력 구조를 숙지하세요.
 
 다음 문서를 읽으세요:
 - _workspace/00_research/R1_장르DNA.md
@@ -123,7 +123,7 @@ proposal-generator 서브에이전트를 호출하여 3개의 차별화된 설�
 - 컨셉: {컨셉}
 - 플랫폼: {플랫폼}
 
-`${CLAUDE_PLUGIN_ROOT}/agents/proposal-generator.md`에 정의된 출력 구조와 작업 원칙에 따라 3개의 차별화된 웹소설 설계안을 작성하세요.
+`{{NS_ROOT}}/agents/proposal-generator.md`에 정의된 출력 구조와 작업 원칙에 따라 3개의 차별화된 웹소설 설계안을 작성하세요.
 R5 기존작 분석 결과를 반드시 참조하여 기존작과의 차별화를 명시하세요.
 
 출력: _workspace/01_proposals.md

@@ -2,5 +2,7 @@
 //   ns-root -> cross-skill-ref -> tool-names -> writing-rules -> command-prefix
 
 import type { Rule } from '../../tools/lib/port/types.ts';
+import { crossSkillRef } from './cross-skill-ref.ts';
+import { nsRoot } from './ns-root.ts';
 
-export const rules: readonly Rule[] = [];
+export const rules: readonly Rule[] = [nsRoot, crossSkillRef];

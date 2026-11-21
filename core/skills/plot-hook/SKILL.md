@@ -8,7 +8,7 @@ description: "웹소설의 플롯 구조와 훅 가이드를 단독으로 생성
 웹소설의 플롯 구조와 독자 유지 훅을 설계한다. 큰 설계와 작은 설계 두 가지 모드로 동작한다.
 
 ## 사전 조건
-- `references/genre-dna-framework.md`의 서사 공식 및 카타르시스 리듬 숙지
+- `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`의 서사 공식 및 카타르시스 리듬 숙지
 - concept-builder의 부트스트랩 문서 참조 (핵심 역량 모듈, 유료 전환 전략)
 - character-architect의 캐릭터 시트 참조 (적대자 계층, VIP 리스트)
 

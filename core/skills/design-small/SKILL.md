@@ -13,8 +13,8 @@ description: "웹소설의 작은 설계(25화 단위 세부 설계)를 수행�
 
 | 팀원 | 에이전트 파일 | 역할 | 스킬 | 출력 |
 |------|-------------|------|------|------|
-| character-architect | `${CLAUDE_PLUGIN_ROOT}/agents/character-architect.md` | 세부 캐릭터 설계 | character (모드 B) | 세부 캐릭터 시트 |
-| plot-hook-engineer | `${CLAUDE_PLUGIN_ROOT}/agents/plot-hook-engineer.md` | 세부 플롯/훅 설계 | plot-hook (모드 B) | 세부 플롯 훅 가이드 |
+| character-architect | `{{NS_ROOT}}/agents/character-architect.md` | 세부 캐릭터 설계 | character (모드 B) | 세부 캐릭터 시트 |
+| plot-hook-engineer | `{{NS_ROOT}}/agents/plot-hook-engineer.md` | 세부 플롯/훅 설계 | plot-hook (모드 B) | 세부 플롯 훅 가이드 |
 
 **domain-researcher는 팀원이 아닌 서브에이전트**로, 팀 구성(TeamCreate) 전에 실행된다.
 
@@ -27,7 +27,7 @@ description: "웹소설의 작은 설계(25화 단위 세부 설계)를 수행�
 
 ## 공유 레퍼런스
 
-- **genre-dna-framework.md 위치**: `${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md` (라우터 하위 — big/small 공용)
+- **genre-dna-framework.md 위치**: `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md` (라우터 하위 — big/small 공용)
 
 ## 권한 안내
 
@@ -119,9 +119,9 @@ TeamCreate(
       name: "character-architect",
       agent_type: "general-purpose",
       prompt: "당신은 character-architect 에이전트입니다.
-        ${CLAUDE_PLUGIN_ROOT}/agents/character-architect.md를 읽고 역할을 숙지하세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/character/SKILL.md를 읽고 모드 B(작은 설계) 절차와 출력 템플릿을 따르세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+        {{NS_ROOT}}/agents/character-architect.md를 읽고 역할을 숙지하세요.
+        {{NS_ROOT}}/skills/character/SKILL.md를 읽고 모드 B(작은 설계) 절차와 출력 템플릿을 따르세요.
+        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
 
         ★ 큰 설계 요약 (Read 불필요 — 리더가 사전 로드):
         --- 부트스트랩 요약 ---
@@ -157,9 +157,9 @@ TeamCreate(
       name: "plot-hook-engineer",
       agent_type: "general-purpose",
       prompt: "당신은 plot-hook-engineer 에이전트입니다.
-        ${CLAUDE_PLUGIN_ROOT}/agents/plot-hook-engineer.md를 읽고 역할을 숙지하세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/plot-hook/SKILL.md를 읽고 모드 B(작은 설계) 절차와 출력 템플릿을 따르세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+        {{NS_ROOT}}/agents/plot-hook-engineer.md를 읽고 역할을 숙지하세요.
+        {{NS_ROOT}}/skills/plot-hook/SKILL.md를 읽고 모드 B(작은 설계) 절차와 출력 템플릿을 따르세요.
+        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
 
         ★ 큰 설계 요약 (Read 불필요 — 리더가 사전 로드):
         --- 부트스트랩 요약 ---

@@ -1,21 +1,23 @@
 {
   "deferred": {
     "byTask": {
-      "P1-T05": 31,
       "P1-T06": 69,
       "P1-T08": 49,
       "P2-T06": 31,
-      "P2-T07": 53,
-      "P2-T08": 58,
+      "P2-T07": 41,
+      "P2-T08": 50,
       "P2-T09": 9
     },
-    "total": 300
+    "total": 249
   },
   "fork": {
     "version": "0.0.0"
   },
   "overlays": {},
-  "rules": {},
+  "rules": {
+    "cross-skill-ref": 6,
+    "ns-root": 51
+  },
   "upstream": {
     "commit": "bb720652a3ef0aadebe731309a4bc8d21a686aa4",
     "committedAt": "2026-04-14T19:14:32+09:00",

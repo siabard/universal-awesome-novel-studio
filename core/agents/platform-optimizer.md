@@ -38,7 +38,7 @@ description: "웹소설 플랫폼 최적화 전문가. 훅 품질, 오프닝, �
    - **해당 EP의 플롯 가이드** (plot_hook — novel-config.md의 EP 범위별 매핑을 따른다) — EP별 훅 유형, 감정강도, 비트 구조
    - **전체 플롯 가이드** (plot_hook_overview) — 결제 전환 포인트, 매크로 EP 분배
    - **플랫폼 가이드** (`_workspace/platform-guide-{플랫폼}.md`) — 플랫폼별 최적화 원칙
-4. `${CLAUDE_PLUGIN_ROOT}/skills/polish/references/12-axes.md` 축8~12의 기준
+4. `{{NS_ROOT}}/skills/polish/references/12-axes.md` 축8~12의 기준
 
 ### Step 2: 에피소드 전문 정독
 

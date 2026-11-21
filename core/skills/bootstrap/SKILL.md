@@ -9,7 +9,7 @@ description: "웹소설의 부트스트랩 문서를 단독으로 생성한다. 
 
 ## 작업 절차
 
-1. `references/genre-dna-framework.md`를 읽어 장르 프레임워크를 숙지한다
+1. `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`를 읽어 장르 프레임워크를 숙지한다
 2. 사용자의 소설 컨셉(직업, 분위기, 차별화 방향)을 분석한다
 3. 아래 출력 템플릿에 맞춰 부트스트랩 문서를 작성한다
 4. 기존 인기작과의 유사도를 점검하고 차별화 포인트를 명시한다

@@ -148,16 +148,16 @@
 
 ## 5. 규칙 `ns-root`, `cross-skill-ref` (P1-T05)
 
-- [ ] 5.1 `port/rules/ns-root.ts`: `${CLAUDE_PLUGIN_ROOT}`를 `{{NS_ROOT}}`로 바꾼다. 적용 횟수는 출현 수(감사 기준 51)
-- [ ] 5.2 `port/rules/cross-skill-ref.ts` (D12, Q5)
+- [x] 5.1 `port/rules/ns-root.ts`: `${CLAUDE_PLUGIN_ROOT}`를 `{{NS_ROOT}}`로 바꾼다. 적용 횟수는 출현 수(감사 기준 51)
+- [x] 5.2 `port/rules/cross-skill-ref.ts` (D12, Q5)
   - 대상: 스킬 파일 안의 `references/<file>.md` 상대참조(앞이 `/`나 영숫자가 아닌 경우만)
   - 같은 스킬에 실존하면 `{{NS_ROOT}}/skills/<자기 스킬>/references/<file>`로 바꾼다 (Q5, 대상 2곳)
   - 실존하지 않으면 다른 스킬에서 유일한 같은 파일명을 찾아 `{{NS_ROOT}}/skills/<그 스킬>/references/<file>`로 바꾼다. 없거나 여럿이면 실패
   - 규칙은 원본 파일 목록 전체를 알아야 하므로, 규칙 입력에 파일 목록 컨텍스트를 넘긴다 (D2 인터페이스 확장)
-- [ ] 5.3 단위 테스트 (`tools/test/rules/ns-root.test.ts`, `cross-skill-ref.test.ts`): 백틱·작은따옴표·괄호 안 경로, 이미 `{{NS_ROOT}}`인 경로 무변경, 실존 참조, 깨진 참조, 모호한 참조 실패, 다른 디렉토리(`agents/`)의 `references/` 문자열 무시
-- [ ] 5.4 `port/rules/index.ts`에 등록하고 `npm run port` 실행. 유예 목록에서 `claude-plugin-root` 항목을 모두 지운다
-- [ ] 5.5 `core/` diff 검토: 바뀐 줄이 경로 변수 51줄과 상대참조 5줄(Q5)뿐인지 확인
-- [ ] 5.6 검증 V5를 수행하고 커밋한다
+- [x] 5.3 단위 테스트 (`tools/test/rules/ns-root.test.ts`, `cross-skill-ref.test.ts`): 백틱·작은따옴표·괄호 안 경로, 이미 `{{NS_ROOT}}`인 경로 무변경, 실존 참조, 깨진 참조, 모호한 참조 실패, 다른 디렉토리(`agents/`)의 `references/` 문자열 무시
+- [x] 5.4 `port/rules/index.ts`에 등록하고 `npm run port` 실행. 유예 목록에서 `claude-plugin-root` 항목을 모두 지운다
+- [x] 5.5 `core/` diff 검토: 바뀐 줄이 경로 변수 51줄과 상대참조 5줄(Q5)뿐인지 확인 (실제 6줄: 감사가 놓친 `polish/SKILL.md:93` 포함, validation V5.5)
+- [x] 5.6 검증 V5를 수행하고 커밋한다
 
 ## 6. 규칙 `tool-names`와 능력 용어집 (P1-T06)
 

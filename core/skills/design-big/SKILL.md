@@ -13,15 +13,15 @@ description: "웹소설의 큰 설계(전체 소설)를 수행하는 오케스�
 
 | 팀원 | 에이전트 파일 | 역할 | 스킬 | 출력 |
 |------|-------------|------|------|------|
-| concept-builder | `${CLAUDE_PLUGIN_ROOT}/agents/concept-builder.md` | 부트스트랩 설계 | bootstrap | 부트스트랩 문서 |
-| character-architect | `${CLAUDE_PLUGIN_ROOT}/agents/character-architect.md` | 캐릭터 설계 | character | 캐릭터 시트 |
-| plot-hook-engineer | `${CLAUDE_PLUGIN_ROOT}/agents/plot-hook-engineer.md` | 플롯/훅 설계 | plot-hook | 플롯 훅 가이드 |
+| concept-builder | `{{NS_ROOT}}/agents/concept-builder.md` | 부트스트랩 설계 | bootstrap | 부트스트랩 문서 |
+| character-architect | `{{NS_ROOT}}/agents/character-architect.md` | 캐릭터 설계 | character | 캐릭터 시트 |
+| plot-hook-engineer | `{{NS_ROOT}}/agents/plot-hook-engineer.md` | 플롯/훅 설계 | plot-hook | 플롯 훅 가이드 |
 
 **domain-researcher는 팀원이 아닌 서브에이전트**로, Phase 1.5에서 팀 구성(TeamCreate) 전에 실행된다.
 
 ## 공유 레퍼런스
 
-- **genre-dna-framework.md 위치**: `${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md` (라우터 하위 — big/small 공용)
+- **genre-dna-framework.md 위치**: `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md` (라우터 하위 — big/small 공용)
 
 ## 워크플로우
 
@@ -72,7 +72,7 @@ description: "웹소설의 큰 설계(전체 소설)를 수행하는 오케스�
 2. 사용자 입력 분석 — 소설 컨셉, 직업, 분위기, 차별화 방향 파악
    - 타겟 플랫폼이 명시되지 않았으면 한국 플랫폼 6개 중 하나를 확인한다
    - 타겟 플랫폼이 비지원 값이면 자동 치환하지 않고 재선택을 요청한다
-3. `${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md`를 읽어 장르 DNA 프레임워크 확인
+3. `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`를 읽어 장르 DNA 프레임워크 확인
 4. 프로젝트 루트의 참고 문서 확인 (존재 시)
 5. **컨셉 방향 요약**을 사용자에게 제시하여 확인:
    - 주인공 직업/전문 분야
@@ -140,9 +140,9 @@ TeamCreate(
       name: "concept-builder",
       agent_type: "general-purpose",
       prompt: "당신은 concept-builder 에이전트입니다.
-        ${CLAUDE_PLUGIN_ROOT}/agents/concept-builder.md를 읽고 역할을 숙지하세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/bootstrap/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+        {{NS_ROOT}}/agents/concept-builder.md를 읽고 역할을 숙지하세요.
+        {{NS_ROOT}}/skills/bootstrap/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
+        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
         프로젝트 루트의 참고 문서도 읽으세요 (존재 시).
 
         ★ 자동 리서치 결과 (존재하는 파일만 Read):
@@ -162,9 +162,9 @@ TeamCreate(
       name: "character-architect",
       agent_type: "general-purpose",
       prompt: "당신은 character-architect 에이전트입니다.
-        ${CLAUDE_PLUGIN_ROOT}/agents/character-architect.md를 읽고 역할을 숙지하세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/character/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+        {{NS_ROOT}}/agents/character-architect.md를 읽고 역할을 숙지하세요.
+        {{NS_ROOT}}/skills/character/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
+        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
 
         ★ 자동 리서치 결과 (존재하는 파일만 Read):
         - _workspace/00_research/R3_업계구조.md → 반영: 빌런 > 직급/소속/권한, 조력자 > 업계 내 위치
@@ -182,9 +182,9 @@ TeamCreate(
       name: "plot-hook-engineer",
       agent_type: "general-purpose",
       prompt: "당신은 plot-hook-engineer 에이전트입니다.
-        ${CLAUDE_PLUGIN_ROOT}/agents/plot-hook-engineer.md를 읽고 역할을 숙지하세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/plot-hook/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
-        ${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+        {{NS_ROOT}}/agents/plot-hook-engineer.md를 읽고 역할을 숙지하세요.
+        {{NS_ROOT}}/skills/plot-hook/SKILL.md를 읽고 작업 절차와 출력 템플릿을 따르세요.
+        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
 
         ★ 자동 리서치 결과 (존재하는 파일만 Read):
         - _workspace/00_research/R4_사건연표.md → 반영: 핵심 역량 모듈 활용 타임라인 > 실제 사건 매핑
@@ -283,7 +283,7 @@ TaskCreate(tasks: [
 1. 플롯훅가이드에서 아크 구조(1막/2막/3막)를 추출하여 EP 범위 테이블을 자동 구성한다
 2. 부트스트랩에서 보존 가드레일 후보를 추출한다 (세계관 규칙, 핵심 설정)
 3. 캐릭터시트에서 대화 DNA 섹션 존재 여부를 확인한다
-4. `${CLAUDE_PLUGIN_ROOT}/skills/polish/references/project-config-template.md`를 참조하여 형식을 맞춘다
+4. `{{NS_ROOT}}/skills/polish/references/project-config-template.md`를 참조하여 형식을 맞춘다
 5. **target_platform 검증 게이트**:
    - Phase 1에서 확정된 플랫폼이 한국 플랫폼 canonical name 6개 중 하나인지 재검증한다
    - 비지원 값이면 `novel-config.md`를 생성하지 않고 사용자 수정을 요청한다

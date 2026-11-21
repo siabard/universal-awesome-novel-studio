@@ -68,7 +68,7 @@ novel-config.md가 없으면 에러를 출력하고 종료한다.
    - {누락 필드 목록}
 
    create 스킬을 실행하려면 위 필드를 채워주세요.
-   템플릿: ${CLAUDE_PLUGIN_ROOT}/skills/polish/references/project-config-template.md
+   템플릿: {{NS_ROOT}}/skills/polish/references/project-config-template.md
    ```
 
 0.5 **target_platform 허용 집합 검증 게이트**:
@@ -190,7 +190,7 @@ novel-config.md가 없으면 에러를 출력하고 종료한다.
     ```
     이 작업에서 Read할 수 있는 파일은 아래 목록이 전부다.
     목록에 없는 파일은 어떤 이유로든 Read하지 마라:
-    0. ${CLAUDE_PLUGIN_ROOT}/agents/episode-architect.md (자신의 에이전트 정의)
+    0. {{NS_ROOT}}/agents/episode-architect.md (자신의 에이전트 정의)
     1. {CONFIG.bootstrap}
     2. {PLOT_DOC}
     3. {CONFIG.character_core}
@@ -230,7 +230,7 @@ Phase 1 완료 후 episode-creator를 실행한다.
     - novel-config.md의 가드레일
   - `{CREATE_CFG}` 설정 (목표 글자수, 대화 비율 등)
   - 출력 경로: `{EPISODE_DIR}/ep{NNN}.md`
-  - 상세 집필 원칙이 필요하면 `references/creation-principles.md`를 읽으라고 지시
+  - 상세 집필 원칙이 필요하면 `{{NS_ROOT}}/skills/create/references/creation-principles.md`를 읽으라고 지시
   - **Bash 금지 지시**: "집필 완료 후 Bash/python3 스크립트를 실행하지 마라. 글자수·대화비율·장면수 집계는 quality-verifier가 수행한다. 파일 저장 후 셀프체크(있었다/고 있었다/것이었다 Grep 카운트)를 수행한 뒤 종료하라."
   - 경로 제한 지시 (Step 1의 공통 지시 포함)
 

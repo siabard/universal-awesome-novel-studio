@@ -15,7 +15,7 @@ description: "웹소설 설계를 위한 자동 도메인 리서치 전문가. �
 
 ### R1: 장르 DNA
 **목적**: 장르의 성공 패턴, 독자 기대, 검증된 공식을 조사한다.
-**프레임워크**: `${CLAUDE_PLUGIN_ROOT}/skills/design/references/genre-dna-framework.md`의 8개 분석축을 따른다.
+**프레임워크**: `{{NS_ROOT}}/skills/design/references/genre-dna-framework.md`의 8개 분석축을 따른다.
 
 **조사 항목**:
 - 해당 장르 상위 인기작 20개의 공통 패턴

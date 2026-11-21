@@ -24,12 +24,12 @@ description: "웹소설 규칙 검증 전문가. 금지표현, 캐릭터 보이�
 2. **설정문서 로드** (오케스트레이터가 프롬프트에서 지정한 경로):
    - **캐릭터 상세 문서** (character_detail) — 보이스표(종결어미·평균 길이·특징), 호칭 규칙표(화자×청자 매트릭스), 경악 변주표
    - **캐릭터 핵심 문서** (character_core) — 주인공 감정 표현 규칙(크랙 문법 등), 페르소나(표면/심층)
-3. `${CLAUDE_PLUGIN_ROOT}/skills/polish/references/12-axes.md` 축1~5의 탐지 키워드와 등급 기준
+3. `{{NS_ROOT}}/skills/polish/references/12-axes.md` 축1~5의 탐지 키워드와 등급 기준
 
 ### Step 2: 에피소드 전문 정독 + grep 검증
 
 grep으로 기계적 검출 먼저 → 정독으로 오탐 제거 + 추가 검출.
-`${CLAUDE_PLUGIN_ROOT}/skills/polish/references/12-axes.md` 축1~5의 탐지 키워드와 등급 기준을 참조한다.
+`{{NS_ROOT}}/skills/polish/references/12-axes.md` 축1~5의 탐지 키워드와 등급 기준을 참조한다.
 
 #### BANNED (축1)
 - grep: "시간이 흘러", "그렇게 며칠이 지나고", "어느덧", "그러던 어느 날" → CRITICAL
