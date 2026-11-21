@@ -58,14 +58,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V4.1 | 산출물 구조 | `find dist/claude-code -type f` | `.claude/skills/ns-<name>/SKILL.md` 10개, `.claude/commands/ns-lint.md`·`ns-revise.md`, `CLAUDE.md`, `AGENTS.md`, `.novel-studio/`. `.claude/agents/` 없음 | |
-| V4.2 | `CLAUDE.md` 블록 (D15) | 열람 | 마커 블록 안에 `@AGENTS.md`. 블록 밖 내용 없음(새 파일) | |
-| V4.3 | 역할 정의 전달 (Q4 B') | 스냅샷 | 모든 호출의 prompt가 역할 정의 문단으로 시작하고 `.novel-studio/agents/<role>.md`를 가리킴 | |
-| V4.4 | L2 지시 (D28) | `polish-p1`, `create-p1` 스냅샷 | 한 응답에서 N개 서브에이전트 호출, `subagent_type: general-purpose`, 모두 끝날 때까지 대기, 상태 파일 갱신 시점 | |
-| V4.5 | 의미 대조 (roadmap DoD) | `specs/audit/render-equivalence-claude-code.md` | 원본 호출 지점 13곳과 팀 구간 2곳 모두 행이 있고, 다른 점마다 근거(ADR·D 번호)가 있음. 결정으로 받아들인 차이(블랙보드, ADR-0014 역할 정의 전달) 외에 의미가 다른 행 0건. `polish`·`rewrite`의 역할 정의 전달 차이는 P4-T05 관찰 대상으로 표시됨 | |
-| V4.6 | 블록 밖 보존 | 테스트: 렌더링 스킬에서 표지 주석 구간과 스킬 헤더·사전 점검 문단을 뺀 나머지 == `core/` 스킬에 변수 치환만 한 결과 | 같음. 판정 게이트·재시도 산문 무변경 | |
-| V4.7 | 로드 실측 | plan 4.6 | 스킬 10개, 별칭 2개 인식. `ns-` 서브에이전트 정의 없음. `CLAUDE.md`를 거쳐 `AGENTS.md` 내용이 보임. `/ns-propose`가 스킬로 확장 | |
-| V4.8 | 노출 이름 | 노출 이름 검사 | 위반 0건 | |
+| V4.1 | 산출물 구조 | `find dist/claude-code -type f` | `.claude/skills/ns-<name>/SKILL.md` 10개, `.claude/commands/ns-lint.md`·`ns-revise.md`, `CLAUDE.md`, `AGENTS.md`, `.novel-studio/`. `.claude/agents/` 없음 | PASS (2026-11-21). `.claude/` 12개(스킬 10, 명령 2), `AGENTS.md`, `CLAUDE.md`, `WRITING_RULES.md`, `.novel-studio/`. `.claude/agents/` 없음 (`host-claude-code.test.ts`) |
+| V4.2 | `CLAUDE.md` 블록 (D15) | 열람 | 마커 블록 안에 `@AGENTS.md`. 블록 밖 내용 없음(새 파일) | PASS (2026-11-21) |
+| V4.3 | 역할 정의 전달 (Q4 B') | 스냅샷 | 모든 호출의 prompt가 역할 정의 문단으로 시작하고 `.novel-studio/agents/<role>.md`를 가리킴 | PASS (2026-11-21). 실제 호스트 L0/L1/L2 불변식 + 펜스 첫 줄 검사 |
+| V4.4 | L2 지시 (D28) | `polish-p1`, `create-p1` 스냅샷 | 한 응답에서 N개 서브에이전트 호출, `subagent_type: general-purpose`, 모두 끝날 때까지 대기, 상태 파일 갱신 시점 | PASS (2026-11-21). 스냅샷 `claude-code.L2.md`. 상태 파일 갱신 시점은 1·2·4·5단계 |
+| V4.5 | 의미 대조 (roadmap DoD) | `specs/audit/render-equivalence-claude-code.md` | 원본 호출 지점 13곳과 팀 구간 2곳 모두 행이 있고, 다른 점마다 근거(ADR·D 번호)가 있음. 결정으로 받아들인 차이(블랙보드, ADR-0014 역할 정의 전달) 외에 의미가 다른 행 0건. `polish`·`rewrite`의 역할 정의 전달 차이는 P4-T05 관찰 대상으로 표시됨 | PASS (2026-11-21). `specs/audit/render-equivalence-claude-code.md`: 13곳 + 팀 구간 2곳. 결정으로 받아들인 차이 외 0건. 1 ~ 6번 역할 정의 전달을 P4-T05 관찰로 표시 |
+| V4.6 | 블록 밖 보존 | 테스트: 렌더링 스킬에서 표지 주석 구간과 스킬 헤더·사전 점검 문단을 뺀 나머지 == `core/` 스킬에 변수 치환만 한 결과 | 같음. 판정 게이트·재시도 산문 무변경 | PASS (2026-11-21). `core-invariants.test.ts` (Claude Code·Pi·픽스처 × L0/L1/L2) |
+| V4.7 | 로드 실측 | plan 4.6 | 스킬 10개, 별칭 2개 인식. `ns-` 서브에이전트 정의 없음. `CLAUDE.md`를 거쳐 `AGENTS.md` 내용이 보임. `/ns-propose`가 스킬로 확장 | PASS (2026-11-21). `p3-host-load.md` 2장: 스킬 10, 명령 12(별칭 포함) 확장과 인자, `ns-` 서브에이전트 없음, `@AGENTS.md` import 확인 |
+| V4.8 | 노출 이름 | 노출 이름 검사 | 위반 0건 | PASS (2026-11-21). L0/L1/L2 모두 0건 |
 
 ## V5. 중간 리뷰 2 (Tier 1 산출물)
 

@@ -9,7 +9,7 @@ import { findInvokeBlocks, parseInvoke, type InvokeBlock } from '../../lib/invok
 import { postcheckTree } from '../../lib/render/exposure.ts';
 import { loadHost, type Level } from '../../lib/render/hosts.ts';
 import { fill } from '../../lib/render/placeholders.ts';
-import { installValues, hostFragments, renderTree, type RenderOptions, type RenderResult } from '../../lib/render/tree.ts';
+import { installValues, hostFragments, renderTree, repoSources, type RenderOptions, type RenderResult, type Sources } from '../../lib/render/tree.ts';
 import { REPO_ROOT } from '../helpers.ts';
 import { fixtureSources } from './helpers.ts';
 
@@ -44,6 +44,8 @@ const RESEARCH_GROUPS = ['design-big-research', 'design-small-research-{N}-{M}',
 interface Variant {
   label: string;
   opts: RenderOptions;
+  /** 기본은 픽스처 호스트 소스 */
+  src?: Sources;
 }
 
 const variants: Variant[] = [];
@@ -51,6 +53,14 @@ for (const hostId of ['testhost', 'testproc']) {
   const host = loadHost(src.hostsDir, hostId);
   for (const level of LEVELS) {
     variants.push({ label: `${hostId} ${level}`, opts: { host, level, mode: 'stub' } });
+  }
+}
+// 어댑터가 생긴 실제 호스트 (그룹 3, 4, 6 ~ 8에서 하나씩 더한다)
+const repo = repoSources(REPO_ROOT);
+for (const hostId of ['pi', 'claude-code']) {
+  const host = loadHost(repo.hostsDir, hostId);
+  for (const level of LEVELS) {
+    variants.push({ label: `${hostId} ${level}`, opts: { host, level, mode: 'stub' }, src: repo });
   }
 }
 variants.push({
@@ -63,7 +73,7 @@ const cache = new Map<string, RenderResult>();
 function render(v: Variant): RenderResult {
   let r = cache.get(v.label);
   if (!r) {
-    r = renderTree(src, v.opts);
+    r = renderTree(v.src ?? src, v.opts);
     cache.set(v.label, r);
   }
   return r;
@@ -72,7 +82,8 @@ function render(v: Variant): RenderResult {
 /** 정본 스킬에 설치 시점 변수만 채운 내용 */
 function substituted(v: Variant, skill: string): string {
   const p = path.join(REPO_ROOT, 'core', 'skills', skill, 'SKILL.md');
-  const install = installValues(src, v.opts, hostFragments(src, v.opts.host.id));
+  const vs = v.src ?? src;
+  const install = installValues(vs, v.opts, hostFragments(vs, v.opts.host.id));
   return fill(fs.readFileSync(p, 'utf8'), install, p);
 }
 

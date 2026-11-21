@@ -36,3 +36,33 @@
 - trust 승인 화면과 `/ns-` 자동완성 (대화형, 사용자 체크리스트)
 - 도구를 켠 실행에서 스텁 -> 본문 읽기, L0 역할 연기, L2 자식 프로세스 실행과 역할 파일 읽기
 - `--mode copy` 설치본: 복사된 본문의 `.novel-studio/...` 참조도 스킬 디렉토리 기준으로 해석될 수 있다. 기본값은 `stub`이고, 복사 모드 호스트별 기본값은 P4에서 정한다(ADR-0005)
+
+## 2. Claude Code (P3-T03, 2026-11-21, Claude Code 2.1.330)
+
+### 2.1 방법
+
+- 픽스처: `node tools/ns.ts build --host claude-code --out ~/novels/ns-sandbox/p3/claude-load` (L2), `git init` 후 한 번 커밋.
+- 인식 목록: `claude -p --tools "" --output-format stream-json --verbose "OK..."`의 `system/init` 이벤트(`skills`, `slash_commands`, `agents`).
+- 명령·스킬 확장: `claude -p --tools "" --session-id <uuid> "/ns-<name> EP001-EP005"`를 실행하고, 세션 기록(`~/.claude/projects/<프로젝트>/<uuid>.jsonl`)의 `isMeta: true` user 메시지(확장된 스킬 본문)를 읽는다. 도구가 없으므로 모델이 파일을 읽어 만든 내용이 아니다. 확장 메시지가 기록되면 실행을 끝냈다(저장소 밖 `/tmp/nsprobe/cc-fast.sh`).
+- `@AGENTS.md` import: 도구 없이 "컨텍스트의 AGENTS.md에서 '- 호스트:', '- 능력 수준:' 줄을 인용하라"고 묻는다.
+
+### 2.2 결과
+
+| 항목 | 결과 |
+|---|---|
+| 스킬 | `init.skills`에 `ns-bootstrap` ~ `ns-rewrite` 10개 |
+| 슬래시 명령 | `init.slash_commands`에 스킬 10개 + `ns-lint`, `ns-revise` (`.claude/commands/`) |
+| 서브에이전트 정의 | `init.agents` = `claude`, `Explore`, `general-purpose`, `Plan`, `statusline-setup`, `web-fetch`. `ns-` 정의 없음(ADR-0014) |
+| 명령 12개 확장 | 12개 모두 `isMeta` user 메시지로 스텁 본문이 들어오고 `$ARGUMENTS`가 `EP001-EP005`로 바뀜. `ns-lint` -> `polish`, `ns-revise` -> `rewrite`. stderr 없음 |
+| 스킬 경로 안내 | 확장 메시지 맨 앞에 "Base directory for this skill: `<.claude/skills/ns-create>`". 스텁 문구가 "프로젝트 루트(작업 디렉토리)의 `.novel-studio/...`"라 스킬 디렉토리 기준으로 해석될 여지가 없다(1.3에서 고친 문구) |
+| `CLAUDE.md` -> `AGENTS.md` | 도구 없이 `- 호스트: Claude Code`, `- 능력 수준: L2 — 역할을 Agent 도구의 범용 서브에이전트로 실행하고...`를 그대로 인용함. import 동작 |
+| 경고 | 없음 |
+
+### 2.3 사용자 환경에 남은 것
+
+- print 모드 실행마다 세션 기록이 `~/.claude/projects/-Users-siabard-novels-ns-sandbox-p3-claude-load/`에 남는다(확장 판정의 근거). 프로젝트 설정·전역 설정은 바꾸지 않았다. 필요 없으면 이 디렉토리를 지워도 된다.
+
+### 2.4 남은 확인 (그룹 12)
+
+- 도구를 켠 실행에서 스텁 -> 본문 읽기, 한 응답 N개 범용 서브에이전트 호출, 서브에이전트가 첫 단계로 역할 파일을 읽는지
+- `/ns-` 자동완성 목록 (대화형, 사용자 체크리스트)

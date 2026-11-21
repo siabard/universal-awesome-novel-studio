@@ -137,15 +137,16 @@
 
 ## 4. Claude Code 어댑터 (P3-T03)
 
-- [ ] 4.1 `hosts/claude-code/host.json`: 기본·최대 L2, 스킬 `.claude/skills/`, 별칭 명령 `.claude/commands/`, 컨텍스트 파일 `CLAUDE.md` 블록 + `AGENTS.md` 블록
-- [ ] 4.2 `hosts/claude-code/render/`: L2 조각(한 응답에서 N개 Agent 도구 호출, `subagent_type: general-purpose`, prompt는 역할 정의 문단으로 시작하는 펜스 내용 전체, D12, D28), L1 조각(하나씩 호출)
-- [ ] 4.3 어댑터: `.claude/skills/ns-<name>/SKILL.md` 10개, `.claude/commands/ns-lint.md`·`ns-revise.md`, `CLAUDE.md` 블록(`@AGENTS.md`)
-- [ ] 4.4 원본 호출 방식과의 의미 대조 (DoD): `specs/audit/render-equivalence-claude-code.md`
+- [x] 4.1 `hosts/claude-code/host.json`: 기본·최대 L2, 스킬 `.claude/skills/`, 별칭 명령 `.claude/commands/`, 컨텍스트 파일 `CLAUDE.md` 블록 + `AGENTS.md` 블록
+- [x] 4.2 `hosts/claude-code/render/`: L2 조각(한 응답에서 N개 Agent 도구 호출, `subagent_type: general-purpose`, prompt는 역할 정의 문단으로 시작하는 펜스 내용 전체, D12, D28), L1 조각(하나씩 호출)
+- [x] 4.3 어댑터: `.claude/skills/ns-<name>/SKILL.md` 10개, `.claude/commands/ns-lint.md`·`ns-revise.md`, `CLAUDE.md` 블록(`@AGENTS.md`)
+- [x] 4.4 원본 호출 방식과의 의미 대조 (DoD): `specs/audit/render-equivalence-claude-code.md`
   - 원본 호출 지점 13곳 + 설계 스킬 팀 구간(OV-03, OV-12)마다: 원본의 호출 방식(역할 지정 방식, 동시성, 배경 실행, 결과 회수)과 렌더링된 L2 지시를 나란히 적고, 같은 점·다른 점·다른 이유(ADR-0003 블랙보드, ADR-0014 역할 정의 전달, D28 등)를 적는다. 특히 원본 `polish`·`rewrite`의 등록 서브에이전트 호출(역할 정의 = 시스템 프롬프트)과 렌더링된 범용 서브에이전트 + 역할 파일 읽기의 차이는 "P4-T05에서 관찰"로 표시한다
   - 판정 게이트·재시도 산문이 렌더링 뒤에도 그대로인지 확인한다(블록 밖 텍스트는 변수 치환 외에 바뀌지 않음)
-- [ ] 4.5 테스트: 트리 구조(`.claude/agents/` 없음), `CLAUDE.md` 블록, L2/L1 스냅샷, 노출 이름 검사
-- [ ] 4.6 Claude Code 실측: `dist/claude-code`를 `~/novels/ns-sandbox/p3/claude-load/`로 복사하고 print 모드로 인식 목록(스킬 `ns-*` 10개, 명령 별칭 2개, `CLAUDE.md` -> `AGENTS.md` import 표식)을 확인한다. `--tools ""`로 `/ns-propose`가 스킬 본문으로 확장되는지 본다. `specs/audit/p3-host-load.md`에 기록
-- [ ] 4.7 검증 V4를 수행하고 커밋한다 (`feat(P3-T03): ...`)
+  - 구현 메모 (2026-11-21): 실제 호스트(Pi, Claude Code)도 `core-invariants.test.ts`의 불변식(프롬프트 보존, 블록 밖 보존 등) 대상에 넣었다. 남은 어댑터도 생길 때마다 더한다. 확장 판정은 세션 기록의 `isMeta` 메시지로 했다(`p3-host-load.md` 2장)
+- [x] 4.5 테스트: 트리 구조(`.claude/agents/` 없음), `CLAUDE.md` 블록, L2/L1 스냅샷, 노출 이름 검사
+- [x] 4.6 Claude Code 실측: `dist/claude-code`를 `~/novels/ns-sandbox/p3/claude-load/`로 복사하고 print 모드로 인식 목록(스킬 `ns-*` 10개, 명령 별칭 2개, `CLAUDE.md` -> `AGENTS.md` import 표식)을 확인한다. `--tools ""`로 `/ns-propose`가 스킬 본문으로 확장되는지 본다. `specs/audit/p3-host-load.md`에 기록
+- [x] 4.7 검증 V4를 수행하고 커밋한다 (`feat(P3-T03): ...`)
 
 ## 5. 중간 리뷰 2: Tier 1 산출물
 
