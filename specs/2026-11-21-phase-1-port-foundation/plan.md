@@ -60,24 +60,24 @@
 
 ## 2. frontmatter 파서와 원본 로더 (P1-T02)
 
-- [ ] 2.1 `tools/lib/frontmatter.ts`
+- [x] 2.1 `tools/lib/frontmatter.ts`
   - 파일 첫 줄이 `---`일 때만 frontmatter로 본다. 닫는 `---`까지를 파싱하고, 본문 시작 오프셋을 함께 돌려준다
   - 지원: `key: value`, 큰따옴표·작은따옴표 문자열(이스케이프 `\"`, `\\`), 단순 리스트(`- item`, `[a, b]`). 그 밖의 문법(중첩 맵, 여러 줄 스칼라 `|`/`>`)은 파일:줄과 함께 오류
   - 직렬화 함수는 만들지 않는다. 규칙은 원문 문자열을 다루고(D3), 파서는 검사용으로만 쓴다
-- [ ] 2.2 `tools/test/frontmatter.test.ts`: 정상 케이스, 따옴표 안의 콜론·`#`, 이스케이프, 리스트 두 형식, frontmatter 없음, 닫는 구분자 없음, 지원하지 않는 문법
-- [ ] 2.3 `tools/lib/upstream.ts`
+- [x] 2.2 `tools/test/frontmatter.test.ts`: 정상 케이스, 따옴표 안의 콜론·`#`, 이스케이프, 리스트 두 형식, frontmatter 없음, 닫는 구분자 없음, 지원하지 않는 문법
+- [x] 2.3 `tools/lib/upstream.ts`
   - 원본 경로 상수 `upstream/awesome-novel-studio`
   - `loadUpstream()`: `agents/*.md`, `skills/*/SKILL.md`, `skills/*/references/*.md`를 경로 사전순으로 읽는다. 결과는 `{ path, content, frontmatter? }` 목록. 대상은 이 마크다운 38개뿐이고, 원본 루트 파일(`README*`, `index.html`, `.claude-plugin/`, `.claude/`, `LICENSE` 등)은 `core/`에 넣지 않는다 (Q1). 버전 조회용 `plugin.json`만 읽는다
   - 원본 정보: 커밋(`git -C ... rev-parse HEAD`), 커밋 시각(`git log -1 --format=%cI`), 버전(`.claude-plugin/plugin.json`의 `version`)
   - 무결성 검사(D10): 서브모듈 미초기화, 작업 트리 변경(`git status --porcelain`), 기대 파일 집합과의 차이
   - `node:child_process`는 git 조회에만 쓴다(tech_stack 2장)
-- [ ] 2.4 `ns upstream status` (Q8: 로컬 정보만, 네트워크 접근 없음)
+- [x] 2.4 `ns upstream status` (Q8: 로컬 정보만, 네트워크 접근 없음)
   - 출력: 원본 경로, 커밋(짧은 해시와 전체), 커밋 시각, 버전, 작업 트리 상태, 대상 파일 수(전체/frontmatter 있음), `port/upstream.lock.json`과의 커밋·버전 일치 여부(lock이 없으면 "아직 port 안 함")
   - 무결성 문제가 있으면 종료 코드 1
-- [ ] 2.5 `tools/test/upstream.test.ts`
+- [x] 2.5 `tools/test/upstream.test.ts`
   - 실제 서브모듈 통합 테스트(D21): 38개 로드, frontmatter 28개 파싱 성공, 키가 `name`, `description`뿐임
   - 작업 트리 변경 감지: 임시 git 저장소 픽스처에서 파일을 고쳐 오류가 나는지 확인 (실제 서브모듈은 건드리지 않는다)
-- [ ] 2.6 검증 V2를 수행하고 커밋한다
+- [x] 2.6 검증 V2를 수행하고 커밋한다
 
 ## 3. 포팅 엔진 골격 (P1-T03)
 

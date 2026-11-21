@@ -11,18 +11,13 @@ import {
   EXIT_USAGE,
   stdio,
   UsageError,
+  type CommandContext,
   type ExitCode,
   type Output,
 } from './lib/cli.ts';
 
 /** 저장소 루트 (tools/의 부모) */
 export const REPO_ROOT = path.resolve(import.meta.dirname, '..');
-
-interface CommandContext {
-  args: string[];
-  io: Output;
-  root: string;
-}
 
 interface Command {
   /** 공백으로 구분된 명령 이름 (예: "upstream status") */
@@ -39,7 +34,7 @@ const COMMANDS: Command[] = [
     name: 'upstream status',
     usage: 'upstream status',
     summary: '원본 서브모듈의 커밋·버전, 작업 트리 상태, lock 파일과의 일치 여부를 출력한다',
-    plannedPhase: 'P1-T02',
+    run: async (ctx) => (await import('./lib/commands/upstream-status.ts')).run(ctx),
   },
   {
     name: 'port',

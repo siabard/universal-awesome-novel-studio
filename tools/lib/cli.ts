@@ -53,3 +53,12 @@ export function bufferOutput(): Output & { stdout: string[]; stderr: string[] } 
     },
   };
 }
+
+/** 명령 실행 컨텍스트 */
+export interface CommandContext {
+  /** 명령 이름 뒤의 인자 */
+  args: string[];
+  io: Output;
+  /** 저장소 루트 */
+  root: string;
+}

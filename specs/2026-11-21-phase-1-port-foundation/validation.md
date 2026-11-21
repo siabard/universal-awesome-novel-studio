@@ -22,12 +22,12 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V2.1 | 파서 단위 테스트 | `node --test tools/test/frontmatter.test.ts` | 통과. plan 2.2의 사례가 모두 있음 | |
-| V2.2 | 원본 로드 | `node tools/ns.ts upstream status` | 커밋 `bb72065`, 버전 `1.1.0`, 대상 파일 38개, frontmatter 28개, 작업 트리 깨끗함, 종료 코드 `0` | |
-| V2.3 | 전수 파싱 | `node --test tools/test/upstream.test.ts` | 28개 파일의 frontmatter가 모두 파싱되고 키가 `name`, `description`뿐 | |
-| V2.4 | 변경 감지 | 같은 테스트의 임시 저장소 사례 | 작업 트리 변경이 있으면 오류와 종료 코드 `1` | |
-| V2.5 | 서브모듈 무변경 | `git -C upstream/awesome-novel-studio status --porcelain` | 출력 없음 (테스트가 실제 서브모듈을 건드리지 않았음) | |
-| V2.6 | 원격 접근 없음 (Q8-A) | 네트워크를 끊거나 `GIT_TERMINAL_PROMPT=0`으로 `upstream status` 실행 | 정상 출력 | |
+| V2.1 | 파서 단위 테스트 | `node --test tools/test/frontmatter.test.ts` | 통과. plan 2.2의 사례가 모두 있음 | PASS 2026-11-21: 10개 사례 통과 (정상, 따옴표 안 콜론·`#`, 이스케이프, 리스트 두 형식, frontmatter 없음, 닫는 구분자 없음, 지원하지 않는 문법 13종) |
+| V2.2 | 원본 로드 | `node tools/ns.ts upstream status` | 커밋 `bb72065`, 버전 `1.1.0`, 대상 파일 38개, frontmatter 28개, 작업 트리 깨끗함, 종료 코드 `0` | PASS 2026-11-21: `bb72065`, `1.1.0`, 38개, frontmatter 28개, 깨끗함, lock 없음("아직 port 안 함"), 종료 코드 0 |
+| V2.3 | 전수 파싱 | `node --test tools/test/upstream.test.ts` | 28개 파일의 frontmatter가 모두 파싱되고 키가 `name`, `description`뿐 | PASS 2026-11-21: 28개 파싱, 키 `description`, `name`뿐, references 10개는 frontmatter 없음 |
+| V2.4 | 변경 감지 | 같은 테스트의 임시 저장소 사례 | 작업 트리 변경이 있으면 오류와 종료 코드 `1` | PASS 2026-11-21: 임시 git 저장소에서 수정·추가 파일 감지, `upstream status` 종료 코드 1 |
+| V2.5 | 서브모듈 무변경 | `git -C upstream/awesome-novel-studio status --porcelain` | 출력 없음 (테스트가 실제 서브모듈을 건드리지 않았음) | PASS 2026-11-21: 출력 없음 |
+| V2.6 | 원격 접근 없음 (Q8-A) | 네트워크를 끊거나 `GIT_TERMINAL_PROMPT=0`으로 `upstream status` 실행 | 정상 출력 | PASS 2026-11-21: `GIT_TERMINAL_PROMPT=0`에서 정상 출력(종료 코드 0). 코드에 fetch·원격 조회 없음 |
 
 ## V3. 포팅 엔진 골격 (P1-T03)
 
