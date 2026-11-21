@@ -5,7 +5,7 @@
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) · [decisions/](../decisions/README.md)
 > 입력 문서: [claude-dependencies.md](../audit/claude-dependencies.md) (4장 오버레이 후보, F-01 ~ F-06) · [forbidden-token-reconciliation.md](../audit/forbidden-token-reconciliation.md) · [host-capabilities.md](../audit/host-capabilities.md) · [pi-subagent-options.md](../audit/pi-subagent-options.md) · [기준선 RUN_LOG](../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **Exit 완료, 최종 승인 대기** (2026-11-21 착수·완료). Q1 ~ Q12는 모두 추천안으로 확정되었다(2026-11-21 사용자 답변). 헌장 반영(plan 0.4)을 마쳤다.
+> 상태: **완료** (2026-11-21 착수·완료·최종 승인, `master` 병합). Q1 ~ Q12는 모두 추천안으로 확정되었다(2026-11-21 사용자 답변). 헌장 반영(plan 0.4)을 마쳤다.
 
 ## 1. 목적
 
