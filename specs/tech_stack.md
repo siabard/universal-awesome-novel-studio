@@ -259,6 +259,8 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건
 
 npm scripts (`package.json`): `port`, `typecheck`, `test`, `check`, `verify` (= typecheck + test + `port --dry-run` + check).
 
+- P1 시점의 scripts는 `typecheck`, `test`, `port`, `port:dry`, `verify`(= typecheck + test + `port --dry-run`)다. `check`는 `ns check`를 구현하는 P4-T01에서 추가하고 그때 `verify`에 넣는다 (Phase 1 requirements D19).
+
 ## 10. 버전 정책
 - `install.json`과 `core/PORTED_FROM.md`에 원본 버전(`upstream: 1.1.0`), 원본 커밋 해시, 포크 버전(`fork: 0.x.y`, SemVer)을 기록한다.
 - 포크 버전은 `package.json`의 `version`을 단일 출처로 삼는다. 원본 버전을 올려 포팅하면 포크는 최소 minor 버전을 올린다.

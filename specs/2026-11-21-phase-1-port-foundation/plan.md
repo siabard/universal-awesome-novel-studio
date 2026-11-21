@@ -220,10 +220,10 @@
 
 ## 11. 마무리
 
-- [ ] 11.1 `npm run verify`가 통과하는지 확인한다
-- [ ] 11.2 roadmap.md에서 P1-T01 ~ P1-T10을 `- [x]`로 바꾼다. Q2 결정에 따라 P2 관련 작업(P2-T05 ~ P2-T09, P2 Exit Criteria)에 "유예 목록 항목 제거·파일 삭제"를 DoD로 추가한다
-- [ ] 11.3 tech_stack.md에 0.4의 변경(Q2, Q3, Q7, Q8)이 그대로 있는지 확인하고, 9장 npm scripts에 `check`는 P4-T01에서 추가된다는 사실(D19)을 적는다
-- [ ] 11.4 임시 `README.md`에 개발 명령(`npm install`, `npm run verify`, `node tools/ns.ts --help`)을 한 단락 추가한다
+- [x] 11.1 `npm run verify`가 통과하는지 확인한다
+- [x] 11.2 roadmap.md에서 P1-T01 ~ P1-T10을 `- [x]`로 바꾼다. Q2 결정에 따라 P2 관련 작업(P2-T05 ~ P2-T09, P2 Exit Criteria)에 "유예 목록 항목 제거·파일 삭제"를 DoD로 추가한다
+- [x] 11.3 tech_stack.md에 0.4의 변경(Q2, Q3, Q7, Q8)이 그대로 있는지 확인하고, 9장 npm scripts에 `check`는 P4-T01에서 추가된다는 사실(D19)을 적는다
+- [x] 11.4 임시 `README.md`에 개발 명령(`npm install`, `npm run verify`, `node tools/ns.ts --help`)을 한 단락 추가한다
 - [ ] 11.5 이 디렉토리의 `plan.md` 체크박스를 실제 상태와 맞춘다
 - [ ] 11.6 validation.md의 머지 판정 체크리스트를 수행하고 결과를 기록한다
 - [ ] 11.7 사용자 승인 후 `master`에 병합한다

@@ -70,43 +70,43 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 ### P1-A. 툴체인과 엔진
 
-- [ ] **P1-T01** 툴체인 골격
+- [x] **P1-T01** 툴체인 골격
   - 산출물: `package.json` (런타임 의존 0), `tsconfig.json` (tech_stack 2장 제약), `tools/ns.ts` (`node:util` `parseArgs` 기반 서브커맨드 라우팅), `tools/test/`
   - DoD: `node tools/ns.ts --help`가 동작하고 `npm run typecheck`와 `npm test`가 통과한다.
   - 의존: 없음
-- [ ] **P1-T02** frontmatter 파서와 원본 로더
+- [x] **P1-T02** frontmatter 파서와 원본 로더
   - 산출물: 서브모듈의 마크다운 38개(에이전트 18, `SKILL.md` 10, references 10)를 읽는 로더, 원본 커밋과 버전 조회(`git`, `plugin.json`), `ns upstream status`
   - DoD: frontmatter가 있는 28개 파일(에이전트 18, `SKILL.md` 10)의 frontmatter를 모두 파싱하고 단위 테스트가 있다. 서브모듈 작업 트리에 변경이 있으면 오류를 낸다.
   - 의존: P1-T01, P0-T01
-- [ ] **P1-T03** 포팅 엔진 골격
+- [x] **P1-T03** 포팅 엔진 골격
   - 산출물: 단계 파이프라인(로드 -> 규칙 -> 구조 변환 -> 오버레이 -> 사후 검사), `core/` 출력, `port/upstream.lock.json`, `core/PORTED_FROM.md`, `--dry-run`(재생성 결과를 커밋된 `core/`와 비교)
   - DoD: 규칙이 하나도 없어도 원본을 `core/`로 그대로 복사하고 lock 파일을 기록한다. 같은 입력이면 같은 출력이 나온다(재현성 테스트).
   - 의존: P1-T02
-- [ ] **P1-T04** 금지 토큰 목록과 사후 검사
+- [x] **P1-T04** 금지 토큰 목록과 사후 검사
   - 산출물: `port/forbidden-tokens.ts`, 사후 검사 단계
   - DoD: 남아 있는 금지 토큰을 파일:줄로 보고하고 `port`를 실패시킨다. 지금 시점에서는 실패하는 것이 정상이며, 남은 토큰 수가 P0-T04 목록과 맞는다. 목록에는 tech_stack 4.7의 보강 토큰(P0-T04 F-07)을 포함한다. 토큰이 없는 의미상 대상 구간(F-06, "에이전트 팀" 선언 등)은 오버레이 목록으로 관리하고, 문구 토큰으로 추가할지 이 작업에서 결정한다.
   - 의존: P1-T03, P0-T04
 
 ### P1-B. 1계층 규칙
 
-- [ ] **P1-T05** 규칙 `ns-root`, `cross-skill-ref`
+- [x] **P1-T05** 규칙 `ns-root`, `cross-skill-ref`
   - DoD: `core/`에 `CLAUDE_PLUGIN_ROOT`가 0건이다. 모든 스킬 간 참조가 `{{NS_ROOT}}/skills/<skill>/...` 형태이고 실존한다. 규칙 단위 테스트가 있다.
   - 의존: P1-T03
-- [ ] **P1-T06** 규칙 `tool-names`와 능력 용어집
+- [x] **P1-T06** 규칙 `tool-names`와 능력 용어집
   - 산출물: `protocol/capabilities.md`, 규칙 모듈
   - DoD: 종속성 목록의 도구 이름 항목이 모두 처리되었다. 용어집에 Tier 1·2 호스트 매핑이 있다. 용어집은 셸 실행(shell)과 검색 카운트(search.count) 능력을 포함하고, 원본의 "Claude Code 내장 Grep 도구만 사용, Bash 금지" 지시는 "검색 카운트 능력으로 센다. 스크립트 작성·실행은 금지하되 단일 `grep -c` 명령은 허용"으로 중립화한다(P0-T04 F-03, F-04, P0-T02 H-04).
   - 의존: P1-T03, P0-T02
-- [ ] **P1-T07** 규칙 `writing-rules`와 템플릿
+- [x] **P1-T07** 규칙 `writing-rules`와 템플릿
   - 산출물: 규칙 모듈, `templates/WRITING_RULES.md`
   - DoD: `core/`에서 `CLAUDE.md`가 폴백 설명 문맥에만 남아 있다. 원본에서 "CLAUDE.md의 보이스표/호칭표"를 정본으로 가리키던 부분(`12-axes.md`)의 의미가 바뀌지 않았다.
   - 의존: P1-T03
-- [ ] **P1-T08** 규칙 `command-prefix` (ADR-0011)
+- [x] **P1-T08** 규칙 `command-prefix` (ADR-0011)
   - DoD: 사용자에게 보여 주는 명령 표기 10개와 별칭이 모두 `/ns-*`로 바뀐다. 경로(`skills/create/` 등)와 일반 텍스트는 바뀌지 않는다. 경계 사례 단위 테스트가 있다.
   - 의존: P1-T03
-- [ ] **P1-T09** frontmatter 규격 검사
+- [x] **P1-T09** frontmatter 규격 검사
   - DoD: `core/`의 모든 `SKILL.md`가 Agent Skills 규격(name 규칙, 디렉토리명 일치, description 1024자 이하)을 지킨다. 위반은 `port` 실패로 보고한다.
   - 의존: P1-T03
-- [ ] **P1-T10** `AGENTS.md` 진입점 템플릿
+- [x] **P1-T10** `AGENTS.md` 진입점 템플릿
   - 산출물: `templates/AGENTS.block.md` (하네스 소개, `/ns-*` 명령 목록, 파이프라인 순서, `.novel-studio/protocol/` 읽기 지시, 능력 수준 표시 자리)
   - DoD: 템플릿만 읽어도 에이전트가 사용할 수 있는 명령과 순서를 알 수 있다. 마커 블록 형식을 지킨다.
   - 의존: P1-T06, P1-T08
@@ -142,19 +142,23 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - 의존: P1-T03
 - [ ] **P2-T05** 구조 변환 `agent-call -> ns-invoke`
   - DoD: 원본의 `Agent("<role>"): prompt: ...` 패턴을 파싱해 `ns-invoke`로 바꾸고, 프롬프트 본문을 한 글자도 바꾸지 않는다(테스트로 확인). 병렬 여부를 판단할 수 없는 패턴은 실패로 보고한다.
+  - 유예 목록: 구조 변환이 지우는 토큰이 있으면 해당 작업(P2-T06 ~ P2-T08) 항목의 개수를 실제 값으로 고친다(Phase 1 Q2).
   - 의존: P2-T02, P1-T03
 
 ### P2-C. 스킬별 적용
 
 - [ ] **P2-T06** 파이프라인형 스킬: `polish`, `create`, `rewrite`, `propose`
   - DoD: 네 스킬의 서브에이전트 호출이 모두 `ns-invoke`로 바뀐다. 자동 변환이 안 되는 구간(`run_in_background` 문구, REWRITE 최대 2회 루프 설명 등)은 최소 범위의 오버레이로 처리한다. 재시도 조건과 판정 게이트가 원본과 같다.
+  - 유예 목록: `port/deferred-tokens.json`에서 담당이 `P2-T06`인 항목을 모두 지운다(Phase 1 Q2).
   - 의존: P2-T04, P2-T05, P2-T03
 - [ ] **P2-T07** 팀형 스킬: `design-big`과 관련 에이전트 정의 오버레이
   - 범위: `skills/design-big/SKILL.md`와 에이전트 정의 4개의 팀 통신 섹션(`concept-builder`, `character-architect`, `plot-hook-engineer`의 `## 팀 통신 프로토콜`, `domain-researcher`의 `## 협업`)이다(P0-T04 F-02, OV-16 ~ OV-19). 에이전트 쪽은 핸드오프 파일 작성 규약(`protocol/blackboard.md`)을 가리키게 한다
   - DoD: `TeamCreate`와 `SendMessage` 흐름(concept-builder -> character-architect -> plot-hook-engineer의 의존 핸드오프)을 블랙보드 핸드오프와 순차·병렬 `ns-invoke`로 다시 구성한다. 팀 종료와 정리 절차를 제거하거나 대체한다. 최종 산출물(부트스트랩, 캐릭터시트, 플롯훅가이드, `novel-config.md`)이 원본과 같다.
+  - 유예 목록: `port/deferred-tokens.json`에서 담당이 `P2-T07`인 항목을 모두 지운다(Phase 1 Q2).
   - 의존: P2-T04, P2-T03
 - [ ] **P2-T08** 팀형 스킬: `design-small` 오버레이
   - DoD: 리더 중계 핸드오프와 `TeamDelete` 안전 점검을 블랙보드 상태 파일 점검으로 대체한다.
+  - 유예 목록: `port/deferred-tokens.json`에서 담당이 `P2-T08`인 항목을 모두 지운다(Phase 1 Q2).
   - 의존: P2-T07
 
 ### P2-D. 리서치 폴백
@@ -162,9 +166,10 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 - [ ] **P2-T09** 웹 리서치 폴백 (ADR-0006)
   - 산출물: `protocol/research-fallback.md`, `domain-researcher`와 `genre-dna-framework.md`의 웹 검색 지시를 이 절차 참조로 바꾸는 오버레이 또는 규칙
   - DoD: 절차 순서는 (1) 호스트 웹 검색 (2) 설정된 MCP 검색 도구 (3) 사용자에게 MCP 설치 여부 질문(호스트별 설치 안내 링크) (4) 수동 리서치 모드(`_workspace/00_research/`에 자료 투입) 또는 리서치 생략 경고다. 검색은 되지만 페이지 조회가 안 되는 호스트(Claude Code 2.1.322는 `WebFetch` 없음, P0-T02 H-06)에서는 검색 결과 스니펫만으로 진행하는 단계를 둔다. 호스트별 MCP 설치 안내는 설정 파일 경로 대신 각 호스트의 CLI 명령(`claude mcp add`, `pi mcp add`, `agy mcp add` 등)으로 쓴다. 사용자 체크포인트 없이 자동 실행하던 원본 동작은 (1)(2)가 가능한 경우에만 유지한다.
+  - 유예 목록: `port/deferred-tokens.json`에서 담당이 `P2-T09`인 항목을 모두 지운다(Phase 1 Q2).
   - 의존: P2-T04, P0-T02
 
-**Exit Criteria**: `ns port`가 성공한다(남은 금지 토큰 0건). 오버레이 목록과 각 오버레이의 사유가 `core/PORTED_FROM.md`에 기록되어 있다.
+**Exit Criteria**: `ns port`가 성공한다(남은 금지 토큰 0건). 유예 목록 `port/deferred-tokens.json`이 비어 있고 파일을 삭제했다(Phase 1 Q2). 오버레이 목록과 각 오버레이의 사유가 `core/PORTED_FROM.md`에 기록되어 있다.
 
 ---
 
