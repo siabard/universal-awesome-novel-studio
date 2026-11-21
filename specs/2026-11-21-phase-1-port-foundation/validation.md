@@ -123,7 +123,7 @@
 | V11.2 | 남은 토큰은 P2 몫뿐 | `port/deferred-tokens.json`에서 `task`가 `P1-`로 시작하는 항목 수 | `0` | PASS 2026-11-21: `0` |
 | V11.3 | 남은 토큰 분류 | 유예 목록의 토큰 ID 집합 | 오케스트레이션 문법(`team-*`, `send-message`, `task-*`, `subagent-type`, `agent-type`, `general-purpose`, `run-in-background`, `agent-call`, `agent-tool`, `read-permission`, `dot-claude`, `agent-team`)과 P2 구간 안의 `tool-name`뿐. `claude-plugin-root`, `command-unprefixed`, `claude-code` 0건 | PASS 2026-11-21: 토큰 ID 16종 = 오케스트레이션 문법 15종 + `tool-name`(P2-T07 7, P2-T08 18, P2-T09 9). `claude-plugin-root`, `command-unprefixed`, `claude-code` 0건 |
 | V11.4 | 재현성 | 깨끗한 clone(`git clone --recurse-submodules <저장소> /tmp/ns-p1-clone`)에서 `npm ci && npm run verify` | 종료 코드 `0`, `git status --short` 출력 없음 | PASS 2026-11-21: 로컬 clone(`/tmp/ns-p1-clone`, 서브모듈 URL을 로컬 원본으로 바꿔 네트워크 없이 초기화)에서 `npm ci && npm run verify` 종료 코드 0, `git status --short` 출력 없음 |
-| V11.5 | 최소 Node 버전 (가능하면) | Node 22.18 이상 최소 버전에서 `npm test` | 통과. 해당 버전이 없으면 N/A와 사유 | N/A 2026-11-21: 설치된 Node 22는 22.14.0(최소 22.18 미만, type stripping 기본 비활성)뿐이다. Node 26.13.0에서만 확인. 사용자 승인 필요 |
+| V11.5 | 최소 Node 버전 (가능하면) | Node 22.18 이상 최소 버전에서 `npm test` | 통과. 해당 버전이 없으면 N/A와 사유 | N/A 2026-11-21: 설치된 Node 22는 22.14.0(최소 22.18 미만, type stripping 기본 비활성)뿐이다. Node 26.13.0에서만 확인. 사용자 승인(2026-11-21) |
 
 ## 공통 검증 (모든 커밋 전)
 
@@ -140,16 +140,16 @@
 
 다음을 **모두** 만족하면 병합할 수 있다.
 
-- [ ] M1. V1 ~ V11의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다 (V11.5 N/A, 사용자 승인 대기. V5.5는 기대값과 다른 PASS, 사유 기록)
+- [x] M1. V1 ~ V11의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다 (V11.5 N/A, 2026-11-21 사용자 승인. V5.5는 기대값과 다른 PASS, 사유 기록)
 - [x] M2. 공통 검증 C1 ~ C6을 통과했다 (2026-11-21: 서브모듈 `bb72065` 무변경, 링크 91개 깨짐 0, 새 파일 그림문자 0건, `histories.md`는 사용자 편집분만, 커밋마다 `port:dry` 0, `npm test` 통과)
 - [x] M3. roadmap.md P1 Exit Criteria를 충족한다 (V11.2, V11.3, V3.3, V11.4)
   - `ns port` 실행 시 남은 금지 토큰이 오케스트레이션 문법(P2 대상)뿐이다 (V11.2, V11.3)
   - `port --dry-run`이 재현성을 확인한다 (V3.3, V11.4)
 - [x] M4. roadmap.md의 P1-T01 ~ P1-T10이 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다 (11.7 병합만 남음)
 - [x] M5. requirements.md 5장의 미결 사항(Q1 ~ Q9)이 모두 답변되어 반영되었다 (2026-11-21: 모두 추천안)
-- [ ] M6. 헌장(mission, tech_stack, roadmap)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다 (최종 승인 시 함께 확인). 변경: tech_stack 3장(Q3), 4.7(Q2, Q7), 7장(Q8)은 plan 0.4에서 반영(2026-11-21, 리뷰 대상). 반영 완료(커밋 `38b6c71`): tech_stack 9장(npm scripts), roadmap P1 체크와 P2-T05 ~ T09·P2 Exit DoD(Q2 유예 목록)
+- [x] M6. 헌장(mission, tech_stack, roadmap)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다 (2026-11-21 승인). 변경: tech_stack 3장(Q3), 4.7(Q2, Q7), 7장(Q8)은 plan 0.4에서 반영(2026-11-21, 리뷰 대상). 반영 완료(커밋 `38b6c71`): tech_stack 9장(npm scripts), roadmap P1 체크와 P2-T05 ~ T09·P2 Exit DoD(Q2 유예 목록)
 - [x] M7. 중간 리뷰(V9)가 끝났다 (2026-11-21 승인)
-- [ ] M8. 사용자의 최종 승인을 받았다
+- [x] M8. 사용자의 최종 승인을 받았다 (2026-11-21)
 
 병합 방식: `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 후 `git submodule status`와 `npm run verify`를 다시 실행한다.
 
@@ -158,3 +158,4 @@
 | 날짜 | 판정 | 메모 |
 |---|---|---|
 | 2026-11-21 | 병합 대기 | M1(V11.5 N/A 승인), M6, M8 사용자 확인 대기. 그 밖의 항목 충족 |
+| 2026-11-21 | 병합 가능 | 사용자가 V11.5 N/A, 헌장 변경, 최종 병합을 승인. M1 ~ M8 충족. `master`에 fast-forward 병합 |

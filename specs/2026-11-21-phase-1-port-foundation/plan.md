@@ -226,4 +226,4 @@
 - [x] 11.4 임시 `README.md`에 개발 명령(`npm install`, `npm run verify`, `node tools/ns.ts --help`)을 한 단락 추가한다
 - [x] 11.5 이 디렉토리의 `plan.md` 체크박스를 실제 상태와 맞춘다
 - [x] 11.6 validation.md의 머지 판정 체크리스트를 수행하고 결과를 기록한다
-- [ ] 11.7 사용자 승인 후 `master`에 병합한다
+- [x] 11.7 사용자 승인 후 `master`에 병합한다 (2026-11-21, fast-forward)

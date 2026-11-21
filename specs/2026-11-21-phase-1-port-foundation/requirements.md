@@ -5,7 +5,7 @@
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) · [decisions/](../decisions/README.md)
 > 입력 감사 문서: [claude-dependencies.md](../audit/claude-dependencies.md) · [host-capabilities.md](../audit/host-capabilities.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **결정 확정, 착수 대기**. 5장의 Q1 ~ Q9는 2026-11-21 모두 추천안으로 확정되었다. 사용자의 착수 지시를 받은 뒤 진행한다.
+> 상태: **완료** (2026-11-21 `master`에 병합). Q1 ~ Q9는 모두 추천안으로 확정되었다.
 
 ## 1. 목적
 
