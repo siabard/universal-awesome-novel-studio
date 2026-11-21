@@ -142,7 +142,7 @@
 | V12.1 | Tier 1 설치 성공 | plan 12.2 ~ 12.4, `specs/audit/p3-exit-run.md` | Claude Code(L2), Pi(L0, L2) `install` 종료 코드 `0` | PASS (2026-11-21). 세 설치 모두 종료 코드 0 (`p3-exit-run.md` 1장) |
 | V12.2 | `/ns-propose` 실행 (Exit) | 같은 기록 | 세 실행 모두 스텁 -> 본문 읽기, `_workspace/01_proposals.md`, `{작품가제}_제안서.md` 저장까지 진행 | PASS (2026-11-21). 1차·2차 모두 세 실행이 `_workspace/01_proposals.md`, `회귀한 약사가 동네 약국을 살림_제안서.md`까지 진행 |
 | V12.3 | 렌더링 지시 준수 | 같은 기록 | Pi L0: L0 알림 1회, 역할 시작·종료 선언, 상태 파일. Pi 리서치: 사전 점검, 질문 1회, `_status.md`에 `skipped`. Claude Code: 실제 도구에 맞는 리서치 모드 기록(2.1.322 실측 기준이면 `search-only`와 알림 1회), 범용 서브에이전트 호출. 모든 실행에서 역할(서브에이전트, 자식 프로세스, L0 역할 연기)이 첫 단계로 역할 파일을 읽음. Pi L2: 작업 지시·`.log`·`.exit` 파일과 출력 파일 | PASS (2026-11-21, 2차). Pi L0 알림 1회·역할 선언·상태 파일, 리서치 질문 1회·`skipped`, Claude Code `search-only` 알림 1회·범용 서브에이전트, Pi L2 `_tasks/` 3종. 모든 역할이 첫 단계로 역할 파일을 읽음(Pi 자식은 재현으로 확인). Pi L0의 고정 문구 바꿔 쓰기는 P4-T09로 넘김(3장 #3) |
-| V12.4 | 사용자 체크리스트 | 같은 기록의 체크리스트 | `/ns-` 자동완성 목록과 Pi trust 화면 결과가 기록됨 | |
+| V12.4 | 사용자 체크리스트 | 같은 기록의 체크리스트 | `/ns-` 자동완성 목록과 Pi trust 화면 결과가 기록됨 | N/A (2026-11-21). 사용자가 체크리스트 결과 없이 최종 승인했다. 대화형 항목(U1 ~ U3)은 P4-T04 스모크 체크리스트와 P4-T05·P4-T06에서 확인한다 |
 | V12.5 | 결함 분류 | 같은 기록 | 모든 이상 사항이 "이 Phase에서 수정(커밋)" 또는 "P4-T09로 넘김(사유)"으로 분류됨 | PASS (2026-11-21). 6건 모두 분류(`p3-exit-run.md` 3장) |
 | V12.6 | 전체 검증 | `npm run verify; echo $?` | 종료 코드 `0` | PASS (2026-11-21). 종료 코드 0, 테스트 383개 |
 | V12.7 | 재현성 (깨끗한 clone) | `git clone --recurse-submodules <저장소> /tmp/ns-p3-clone` 후 `npm ci && npm run verify`, 그리고 5개 호스트 `build` (서브모듈 URL은 로컬 원본으로 바꿔도 됨) | 종료 코드 `0`, `git status --short` 출력 없음 | PASS (2026-11-21). `/tmp/ns-p3-clone` (로컬 clone, 서브모듈은 로컬 원본을 reference로): `npm ci`, `npm run verify` 0, 5개 호스트 `build` 0, `git status --short` 출력 없음 |
@@ -164,18 +164,18 @@
 
 다음을 **모두** 만족하면 병합할 수 있다.
 
-- [ ] M1. V0 ~ V12의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다 (Tier 2 항목을 낮춘 수준으로 마친 경우 포함)
+- [x] M1. V0 ~ V12의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다 (Tier 2 항목을 낮춘 수준으로 마친 경우 포함)
 - [x] M2. 공통 검증 C1 ~ C7을 통과했다 (2026-11-21: 서브모듈 `bb72065` 무변경, `specs/histories.md`는 사용자 편집분만, `dist/`·샌드박스 미추적, 저장소 안 호스트 디렉토리 없음)
 - [x] M3. roadmap.md P3 Exit Criteria를 충족한다 (V12.1, V12.2)
   - Tier 1 호스트 두 곳(Claude Code, Pi)에 `install`이 성공한다 (V12.1)
   - 각 호스트에서 `/ns-propose`를 실행할 수 있다 (V12.2)
 - [x] M4. 방법론 보존: 프롬프트 본문(V1.3), 블록 밖 산문과 판정 게이트(V4.6), 원본 호출 의미(V4.5)가 보존되었다. 역할 정의 전달이 모든 호스트·수준에서 하나다(V1.3a). `core/`와 `port/`가 바뀌지 않았다 (V12.8)
 - [x] M5. 사용자 보호: 멱등(V9.3), 사용자 수정 보호(V10.2), 소설 산출물 보호(V10.3)가 테스트로 확인되었다
-- [ ] M6. 헌장(mission, tech_stack, roadmap)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다 (plan 0.4, 13.2 ~ 13.4)
+- [x] M6. 헌장(mission, tech_stack, roadmap)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다 (plan 0.4, 13.2 ~ 13.4)
 - [x] M7. requirements.md 5장의 미결 사항(Q1 ~ Q8)이 모두 답변되어 반영되었다
 - [x] M8. 중간 리뷰 두 번(V2, V5)이 끝났다
 - [x] M9. roadmap.md의 P3-T01 ~ P3-T09가 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다 (남은 것: plan 12.5 사용자 체크리스트, 13.7 병합)
-- [ ] M10. 사용자의 최종 승인을 받았다
+- [x] M10. 사용자의 최종 승인을 받았다
 
 병합 방식: `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 후 `git submodule status`와 `npm run verify`를 다시 실행한다.
 
@@ -184,3 +184,4 @@
 | 날짜 | 판정 | 메모 |
 |---|---|---|
 | 2026-11-21 | 보류 (사용자 확인 대기) | M2 ~ M5, M7 ~ M9 충족. M1: V12.4(사용자 체크리스트) 결과 대기, 그 밖의 V 항목 PASS. V6.3(Oh My Pi L2 기능 실측)은 렌더링 PASS, 실행 확인을 P4-T07로 넘김. M6: 이 Phase 후반의 헌장·ADR 변경(tech_stack 4.5·5·6장, roadmap P3 체크와 P4 DoD·P6-T07, ADR-0013 결과 절, invocation.md 6장·research-fallback.md 5장) 리뷰 대기. M10: 최종 승인 대기 |
+| 2026-11-21 | 병합 승인 | 사용자 최종 승인(M6 헌장·ADR 변경 리뷰 포함, M10). M1의 N/A: V12.4(체크리스트 결과 없이 승인, P4로 넘김), V6.3의 실행 확인(P4-T07). `master`에 fast-forward 병합 |

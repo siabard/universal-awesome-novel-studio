@@ -228,7 +228,7 @@
 - [x] 12.2 Claude Code L2: `~/novels/ns-sandbox/p3/exit-claude/`에 `install`하고 `/ns-propose`를 기준선 입력으로 실행한다. 세션 이어 가기로 질문(작품 가제 확인, 안 선택)에 답하며 `{작품가제}_제안서.md` 저장까지 진행한다
 - [x] 12.3 Pi L0: `~/novels/ns-sandbox/p3/exit-pi-l0/`에 설치하고 같은 입력으로 실행한다. 리서치 질문에는 "생략"으로 답한다
 - [x] 12.4 Pi L2: `~/novels/ns-sandbox/p3/exit-pi-l2/`에 `--level L2`(Q7에서 정한 모델·thinking)로 설치하고 같은 흐름을 실행한다. `proposal-generator`가 자식 프로세스로 실행되는지 확인한다
-- [ ] 12.5 사용자 체크리스트(대화형 전용 항목): Claude Code와 Pi에서 `/ns-` 자동완성 목록, Pi trust 승인 화면. 양식은 `specs/audit/p3-exit-run.md` 안에 둔다
+- [x] 12.5 (양식 작성. 결과 없이 최종 승인되어 P4-T04 ~ T06으로 넘김) 사용자 체크리스트(대화형 전용 항목): Claude Code와 Pi에서 `/ns-` 자동완성 목록, Pi trust 승인 화면. 양식은 `specs/audit/p3-exit-run.md` 안에 둔다
 - [x] 12.6 발견한 결함을 분류한다 (2026-11-21: 수정 2건(`02214e8`) 후 세 실행을 다시 해 확인, P4-T09로 3건, 결함 아님 1건. `specs/audit/p3-exit-run.md` 3장): 렌더링 문구 결함은 이 Phase에서 고치고 해당 검증을 다시 한다. 호스트 동작 차이나 원본 방법론과 관련된 것은 기록하고 P4-T09로 넘긴다
 
 ## 13. 마무리
@@ -239,4 +239,4 @@
 - [x] 13.4 tech_stack.md에 0.4의 변경이 그대로 있는지, 구현 중 바뀐 점이 반영되었는지 확인한다. ADR-0013, ADR-0014의 내용이 구현과 맞는지 확인한다
 - [x] 13.5 이 디렉토리의 `plan.md` 체크박스를 실제 상태와 맞춘다
 - [x] 13.6 validation.md의 머지 판정 체크리스트를 수행하고 결과를 기록한다
-- [ ] 13.7 사용자 승인 후 `master`에 병합한다
+- [x] 13.7 사용자 승인 후 `master`에 병합한다 (2026-11-21)
