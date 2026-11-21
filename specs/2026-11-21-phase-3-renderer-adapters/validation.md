@@ -139,11 +139,11 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V12.1 | Tier 1 설치 성공 | plan 12.2 ~ 12.4, `specs/audit/p3-exit-run.md` | Claude Code(L2), Pi(L0, L2) `install` 종료 코드 `0` | |
-| V12.2 | `/ns-propose` 실행 (Exit) | 같은 기록 | 세 실행 모두 스텁 -> 본문 읽기, `_workspace/01_proposals.md`, `{작품가제}_제안서.md` 저장까지 진행 | |
-| V12.3 | 렌더링 지시 준수 | 같은 기록 | Pi L0: L0 알림 1회, 역할 시작·종료 선언, 상태 파일. Pi 리서치: 사전 점검, 질문 1회, `_status.md`에 `skipped`. Claude Code: 실제 도구에 맞는 리서치 모드 기록(2.1.322 실측 기준이면 `search-only`와 알림 1회), 범용 서브에이전트 호출. 모든 실행에서 역할(서브에이전트, 자식 프로세스, L0 역할 연기)이 첫 단계로 역할 파일을 읽음. Pi L2: 작업 지시·`.log`·`.exit` 파일과 출력 파일 | |
+| V12.1 | Tier 1 설치 성공 | plan 12.2 ~ 12.4, `specs/audit/p3-exit-run.md` | Claude Code(L2), Pi(L0, L2) `install` 종료 코드 `0` | PASS (2026-11-21). 세 설치 모두 종료 코드 0 (`p3-exit-run.md` 1장) |
+| V12.2 | `/ns-propose` 실행 (Exit) | 같은 기록 | 세 실행 모두 스텁 -> 본문 읽기, `_workspace/01_proposals.md`, `{작품가제}_제안서.md` 저장까지 진행 | PASS (2026-11-21). 1차·2차 모두 세 실행이 `_workspace/01_proposals.md`, `회귀한 약사가 동네 약국을 살림_제안서.md`까지 진행 |
+| V12.3 | 렌더링 지시 준수 | 같은 기록 | Pi L0: L0 알림 1회, 역할 시작·종료 선언, 상태 파일. Pi 리서치: 사전 점검, 질문 1회, `_status.md`에 `skipped`. Claude Code: 실제 도구에 맞는 리서치 모드 기록(2.1.322 실측 기준이면 `search-only`와 알림 1회), 범용 서브에이전트 호출. 모든 실행에서 역할(서브에이전트, 자식 프로세스, L0 역할 연기)이 첫 단계로 역할 파일을 읽음. Pi L2: 작업 지시·`.log`·`.exit` 파일과 출력 파일 | PASS (2026-11-21, 2차). Pi L0 알림 1회·역할 선언·상태 파일, 리서치 질문 1회·`skipped`, Claude Code `search-only` 알림 1회·범용 서브에이전트, Pi L2 `_tasks/` 3종. 모든 역할이 첫 단계로 역할 파일을 읽음(Pi 자식은 재현으로 확인). Pi L0의 고정 문구 바꿔 쓰기는 P4-T09로 넘김(3장 #3) |
 | V12.4 | 사용자 체크리스트 | 같은 기록의 체크리스트 | `/ns-` 자동완성 목록과 Pi trust 화면 결과가 기록됨 | |
-| V12.5 | 결함 분류 | 같은 기록 | 모든 이상 사항이 "이 Phase에서 수정(커밋)" 또는 "P4-T09로 넘김(사유)"으로 분류됨 | |
+| V12.5 | 결함 분류 | 같은 기록 | 모든 이상 사항이 "이 Phase에서 수정(커밋)" 또는 "P4-T09로 넘김(사유)"으로 분류됨 | PASS (2026-11-21). 6건 모두 분류(`p3-exit-run.md` 3장) |
 | V12.6 | 전체 검증 | `npm run verify; echo $?` | 종료 코드 `0` | |
 | V12.7 | 재현성 (깨끗한 clone) | `git clone --recurse-submodules <저장소> /tmp/ns-p3-clone` 후 `npm ci && npm run verify`, 그리고 5개 호스트 `build` (서브모듈 URL은 로컬 원본으로 바꿔도 됨) | 종료 코드 `0`, `git status --short` 출력 없음 | |
 | V12.8 | 정본 불변 (D27) | `git diff master -- core port upstream` | 출력 없음 | |
