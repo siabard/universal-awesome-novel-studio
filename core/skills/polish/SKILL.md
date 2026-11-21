@@ -219,7 +219,7 @@ EP001은 직전 화 없이, EP002는 직전 1화만으로 진행한다.
 **Agent 도구를 사용하여 4개 에이전트를 한 번의 메시지에 동시 호출한다.**
 
 **보고서 저장 규칙**: 각 에이전트의 진단 보고서를 `_workspace/`에 파일로 저장한다.
-Phase 2의 revision-executor가 보고서 파일을 직접 Read하여 컨텍스트 전달 부담을 줄인다.
+Phase 2의 revision-executor가 보고서 파일을 직접 읽어 컨텍스트 전달 부담을 줄인다.
 
 | 에이전트 | 보고서 저장 경로 |
 |---------|----------------|
@@ -348,7 +348,7 @@ Agent("revision-executor"):
            - {WORK_DIR}/_workspace/07_platform-optimizer_report_ep{NNN}.md
            - {WORK_DIR}/_workspace/07_alive-enhancer_report_ep{NNN}.md
 
-           위 4개 파일을 Read한 후, 아래 보고서도 참조하라:
+           위 4개 파일을 읽은 후, 아래 보고서도 참조하라:
 
            [Rule Check Report — 위 파일 참조]
            {rule-checker 출력 요약}

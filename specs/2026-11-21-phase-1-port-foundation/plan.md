@@ -161,23 +161,23 @@
 
 ## 6. 규칙 `tool-names`와 능력 용어집 (P1-T06)
 
-- [ ] 6.1 `protocol/capabilities.md` 작성 (D23, Q4)
+- [x] 6.1 `protocol/capabilities.md` 작성 (D23, Q4)
   - 능력 ID: read, write, edit, find, search, search.count, shell, web.search, web.fetch
   - 정본 표기 규칙(Q4): 도구를 지정하는 의미가 있는 곳(도구 강제·금지 지시, 카운트 절차)은 "파일 읽기(read)"처럼 능력 용어에 괄호 ID를 붙이고, 단순 동사("Read한다")는 "읽는다"처럼 자연어로 쓴다
   - 각 능력: 정의, 정본 표기, Claude Code / Pi / Oh My Pi / Antigravity 매핑(host-capabilities.md 1장 실측값), 능력이 없을 때의 동작
   - search.count 절: "검색 카운트 능력으로 센다. 스크립트 작성·실행은 금지하되 단일 `grep -c '<패턴>' <파일>` 명령은 허용" (F-03, H-04). Oh My Pi처럼 전용 `grep` 도구가 있으면 그 도구의 카운트 모드를 써도 된다
   - shell 절: `wc -m`, `rm -f` 같은 단일 명령 실행, 스크립트 생성 금지 원칙과의 관계, "sleep 폴링 금지" 같은 원본 금지 사항이 셸 능력에 적용됨 (F-04)
   - web.search / web.fetch 절: 상세 절차는 `protocol/research-fallback.md`(P2-T09)로 넘긴다고 적는다
-- [ ] 6.2 구문 표 작성 (D14)
+- [x] 6.2 구문 표 작성 (D14)
   - `claude-dependencies.md`에서 담당이 P1-T06인 56행의 원문을 모아 구문 단위로 묶는다 (예: "Glob으로 탐색하지 않는다" 3행, "Read한다", "Read 도구로 직접 읽는다" 2행, Grep 카운트 절차 블록)
   - 구문마다 대체 문구를 Q4 표기 규칙(6.1)로 정한다. F-03 대상 구간(`episode-creator` 셀프체크 146 ~ 168행, `quality-verifier` 60·160 ~ 183·244 ~ 267행, `create` 234행)은 검색 카운트 중립화 문구로 바꾸고, Grep 호출 형식(`pattern=..., output_mode="count"`)은 "`grep -c '<패턴>' <파일>` 단일 명령 또는 호스트의 검색 카운트 도구"로 바꾼다. 카운트 대상 패턴과 상한 숫자는 그대로 둔다
   - `Claude Code` 언급 3행(D-017, D-037, D-044)은 같은 문구 안에서 함께 처리한다
   - 담당이 P2인 행(오버레이 구간 안의 도구 이름, P2-T09 리서치 지시)은 표에 넣지 않는다. 같은 구문이 우연히 P2 구간에도 있으면 함께 바뀌어도 되며, 유예 목록 개수를 실제 값으로 고친다
-- [ ] 6.3 `port/rules/tool-names.ts`: 구문 표를 순서대로 적용하고 구문별 적용 횟수가 기대값과 다르면 실패한다(원본 변경 감지)
-- [ ] 6.4 단위 테스트: 구문마다 입력·출력 예시, 기대 횟수 불일치 실패, 영어 일반 단어(`README`, `Readme`, `Reader` 등) 무변경
-- [ ] 6.5 등록, `npm run port`, 유예 목록에서 P1-T06 담당분 제거. 남은 `tool-name`, `claude-code` 토큰이 모두 P2 담당 구간에만 있는지 확인
-- [ ] 6.6 `core/` diff 전수 검토: 문장이 문법적으로 자연스럽고, 카운트 대상·상한·금지 의도가 보존되었는지 확인
-- [ ] 6.7 검증 V6을 수행하고 커밋한다
+- [x] 6.3 `port/rules/tool-names.ts`: 구문 표를 순서대로 적용하고 구문별 적용 횟수가 기대값과 다르면 실패한다(원본 변경 감지)
+- [x] 6.4 단위 테스트: 구문마다 입력·출력 예시, 기대 횟수 불일치 실패, 영어 일반 단어(`README`, `Readme`, `Reader` 등) 무변경
+- [x] 6.5 등록, `npm run port`, 유예 목록에서 P1-T06 담당분 제거. 남은 `tool-name`, `claude-code` 토큰이 모두 P2 담당 구간에만 있는지 확인
+- [x] 6.6 `core/` diff 전수 검토: 문장이 문법적으로 자연스럽고, 카운트 대상·상한·금지 의도가 보존되었는지 확인
+- [x] 6.7 검증 V6을 수행하고 커밋한다
 
 ## 7. 규칙 `writing-rules`와 템플릿 (P1-T07)
 

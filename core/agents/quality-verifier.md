@@ -57,7 +57,7 @@ episode-rewriter → rewritten episode + execution report → quality-verifier
 - 에피소드 원문 파일을 **가장 먼저** 읽는다
 - 모든 검증축을 처음부터 수행한다
 - 결과를 verdict 파일에 새로 덮어쓴다
-- Bash/python3 스크립트를 실행하지 않는다 — 모든 검증은 Read + Grep 도구 + 분석으로 수행한다
+- 셸·python3 스크립트를 실행하지 않는다 — 모든 검증은 파일 읽기(read) + 검색 카운트(search.count) + 분석으로 수행한다
 
 ### 판정 무결성 규칙 (양 모드 공통)
 
@@ -155,16 +155,16 @@ episode-rewriter → rewritten episode + execution report → quality-verifier
 
 **검증 방법론** (3단계 — 생략 및 축소 금지):
 
-**Step 1 — 원문 수집**: 에피소드 파일을 Read 도구로 직접 읽는다.
+**Step 1 — 원문 수집**: 에피소드 파일을 파일 읽기(read) 능력으로 직접 읽는다.
 
-**Step 2 — 직접 카운트**: **Grep 도구**(Bash의 grep 명령이 아닌 Claude Code 내장 Grep 도구)로
+**Step 2 — 직접 카운트**: **검색 카운트(search.count)**(호스트의 검색 카운트 도구 또는 단일 `grep -c` 명령. `{{NS_ROOT}}/protocol/capabilities.md` 참조)로
 에피소드 파일을 직접 검색하여 출현 횟수를 센다.
-반드시 `output_mode: "count"`로 실행하여 정확한 매치 수를 확인한다.
+반드시 카운트 모드로 실행하여 정확한 매치 수를 확인한다.
 
 검색할 표현 3개:
-- Grep pattern="있었다", path={EPISODE_FILE}, output_mode="count" → 결과 N회
-- Grep pattern="고 있었다", path={EPISODE_FILE}, output_mode="count" → 결과 N회
-- Grep pattern="것이었다", path={EPISODE_FILE}, output_mode="count" → 결과 N회
+- 검색 카운트 pattern="있었다", path={EPISODE_FILE} (셸에서는 `grep -c '있었다' {EPISODE_FILE}`) → 결과 N회
+- 검색 카운트 pattern="고 있었다", path={EPISODE_FILE} (셸에서는 `grep -c '고 있었다' {EPISODE_FILE}`) → 결과 N회
+- 검색 카운트 pattern="것이었다", path={EPISODE_FILE} (셸에서는 `grep -c '것이었다' {EPISODE_FILE}`) → 결과 N회
 
 **Step 3 — 판정**: Step 2의 카운트 결과를 아래 상한과 대조한다.
 
@@ -180,7 +180,7 @@ episode-rewriter → rewritten episode + execution report → quality-verifier
 - episode-creator 또는 이전 verdict의 "N회 → M회로 줄였다" 보고를 수용하지 않는다
 - 반드시 에피소드 원문 파일에서 직접 카운트한 결과만 사용한다
 - "대략", "약", "추정" 표현을 사용하지 않는다 — 정확한 수치만 기재한다
-- Bash `grep -c` 명령을 실행하지 않는다 — 반드시 Grep 도구를 사용한다
+- 스크립트로 세지 않는다 — 반드시 검색 카운트(search.count)를 사용한다 (단일 `grep -c` 명령은 허용)
 
 ### CREATE 모드 판정 기준
 
@@ -239,16 +239,16 @@ episode-rewriter → rewritten episode + execution report → quality-verifier
 
 **검증 방법론** (3단계 — 생략 및 축소 금지):
 
-**Step 1 — 원문 수집**: 에피소드 파일을 Read 도구로 직접 읽는다.
+**Step 1 — 원문 수집**: 에피소드 파일을 파일 읽기(read) 능력으로 직접 읽는다.
 
-**Step 2 — 직접 카운트**: **Grep 도구**(Bash의 grep 명령이 아닌 Claude Code 내장 Grep 도구)로
+**Step 2 — 직접 카운트**: **검색 카운트(search.count)**(호스트의 검색 카운트 도구 또는 단일 `grep -c` 명령. `{{NS_ROOT}}/protocol/capabilities.md` 참조)로
 에피소드 파일을 직접 검색하여 출현 횟수를 센다.
-반드시 `output_mode: "count"`로 실행하여 정확한 매치 수를 확인한다.
+반드시 카운트 모드로 실행하여 정확한 매치 수를 확인한다.
 
 검색할 표현 3개:
-- Grep pattern="있었다", path={EPISODE_FILE}, output_mode="count" → 결과 N회
-- Grep pattern="고 있었다", path={EPISODE_FILE}, output_mode="count" → 결과 N회
-- Grep pattern="것이었다", path={EPISODE_FILE}, output_mode="count" → 결과 N회
+- 검색 카운트 pattern="있었다", path={EPISODE_FILE} (셸에서는 `grep -c '있었다' {EPISODE_FILE}`) → 결과 N회
+- 검색 카운트 pattern="고 있었다", path={EPISODE_FILE} (셸에서는 `grep -c '고 있었다' {EPISODE_FILE}`) → 결과 N회
+- 검색 카운트 pattern="것이었다", path={EPISODE_FILE} (셸에서는 `grep -c '것이었다' {EPISODE_FILE}`) → 결과 N회
 
 **Step 3 — 판정**: Step 2의 카운트 결과를 아래 상한과 대조한다.
 
@@ -264,7 +264,7 @@ episode-rewriter → rewritten episode + execution report → quality-verifier
 - episode-creator 또는 이전 verdict의 "N회 → M회로 줄였다" 보고를 수용하지 않는다
 - 반드시 에피소드 원문 파일에서 직접 카운트한 결과만 사용한다
 - "대략", "약", "추정" 표현을 사용하지 않는다 — 정확한 수치만 기재한다
-- Bash `grep -c` 명령을 실행하지 않는다 — 반드시 Grep 도구를 사용한다
+- 스크립트로 세지 않는다 — 반드시 검색 카운트(search.count)를 사용한다 (단일 `grep -c` 명령은 허용)
 
 #### 5. PLAUSIBILITY (개연성)
 - 사건의 논리적 흐름이 자연스러운가?

@@ -70,14 +70,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V6.1 | P1-T06 담당분 처리 | 유예 목록에서 `task == "P1-T06"` 항목 수 | `0` | |
-| V6.2 | 남은 도구 이름 | `port` 사후 검사 보고의 `tool-name`, `claude-code` 출현 위치 | 모두 감사 문서상 담당이 P2인 구간(OV-xx, P2-T09 행) 안에 있음 | |
-| V6.3 | 구문 표 기대 횟수 | `node --test tools/test/rules/tool-names.test.ts`와 lock의 `tool-names` 횟수 | 통과. 구문별 기대 횟수와 실제 횟수가 같음 | |
-| V6.4 | 용어집 완결성 | `protocol/capabilities.md` 열람 | 능력 ID 9개(read, write, edit, find, search, search.count, shell, web.search, web.fetch) 각각에 정의, 정본 표기, Claude Code / Pi / Oh My Pi / Antigravity 매핑, 부재 시 동작이 있음 | |
-| V6.5 | 매핑 근거 | 용어집 매핑과 `specs/audit/host-capabilities.md` 1장 대조 | 모든 매핑이 실측값과 같음 (예: Claude Code에 `Grep`, `Glob`, `WebFetch` 없음) | |
-| V6.6 | F-03 중립화 | `core/agents/episode-creator.md`, `core/agents/quality-verifier.md`의 카운트 절차 열람 | "검색 카운트(search.count)" 표현, 스크립트 금지 유지, 단일 `grep -c` 허용 명시. 카운트 패턴(`있었다`, `고 있었다`, `것이었다`)과 상한(5, 3, 1)이 원본과 같음 | |
-| V6.7 | F-04 셸 | `core/skills/create/SKILL.md`의 `wc -m`, `rm -f`, sleep 폴링 금지 줄 열람 | 셸 실행(shell) 능력 표현, 명령과 금지 의도 보존 | |
-| V6.8 | 문장 검토 | `git diff <그룹 5 커밋> -- core` 전수 열람 | 조사·어미가 자연스럽고 의미 변화 없음. 검토 결과를 커밋 메시지 본문에 요약 | |
+| V6.1 | P1-T06 담당분 처리 | 유예 목록에서 `task == "P1-T06"` 항목 수 | `0` | PASS 2026-11-21: 0건 (P1-T06 항목 10개 제거) |
+| V6.2 | 남은 도구 이름 | `port` 사후 검사 보고의 `tool-name`, `claude-code` 출현 위치 | 모두 감사 문서상 담당이 P2인 구간(OV-xx, P2-T09 행) 안에 있음 | PASS 2026-11-21: 남은 `tool-name` 34건은 P2-T07 7, P2-T08 18, P2-T09 9 항목과 정확히 일치. `claude-code` 0건 |
+| V6.3 | 구문 표 기대 횟수 | `node --test tools/test/rules/tool-names.test.ts`와 lock의 `tool-names` 횟수 | 통과. 구문별 기대 횟수와 실제 횟수가 같음 | PASS 2026-11-21: 테스트 7개 통과. 구문 40개 모두 기대 횟수와 일치(불일치 시 port 실패), lock `tool-names` 53 (구문 적용 횟수 합. 토큰 기준 `tool-name` 66 + `claude-code` 3 처리) |
+| V6.4 | 용어집 완결성 | `protocol/capabilities.md` 열람 | 능력 ID 9개(read, write, edit, find, search, search.count, shell, web.search, web.fetch) 각각에 정의, 정본 표기, Claude Code / Pi / Oh My Pi / Antigravity 매핑, 부재 시 동작이 있음 | PASS 2026-11-21: 능력 ID 9개 각각 정의(2장·4장), 정본 표기(2장), 4개 호스트 매핑(3장), 능력이 없을 때(4장) |
+| V6.5 | 매핑 근거 | 용어집 매핑과 `specs/audit/host-capabilities.md` 1장 대조 | 모든 매핑이 실측값과 같음 (예: Claude Code에 `Grep`, `Glob`, `WebFetch` 없음) | PASS 2026-11-21: 실측값과 일치 (Claude Code `Grep`·`Glob`·`WebFetch` 없음, Pi 검색·웹 없음, Oh My Pi `grep`·`glob`·`web_search`, Antigravity `run_command`·`search_web`). 실측 밖의 값(Pi·Oh My Pi read/write/edit, Oh My Pi web.fetch)은 "문서"로, Antigravity web.fetch는 "미확인"으로 표시 |
+| V6.6 | F-03 중립화 | `core/agents/episode-creator.md`, `core/agents/quality-verifier.md`의 카운트 절차 열람 | "검색 카운트(search.count)" 표현, 스크립트 금지 유지, 단일 `grep -c` 허용 명시. 카운트 패턴(`있었다`, `고 있었다`, `것이었다`)과 상한(5, 3, 1)이 원본과 같음 | PASS 2026-11-21: 두 파일 모두 "검색 카운트(search.count)", 스크립트 금지 유지, 단일 `grep -c` 허용 명시, `capabilities.md` 링크. 패턴 `있었다`·`고 있었다`·`것이었다`, 상한 5·3·1 그대로 |
+| V6.7 | F-04 셸 | `core/skills/create/SKILL.md`의 `wc -m`, `rm -f`, sleep 폴링 금지 줄 열람 | 셸 실행(shell) 능력 표현, 명령과 금지 의도 보존 | PASS 2026-11-21: `wc -m`(253, 333행), `rm -f`(372행)는 "셸 실행(shell)", 161행은 "셸 실행(shell)으로 sleep 폴링" 금지 유지 |
+| V6.8 | 문장 검토 | `git diff <그룹 5 커밋> -- core` 전수 열람 | 조사·어미가 자연스럽고 의미 변화 없음. 검토 결과를 커밋 메시지 본문에 요약 | PASS 2026-11-21: 8개 파일 56줄 전수 검토. 조사·어미 자연스러움, 의미 변화 없음 (커밋 메시지 본문에 요약) |
 
 ## V7. 규칙 `writing-rules`와 템플릿 (P1-T07)
 
