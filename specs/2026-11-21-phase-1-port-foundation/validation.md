@@ -9,14 +9,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V1.1 | 도움말 | `node tools/ns.ts --help; echo $?` | 한국어 명령 목록 출력, 종료 코드 `0` | |
-| V1.2 | 타입 검사 | `npm run typecheck` | 오류 없음 | |
-| V1.3 | 테스트 | `npm test` | 모든 테스트 통과 | |
-| V1.4 | 런타임 의존 0 | `node -e "const p=require('./package.json');console.log(Object.keys(p.dependencies??{}).length, Object.keys(p.devDependencies).sort().join(','))"` | `0 @types/node,typescript` | |
-| V1.5 | tsconfig 제약 | `tsconfig.json` 열람 | `noEmit`, `allowImportingTsExtensions`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `strict`가 모두 `true` | |
-| V1.6 | 금지 문법 | `grep -rnwE 'enum\|namespace' --include='*.ts' tools port` | 출력 없음 (`erasableSyntaxOnly`가 타입 검사에서도 막는지 V1.2로 함께 확인) | |
-| V1.7 | 종료 코드 규약 | `node tools/ns.ts nope; echo $?`, `node tools/ns.ts build; echo $?` | 둘 다 `2`, 미구현 명령은 "아직 구현되지 않음"과 예정 Phase 표시 | |
-| V1.8 | 추적 파일 | `git ls-files package.json package-lock.json tsconfig.json`, `git status --short node_modules` | 세 파일이 추적되고 `node_modules/`는 추적되지 않음 | |
+| V1.1 | 도움말 | `node tools/ns.ts --help; echo $?` | 한국어 명령 목록 출력, 종료 코드 `0` | PASS 2026-11-21: 한국어 명령 목록, 종료 코드 0 |
+| V1.2 | 타입 검사 | `npm run typecheck` | 오류 없음 | PASS 2026-11-21: `tsc --noEmit` 오류 없음 (TypeScript 7.0.2) |
+| V1.3 | 테스트 | `npm test` | 모든 테스트 통과 | PASS 2026-11-21: 7개 통과 |
+| V1.4 | 런타임 의존 0 | `node -e "const p=require('./package.json');console.log(Object.keys(p.dependencies??{}).length, Object.keys(p.devDependencies).sort().join(','))"` | `0 @types/node,typescript` | PASS 2026-11-21: `0 @types/node,typescript` |
+| V1.5 | tsconfig 제약 | `tsconfig.json` 열람 | `noEmit`, `allowImportingTsExtensions`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `strict`가 모두 `true` | PASS 2026-11-21: 다섯 옵션 모두 `true` |
+| V1.6 | 금지 문법 | `grep -rnwE 'enum\|namespace' --include='*.ts' tools port` | 출력 없음 (`erasableSyntaxOnly`가 타입 검사에서도 막는지 V1.2로 함께 확인) | PASS 2026-11-21: 출력 없음 |
+| V1.7 | 종료 코드 규약 | `node tools/ns.ts nope; echo $?`, `node tools/ns.ts build; echo $?` | 둘 다 `2`, 미구현 명령은 "아직 구현되지 않음"과 예정 Phase 표시 | PASS 2026-11-21: 둘 다 2, `아직 구현되지 않음: build (P3 예정)` |
+| V1.8 | 추적 파일 | `git ls-files package.json package-lock.json tsconfig.json`, `git status --short node_modules` | 세 파일이 추적되고 `node_modules/`는 추적되지 않음 | PASS 2026-11-21: 세 파일 추적, `node_modules/` 무시됨 |
 
 ## V2. frontmatter 파서와 원본 로더 (P1-T02)
 

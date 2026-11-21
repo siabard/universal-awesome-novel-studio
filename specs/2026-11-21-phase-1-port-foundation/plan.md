@@ -40,23 +40,23 @@
 
 ## 1. 툴체인 골격 (P1-T01)
 
-- [ ] 1.1 `package.json` 작성 (D19, D20)
+- [x] 1.1 `package.json` 작성 (D19, D20)
   - `"name": "awesome-novel-studio-universal"`(가칭), `"private": true`, `"type": "module"`, `"version": "0.0.0"`, `"engines": { "node": ">=22.18" }`
   - `dependencies` 없음. `devDependencies`: `typescript`, `@types/node`
   - scripts: `typecheck`(`tsc --noEmit`), `test`(`node --test "tools/test/**/*.test.ts"`), `port`(`node tools/ns.ts port`), `port:dry`(`node tools/ns.ts port --dry-run`), `verify`(`npm run typecheck && npm test && npm run port:dry`)
-- [ ] 1.2 `npm install`로 개발 의존성을 설치하고 `package-lock.json`을 커밋 대상에 넣는다
-- [ ] 1.3 `tsconfig.json` 작성 (tech_stack 2장 제약)
+- [x] 1.2 `npm install`로 개발 의존성을 설치하고 `package-lock.json`을 커밋 대상에 넣는다
+- [x] 1.3 `tsconfig.json` 작성 (tech_stack 2장 제약)
   - `"noEmit": true`, `"allowImportingTsExtensions": true`, `"erasableSyntaxOnly": true`, `"verbatimModuleSyntax": true`, `"strict": true`
   - `"module": "nodenext"`, `"target": "es2024"` 수준, `"types": ["node"]`
   - `include`: `tools/**/*.ts`, `port/**/*.ts`
-- [ ] 1.4 `tools/ns.ts` 작성 (D18)
+- [x] 1.4 `tools/ns.ts` 작성 (D18)
   - `node:util` `parseArgs` 기반 서브커맨드 라우팅. 하위 명령 두 단어(`upstream status`)를 지원한다
   - `--help`/`-h`와 인자 없는 실행은 명령 목록을 한국어로 출력하고 종료 코드 0
   - 알 수 없는 명령, 잘못된 옵션은 종료 코드 2
   - 미구현 명령(`build`, `install`, `update`, `uninstall`, `check`, `verify-project`, `hosts`)은 "아직 구현되지 않음 (Pn 예정)"과 종료 코드 2
   - 공용 출력·종료 코드 유틸리티를 `tools/lib/cli.ts`에 둔다
-- [ ] 1.5 `tools/test/cli.test.ts`: `--help`, 미구현 명령, 알 수 없는 명령의 종료 코드와 출력 검사 (자식 프로세스로 실행)
-- [ ] 1.6 검증 V1을 수행하고 커밋한다 (`chore(P1-T01): ...`)
+- [x] 1.5 `tools/test/cli.test.ts`: `--help`, 미구현 명령, 알 수 없는 명령의 종료 코드와 출력 검사 (자식 프로세스로 실행)
+- [x] 1.6 검증 V1을 수행하고 커밋한다 (`chore(P1-T01): ...`)
 
 ## 2. frontmatter 파서와 원본 로더 (P1-T02)
 

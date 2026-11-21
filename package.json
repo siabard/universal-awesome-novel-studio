@@ -1,0 +1,22 @@
+{
+  "name": "awesome-novel-studio-universal",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Host-neutral port of MJbae/awesome-novel-studio (web novel writing harness)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tools/test/**/*.test.ts\"",
+    "port": "node tools/ns.ts port",
+    "port:dry": "node tools/ns.ts port --dry-run",
+    "verify": "npm run typecheck && npm test && npm run port:dry"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
