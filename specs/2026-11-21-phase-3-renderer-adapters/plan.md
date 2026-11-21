@@ -165,11 +165,12 @@
 
 ## 7. Antigravity 어댑터 (P3-T05)
 
-- [ ] 7.1 조사: `agy` CLI(1.5.13)로 `invoke_subagent`/`manage_subagents`의 인자(범용 서브에이전트에 프롬프트를 전달하는 방법)와 비동기 완료 대기 방법을 확인한다. 실측 버전이 1.4.12에서 바뀌었으므로 스킬 위치(`.agent/skills/`)와 스킬 이름 명령 동작을 다시 확인한다
-- [ ] 7.2 `hosts/antigravity/host.json`, `render/` L1·L2 조각, `notes.md`(IDE와 CLI 설정 디렉토리가 다름, MCP는 사용자 전역)
-- [ ] 7.3 어댑터: `.agent/skills/ns-<name>/` 10개 + 별칭 스킬 스텁 2개(Q5), `AGENTS.md` 블록. `GEMINI.md`는 만들지 않는다(`AGENTS.md`를 읽으므로)
-- [ ] 7.4 테스트와 CLI 실측. IDE 확인이 필요한 항목은 사용자 체크리스트로 남기고 P4-T07로 넘길 수 있다
-- [ ] 7.5 검증 V7을 수행하고 커밋한다 (`feat(P3-T05): ...`)
+- [x] 7.1 조사: `agy` CLI(1.5.13)로 `invoke_subagent`/`manage_subagents`의 인자(범용 서브에이전트에 프롬프트를 전달하는 방법)와 비동기 완료 대기 방법을 확인한다. 실측 버전이 1.4.12에서 바뀌었으므로 스킬 위치(`.agent/skills/`)와 스킬 이름 명령 동작을 다시 확인한다
+- [x] 7.2 `hosts/antigravity/host.json`, `render/` L1·L2 조각, `notes.md`(IDE와 CLI 설정 디렉토리가 다름, MCP는 사용자 전역)
+- [x] 7.3 어댑터: `.agent/skills/ns-<name>/` 10개 + 별칭 스킬 스텁 2개(Q5), `AGENTS.md` 블록. `GEMINI.md`는 만들지 않는다(`AGENTS.md`를 읽으므로)
+- [x] 7.4 테스트와 CLI 실측. IDE 확인이 필요한 항목은 사용자 체크리스트로 남기고 P4-T07로 넘길 수 있다
+  - 구현 메모 (2026-11-21): `TypeName: "self"`(범용), 병렬 기능 실측 통과. 스킬 12개 네이티브 확장(`init.expanded_commands`), 스킬 인자는 전달되나 `$ARGUMENTS` 미치환이라 `skillArgsToken: null`. IDE 항목은 P4-T07 체크리스트 (`p3-host-load.md` 4장)
+- [x] 7.5 검증 V7을 수행하고 커밋한다 (`feat(P3-T05): ...`)
 
 ## 8. Generic 어댑터 (P3-T06)
 

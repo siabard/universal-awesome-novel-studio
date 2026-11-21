@@ -87,11 +87,11 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V7.1 | 조사 기록 | `specs/audit/p3-host-load.md` Antigravity 절 | `invoke_subagent`·`manage_subagents` 인자와 비동기 대기 방법, CLI 1.5.13에서 스킬 위치·스킬 이름 명령 재확인 결과 | |
-| V7.2 | 산출물 구조 | `find dist/antigravity -type f` | `.agent/skills/ns-<name>/` 10개 + 별칭 스킬 2개, `AGENTS.md`, `GEMINI.md` 없음 | |
-| V7.3 | 별칭 스킬 (Q5) | 열람 | `ns-lint`, `ns-revise`의 description이 대상 스킬의 별칭임을 밝히고 대상 스킬 본문을 가리킴 | |
-| V7.4 | L2 렌더링 | 스냅샷 | 비동기 서브에이전트 호출과 모두 끝날 때까지 대기 지시(셸 폴링 없음) | |
-| V7.5 | CLI 로드 실측과 노출 이름 | plan 7.4 | 스킬 12개 인식, 위반 0건. IDE 항목은 체크리스트로 남김 | |
+| V7.1 | 조사 기록 | `specs/audit/p3-host-load.md` Antigravity 절 | `invoke_subagent`·`manage_subagents` 인자와 비동기 대기 방법, CLI 1.5.13에서 스킬 위치·스킬 이름 명령 재확인 결과 | PASS (2026-11-21). `p3-host-load.md` 4.1 (도구 정의, `TypeName` 종류, 병렬 기능 실측), 4.2 (`.agent/skills/`, 스킬 이름 명령) |
+| V7.2 | 산출물 구조 | `find dist/antigravity -type f` | `.agent/skills/ns-<name>/` 10개 + 별칭 스킬 2개, `AGENTS.md`, `GEMINI.md` 없음 | PASS (2026-11-21). `.agent/skills` 12개(10 + 별칭 2), `AGENTS.md`, `GEMINI.md` 없음 |
+| V7.3 | 별칭 스킬 (Q5) | 열람 | `ns-lint`, `ns-revise`의 description이 대상 스킬의 별칭임을 밝히고 대상 스킬 본문을 가리킴 | PASS (2026-11-21) |
+| V7.4 | L2 렌더링 | 스냅샷 | 비동기 서브에이전트 호출과 모두 끝날 때까지 대기 지시(셸 폴링 없음) | PASS (2026-11-21). 스냅샷 `antigravity.L2.md` |
+| V7.5 | CLI 로드 실측과 노출 이름 | plan 7.4 | 스킬 12개 인식, 위반 0건. IDE 항목은 체크리스트로 남김 | PASS (2026-11-21). 12개 확장, 위반 0건. IDE 항목은 4.3 체크리스트로 P4-T07에 넘김 |
 
 ## V8. Generic 어댑터 (P3-T06)
 

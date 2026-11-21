@@ -100,3 +100,38 @@
 
 - **L2 기능 실측.** 위 형식으로 `task`에 2개 작업(각 `sleep 8`)을 넣는 실행이 omp 기본 모델 공급자의 오류로 실패했다: `Google API error (429): Your project has exceeded its monthly spending cap`. 다른 공급자 인증이 없어 바꿔 실행할 수 없었다.
 - 대신 쓴 근거: (1) 도구 정의(3.1) (2) P0-T02의 병렬 실측(host-capabilities.md 3.3: `task`로 두 서브에이전트 구간이 겹침). 그래서 기본 수준은 L2로 둔다. 렌더링된 형식(`agent` 생략, `solutionSpace`, `context`)으로 실제 실행하는 확인은 공급자 한도가 풀린 뒤 P4-T07 스모크에서 한다.
+
+## 4. Antigravity CLI (P3-T05, 2026-11-21, agy 1.5.13)
+
+### 4.1 조사: 서브에이전트 도구 (plan 7.1)
+
+방법: `agy --print-timeout 180s -p "도구를 쓰지 마라. ... 서브에이전트 도구 정의를 그대로 옮겨라"`와 "TypeName에 쓸 수 있는 종류 목록" 질의 (`~/novels/ns-sandbox/p3/agy-probe/`). P0 실측 때(1.4.12)와 버전이 달라 다시 확인했다.
+
+| 도구 | 인자·동작 |
+|---|---|
+| `invoke_subagent` | 필수 `TypeName`, `Role`(2 ~ 5단어 직함), `Prompt`. 선택 `Model`(기본 `inherit`), `Workspace`(기본 `inherit`). "It runs in the background ... and sends you a message when it completes ...; there is no need to poll." |
+| `manage_subagents` | `Action`: `list`, `kill`, `kill_all` |
+| `define_subagent` | 새 서브에이전트 종류를 `SystemPrompt`로 정의. **쓰지 않는다**(D12, ADR-0014) |
+| `TypeName` 종류 (시스템 프롬프트 `<subagents>`) | `self`: 부모의 도구·시스템 프롬프트·모델을 그대로 물려받는 범용 종류. `research`: 읽기 전용. `image-generator` |
+
+기능 실측: 위 형식으로 `invoke_subagent`를 한 응답에서 2번(`TypeName: "self"`, 작업마다 `date; sleep 8; date`) 호출하게 했다. 두 구간 1795264152 ~ 1795264160이 같다(병렬). 부모는 셸 폴링 없이 완료 메시지를 받은 뒤 끝냈다(stream-json의 도구 단계는 `invoke_subagent` 2회뿐).
+
+렌더링(`hosts/antigravity/render/`): L2 `parallel`은 한 응답에서 `invoke_subagent` N회(`TypeName: "self"`, `Role` = 역할 이름, `Prompt` = 작업 지시 전체, `Model`·`Workspace` 생략), N개의 완료 메시지를 모두 받을 때까지 대기, 상태 확인은 `manage_subagents list`. `sequential`과 L1은 하나씩.
+
+### 4.2 로드 실측 (plan 7.4)
+
+픽스처: `node tools/ns.ts build --host antigravity --out ~/novels/ns-sandbox/p3/agy-load` (L2). 확장 판정은 `agy --output-format stream-json -p "/ns-<name> EP001-EP005"`의 `init.expanded_commands`다. 호스트가 그 명령을 무엇으로 확장했는지 적는 필드다.
+
+| 항목 | 결과 |
+|---|---|
+| 스킬 위치 | 1.5.13에서도 `.agent/skills/` 인식 |
+| 스킬 12개 확장 | 12개 모두 `expanded_commands: [{"name": "ns-<name>", "type": "skill"}]` (별칭 `ns-lint`, `ns-revise` 포함). 확인 후 실행을 끊었으므로 stderr의 `error: interrupted`는 그 결과다 |
+| 스텁 -> 본문 | `/ns-create EP001-EP005`를 끝까지 실행한 경우 첫 파일 읽기가 `.novel-studio/protocol/capabilities.md`, `.novel-studio/skills/create/SKILL.md`였다(스텁의 지시대로 본문을 읽음) |
+| 스킬 인자 | 임시 프로브 스킬(본문에 `TOKEN=$ARGUMENTS`)로 `/ns-argprobe EP001-EP005`: 도구 단계 0회, 답 `TOKEN=$ARGUMENTS` / `USER_ARGS=EP001-EP005`. 인자는 전달되지만 `$ARGUMENTS`는 치환되지 않는다. 그래서 `skillArgsToken: null`이다. 프로브 스킬은 확인 후 지웠다 |
+| 스킬 목록·컨텍스트 | 질의 1 방식: 스킬 `ns-*` 12개(+ 호스트 내장 `run-workflow`, `swarm_monitor`, `swarm_pane`), `- 호스트: Antigravity`, `- 능력 수준: L2 — ...` 인용 |
+| `GEMINI.md` | 만들지 않는다. `AGENTS.md`로 충분하다(위 인용) |
+
+### 4.3 IDE 확인 (사용자 체크리스트, P4-T07로 넘김)
+
+- IDE `/` 자동완성에 `ns-` 스킬 12개가 보이는지, 별칭 스킬 description이 자동 선택을 방해하지 않는지
+- IDE에서 L2 `invoke_subagent` 병렬 실행(P0 IDE 실측에는 `swarm`도 보였다. 렌더링은 `invoke_subagent`만 쓴다)
