@@ -22,7 +22,7 @@
 |---|---|---|---|
 | 1 | `ns-root` | 원본 플러그인 경로 변수를 `{{NS_ROOT}}`로 바꾼다 | 51 |
 | 2 | `cross-skill-ref` | 스킬 안의 상대참조 `references/<file>`를 `{{NS_ROOT}}/skills/<skill>/references/<file>`로 바꾼다 | 6 |
-| 3 | `tool-names` | 호스트 도구 이름 지시어를 능력 용어(protocol/capabilities.md)로 바꾼다 (구문 표) | 53 |
+| 3 | `tool-names` | 호스트 도구 이름 지시어를 능력 용어(protocol/capabilities.md)로 바꾼다 (구문 표) | 56 |
 | 4 | `writing-rules` | 집필 규칙 파일 기본값을 `WRITING_RULES.md`로 바꾸고 기본값 정의 줄에 폴백 문구를 넣는다 (ADR-0007) | 20 |
 | 5 | `command-prefix` | 명령 표기에 `ns-` 접두사를 붙인다 (경로와 일반 텍스트 제외) | 49 |
 
@@ -61,16 +61,16 @@
 | `OV-17` | `agents/character-architect.md` | 제목 구간 원본 36 ~ 40행 | P2-T07 | `faad82da78ba8b959c29f77f13fc5ffe851238e27abc62193b7b67d0405565c7` | 넘길 항목(누구에게 무엇을)은 그대로 두고 전달 수단만 메시지에서 핸드오프 파일로 바꾼다 (D23, audit F-02). 제목도 바꾼다. 브로드캐스트는 관련 역할 앞 핸드오프 파일 작성으로 바꾼다 |
 | `OV-18` | `agents/plot-hook-engineer.md` | 제목 구간 원본 38 ~ 42행 | P2-T07 | `e15475830e5dac847a89b2ce9940e735e675c2695e5deaf3c4ba82fd53142ae7` | 넘길 항목(누구에게 무엇을)은 그대로 두고 전달 수단만 메시지에서 핸드오프 파일로 바꾼다 (D23, audit F-02). 제목도 바꾼다. 알림은 관련 역할 앞 핸드오프 파일 작성으로 바꾼다 |
 | `OV-19` | `agents/domain-researcher.md` | 제목 구간 원본 206 ~ 212행 | P2-T07 | `b23612ffe372b5b626d48bfecbf2c4a922376f3e4cbe7dd062b7fffbb1313b51` | 리서치 요청 수단을 메시지에서 오케스트레이터의 ns-invoke 호출로 바꾼다. 결과 제공 대상 목록은 그대로 |
+| `OV-20` | `agents/domain-researcher.md` | 제목 구간 원본 185 ~ 192행 | P2-T09 | `9f75156803d9cd8555f6292e7a14a40ee0ec9d0811755576e8a7459ab87fc216` | 검색·조회 도구 이름을 능력 용어로 바꾸고 리서치 모드(웹 조회가 없는 호스트의 스니펫 진행)를 연결한다 (ADR-0006, H-06). 범위 확정·교차 검증·구조화·저장 단계는 그대로 |
+| `OV-21` | `agents/domain-researcher.md` | 제목 구간 원본 199 ~ 204행 | P2-T09 | `22c6dbbe911d74bd8436cf574d9c64b2d6f8a61fa333ec9170b9eead33cda35b` | 조회 실패 줄의 도구 이름만 능력 용어로 바꾼다. 나머지 줄은 그대로 |
+| `OV-22` | `skills/design/references/genre-dna-framework.md` | 제목 구간 원본 268 ~ 273행 | P2-T09 | `6f263a9176b38149a4993262b1d8666b7321af14d5efff3ae269bf6d70da1bd6` | 검색 도구 이름을 능력 용어로 바꾸고 리서치 폴백 절차를 연결한다 (ADR-0006). 2 ~ 5단계는 그대로 |
 | `OV-23` | `skills/create/SKILL.md` | 블록 원본 157 ~ 162행 | P2-T06 | `68d92fa4cc064d5a3e5ae200b650c80febd5aa8bfb7fc06024f24ffbbc0ffac9` | 비동기 실행과 완료 알림 대기, 출력 조회 도구 금지는 특정 호스트의 호출 방식이다. 병렬 의도는 아래 ns-invoke 블록의 mode: parallel이 담고, 다음 단계 진행 조건을 출력 파일과 그룹 상태로 바꾼다. 호스트와 무관한 sleep 폴링 금지와 그 이유는 보존한다 (audit F-05, D-072 ~ D-076) |
 
 ## 금지 토큰 유예 현황
 
 아직 변환하지 않은 금지 토큰의 담당 작업별 개수다 (`port/deferred-tokens.json`).
 
-| 담당 작업 | 개수 |
-|---|---|
-| P2-T09 | 9 |
-| 합계 | 9 |
+없음
 
 ## 파일 해시 (sha256)
 
@@ -81,9 +81,9 @@
 | `agents/alive-enhancer.md` | `904bee2ef5257d4b0610f9266aa94ba3a15c271d90e1f9d25f0fee46740b8d81` |
 | `agents/character-architect.md` | `59507625ef13e9eb35b50c18183d0bc07f3e7c2b46fe808e1eff0bf8dd1d159a` |
 | `agents/character-sculptor.md` | `571cc48529fb673aa14fc77196e23730dd2f23bd7ec59895f4c7fab17e234492` |
-| `agents/concept-builder.md` | `4ffee6970da9244107ce598ff0c89c1bb00eec438eb054ed2814f218a13d8919` |
+| `agents/concept-builder.md` | `19f512b1402a078ab238676a852704026914222d15096cf41fb02e80a6c6f09e` |
 | `agents/continuity-bridge.md` | `35d3c066ce749d7fae3d037b907908ed3b150f6c42790373ea822f9bf266a2eb` |
-| `agents/domain-researcher.md` | `ca825010973546f886ac77c40bea4e43515f255e41cd59fd638ae502d544e236` |
+| `agents/domain-researcher.md` | `3dc088d3fba6f6ff28ce8bcb7fbef358376ca571d9aa8e8c8e481e9ac245d1c4` |
 | `agents/episode-architect.md` | `1aeae63d76244dec222bdb5d77a39a0735d7dbed0d1863c6e441ba41ceb69810` |
 | `agents/episode-creator.md` | `31dbbc8c58f43d89cd52dc371255b9594b6033106b0e07c5325a19c594527b3b` |
 | `agents/episode-rewriter.md` | `574c1abfe0b10cdb442123409857dd0964c4eb5cad2cf616ee34c8831917b950` |
@@ -103,7 +103,7 @@
 | `skills/design-big/SKILL.md` | `d847c19c8910c60ad0f0a4bb7433d7e476a4af7f46ce093d9c3b04f52f14c641` |
 | `skills/design-small/SKILL.md` | `405a429969aba075ce13d81bc647e30530c253feeb2779e3b1dec8f02d4c4449` |
 | `skills/design/SKILL.md` | `232f3acdeace9920193d92bd91d39e5563ae122a4df0752723d73c16ee179dcf` |
-| `skills/design/references/genre-dna-framework.md` | `706713711634b05d7dd7a08071979e8cb483cd35bad21577edb6f389276286de` |
+| `skills/design/references/genre-dna-framework.md` | `cd056a9a5ba27bf85315bcba500086a39b35ebde185a71b25d68460d3ad15320` |
 | `skills/plot-hook/SKILL.md` | `359efb51bb3924021a0447d9dbc133f111a13ae1c5d06e7463e4bc30d7c0740b` |
 | `skills/polish/SKILL.md` | `883ef70296185c1d773e626a56dcb2a649fb353c38e012593ffd6e53bc41a818` |
 | `skills/polish/references/12-axes.md` | `c97df61dd9d088d6e65f069da3b5dec5188a3f0bcf614b9f78e689a2a73ab9f8` |

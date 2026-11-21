@@ -201,7 +201,7 @@
 
 ## 10. 웹 리서치 폴백 (P2-T09)
 
-- [ ] 10.1 `protocol/research-fallback.md` 작성 (ADR-0006, Q8 ~ Q10)
+- [x] 10.1 `protocol/research-fallback.md` 작성 (ADR-0006, Q8 ~ Q10)
   - 사전 점검(Q8): 누가(오케스트레이터), 언제(`needs: [web.search]` 그룹 실행 전), 무엇을(지금 호출할 수 있는 도구 중 웹 검색·웹 조회를 하는 도구 확인). 결과 모드: `web`(검색+조회), `search-only`(검색만, 스니펫으로 진행, H-06), `mcp`, `manual`, `skipped`
   - 순서: (1) 호스트 웹 검색 (2) 설정된 MCP 검색 도구 (3) 사용자에게 MCP 설치 여부 질문(`{{MCP_INSTALL_GUIDE}}`, Q9·Q10) (4) 수동 리서치(`_workspace/00_research/`에 자료 투입) 또는 생략 경고
   - 질문 문구, 수동 리서치 안내 문구(어떤 카테고리 파일을 어떤 이름으로 넣는가: 원본 출력 파일명 그대로), 생략 경고 문구
@@ -209,15 +209,15 @@
   - 자동 실행 유지 조건: (1)(2)가 가능하면 질문 없이 원본처럼 진행
   - 역할 쪽 규칙: `domain-researcher`는 `_status.md`의 모드를 따른다. 역할은 사용자에게 묻지 않는다
   - 설계 역할의 고증 리스크 경고: 리서치가 `skipped`이면 원본의 "리서치 자료 미반영: [카테고리명]" 보고 규칙으로 이어진다 (원본 문구 재사용)
-- [ ] 10.2 `hosts/<host>/mcp-install.md` 초안 4개(claude-code, pi, oh-my-pi, antigravity) (Q10): 호스트 CLI 명령 형식(`claude mcp add`, `pi mcp add`, `omp` 해당 명령, `agy mcp add`)과 범위(프로젝트/사용자), 근거는 host-capabilities.md. 특정 서버는 쓰지 않는다(Q9). 확인되지 않은 항목은 "미확인"으로 표시
-- [ ] 10.3 오버레이 (`port/overlays/agents-domain-researcher/`, `port/overlays/skills-design-references/`)
+- [x] 10.2 `hosts/<host>/mcp-install.md` 초안 4개(claude-code, pi, oh-my-pi, antigravity) (Q10): 호스트 CLI 명령 형식(`claude mcp add`, `pi mcp add`, `omp` 해당 명령, `agy mcp add`)과 범위(프로젝트/사용자), 근거는 host-capabilities.md. 특정 서버는 쓰지 않는다(Q9). 확인되지 않은 항목은 "미확인"으로 표시
+- [x] 10.3 오버레이 (`port/overlays/agents-domain-researcher/`, `port/overlays/skills-design-references/`)
   - OV-20 `## 리서치 프로세스`: 2·3단계를 "리서치 모드에 따라 웹 검색(web.search)으로 핵심 키워드 5 ~ 10개를 검색 / 웹 조회(web.fetch)가 가능하면 상세 수집, 아니면 스니펫으로" + `research-fallback.md` 참조. 4 ~ 6단계 그대로
   - OV-21 `## 에러 핸들링`: "WebFetch 실패 시" 줄만 능력 용어로. 나머지 그대로
   - OV-22 `### 리서치 프로세스`(`genre-dna-framework.md`): 1단계를 "웹 검색(web.search) 능력으로(리서치 모드는 `research-fallback.md`)"로. 2 ~ 5단계 그대로
-- [ ] 10.4 `tool-names` 구문 표에 P2-T09 항목 추가 (D25): `concept-builder` 42행 "WebSearch로 보충 조사", `domain-researcher` description과 8행 "WebSearch/WebFetch", 8행 "사용자 체크포인트 없이 완전 자동으로 실행한다" -> "웹 검색이 가능하면 사용자 체크포인트 없이 자동으로 실행한다(리서치 모드는 `{{NS_ROOT}}/protocol/research-fallback.md`)". description 길이 재확인(1024자)
-- [ ] 10.5 `invocation.md`의 `needs` 절을 완성하고 `research-fallback.md` 링크를 건다. `tools/test/protocol.test.ts` 대상에 `research-fallback.md`를 더한다
-- [ ] 10.6 유예 목록에서 `P2-T09` 항목을 모두 지운다. 이제 유예 목록이 비어야 한다
-- [ ] 10.7 검증 V10을 수행하고 커밋한다 (`feat(P2-T09): ...`)
+- [x] 10.4 `tool-names` 구문 표에 P2-T09 항목 추가 (D25): `concept-builder` 42행 "WebSearch로 보충 조사", `domain-researcher` description과 8행 "WebSearch/WebFetch", 8행 "사용자 체크포인트 없이 완전 자동으로 실행한다" -> "웹 검색이 가능하면 사용자 체크포인트 없이 자동으로 실행한다(리서치 모드는 `{{NS_ROOT}}/protocol/research-fallback.md`)". description 길이 재확인(1024자)
+- [x] 10.5 `invocation.md`의 `needs` 절을 완성하고 `research-fallback.md` 링크를 건다. `tools/test/protocol.test.ts` 대상에 `research-fallback.md`를 더한다
+- [x] 10.6 유예 목록에서 `P2-T09` 항목을 모두 지운다. 이제 유예 목록이 비어야 한다
+- [x] 10.7 검증 V10을 수행하고 커밋한다 (`feat(P2-T09): ...`)
 
 ## 11. 중간 리뷰 2: `core/` diff (Q12)
 

@@ -89,5 +89,5 @@
 ### 4.7 웹 검색(web.search), 웹 조회(web.fetch)
 
 - 정의: web.search는 검색 결과 목록을, web.fetch는 URL 본문을 얻는다.
-- 상세 절차(호스트 도구 -> 설정된 MCP -> MCP 설치 제안 -> 수동 리서치)는 `protocol/research-fallback.md`(P2-T09 작성 예정)를 따른다 (ADR-0006).
+- 상세 절차(호스트 도구 -> 설정된 MCP -> MCP 설치 제안 -> 수동 리서치 또는 생략)는 [research-fallback.md](research-fallback.md)를 따른다 (ADR-0006).
 - web.fetch가 없으면 web.search 결과의 스니펫으로 진행한다.

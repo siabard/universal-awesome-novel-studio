@@ -113,15 +113,15 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V10.1 | 절차 순서 (roadmap DoD) | `protocol/research-fallback.md` | (1) 호스트 웹 검색 (2) 설정된 MCP (3) MCP 설치 질문 (4) 수동 리서치 또는 생략 경고, 순서대로 | |
-| V10.2 | 검색만 가능한 호스트 (H-06) | 같은 문서 | `search-only` 모드: 스니펫만으로 진행하는 단계가 있음 | |
-| V10.3 | 사전 점검 (Q8) | 같은 문서 | 오케스트레이터가 `needs` 그룹 전에 1회 수행, 결과를 `_workspace/00_research/_status.md`에 기록, 이후 스킬 재사용, 초기화 방법. 역할은 사용자에게 묻지 않음 | |
-| V10.4 | 자동 실행 유지 | 같은 문서 | (1)(2)가 가능하면 질문 없이 진행 | |
-| V10.5 | MCP 안내 (Q9, Q10) | 같은 문서와 `hosts/*/mcp-install.md` | 프로토콜에는 `{{MCP_INSTALL_GUIDE}}` 자리표시자만, 호스트별 파일 4개에 CLI 명령 형식. 특정 서버 이름 없음. 미확인 항목 표시 | |
-| V10.6 | 유예 목록 비움 | `node -e "console.log(require('./port/deferred-tokens.json').length)"` | `0` | |
-| V10.7 | 리서치 지시 치환 | `grep -nE 'WebSearch\|WebFetch' core` | 출력 없음. `domain-researcher` description 1024자 이하 (frontmatter 검사 통과) | |
-| V10.8 | 원본 보존 | OV-20 ~ OV-22 적용 결과 | 리서치 프로세스의 범위 확정·교차 검증·구조화·저장 단계, 품질 기준, 카테고리 정의가 원본과 같음 | |
-| V10.9 | 중립성 | `node --test tools/test/protocol.test.ts` | `research-fallback.md` 포함 4종 금지 토큰 0건 | |
+| V10.1 | 절차 순서 (roadmap DoD) | `protocol/research-fallback.md` | (1) 호스트 웹 검색 (2) 설정된 MCP (3) MCP 설치 질문 (4) 수동 리서치 또는 생략 경고, 순서대로 || PASS 2026-11-21. 3.1: (1) 호스트 웹 검색 (2) 설정된 MCP (3) 설치 여부 질문 (4) 수동 또는 생략, 순서대로 |
+| V10.2 | 검색만 가능한 호스트 (H-06) | 같은 문서 | `search-only` 모드: 스니펫만으로 진행하는 단계가 있음 || PASS 2026-11-21. search-only 모드, 3.4 스니펫 진행(원본 조회 실패 규칙을 모든 출처에 적용) |
+| V10.3 | 사전 점검 (Q8) | 같은 문서 | 오케스트레이터가 `needs` 그룹 전에 1회 수행, 결과를 `_workspace/00_research/_status.md`에 기록, 이후 스킬 재사용, 초기화 방법. 역할은 사용자에게 묻지 않음 || PASS 2026-11-21. 3.1 오케스트레이터 1회 점검, 4장 _status.md 형식·재사용·초기화(파일 삭제), 5장 역할은 묻지 않음 |
+| V10.4 | 자동 실행 유지 | 같은 문서 | (1)(2)가 가능하면 질문 없이 진행 || PASS 2026-11-21. 3.1 4번, 3.3: (1)(2)면 질문 없이 자동 실행 |
+| V10.5 | MCP 안내 (Q9, Q10) | 같은 문서와 `hosts/*/mcp-install.md` | 프로토콜에는 `{{MCP_INSTALL_GUIDE}}` 자리표시자만, 호스트별 파일 4개에 CLI 명령 형식. 특정 서버 이름 없음. 미확인 항목 표시 || PASS 2026-11-21. 자리표시자 {{MCP_INSTALL_GUIDE}}만(테스트). hosts/{claude-code,pi,oh-my-pi,antigravity}/mcp-install.md, CLI --help로 확인한 명령 형식, 서버 이름 없음, Oh My Pi의 mcp 명령·설정 파일 이름과 Antigravity IDE 공유는 미확인 표시 |
+| V10.6 | 유예 목록 비움 | `node -e "console.log(require('./port/deferred-tokens.json').length)"` | `0` || PASS 2026-11-21. 0 (P2-T09 항목 3개, 토큰 9개 삭제) |
+| V10.7 | 리서치 지시 치환 | `grep -nE 'WebSearch\|WebFetch' core` | 출력 없음. `domain-researcher` description 1024자 이하 (frontmatter 검사 통과) || PASS 2026-11-21. grep 출력 없음. domain-researcher description 166자, frontmatter 검사 통과. tool-names 53 -> 56 (D25, 의도된 변경) |
+| V10.8 | 원본 보존 | OV-20 ~ OV-22 적용 결과 | 리서치 프로세스의 범위 확정·교차 검증·구조화·저장 단계, 품질 기준, 카테고리 정의가 원본과 같음 || PASS 2026-11-21. OV-20은 2·3단계만, OV-21은 조회 실패 줄만, OV-22는 1단계만 바뀜. 품질 기준·카테고리 정의는 오버레이 밖이라 그대로 |
+| V10.9 | 중립성 | `node --test tools/test/protocol.test.ts` | `research-fallback.md` 포함 4종 금지 토큰 0건 || PASS 2026-11-21. protocol.test.ts 4종 금지 토큰 0건 |
 
 ## V11. 중간 리뷰 2 (`core/` diff)
 

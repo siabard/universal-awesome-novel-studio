@@ -180,10 +180,11 @@ YAML과 비슷한 **제한된 부분집합**이다. 전용 파서로 읽으며, 
 
 ## 9. `needs`와 사전 점검
 
-> 상세 절차는 P2-T09에서 `research-fallback.md`로 작성한다. 여기서는 연결 규칙만 정한다.
+> 상세 절차는 [research-fallback.md](research-fallback.md)에 있다. 여기서는 연결 규칙만 정한다.
 
 - `needs`에 능력 ID가 있는 그룹은 실행 전에 오케스트레이터가 그 능력을 쓸 수 있는지 점검한다. 역할은 사용자에게 질문할 수 없으므로 점검과 질문은 오케스트레이터가 한다.
-- `web.search`의 점검 결과와 사용자 결정은 `_workspace/00_research/_status.md`에 기록하고, 같은 프로젝트의 다음 스킬은 이 기록을 다시 쓴다.
+- `web.search`의 점검 결과와 사용자 결정은 `_workspace/00_research/_status.md`에 기록하고, 같은 프로젝트의 다음 스킬은 이 기록을 다시 쓴다([research-fallback.md 3.1, 4장](research-fallback.md#31-사전-점검-오케스트레이터-그룹-실행-전)).
+- 리서치 모드가 `manual`이나 `skipped`이면 그 그룹은 실행하지 않는다. 결과 처리는 research-fallback.md 3.5, 3.6을 따른다.
 
 ## 10. 원본 호출 패턴별 예시
 

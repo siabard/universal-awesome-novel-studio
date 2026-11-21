@@ -6,8 +6,8 @@
 //   - 단순 동사("Read한다")는 "읽는다"처럼 자연어
 //   - F-03: "내장 Grep 도구만, Bash 금지" -> 검색 카운트(search.count). 스크립트는 금지, 단일 `grep -c`는 허용
 //   - 카운트 대상 패턴과 상한 숫자는 바꾸지 않는다
-// 대상은 감사 문서에서 담당이 P1-T06인 줄뿐이다. P2 담당 구간(오버레이, 리서치 지시)의 도구 이름은
-// 표에 없으므로 그대로 남아 유예 목록으로 추적된다.
+// 대상은 감사 문서에서 담당이 P1-T06인 줄과, P2-T09의 리서치 지시 3줄(D25)이다. 오버레이 구간의 도구 이름은
+// 오버레이 본문이 직접 바꾼다.
 // 구문마다 기대 적용 횟수를 두고, 다르면 port를 실패시킨다 (원본 변경 감지).
 
 import type { Issue, Rule, SourcePath } from '../../tools/lib/port/types.ts';
@@ -24,6 +24,7 @@ export interface Phrase {
 }
 
 const CAPS = '{{NS_ROOT}}/protocol/capabilities.md';
+const RF = '{{NS_ROOT}}/protocol/research-fallback.md';
 
 const EA = 'agents/episode-architect.md';
 const EC = 'agents/episode-creator.md';
@@ -169,6 +170,26 @@ export const phrases: readonly Phrase[] = [
   // --- skills/polish/SKILL.md (D-234, D-244) ---
   { file: PO, from: '보고서 파일을 직접 Read하여', to: '보고서 파일을 직접 읽어', count: 1 },
   { file: PO, from: '위 4개 파일을 Read한 후,', to: '위 4개 파일을 읽은 후,', count: 1 },
+
+  // --- P2-T09 리서치 지시 (D25, audit D-006 ~ D-008). 리서치 모드는 protocol/research-fallback.md ---
+  {
+    file: 'agents/concept-builder.md',
+    from: 'domain-researcher에게 리서치를 요청하거나 WebSearch로 보충 조사',
+    to: `domain-researcher에게 리서치를 요청하거나 웹 검색(web.search)으로 보충 조사 (리서치 모드는 \`${RF}\`)`,
+    count: 1,
+  },
+  {
+    file: 'agents/domain-researcher.md',
+    from: '8개 리서치 카테고리를 WebSearch/WebFetch로 자동 수행',
+    to: '8개 리서치 카테고리를 웹 검색·웹 조회로 자동 수행',
+    count: 1,
+  },
+  {
+    file: 'agents/domain-researcher.md',
+    from: 'WebSearch와 WebFetch를 활용하여 8개 리서치 카테고리의 정보를 수집하고, 구조화된 보고서로 정리한다. 사용자 체크포인트 없이 완전 자동으로 실행한다.',
+    to: `웹 검색(web.search)과 웹 조회(web.fetch)를 활용하여 8개 리서치 카테고리의 정보를 수집하고, 구조화된 보고서로 정리한다. 웹 검색이 가능하면 사용자 체크포인트 없이 자동으로 실행한다(리서치 모드는 \`${RF}\`).`,
+    count: 1,
+  },
 ];
 
 function phraseLabel(p: Phrase): string {

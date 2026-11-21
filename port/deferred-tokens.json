@@ -1,5 +1,1 @@
-[
-  { "file": "agents/concept-builder.md", "token": "tool-name", "task": "P2-T09", "count": 1 },
-  { "file": "agents/domain-researcher.md", "token": "tool-name", "task": "P2-T09", "count": 7 },
-  { "file": "skills/design/references/genre-dna-framework.md", "token": "tool-name", "task": "P2-T09", "count": 1 }
-]
+[]

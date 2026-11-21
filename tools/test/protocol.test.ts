@@ -15,8 +15,8 @@ import { REPO_ROOT } from './helpers.ts';
 
 const PROTOCOL = path.join(REPO_ROOT, 'protocol');
 
-/** 호스트 중립이어야 하는 프로토콜 문서 (research-fallback.md는 P2-T09에서 더한다) */
-const NEUTRAL_DOCS = ['capability-levels.md', 'invocation.md', 'blackboard.md'];
+/** 호스트 중립이어야 하는 프로토콜 문서 (D17) */
+const NEUTRAL_DOCS = ['capability-levels.md', 'invocation.md', 'blackboard.md', 'research-fallback.md'];
 
 const read = (name: string) => fs.readFileSync(path.join(PROTOCOL, name), 'utf8');
 
@@ -101,4 +101,14 @@ test('invocation.md: 예시 ns-invoke 블록이 모두 파싱되고 스키마 �
     if (b.fence === '````') forms.add('4-backtick');
   }
   assert.deepEqual([...forms].sort(), ['4-backtick', 'brief', 'prompt']);
+});
+
+test('research-fallback.md: MCP 안내는 자리표시자 하나뿐이고 호스트별 안내 파일 4개가 있다 (V10.5)', () => {
+  const doc = read('research-fallback.md');
+  assert.deepEqual([...doc.matchAll(/\{\{([A-Z_]+)\}\}/g)].map((m) => m[1]), ['MCP_INSTALL_GUIDE']);
+  for (const host of ['claude-code', 'pi', 'oh-my-pi', 'antigravity']) {
+    const p = path.join(REPO_ROOT, 'hosts', host, 'mcp-install.md');
+    assert.ok(fs.existsSync(p), p);
+    assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /\p{Extended_Pictographic}/u, p);
+  }
 });

@@ -40,7 +40,7 @@ description: "웹소설의 작품 컨셉, 세계관, 장르 설정, 핵심 역�
 ## 에러 핸들링
 - 사용자 컨셉이 모호하면 3가지 방향을 제안하고 선택 요청
 - 기존 인기작과 지나치게 유사하면 차별화 포인트를 반드시 추가
-- 전문 분야 정보가 부족하면 domain-researcher에게 리서치를 요청하거나 WebSearch로 보충 조사
+- 전문 분야 정보가 부족하면 domain-researcher에게 리서치를 요청하거나 웹 검색(web.search)으로 보충 조사 (리서치 모드는 `{{NS_ROOT}}/protocol/research-fallback.md`)
 - genre-dna가 없는 장르이면 domain-researcher에게 genre-dna 생성을 요청한 후 진행
 
 ## 협업
