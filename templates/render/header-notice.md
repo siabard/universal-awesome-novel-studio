@@ -1,4 +1,4 @@
-<!-- 머리 안내의 저하 알림 항목 (capability-levels.md 3.3). 변수: NOTICE -->
+<!-- 스킬 헤더의 저하 알림 항목 (capability-levels.md 3.3). 변수: NOTICE -->
 > - 스킬을 시작할 때 사용자에게 아래 알림을 한 번 출력한다. 역할 호출마다 반복하지 않는다.
 >
 >   {{NOTICE}}

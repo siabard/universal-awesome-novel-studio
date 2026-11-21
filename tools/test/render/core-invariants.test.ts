@@ -182,7 +182,7 @@ for (const v of variants) {
     assert.deepEqual(seen.sort(), Object.keys(STATUS).sort());
   });
 
-  test(`${v.label}: 머리 안내와 저하 알림 (V1.8, D9)`, () => {
+  test(`${v.label}: 스킬 헤더와 저하 알림 (V1.8, D9)`, () => {
     const r = render(v);
     const level = v.opts.level;
     for (const s of SKILLS) {
@@ -196,7 +196,7 @@ for (const v of variants) {
       const noModel = v.opts.host.childModelOptions && level !== 'L0' && !v.opts.model;
       assert.equal(c.includes('기본 모델로 실행된다'), noModel && hasGroups, s);
       if (hasGroups) {
-        // 머리 안내는 첫 H1 바로 다음
+        // 스킬 헤더는 첫 H1 바로 다음
         assert.match(c, /^# [^\n]+\n\n> \*\*실행 전 안내\*\*/m);
       }
     }

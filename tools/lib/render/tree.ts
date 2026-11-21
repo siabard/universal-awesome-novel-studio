@@ -64,7 +64,7 @@ export interface RenderResult {
   tree: Tree;
   /** `.novel-studio/install.json` 내용 */
   installJson: string;
-  /** 스킬별 머리 안내 저하 알림 (검사·보고용) */
+  /** 스킬 헤더에 넣은 스킬별 저하 알림 (검사·보고용) */
   notices: Record<string, 'L0' | 'L1' | undefined>;
 }
 

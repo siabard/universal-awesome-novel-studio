@@ -1,7 +1,7 @@
 // 스킬 문서 렌더링 (Phase 3 D5, D9, D10)
 //
 // 1. 설치 시점 변수를 채운다.
-// 2. ns-invoke 블록이 있으면 첫 H1(펜스 밖) 바로 뒤에 머리 안내를 넣는다 (D9).
+// 2. ns-invoke 블록이 있으면 첫 H1(펜스 밖) 바로 뒤에 스킬 헤더를 넣는다 (D9).
 // 3. 블록마다 수준별 실행 지시로 바꾼다 (D5). 블록 밖 텍스트는 1번 외에 바뀌지 않는다.
 
 import { findInvokeBlocks, InvokeError, parseInvoke, type InvokeBlock } from '../invoke.ts';
@@ -13,7 +13,7 @@ import { fill } from './placeholders.ts';
 export interface SkillRender {
   content: string;
   blocks: InvokeBlock[];
-  /** 머리 안내에 넣은 저하 알림 수준 (없으면 undefined) */
+  /** 스킬 헤더에 넣은 저하 알림 수준 (없으면 undefined) */
   notice?: 'L0' | 'L1';
 }
 
@@ -28,7 +28,7 @@ function parseBlocks(content: string, file: string): { block: InvokeBlock; start
   });
 }
 
-/** 머리 안내 (D9). 넣을 것이 없으면 undefined */
+/** 스킬 헤더 (D9). 넣을 것이 없으면 undefined */
 export function skillHeader(blocks: readonly InvokeBlock[], ctx: InvokeContext): { text: string; notice?: 'L0' | 'L1' } | undefined {
   if (blocks.length === 0) return undefined;
   const items: string[] = [];
@@ -54,7 +54,7 @@ export function renderSkill(source: string, file: string, ctx: InvokeContext): S
   const header = skillHeader(blocks, ctx);
   if (header) {
     const h1 = scanHeadings(content).find((h) => h.level === 1);
-    if (!h1) throw new RenderError(`${file}: ns-invoke 블록이 있는데 머리 안내를 넣을 H1 제목이 없다 (D9)`);
+    if (!h1) throw new RenderError(`${file}: ns-invoke 블록이 있는데 스킬 헤더를 넣을 H1 제목이 없다 (D9)`);
     const nl = content.indexOf('\n', h1.offset);
     const at = nl === -1 ? content.length : nl + 1;
     content = `${content.slice(0, at)}\n${header.text}\n${content.slice(at)}`;
