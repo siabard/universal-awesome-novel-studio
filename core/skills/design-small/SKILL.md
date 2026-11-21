@@ -7,16 +7,18 @@ description: "웹소설의 작은 설계(25화 단위 세부 설계)를 수행�
 
 웹소설의 25화 단위 세부 설계를 수행한다. 큰 설계 산출물을 토대로, domain-researcher 서브에이전트가 에피소드 수준의 구체적 전문 지식과 실제 사건 디테일을 자동 리서치한다.
 
-## 실행 모드: 에이전트 팀
+## 실행 모드: 서브에이전트 순차 실행 + 블랙보드
+
+두 설계 역할(character-architect -> plot-hook-engineer)을 순서대로 하나씩 실행하고, 그 사이에 오케스트레이터가 핵심 요약을 핸드오프 파일로 넘긴다. 실행 방식은 `{{NS_ROOT}}/protocol/capability-levels.md`, 파일 규약은 `{{NS_ROOT}}/protocol/blackboard.md`를 따른다.
 
 ## 에이전트 구성
 
-| 팀원 | 에이전트 파일 | 역할 | 스킬 | 출력 |
+| 에이전트 | 에이전트 파일 | 역할 | 스킬 | 출력 |
 |------|-------------|------|------|------|
 | character-architect | `{{NS_ROOT}}/agents/character-architect.md` | 세부 캐릭터 설계 | character (모드 B) | 세부 캐릭터 시트 |
 | plot-hook-engineer | `{{NS_ROOT}}/agents/plot-hook-engineer.md` | 세부 플롯/훅 설계 | plot-hook (모드 B) | 세부 플롯 훅 가이드 |
 
-**domain-researcher는 팀원이 아닌 서브에이전트**로, 팀 구성(TeamCreate) 전에 실행된다.
+**domain-researcher는 설계 역할이 아닌 리서치 역할**로, 설계 역할 호출(Phase 2) 전에 실행된다.
 
 ## 전제 조건
 
@@ -31,8 +33,8 @@ description: "웹소설의 작은 설계(25화 단위 세부 설계)를 수행�
 
 ## 권한 안내
 
-이 스킬은 팀원(서브에이전트)이 `.claude/`, `design/`, `_workspace/` 하위 파일을 Read합니다.
-최초 실행 시 `Read(//**)` 권한을 허용하면 반복 승인 없이 진행됩니다.
+이 스킬의 역할들이 `design/`, `_workspace/`, `.novel-studio/` 하위 파일을 읽는다.
+호스트가 파일 읽기마다 승인을 요구하면, 이 디렉토리들의 읽기를 미리 허용해 두면 반복 승인 없이 진행된다. 호스트별 설정 방법은 호스트 가이드를 따른다.
 
 ## 워크플로우
 
@@ -56,178 +58,188 @@ description: "웹소설의 작은 설계(25화 단위 세부 설계)를 수행�
 
 > domain-researcher 서브에이전트를 호출하여 해당 아크의 세부 리서치를 자동 수행한다. 사용자 대기 없이 즉시 진행한다.
 
-**서브에이전트: domain-researcher**
-- subagent_type: `general-purpose`
 - 리서치 항목:
   - **R7 전문 기술/지식 디테일**: 해당 아크에서 활용되는 구체적 전문 지식, 기술, 장면 디테일
   - **R8 사건 상세 타임라인**: 해당 아크 시간대의 실제 사건 상세 (날짜, 인물, 결과, 파급 효과)
 
-- 프롬프트:
-```
-당신은 domain-researcher 서브에이전트입니다.
-다음 리서치를 수행하세요:
+```ns-invoke
+group: design-small-research-{N}-{M}
+mode: sequential
+needs: [web.search]
+roles:
+  - role: domain-researcher
+    outputs: ["_workspace/00_research/R7_전문지식_{N}~{M}화.md", "_workspace/00_research/R8_사건상세_{N}~{M}화.md"]
+    prompt: |
+      당신은 domain-researcher 서브에이전트입니다.
+      다음 리서치를 수행하세요:
 
-1. R7 전문 기술/지식 디테일:
-   - 전문 분야: {전문 분야}
-   - 아크 범위: {N}~{M}화
-   - 분석 항목: 구체적 기술명, 절차, 용어, 리액션 묘사에 활용할 디테일
+      1. R7 전문 기술/지식 디테일:
+         - 전문 분야: {전문 분야}
+         - 아크 범위: {N}~{M}화
+         - 분석 항목: 구체적 기술명, 절차, 용어, 리액션 묘사에 활용할 디테일
 
-2. R8 사건 상세 타임라인:
-   - 시대: {해당 아크의 시간대}
-   - 분석 항목: 정확한 날짜, 전조 신호, 파급 효과, 핵심 인물, 사회적 반응
+      2. R8 사건 상세 타임라인:
+         - 시대: {해당 아크의 시간대}
+         - 분석 항목: 정확한 날짜, 전조 신호, 파급 효과, 핵심 인물, 사회적 반응
 
-큰 설계 문서를 참조하세요:
-- {작품가제}_부트스트랩.md (핵심 역량 모듈, 전문 분야)
-- {작품가제}_플롯훅가이드.md (해당 아크 개요)
+      큰 설계 문서를 참조하세요:
+      - {작품가제}_부트스트랩.md (핵심 역량 모듈, 전문 분야)
+      - {작품가제}_플롯훅가이드.md (해당 아크 개요)
 
-출력:
-- _workspace/00_research/R7_전문지식_{N}~{M}화.md
-- _workspace/00_research/R8_사건상세_{N}~{M}화.md
+      출력:
+      - _workspace/00_research/R7_전문지식_{N}~{M}화.md
+      - _workspace/00_research/R8_사건상세_{N}~{M}화.md
 ```
 
 - 리서치 결과는 `_workspace/00_research/`에 저장
 - 리서치 완료 후 즉시 Phase 2로 진행
 
-### Phase 2: 팀 구성
+### Phase 2: 설계 역할 호출 준비
 
-> ⚠️ **TeamCreate 전 안전 점검**:
-> 기존 팀("design-big-team" 등)이 남아있으면 TeamCreate가 실패한다.
-> "Already leading team" 오류 발생 시:
-> 1. `TeamDelete("{기존 팀 이름}")`을 먼저 실행한다
-> 2. TeamDelete 성공 후 아래 TeamCreate를 진행한다
+> [경고] **실행 전 상태 점검** (`{{NS_ROOT}}/protocol/blackboard.md` 5장):
+> 같은 구간의 그룹 상태 파일(`_workspace/_status/design-small-*-{N}-{M}.md`)에 완료되지 않은 역할이 남아 있으면 이전 실행이 중단된 것이다.
+> 1. 완료(`done`)되고 출력 파일이 있는 역할은 건너뛴다
+> 2. 나머지 역할부터 이어서 실행하고, 이 사실을 사용자에게 한 줄로 알린다
+> 다른 스킬(design-big 등)의 상태 파일은 이 스킬의 실행을 막지 않는다.
 
-### Phase 2 시작: 사전 로드 (TeamCreate 전)
+### Phase 2 시작: 사전 로드 (설계 역할 호출 전)
 
-리더는 TeamCreate 전에 팀원에게 전달할 컨텍스트를 사전 로드한다.
+오케스트레이터는 설계 역할을 호출하기 전에 역할에게 전달할 컨텍스트를 사전 로드하여 컨텍스트 파일 `_workspace/00_design-small_context_{N}~{M}화.md`에 쓴다 (`{{NS_ROOT}}/protocol/blackboard.md` 8장).
 
 **Step 2-0a: 리서치 파일 로드**
-- R7_CONTENT = Read("_workspace/00_research/R7_전문지식_{N}~{M}화.md") 또는 "(R7 리서치 미완료)"
-- R8_CONTENT = Read("_workspace/00_research/R8_사건상세_{N}~{M}화.md") 또는 "(R8 리서치 미완료)"
+- R7_CONTENT = 파일 읽기(read) "_workspace/00_research/R7_전문지식_{N}~{M}화.md" 또는 "(R7 리서치 미완료)"
+- R8_CONTENT = 파일 읽기(read) "_workspace/00_research/R8_사건상세_{N}~{M}화.md" 또는 "(R8 리서치 미완료)"
 
 **Step 2-0b: 큰 설계 문서 아크 섹션 추출**
 - BOOTSTRAP_EXCERPT = Phase 1에서 추출한 아크 관련 섹션 (핵심 역량 모듈, 세계관 규칙, 유료 전환)
 - CHARACTER_EXCERPT = 캐릭터시트에서 해당 아크 등장 캐릭터, 적대자, VIP 추출
 - PLOT_EXCERPT = 플롯훅가이드에서 해당 아크 개요, 카타르시스 리듬 추출
 
-리더는 TeamCreate 전에 `_workspace/00_research/` 내 리서치 결과 파일 존재 여부를 Glob으로 확인. 존재하는 파일만 프롬프트에 포함.
+오케스트레이터는 `_workspace/00_research/` 내 리서치 결과 파일 존재 여부를 파일 탐색(find)으로 확인. 존재하는 파일만 컨텍스트 파일에 포함.
+
+**Step 2-0c: 컨텍스트 파일 작성**
+`_workspace/00_design-small_context_{N}~{M}화.md`에 아래 형식으로 쓴다. 역할의 프롬프트에 붙여 넣지 않는다.
 
 ```
-TeamCreate(
-  team_name: "design-small-team",
-  members: [
-    {
-      name: "character-architect",
-      agent_type: "general-purpose",
-      prompt: "당신은 character-architect 에이전트입니다.
-        {{NS_ROOT}}/agents/character-architect.md를 읽고 역할을 숙지하세요.
-        {{NS_ROOT}}/skills/character/SKILL.md를 읽고 모드 B(작은 설계) 절차와 출력 템플릿을 따르세요.
-        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+# 작은 설계 컨텍스트 ({N}~{M}화)
 
-        ★ 큰 설계 요약 (Read 불필요 — 리더가 사전 로드):
-        --- 부트스트랩 요약 ---
-        {BOOTSTRAP_EXCERPT}
-        --- 캐릭터시트 요약 ---
-        {CHARACTER_EXCERPT}
-        --- 플롯훅가이드 요약 ---
-        {PLOT_EXCERPT}
+★ 큰 설계 요약:
+--- 부트스트랩 요약 ---
+{BOOTSTRAP_EXCERPT}
+--- 캐릭터시트 요약 ---
+{CHARACTER_EXCERPT}
+--- 플롯훅가이드 요약 ---
+{PLOT_EXCERPT}
 
-        ★ 자동 리서치 결과 (Read 불필요 — 리더가 사전 로드):
-        --- R7 전문지식 ---
-        {R7_CONTENT}
-        --- R8 사건상세 ---
-        {R8_CONTENT}
-
-        (요약이 불충분하면 큰 설계 문서 원본을 Read할 수 있으나, 권한 승인이 필요할 수 있음)
-
-        대상 화수 구간: {N}~{M}화
-        세부 캐릭터 시트를 작성하세요.
-
-        ★ 집단 캐릭터 이름 부여 규칙:
-        - R1/R2/R3/R4, 인턴, 수간호사 등 직급 캐릭터 중
-          해당 화수 구간에서 대사가 2회 이상인 인물은 반드시 한국어 이름을 부여하라.
-        - '이름' 열에는 실제 이름을, '관계' 열에는 직급(R3 레지던트 등)을 기입하라.
-        - plot-hook-engineer가 에피소드별 비트에서 직급 코드 대신 이름을 사용할 수 있게 한다.
-
-        출력: _workspace/04_character-architect_detail.md
-        완료 후 리더에게 SendMessage로 완료를 보고하세요:
-        '세부 캐릭터 시트 작성 완료. _workspace/04_character-architect_detail.md에 저장.'
-        (리더가 plot-hook-engineer에게 핸드오프합니다. PHE에게 직접 SendMessage하지 마세요.)"
-    },
-    {
-      name: "plot-hook-engineer",
-      agent_type: "general-purpose",
-      prompt: "당신은 plot-hook-engineer 에이전트입니다.
-        {{NS_ROOT}}/agents/plot-hook-engineer.md를 읽고 역할을 숙지하세요.
-        {{NS_ROOT}}/skills/plot-hook/SKILL.md를 읽고 모드 B(작은 설계) 절차와 출력 템플릿을 따르세요.
-        {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
-
-        ★ 큰 설계 요약 (Read 불필요 — 리더가 사전 로드):
-        --- 부트스트랩 요약 ---
-        {BOOTSTRAP_EXCERPT}
-        --- 캐릭터시트 요약 ---
-        {CHARACTER_EXCERPT}
-        --- 플롯훅가이드 요약 ---
-        {PLOT_EXCERPT}
-
-        리더로부터 SendMessage를 수신하는 즉시 작업을 시작하세요. 별도 확인이나 대기 없이 즉시 시작합니다.
-        _workspace/04_character-architect_detail.md를 Read하여 세부 캐릭터 시트를 숙지한 뒤
-        세부 플롯/훅 가이드를 작성하세요.
-
-        ★ 자동 리서치 결과 (Read 불필요 — 리더가 사전 로드):
-        --- R7 전문지식 ---
-        {R7_CONTENT}
-        --- R8 사건상세 ---
-        {R8_CONTENT}
-
-        (요약이 불충분하면 큰 설계 문서 원본을 Read할 수 있으나, 권한 승인이 필요할 수 있음)
-
-        대상 화수 구간: {N}~{M}화
-
-        ★ 이름 사용 규칙:
-        에피소드별 비트·클리프행어에 등장하는 인물은 직급 코드(R1, R3 등)가 아닌
-        세부 캐릭터 시트에 정의된 실제 이름으로 표기하라.
-
-        출력: _workspace/05_plot-hook-engineer_detail.md"
-    }
-  ]
-)
+★ 자동 리서치 결과:
+--- R7 전문지식 ---
+{R7_CONTENT}
+--- R8 사건상세 ---
+{R8_CONTENT}
 ```
 
-작업 등록:
+설계 역할은 아래 순서로 실행한다 (Phase 3).
+
+| 순서 | 실행 | 작업 | 의존 |
+|---|---|---|---|
+| 1 | `design-small-character-{N}-{M}` 그룹 (character-architect) | 세부 캐릭터 시트 작성 ({N}~{M}화) | 없음 |
+| 2 | 오케스트레이터 핸드오프 (`_workspace/_handoff/orchestrator__plot-hook-engineer.md`) | 핵심 요약 전달 | 1 |
+| 3 | `design-small-plot-{N}-{M}` 그룹 (plot-hook-engineer) | 세부 플롯/훅 가이드 작성 ({N}~{M}화) | 1, 2 |
+
+```ns-invoke
+group: design-small-character-{N}-{M}
+mode: sequential
+roles:
+  - role: character-architect
+    outputs: ["_workspace/04_character-architect_detail.md"]
+    prompt: |
+      당신은 character-architect 에이전트입니다.
+      {{NS_ROOT}}/agents/character-architect.md를 읽고 역할을 숙지하세요.
+      {{NS_ROOT}}/skills/character/SKILL.md를 읽고 모드 B(작은 설계) 절차와 출력 템플릿을 따르세요.
+      {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+
+      ★ 큰 설계 요약 (오케스트레이터가 사전 로드 — 컨텍스트 파일 _workspace/00_design-small_context_{N}~{M}화.md):
+      컨텍스트 파일의 '큰 설계 요약' 절(부트스트랩 요약, 캐릭터시트 요약, 플롯훅가이드 요약)을 읽으세요.
+
+      ★ 자동 리서치 결과 (오케스트레이터가 사전 로드 — 같은 컨텍스트 파일):
+      컨텍스트 파일의 '자동 리서치 결과' 절(R7 전문지식, R8 사건상세)을 읽으세요.
+
+      (요약이 불충분하면 큰 설계 문서 원본을 읽을 수 있으나, 권한 승인이 필요할 수 있음)
+
+      대상 화수 구간: {N}~{M}화
+      세부 캐릭터 시트를 작성하세요.
+
+      ★ 집단 캐릭터 이름 부여 규칙:
+      - R1/R2/R3/R4, 인턴, 수간호사 등 직급 캐릭터 중
+        해당 화수 구간에서 대사가 2회 이상인 인물은 반드시 한국어 이름을 부여하라.
+      - '이름' 열에는 실제 이름을, '관계' 열에는 직급(R3 레지던트 등)을 기입하라.
+      - plot-hook-engineer가 에피소드별 비트에서 직급 코드 대신 이름을 사용할 수 있게 한다.
+
+      출력: _workspace/04_character-architect_detail.md
+      완료 후 다음과 같이 완료를 보고하세요:
+      '세부 캐릭터 시트 작성 완료. _workspace/04_character-architect_detail.md에 저장.'
+      (오케스트레이터가 plot-hook-engineer에게 핸드오프합니다. PHE 앞 핸드오프 파일을 직접 쓰지 마세요.)
 ```
-TaskCreate(tasks: [
-  { title: "세부 캐릭터 시트 작성 ({N}~{M}화)", assignee: "character-architect" },
-  { title: "세부 플롯/훅 가이드 작성 ({N}~{M}화)", assignee: "plot-hook-engineer",
-    depends_on: ["세부 캐릭터 시트 작성 ({N}~{M}화)"] }
-])
+
+```ns-invoke
+group: design-small-plot-{N}-{M}
+mode: sequential
+roles:
+  - role: plot-hook-engineer
+    outputs: ["_workspace/05_plot-hook-engineer_detail.md"]
+    prompt: |
+      당신은 plot-hook-engineer 에이전트입니다.
+      {{NS_ROOT}}/agents/plot-hook-engineer.md를 읽고 역할을 숙지하세요.
+      {{NS_ROOT}}/skills/plot-hook/SKILL.md를 읽고 모드 B(작은 설계) 절차와 출력 템플릿을 따르세요.
+      {{NS_ROOT}}/skills/design/references/genre-dna-framework.md를 읽고 장르 DNA 프레임워크를 숙지하세요.
+
+      ★ 큰 설계 요약 (오케스트레이터가 사전 로드 — 컨텍스트 파일 _workspace/00_design-small_context_{N}~{M}화.md):
+      컨텍스트 파일의 '큰 설계 요약' 절(부트스트랩 요약, 캐릭터시트 요약, 플롯훅가이드 요약)을 읽으세요.
+
+      오케스트레이터의 핸드오프 파일(_workspace/_handoff/orchestrator__plot-hook-engineer.md)을 먼저 읽고 즉시 작업을 시작하세요. 별도 확인이나 대기 없이 즉시 시작합니다.
+      _workspace/04_character-architect_detail.md를 읽어 세부 캐릭터 시트를 숙지한 뒤
+      세부 플롯/훅 가이드를 작성하세요.
+
+      ★ 자동 리서치 결과 (오케스트레이터가 사전 로드 — 같은 컨텍스트 파일):
+      컨텍스트 파일의 '자동 리서치 결과' 절(R7 전문지식, R8 사건상세)을 읽으세요.
+
+      (요약이 불충분하면 큰 설계 문서 원본을 읽을 수 있으나, 권한 승인이 필요할 수 있음)
+
+      대상 화수 구간: {N}~{M}화
+
+      ★ 이름 사용 규칙:
+      에피소드별 비트·클리프행어에 등장하는 인물은 직급 코드(R1, R3 등)가 아닌
+      세부 캐릭터 시트에 정의된 실제 이름으로 표기하라.
+
+      출력: _workspace/05_plot-hook-engineer_detail.md
 ```
 
 ### Phase 3: 작은 설계 수행
 
-**실행 방식:** 리더 중재 파이프라인
+**실행 방식:** 오케스트레이터 중재 파이프라인
 
-**Step 3-1**: character-architect 완료 대기
-- `_workspace/04_character-architect_detail.md` 존재 여부를 Bash로 확인
-- 미완료 시 60초 대기 후 재확인 (최대 5회)
+**Step 3-1**: character-architect 실행과 완료 확인 (`design-small-character-{N}-{M}` 그룹)
+- 호출이 끝나면 `_workspace/04_character-architect_detail.md` 존재 여부를 파일 탐색(find)으로 확인 (완료 판정: `{{NS_ROOT}}/protocol/blackboard.md` 4장)
+- 대기·폴링하지 않는다. 파일이 없으면 character-architect 실패로 간주하고 에러 핸들링 표를 따른다
 
-**Step 3-2**: 리더 핸드오프
+**Step 3-2**: 오케스트레이터 핸드오프
 character-architect 완료 확인 즉시:
-1. 리더가 `_workspace/04_character-architect_detail.md`를 Read
+1. 오케스트레이터가 `_workspace/04_character-architect_detail.md`를 읽는다
 2. 핵심 내용 요약 추출:
    - 주인공 감정 곡선 요약
    - 신규 캐릭터 리스트와 등장 화수
    - 적대자 활동 타임라인
-3. 리더가 plot-hook-engineer에게 직접 SendMessage:
+3. 오케스트레이터가 plot-hook-engineer 앞 핸드오프 파일 `_workspace/_handoff/orchestrator__plot-hook-engineer.md`의 `## 전달 항목`에 다음을 쓴다:
    "character-architect 작업 완료.
    세부 캐릭터 시트: _workspace/04_character-architect_detail.md
    [핵심 요약 첨부]
    즉시 세부 플롯/훅 가이드 작성을 시작하세요.
    출력: _workspace/05_plot-hook-engineer_detail.md"
 
-**Step 3-3**: plot-hook-engineer 완료 대기
-- `_workspace/05_plot-hook-engineer_detail.md` 존재 여부를 Bash로 확인 (최대 5회, 60초 간격)
-- 2회 확인 후에도 미생성이면 리더가 재차 SendMessage로 작업 시작 요청
-- 4회 확인 후에도 미생성이면 에러 핸들링 (PHE 실패로 간주)
+**Step 3-3**: plot-hook-engineer 실행과 완료 확인 (`design-small-plot-{N}-{M}` 그룹)
+- 핸드오프 파일을 쓴 뒤 그룹을 실행한다
+- 호출이 끝나면 `_workspace/05_plot-hook-engineer_detail.md` 존재 여부를 파일 탐색(find)으로 확인
+- 파일이 없으면 에러 핸들링 (PHE 실패로 간주). 역할은 호출되면 바로 작업하므로 작업 시작 재요청은 하지 않는다
 
 **작은 설계 중 모순 발견 시:**
 - concept-builder는 참여하지 않으므로, 부트스트랩 수정이 필요하면 리더가 직접 `{작품가제}_부트스트랩.md`를 수정
@@ -243,7 +255,7 @@ character-architect 완료 확인 즉시:
 
 ### Phase 4: 통합 검증 및 정리
 
-1. 각 팀원의 산출물을 Read로 수집
+1. 각 역할의 산출물을 읽어 수집
 2. **일관성 검증 체크리스트:**
    - [ ] 세부 캐릭터의 등장 화수가 세부 플롯의 에피소드 배치와 일치하는가
    - [ ] 주인공의 감정 곡선이 단조롭지 않은가
@@ -253,6 +265,7 @@ character-architect 완료 확인 즉시:
    - [ ] 전문 지식 활용 장면이 리서치 자료의 실제 기술/사례에 기반하는가
    - [ ] 핵심 역량 모듈 활용 장면의 날짜/인물/결과가 사건 상세 자료와 일치하는가
    - 모순 발견 시: 큰 설계 문서 기준으로 수정
+   - 핸드오프 파일(`_workspace/_handoff/*.md`)의 `## 조정 요청`도 이 단계에서 같은 기준으로 처리하고, 처리 내용을 그 파일의 `## 처리 결과`와 결과 보고에 포함
 
 3. 최종 산출물을 `{DESIGN_DIR}`에 복사 (novel-config.md의 경로와 일치시킴):
 
@@ -265,7 +278,7 @@ character-architect 완료 확인 즉시:
 
 4. **novel-config.md 자동 업데이트** (작은 설계 산출물을 다운스트림 스킬에 연결):
 
-   novel-config.md를 Read한 후, 아래 필드를 자동으로 추가/갱신한다:
+   novel-config.md를 읽은 후, 아래 필드를 자동으로 추가/갱신한다:
 
    ```
    업데이트 항목:
@@ -284,20 +297,13 @@ character-architect 완료 확인 즉시:
       동일 EP 범위의 기존 항목이 있으면 해당 항목만 덮어쓴다.
    ```
 
-   novel-config.md를 Read한 후 즉시 업데이트를 적용한다 (비대화형).
+   novel-config.md를 읽은 후 즉시 업데이트를 적용한다 (비대화형).
    업데이트 완료 후 변경 내역을 사용자에게 출력한다 (사전 확인 요청 없음).
 
-5. **팀원 종료 요청**
-   - SendMessage(to: "character-architect", message: "작업 완료. 종료하세요.")
-   - SendMessage(to: "plot-hook-engineer", message: "작업 완료. 종료하세요.")
-   - 5초 대기 (팀원 종료 시간 확보)
+5. **역할 종료 요청은 필요 없다** (역할은 호출이 끝나면 종료된다)
 
-6. **TeamDelete("design-small-team")** — 팀 즉시 해산
-   ⚠️ 팀원 종료 SendMessage 후 즉시 실행. 사용자 응답 대기 없음.
-   TeamDelete 실패 시:
-   - 10초 대기 후 1회 재시도
-   - 재실패 시 에러를 무시하고 다음 스텝으로 진행
-     (다음 TeamCreate 시 Phase 2 안전 점검에서 기존 팀을 삭제)
+6. **그룹 상태 파일 마감** — `_workspace/_status/design-small-*-{N}-{M}.md`의 `updated:`를 완료로 적는다
+   [경고] 사용자 응답 대기 없이 즉시 실행한다. 다음 실행은 Phase 2 상태 점검에서 이 기록을 본다.
 
 7. `_workspace/` 디렉토리 보존 (사후 검증용)
 
@@ -357,7 +363,7 @@ Phase 1: 범위 확인 + 큰 설계 문서 점검
     ↓
 Phase 1.5: domain-researcher 서브에이전트 → _workspace/00_research/ (R7, R8)
     ↓ (사용자 대기 없음)
-Phase 2: TeamCreate("design-small-team") — 리서치 결과 포함
+Phase 2: 컨텍스트 파일 작성 + 설계 그룹 2개 순차 실행 준비 — 리서치 결과 포함
     ↓
 Phase 3: character-architect → plot-hook-engineer
     ↓

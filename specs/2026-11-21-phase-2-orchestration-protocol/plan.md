@@ -185,8 +185,8 @@
 
 ## 9. 팀형 스킬 `design-small` (P2-T08)
 
-- [ ] 9.1 호출 지점 표의 `design-small` Phase 1.5 항목을 켠다
-- [ ] 9.2 오버레이 작성 (`port/overlays/skills-design-small/`) — D22, D24
+- [x] 9.1 호출 지점 표의 `design-small` Phase 1.5 항목을 켠다
+- [x] 9.2 오버레이 작성 (`port/overlays/skills-design-small/`) — D22, D24
   - OV-08 실행 모드, OV-09 에이전트 구성: OV-01, OV-02와 같은 방식
   - OV-10 `## 권한 안내`: D24 문구
   - OV-11 `### Phase 2: 팀 구성`: `TeamDelete` 안전 점검 -> 재개 규칙(D19) 점검: `_workspace/_status/design-small-*` 상태 확인, 미완료 그룹은 이어서 실행
@@ -194,10 +194,10 @@
   - OV-13 `### Phase 3: 작은 설계 수행`: Step 3-1/3-3의 "60초 대기 후 재확인(최대 5회)" 폴링 -> 그룹 완료 판정(출력 파일 존재). Step 3-2 리더 핸드오프 -> 오케스트레이터가 `_handoff/orchestrator__plot-hook-engineer.md`에 핵심 요약 3항목을 쓴 뒤 plot-hook-engineer 그룹 실행. "모순 발견 시" 절과 산출물 표는 원본 그대로
   - OV-14 `### Phase 4: 통합 검증 및 정리`: 5번(종료 SendMessage)과 6번(TeamDelete와 실패 처리) -> 상태 파일 마감. `Read` 표기는 능력 용어로. 체크리스트, 복사 표, `novel-config.md` 자동 업데이트 절차(a ~ c), 7·8번은 원본 그대로
   - OV-15 `## 데이터 흐름`: 흐름도의 `TeamCreate(...)` 줄만
-- [ ] 9.3 원본 대조 검토표(`specs/audit/overlay-review-design.md`)에 OV-12 프롬프트 2개를 더한다
-- [ ] 9.4 유예 목록에서 `P2-T08` 항목을 모두 지운다. 금지 토큰 보강 2차: `subagent-heading`을 넣는다(출현 0건 확인)
-- [ ] 9.5 `core/` diff 검토: 산출물 경로(`_workspace/04 ~ 06_*`, 세부 문서 경로), `novel-config.md` 갱신 항목, 에러 핸들링 표가 원본과 같음
-- [ ] 9.6 검증 V9를 수행하고 커밋한다 (`feat(P2-T08): ...`)
+- [x] 9.3 원본 대조 검토표(`specs/audit/overlay-review-design.md`)에 OV-12 프롬프트 2개를 더한다
+- [x] 9.4 유예 목록에서 `P2-T08` 항목을 모두 지운다. 금지 토큰 보강 2차: `subagent-heading`을 넣는다(출현 0건 확인)
+- [x] 9.5 `core/` diff 검토: 산출물 경로(`_workspace/04 ~ 06_*`, 세부 문서 경로), `novel-config.md` 갱신 항목, 에러 핸들링 표가 원본과 같음
+- [x] 9.6 검증 V9를 수행하고 커밋한다 (`feat(P2-T08): ...`)
 
 ## 10. 웹 리서치 폴백 (P2-T09)
 

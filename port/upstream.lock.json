@@ -1,10 +1,9 @@
 {
   "deferred": {
     "byTask": {
-      "P2-T08": 50,
       "P2-T09": 9
     },
-    "total": 59
+    "total": 9
   },
   "fork": {
     "version": "0.0.0"
@@ -56,6 +55,56 @@
       "target": "skills/design-big/SKILL.md",
       "task": "P2-T07"
     },
+    "OV-08": {
+      "anchor": "## 실행 모드: 에이전트 팀",
+      "sha256": "2177b49e167d7e6b97daa2289b2b2f5d24205179f8896ce82bd0368c5fa10dac",
+      "target": "skills/design-small/SKILL.md",
+      "task": "P2-T08"
+    },
+    "OV-09": {
+      "anchor": "## 에이전트 구성",
+      "sha256": "c0b7af8ea469da24fcebf5c6922da7d9fdb2c434654ff4ff61261d0e9d9161f9",
+      "target": "skills/design-small/SKILL.md",
+      "task": "P2-T08"
+    },
+    "OV-10": {
+      "anchor": "## 권한 안내",
+      "sha256": "b87d1846d9c56a4b9cac3b119cdfab390a1e897affba3d2c09edfc2455884a4f",
+      "target": "skills/design-small/SKILL.md",
+      "task": "P2-T08"
+    },
+    "OV-11": {
+      "anchor": "### Phase 2: 팀 구성",
+      "sha256": "151259093da49d3dd7a63ab2b72f079fea6ca1add47d9ba45d31e7e23ece37d7",
+      "target": "skills/design-small/SKILL.md",
+      "task": "P2-T08"
+    },
+    "OV-12": {
+      "anchor": "### Phase 2 시작: 사전 로드 (TeamCreate 전)",
+      "sha256": "e9f78d579aa6837a60c78f472082f17b17a9565f78d893ef32a2e01c9ebaaa9c",
+      "target": "skills/design-small/SKILL.md",
+      "task": "P2-T08"
+    },
+    "OV-13": {
+      "anchor": "### Phase 3: 작은 설계 수행",
+      "sha256": "43960a7b89c30e7e297a810fd36ea26e41559d515aacff9c16e84eff752862ea",
+      "target": "skills/design-small/SKILL.md",
+      "task": "P2-T08"
+    },
+    "OV-14": {
+      "anchor": "### Phase 4: 통합 검증 및 정리",
+      "sha256": "8456b36a85f086a43d18ebd499bf61ecfaabec69ffdc82849c15082faca51abf",
+      "target": "skills/design-small/SKILL.md",
+      "task": "P2-T08"
+    },
+    "OV-15": {
+      "anchor": "## 데이터 흐름",
+      "blockEnd": "Phase 2: TeamCreate(\"design-small-team\") — 리서치 결과 포함",
+      "blockStart": "Phase 2: TeamCreate(\"design-small-team\") — 리서치 결과 포함",
+      "sha256": "20b57eb3632b5e39de77bc26047374188f901b62c1ebd1851384844e8dfc79c1",
+      "target": "skills/design-small/SKILL.md",
+      "task": "P2-T08"
+    },
     "OV-16": {
       "anchor": "## 팀 통신 프로토콜",
       "sha256": "33e66569f9997bf06ab7531a4e6227dad553c10e788529f32b17684f31df27a5",
@@ -97,7 +146,7 @@
     "writing-rules": 20
   },
   "transforms": {
-    "agent-call": 17,
+    "agent-call": 18,
     "call-phrase": 4
   },
   "upstream": {

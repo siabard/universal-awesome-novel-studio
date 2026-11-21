@@ -54,6 +54,7 @@ test('금지 토큰: 토큰별 양성 사례', () => {
     ['`run_in_background: true`로 배경 실행한다', ['background-agent', 'run-in-background']],
     ['배경 에이전트는 완료 시', ['background-agent']],
     ['(한 메시지에 Agent 2회 호출)', ['agent-n-call']],
+    ['**서브에이전트: domain-researcher**', ['subagent-heading']],
     ['Phase 1 (분석 — Agent 2개 병렬 호출)', ['agent-n-call']],
   ];
   for (const [src, want] of cases) assert.deepEqual(ids(src).sort(), want.sort(), src);
@@ -75,6 +76,7 @@ test('금지 토큰: 음성 사례', () => {
     '$/create',
     'Agent 1: episode-architect',
     '**에이전트 1**, Agent 정의, 배경 설명, 배경색, Agents 2개, Agent2개',
+    'domain-researcher 서브에이전트를 호출하여, **서브에이전트** 구성',
     '팀원, 리더, 에이전트 구성',
     '.claude-plugin/plugin.json',
     'my_agent_type',

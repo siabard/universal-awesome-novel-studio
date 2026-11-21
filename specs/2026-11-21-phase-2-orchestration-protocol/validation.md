@@ -101,13 +101,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V9.1 | 유예 항목 | `task == "P2-T08"` | 0건 | |
-| V9.2 | 팀·권한 표현 0건 | `grep -nE 'TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|에이전트 팀\|\.claude/\|Read\(//' core/skills/design-small` | 출력 없음 | |
-| V9.3 | 안전 점검 대체 (roadmap DoD) | Phase 2 열람 | `TeamDelete` 안전 점검이 상태 파일 점검(D19)으로 바뀜 | |
-| V9.4 | 리더 중계 핸드오프 (roadmap DoD) | Phase 3 열람, 검토표 | 핵심 요약 3항목(감정 곡선, 신규 캐릭터, 적대자 타임라인)이 핸드오프 파일로 전달됨. 60초 폴링이 완료 판정으로 바뀜. OV-12 프롬프트 2개의 바뀐 줄이 통신·사전 로드 표현뿐 | |
-| V9.5 | 컨텍스트 파일 (Q7) | Phase 2 시작 열람 | 사전 로드 항목과 "(리서치 미완료)" 규칙이 원본과 같고, 전달 수단만 `_workspace/00_design-small_context_{N}~{M}화.md` | |
-| V9.6 | 갱신 절차 보존 | Phase 4 열람 | `novel-config.md` 자동 업데이트 a ~ c, 체크리스트 7항목, 복사 표, 다음 구간 안내가 원본과 같음 | |
-| V9.7 | 보강 토큰 2차 | `port/forbidden-tokens.ts` | `subagent-heading` 있음, `core/` 출현 0건 | |
+| V9.1 | 유예 항목 | `task == "P2-T08"` | 0건 || PASS 2026-11-21. P2-T08 항목 0건 (11개 항목, 토큰 50개 삭제) |
+| V9.2 | 팀·권한 표현 0건 | `grep -nE 'TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|에이전트 팀\|\.claude/\|Read\(//' core/skills/design-small` | 출력 없음 || PASS 2026-11-21. grep 출력 없음 |
+| V9.3 | 안전 점검 대체 (roadmap DoD) | Phase 2 열람 | `TeamDelete` 안전 점검이 상태 파일 점검(D19)으로 바뀜 || PASS 2026-11-21. OV-11: 팀 해산 안전 점검 -> 그룹 상태 파일 점검과 재개 규칙(blackboard 5장) |
+| V9.4 | 리더 중계 핸드오프 (roadmap DoD) | Phase 3 열람, 검토표 | 핵심 요약 3항목(감정 곡선, 신규 캐릭터, 적대자 타임라인)이 핸드오프 파일로 전달됨. 60초 폴링이 완료 판정으로 바뀜. OV-12 프롬프트 2개의 바뀐 줄이 통신·사전 로드 표현뿐 || PASS 2026-11-21. 핵심 요약 3항목을 orchestrator__plot-hook-engineer.md로. 60초 폴링 -> 호출 후 출력 파일 확인. 검토표: OV-12 프롬프트 2개 66줄 중 바뀐 36줄이 경로 변수 6, 도구 표기 4, 사전 로드 표현 22, 통신 지시 4 |
+| V9.5 | 컨텍스트 파일 (Q7) | Phase 2 시작 열람 | 사전 로드 항목과 "(리서치 미완료)" 규칙이 원본과 같고, 전달 수단만 `_workspace/00_design-small_context_{N}~{M}화.md` || PASS 2026-11-21. Step 2-0a·2-0b 항목과 (R7/R8 리서치 미완료) 규칙 그대로, Step 2-0c에서 컨텍스트 파일에 씀 |
+| V9.6 | 갱신 절차 보존 | Phase 4 열람 | `novel-config.md` 자동 업데이트 a ~ c, 체크리스트 7항목, 복사 표, 다음 구간 안내가 원본과 같음 || PASS 2026-11-21. novel-config.md 자동 업데이트 a ~ c, 체크리스트 7항목, 복사 표, 다음 구간 안내 동일(읽기 표기 2곳만 도구 표기, 조정 요청 처리 한 줄 추가) |
+| V9.7 | 보강 토큰 2차 | `port/forbidden-tokens.ts` | `subagent-heading` 있음, `core/` 출현 0건 || PASS 2026-11-21. subagent-heading 추가(양성·음성 테스트), core/ 0건 |
 
 ## V10. 웹 리서치 폴백 (P2-T09)
 

@@ -1,16 +1,5 @@
 [
   { "file": "agents/concept-builder.md", "token": "tool-name", "task": "P2-T09", "count": 1 },
   { "file": "agents/domain-researcher.md", "token": "tool-name", "task": "P2-T09", "count": 7 },
-  { "file": "skills/design-small/SKILL.md", "token": "agent-team", "task": "P2-T08", "count": 1 },
-  { "file": "skills/design-small/SKILL.md", "token": "agent-type", "task": "P2-T08", "count": 2 },
-  { "file": "skills/design-small/SKILL.md", "token": "dot-claude", "task": "P2-T08", "count": 1 },
-  { "file": "skills/design-small/SKILL.md", "token": "general-purpose", "task": "P2-T08", "count": 3 },
-  { "file": "skills/design-small/SKILL.md", "token": "read-permission", "task": "P2-T08", "count": 1 },
-  { "file": "skills/design-small/SKILL.md", "token": "send-message", "task": "P2-T08", "count": 8 },
-  { "file": "skills/design-small/SKILL.md", "token": "subagent-type", "task": "P2-T08", "count": 1 },
-  { "file": "skills/design-small/SKILL.md", "token": "task-create", "task": "P2-T08", "count": 1 },
-  { "file": "skills/design-small/SKILL.md", "token": "team-create", "task": "P2-T08", "count": 10 },
-  { "file": "skills/design-small/SKILL.md", "token": "team-delete", "task": "P2-T08", "count": 4 },
-  { "file": "skills/design-small/SKILL.md", "token": "tool-name", "task": "P2-T08", "count": 18 },
   { "file": "skills/design/references/genre-dna-framework.md", "token": "tool-name", "task": "P2-T09", "count": 1 }
 ]

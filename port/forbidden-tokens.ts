@@ -50,4 +50,6 @@ export const forbiddenTokens: readonly ForbiddenToken[] = [
   { id: 'agent-heading', pattern: /\*\*Agent [0-9]+:/g, description: '원본 형식 B 호출 제목. ns-invoke 블록으로 대체' },
   { id: 'background-agent', pattern: /배경 (?:실행|에이전트)/g, description: '배경 실행 호출 방식. ns-invoke mode: parallel과 능력 수준으로 대체' },
   { id: 'agent-n-call', pattern: /Agent [0-9]+(?:회|개)/g, description: '호출 횟수 표기(Agent N회 호출, Agent N개). 역할 수로 쓴다' },
+  // D16-2 2차 (P2-T08): design-big·small Phase 1.5의 형식 B 제목이 모두 변환된 뒤
+  { id: 'subagent-heading', pattern: /\*\*서브에이전트:/g, description: '원본 형식 B2 호출 제목. ns-invoke 블록으로 대체' },
 ];

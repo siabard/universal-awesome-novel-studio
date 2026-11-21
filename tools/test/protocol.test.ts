@@ -1,6 +1,6 @@
 // 프로토콜 문서 정적 검사 (Phase 2 D17, plan 3.2)
 // - 새 프로토콜 문서에는 금지 토큰이 없어야 한다 (capabilities.md의 호스트 매핑 표는 대상 밖, P4-T01에서 정한다)
-// - 보강 예정 토큰(D16-2)도 미리 막는다
+// - 보강 토큰(D16-2)은 port/forbidden-tokens.ts에 모두 들어 있어 금지 토큰 검사에 포함된다
 // - 상대 링크와 제목 앵커가 실존한다
 // - invocation.md의 예시 ns-invoke 블록은 모두 파싱되고 스키마 검사를 통과한다 (V6.7)
 
@@ -20,20 +20,9 @@ const NEUTRAL_DOCS = ['capability-levels.md', 'invocation.md', 'blackboard.md'];
 
 const read = (name: string) => fs.readFileSync(path.join(PROTOCOL, name), 'utf8');
 
-/** D16-2 보강 예정 토큰. port/forbidden-tokens.ts에 들어가기 전에도 프로토콜 문서에는 쓰지 않는다 */
-const PLANNED_TOKENS = [{ id: 'subagent-heading', pattern: /\*\*서브에이전트:/g, description: '' }];
-
 for (const name of NEUTRAL_DOCS) {
   test(`${name}: 금지 토큰 0건 (D17)`, () => {
     const found = scanTokens([{ path: `protocol/${name}`, content: read(name) }], forbiddenTokens);
-    assert.deepEqual(
-      found.map((o) => `${o.token} ${o.line}:${o.col}`),
-      [],
-    );
-  });
-
-  test(`${name}: 보강 예정 토큰 0건 (D16-2)`, () => {
-    const found = scanTokens([{ path: `protocol/${name}`, content: read(name) }], PLANNED_TOKENS);
     assert.deepEqual(
       found.map((o) => `${o.token} ${o.line}:${o.col}`),
       [],
