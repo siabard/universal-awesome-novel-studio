@@ -1,0 +1,179 @@
+# Phase 2 Validation — 검증 방법과 머지 판정
+
+> 관련 문서: [requirements.md](requirements.md) · [plan.md](plan.md)
+> 모든 검증은 로컬에서 수행한다(ADR-0008). 명령은 저장소 루트에서 실행한다고 가정한다.
+> 결과는 각 항목의 "결과" 칸에 날짜와 함께 기록한다 (PASS / FAIL / N/A + 메모).
+> 기대 결과는 2026-11-21 확정된 Q1 ~ Q12 결정(모두 추천안) 기준이다.
+> 표기: `<G6>`처럼 쓴 것은 "plan 그룹 6을 마친 커밋"이다.
+
+## V1. 능력 수준 규약 (P2-T01)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V1.1 | 정의 | `protocol/capability-levels.md` 열람 | L0/L1/L2 각각의 정의와 `parallel`·`sequential` 그룹 실행 순서가 있음 | |
+| V1.2 | 저하 규칙과 알림 | 같은 문서 | 레벨 결정 규칙(설치 기본값, `--level`은 낮추기만), 저하 규칙, L1·L0 알림 문구(D21), 알림 시점(스킬 시작 1회) | |
+| V1.3 | L0 맥락 격리 절차 | 같은 문서 | 역할 시작 선언 -> 역할 파일 읽기 -> 허용 파일만 읽기 -> 출력 쓰기 -> 역할 종료 선언 -> 다음 역할은 블랙보드만 근거 (roadmap DoD, D20). 선언 문구 예시 포함 | |
+| V1.4 | 중립성 | `node --test tools/test/protocol.test.ts` | 금지 토큰 0건 (D17) | |
+
+## V2. 호출 블록 규약 (P2-T02)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V2.1 | 스키마 | `protocol/invocation.md` 필드 표 | D2의 필드 전부(이름, 필수 여부, 타입, 의미, 예). `prompt`/`brief` 중 정확히 하나 규칙 | |
+| V2.2 | 문법과 펜스 | 같은 문서 | 허용 YAML 부분집합과 금지 문법, 백틱 4개 펜스 규칙(D3) | |
+| V2.3 | 변수 표기 | 같은 문서 | `{{NAME}}`(설치 시점)과 `{NAME}`(실행 시점)의 구분과 채우는 주체(D1) | |
+| V2.4 | 원본 패턴 표현 (roadmap DoD) | 같은 문서의 예시 | 병렬 fan-out, 순차, REWRITE 재시도 루프, 배경 실행 4종이 모두 예시로 있고, 형식 A·B1·B2 예시가 각각 하나 이상 있음 (F-01) | |
+| V2.5 | 레벨별 의미론 | 같은 문서 | 같은 블록을 L2/L1/L0에서 실행하는 단계 목록과 상태 파일 갱신 시점 | |
+| V2.6 | 출력 책임과 제어 흐름 | 같은 문서 | 역할이 `outputs`를 쓴다(D7), 렌더러가 출력 지시 문단을 덧붙인다, 재호출은 같은 그룹 재실행 + `attempt`(D8) | |
+| V2.7 | 중립성 | `node --test tools/test/protocol.test.ts` | 금지 토큰 0건 | |
+
+## V3. 블랙보드 규약 (P2-T03)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V3.1 | 파일 목록 | `protocol/blackboard.md` | 새 경로가 `_status/`, `_handoff/`, `_tasks/`, `00_design-small_context_*`뿐이고 원본 경로는 바뀌지 않음 | |
+| V3.2 | 상태 파일 | 같은 문서 | 경로, 형식(Q11), 예시, 쓰는 주체(오케스트레이터, D18), 상태 값 `pending`/`done`/`failed`와 `attempt` | |
+| V3.3 | 완료 판정 | 같은 문서 | `all_outputs_exist` 정의(파일 존재 + 비어 있지 않음), 상태와 파일이 어긋날 때 파일 우선 | |
+| V3.4 | 재시도·재개 | 같은 문서 | 재시도는 원본 에러 핸들링을 따른다(D18). 재개 규칙과 사용자 알림(D19) | |
+| V3.5 | 대체 표 (roadmap DoD) | 같은 문서의 대체 표와 `claude-dependencies.md` 5장 | 원본의 `SendMessage`, `TaskCreate`, `TaskGet`, `TeamCreate`, `TeamDelete`, 유휴 알림 사용처 **모두**에 대체 방식이 있음. 사용처를 감사 행 ID(D-xxx)로 대조해 누락 0 | |
+| V3.6 | 핸드오프 | 같은 문서 | 경로, 쓰는 주체, 내용(원본 전달 항목), 읽는 시점, `## 조정 요청` 절과 처리 시점(Q5, Q6) | |
+| V3.7 | 중립성 | `node --test tools/test/protocol.test.ts` | 금지 토큰 0건 | |
+
+## V4. 중간 리뷰 1 (규약)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V4.1 | 보고 | plan 4.1 보고 내용 | 사용자에게 전달됨 | |
+| V4.2 | 반영 | 리뷰 지적 사항 목록 | 모두 반영되었거나, 보류 사유와 사용자 동의가 기록됨. 스키마가 바뀌었으면 requirements D 항목과 tech_stack도 고쳐짐 | |
+
+## V5. 오버레이 엔진 (P2-T04)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V5.1 | 단위 테스트 | `node --test tools/test/overlay.test.ts` | 통과. plan 5.5의 사례가 모두 있음 | |
+| V5.2 | 펜스 안 가짜 제목 | 테스트 + 실제 원본으로 `findSection(core/skills/design-big/SKILL.md, "## 데이터 흐름")` | 펜스 안 `# novel-config.md`가 구간을 끊지 않음 | |
+| V5.3 | 해시 불일치 실패 (roadmap DoD) | 테스트: 원본 픽스처 구간을 고친 사본으로 `port` | 종료 코드 `1`, 메시지에 오버레이 ID, 대상, 앵커, 기대·실제 해시, 구간 diff | |
+| V5.4 | `--accept` | 테스트 | `upstream_sha256` 줄만 바뀌고(파일의 다른 바이트 동일), 이후 `port` 성공. 없는 ID는 종료 코드 `2` | |
+| V5.5 | 블록 앵커 결정 (F-05) | tech_stack 4.3, 커밋 메시지 | 블록 앵커 지원 여부와 이유가 기록됨 | |
+| V5.6 | 무변경 | `<G5>`에서 `npm run port:dry; echo $?`와 `git diff <G4> -- core` | 종료 코드 `0`, `core/` 변경 없음 (오버레이 0개) | |
+| V5.7 | 런타임 의존 | `package.json` `dependencies` | 없음 (diff 자체 구현) | |
+
+## V6. 구조 변환 (P2-T05)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V6.1 | 파서 왕복 | `node --test tools/test/invoke.test.ts` | `parse(serialize(x)) == x`, 지원하지 않는 문법은 줄 번호와 함께 오류 | |
+| V6.2 | 프롬프트 보존 (roadmap DoD) | `node --test tools/test/transforms/agent-call.test.ts`의 실제 원본 사례 | 18개 역할 모두 "원본에서 꺼낸 값 == 변환 블록을 파싱한 값"(바이트 단위, D4) | |
+| V6.3 | 병렬 판정 실패 (roadmap DoD) | 같은 테스트 | 표지 없는 다중 호출, 표지 개수 불일치가 실패로 보고됨 (추측하지 않음) | |
+| V6.4 | 호출 지점 표 1:1 | 같은 테스트 | 표에 없는 호출, 표에만 있는 호출이 각각 실패 | |
+| V6.5 | 호출 지점 표 근거 | `port/transforms/call-sites.ts` 열람 | 13개 그룹 18개 역할, 항목마다 `outputs` 근거 원본 줄 주석. `domain-researcher` 4곳에 `needs: [web.search]` | |
+| V6.6 | 스키마 사후 검사 | `node --test tools/test/postcheck.test.ts` | `ns-invoke` 위반 사례(필드 누락, 없는 역할, 빈 `outputs`, 모르는 `needs`, `prompt`·`brief` 동시)가 각각 실패 | |
+| V6.7 | 프로토콜 예시 | `node --test tools/test/protocol.test.ts` | `invocation.md`의 예시 블록이 모두 파싱되고 스키마 검사를 통과 | |
+| V6.8 | 무변경 | `<G6>`에서 `git diff <G5> -- core` | 변경 없음 (적용은 그룹 7 ~ 10에서 켠다, plan 6.6) | |
+
+## V7. 파이프라인형 스킬 (P2-T06)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V7.1 | 호출 블록 | ``grep -cE '^`{3,4}ns-invoke' core/skills/{polish,create,rewrite,propose}/SKILL.md`` | `polish` 3, `create` 3, `rewrite` 3, `propose` 2 | |
+| V7.2 | 유예 항목 | `port/deferred-tokens.json`에서 `task == "P2-T06"` | 0건 | |
+| V7.3 | 토큰 아닌 표기 | `grep -nE '\*\*Agent [0-9]+:\|배경 (실행\|에이전트)\|Agent [0-9]+(회\|개)' core/skills` | 출력 없음. 보강 토큰 `agent-heading`, `background-agent`, `agent-n-call`이 `port/forbidden-tokens.ts`에 있음 | |
+| V7.4 | 판정 게이트·재시도 (roadmap DoD) | `git diff <G6> -- core/skills` 정독 | `polish` REVISE 최대 1회, `create` REWRITE 절차(누적 횟수, verdict 삭제), `rewrite` REWRITE 최대 2회, 트리밍 재시도(상한 1회, 하한 2회) 문구가 원본과 같음 | |
+| V7.5 | 산출물 경로 | 호출 지점 표 `outputs`와 원본 줄 대조 | 모든 경로가 원본과 같음 | |
+| V7.6 | diff 범위 | `git diff --stat <G6> -- core`와 전수 정독 | 바뀐 곳이 호출 블록, 호출 문구 표 대상 줄, OV-23 구간뿐 | |
+| V7.7 | OV-23 | `core/skills/create/SKILL.md` Step 1 열람 | 배경 실행·`TaskOutput`·자동 완료 알림 표현 없음. "sleep 폴링 금지"와 그 이유 보존. 다음 단계 진행 조건이 "두 출력 파일 존재 + 그룹 완료" | |
+| V7.8 | 재현성 | `npm run port:dry; echo $?` | 종료 코드 `0` | |
+
+## V8. `design-big`과 에이전트 정의 (P2-T07)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V8.1 | 유예 항목 | `task == "P2-T07"` | 0건 | |
+| V8.2 | 팀 표현 0건 | `grep -nE 'TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|TaskGet\|에이전트 팀\|유휴' core/skills/design-big core/agents/{concept-builder,character-architect,plot-hook-engineer,domain-researcher}.md` | 출력 없음 | |
+| V8.3 | 핸드오프 순서 (roadmap DoD) | `core/skills/design-big/SKILL.md` Phase 2 ~ 3 | 순차 `ns-invoke` 그룹 3개가 concept-builder -> character-architect -> plot-hook-engineer 순서. 핸드오프 파일 경로가 `blackboard.md` 규약과 같음. 전달 항목이 원본 SendMessage 항목과 같음 | |
+| V8.4 | 프롬프트 보존 | `specs/audit/overlay-review-design.md` | OV-03 팀원 프롬프트 3개의 바뀐 줄이 통신·도구 지시뿐이고, 나머지 줄은 바이트 단위로 같음 | |
+| V8.5 | 정리 절차 대체 (roadmap DoD) | Phase 4 열람 | 종료 요청과 `TeamDelete`가 상태 파일 마감으로 대체됨. 일관성 체크리스트 10항목, 복사 표, 경로 일관성 원칙이 원본과 같음 | |
+| V8.6 | 최종 산출물 (roadmap DoD, 정적) | Phase 4 ~ 5와 원본 대조 | 산출물 3종 경로(`{DESIGN_DIR}/{작품가제}_부트스트랩.md` 등)와 `novel-config.md` 초안 템플릿이 원본과 같음. 실행 결과 비교는 P4 (Q12) | |
+| V8.7 | 에이전트 정의 (F-02) | OV-16 ~ OV-19 적용 결과 | 전달 항목(누구에게 무엇을)이 원본과 같고 수단만 핸드오프 파일. `{{NS_ROOT}}/protocol/blackboard.md` 참조 있음, 링크 검사 통과 | |
+| V8.8 | 오버레이 기록 | `core/PORTED_FROM.md` 오버레이 표 | OV-01 ~ OV-07, OV-16 ~ OV-19가 대상, 앵커, 해시, 작업, 사유와 함께 있음 | |
+
+## V9. `design-small` (P2-T08)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V9.1 | 유예 항목 | `task == "P2-T08"` | 0건 | |
+| V9.2 | 팀·권한 표현 0건 | `grep -nE 'TeamCreate\|TeamDelete\|SendMessage\|TaskCreate\|에이전트 팀\|\.claude/\|Read\(//' core/skills/design-small` | 출력 없음 | |
+| V9.3 | 안전 점검 대체 (roadmap DoD) | Phase 2 열람 | `TeamDelete` 안전 점검이 상태 파일 점검(D19)으로 바뀜 | |
+| V9.4 | 리더 중계 핸드오프 (roadmap DoD) | Phase 3 열람, 검토표 | 핵심 요약 3항목(감정 곡선, 신규 캐릭터, 적대자 타임라인)이 핸드오프 파일로 전달됨. 60초 폴링이 완료 판정으로 바뀜. OV-12 프롬프트 2개의 바뀐 줄이 통신·사전 로드 표현뿐 | |
+| V9.5 | 컨텍스트 파일 (Q7) | Phase 2 시작 열람 | 사전 로드 항목과 "(리서치 미완료)" 규칙이 원본과 같고, 전달 수단만 `_workspace/00_design-small_context_{N}~{M}화.md` | |
+| V9.6 | 갱신 절차 보존 | Phase 4 열람 | `novel-config.md` 자동 업데이트 a ~ c, 체크리스트 7항목, 복사 표, 다음 구간 안내가 원본과 같음 | |
+| V9.7 | 보강 토큰 2차 | `port/forbidden-tokens.ts` | `subagent-heading` 있음, `core/` 출현 0건 | |
+
+## V10. 웹 리서치 폴백 (P2-T09)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V10.1 | 절차 순서 (roadmap DoD) | `protocol/research-fallback.md` | (1) 호스트 웹 검색 (2) 설정된 MCP (3) MCP 설치 질문 (4) 수동 리서치 또는 생략 경고, 순서대로 | |
+| V10.2 | 검색만 가능한 호스트 (H-06) | 같은 문서 | `search-only` 모드: 스니펫만으로 진행하는 단계가 있음 | |
+| V10.3 | 사전 점검 (Q8) | 같은 문서 | 오케스트레이터가 `needs` 그룹 전에 1회 수행, 결과를 `_workspace/00_research/_status.md`에 기록, 이후 스킬 재사용, 초기화 방법. 역할은 사용자에게 묻지 않음 | |
+| V10.4 | 자동 실행 유지 | 같은 문서 | (1)(2)가 가능하면 질문 없이 진행 | |
+| V10.5 | MCP 안내 (Q9, Q10) | 같은 문서와 `hosts/*/mcp-install.md` | 프로토콜에는 `{{MCP_INSTALL_GUIDE}}` 자리표시자만, 호스트별 파일 4개에 CLI 명령 형식. 특정 서버 이름 없음. 미확인 항목 표시 | |
+| V10.6 | 유예 목록 비움 | `node -e "console.log(require('./port/deferred-tokens.json').length)"` | `0` | |
+| V10.7 | 리서치 지시 치환 | `grep -nE 'WebSearch\|WebFetch' core` | 출력 없음. `domain-researcher` description 1024자 이하 (frontmatter 검사 통과) | |
+| V10.8 | 원본 보존 | OV-20 ~ OV-22 적용 결과 | 리서치 프로세스의 범위 확정·교차 검증·구조화·저장 단계, 품질 기준, 카테고리 정의가 원본과 같음 | |
+| V10.9 | 중립성 | `node --test tools/test/protocol.test.ts` | `research-fallback.md` 포함 4종 금지 토큰 0건 | |
+
+## V11. 중간 리뷰 2 (`core/` diff)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V11.1 | 보고 | plan 11.1 보고 내용 | 사용자에게 전달됨 | |
+| V11.2 | 반영 | 리뷰 지적 사항 목록 | 모두 반영되었거나, 보류 사유와 사용자 동의가 기록됨. 고친 항목의 검증(V7 ~ V10)을 다시 수행 | |
+
+## V12. Phase 종료 검사 (roadmap P2 Exit Criteria)
+
+| ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
+|---|---|---|---|---|
+| V12.1 | `port` 성공, 금지 토큰 0건 | `npm run port; echo $?`와 사후 검사 보고 | 종료 코드 `0`, 금지 토큰 위반 0건, 유예 0건 | |
+| V12.2 | 유예 목록 삭제 | `test ! -e port/deferred-tokens.json && echo deleted` | `deleted`. lock `deferred` 요약과 `PORTED_FROM.md` 유예 절이 "유예 없음" | |
+| V12.3 | 오버레이 기록 | `core/PORTED_FROM.md` | OV-01 ~ OV-23 23개가 모두 사유와 함께 있음. lock `overlays` 23개, 해시가 원본 구간 재계산 값과 같음 | |
+| V12.4 | 전체 검증 | `npm run verify; echo $?` | 종료 코드 `0` | |
+| V12.5 | 재현성 (깨끗한 clone) | `git clone --recurse-submodules <저장소> /tmp/ns-p2-clone` 후 `npm ci && npm run verify` (서브모듈 URL은 로컬 원본으로 바꿔도 됨) | 종료 코드 `0`, `git status --short` 출력 없음 | |
+| V12.6 | 원본 대비 전체 diff 요약 | `diff -r upstream/awesome-novel-studio/skills core/skills` 등으로 파일별 바뀐 줄 수 집계 | 바뀐 줄이 모두 규칙(P1)·구조 변환·오버레이 중 하나로 설명됨. 집계를 커밋 메시지 또는 `PORTED_FROM.md`로 남김 | |
+| V12.7 | 감사 대조 | `specs/audit/forbidden-token-reconciliation.md` P2 절 | 토큰 아닌 표기 11행의 처리 결과와 보강 토큰 목록이 있음 | |
+
+## 공통 검증 (모든 커밋 전)
+
+| ID | 확인 내용 | 방법 | 기대 결과 |
+|---|---|---|---|
+| C1 | 서브모듈 무변경 | `git -C upstream/awesome-novel-studio status --porcelain`, `git submodule status` | 출력 없음, 커밋 `bb72065` 그대로 (접두 문자 없음) |
+| C2 | 문서 링크 | `specs/`, `protocol/`, `templates/`, `hosts/`의 `.md` 상대 링크 실존 확인 | 깨진 링크 0 |
+| C3 | 문자 규칙 | 새로 쓴 문서·코드·오버레이에 유니코드 그림문자가 없는지 확인 (`core/`의 원본 유래 기호는 제외) | 0건 |
+| C4 | 사용자 파일 보호 | `git diff --stat specs/histories.md` | 에이전트가 만든 변경 없음 (사용자 편집분만 존재) |
+| C5 | `core/` 직접 편집 금지 | 커밋 직전 `npm run port:dry` | 종료 코드 `0` (커밋되는 `core/`가 `port` 결과와 같음) |
+| C6 | 테스트와 타입 | `npm test`, `npm run typecheck` | 통과 |
+
+## 머지 판정 (`master` 병합 가능 여부)
+
+다음을 **모두** 만족하면 병합할 수 있다.
+
+- [ ] M1. V1 ~ V12의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다
+- [ ] M2. 공통 검증 C1 ~ C6을 통과했다
+- [ ] M3. roadmap.md P2 Exit Criteria를 충족한다
+  - `ns port`가 성공한다(남은 금지 토큰 0건) (V12.1)
+  - 유예 목록 `port/deferred-tokens.json`이 비어 있고 파일을 삭제했다 (V10.6, V12.2)
+  - 오버레이 목록과 각 오버레이의 사유가 `core/PORTED_FROM.md`에 기록되어 있다 (V12.3)
+- [ ] M4. 방법론 보존: 판정 게이트·재시도 조건(V7.4), 산출물 경로(V7.5, V8.6, V9.6), 프롬프트 본문(V6.2, V8.4, V9.4)이 원본과 같다
+- [ ] M5. roadmap.md의 P2-T01 ~ P2-T09가 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
+- [ ] M6. 헌장(mission, tech_stack, roadmap)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다 (plan 0.4, 12.5, 12.6)
+- [x] M7. requirements.md 5장의 미결 사항(Q1 ~ Q12)이 모두 답변되어 반영되었다 (2026-11-21: 모두 추천안)
+- [ ] M8. 중간 리뷰 두 번(V4, V11)이 끝났다
+- [ ] M9. 사용자의 최종 승인을 받았다
+
+병합 방식: `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 후 `git submodule status`와 `npm run verify`를 다시 실행한다.
+
+판정 기록:
+
+| 날짜 | 판정 | 메모 |
+|---|---|---|
+| | | |

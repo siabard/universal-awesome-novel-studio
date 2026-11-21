@@ -43,8 +43,10 @@ TypeScript 제약 (MUST):
 ├── port/                       # [수작성] 변환 정의
 │   ├── rules/                  #   1계층: 기계적 치환 규칙 (TS 모듈)
 │   ├── transforms/             #   2계층: 구조 변환 (Agent 호출 -> ns-invoke 등)
-│   ├── overlays/               #   3계층: 구간 대체 오버레이 (.md, 앵커와 해시 frontmatter)
-│   └── upstream.lock.json      #   마지막 포팅 원본 커밋·버전, 오버레이 해시
+│   │   ├── agent-call.ts       #     호출 패턴(형식 A·B) 파싱·변환, 호출 문구 표
+│   │   └── call-sites.ts       #     호출 지점 표 (group, outputs, reads, needs)
+│   ├── overlays/               #   3계층: 구간 대체 오버레이 (<대상 슬러그>/<OV-id>.md, 앵커와 해시 frontmatter)
+│   └── upstream.lock.json      #   마지막 포팅 원본 커밋·버전, 규칙·변환 적용 횟수, 오버레이 해시
 ├── core/                       # [생성물, 커밋함] 호스트 중립 정본. 직접 편집 금지
 │   ├── agents/                 #   18개 에이전트 (변환 결과)
 │   ├── skills/                 #   10개 스킬 + references (변환 결과)
@@ -56,7 +58,7 @@ TypeScript 제약 (MUST):
 │   ├── capabilities.md         #   중립 도구 용어집 (파일 읽기, 검색, 웹 검색 ...)
 │   └── research-fallback.md    #   웹 리서치 폴백 절차
 ├── hosts/                      # [수작성] 호스트 어댑터
-│   ├── claude-code/            #   host.json + 렌더 템플릿
+│   ├── claude-code/            #   host.json + 렌더 템플릿 + mcp-install.md (MCP 검색 서버 설치 안내, 호스트마다 둔다)
 │   ├── pi/
 │   ├── oh-my-pi/
 │   ├── antigravity/
@@ -64,7 +66,7 @@ TypeScript 제약 (MUST):
 ├── templates/                  # 설치 템플릿 (AGENTS.md 블록, WRITING_RULES.md 등)
 ├── tools/                      # TypeScript 생성기 (ns CLI)
 │   ├── ns.ts                   #   진입점
-│   ├── lib/                    #   frontmatter, port, render, install, check ...
+│   ├── lib/                    #   frontmatter, invoke(ns-invoke 파서), port, render, install, check ...
 │   └── test/                   #   node:test 단위 테스트 + 픽스처
 ├── examples/mini-novel/        # 5화 골든 프로젝트
 ├── docs/                       # 튜토리얼, 호스트별 가이드, 원본 업데이트 가이드
@@ -112,8 +114,13 @@ upstream/awesome-novel-studio  (서브모듈 커밋 고정)
 - 규칙은 적용된 횟수를 보고한다. 원본 업데이트 뒤 적용 횟수가 크게 달라지면 경고한다.
 
 ### 4.2 2계층: 구조 변환 (Transforms)
-- 원본의 정형 호출 패턴(`Agent("<role>"):` 다음에 `prompt: "..."`)을 파싱해 `ns-invoke` 블록으로 바꾼다. 프롬프트 본문은 그대로 보존한다(MUST).
+- 원본의 정형 호출 패턴을 파싱해 `ns-invoke` 블록으로 바꾼다. 프롬프트 본문은 그대로 보존한다(MUST). 대상 패턴은 두 형식이다(audit F-01, Phase 2 Q1).
+  - 형식 A: 코드 블록 안 `Agent("<role>"):` 다음에 `prompt: "..."` (프롬프트 원문 -> `prompt`)
+  - 형식 B: `**Agent N: <role>**` 또는 `**서브에이전트: <role>**` 아래 목록. "프롬프트에 포함할 정보" 명세(B1 -> `brief`)이거나 `- 프롬프트:` 아래 원문 펜스(B2 -> `prompt`)
 - 병렬 여부(한 메시지에 동시 호출, `run_in_background`)는 주변 문맥 표지로 판단해 `mode`에 담는다. 판단할 수 없으면 실패시키고 오버레이로 처리한다(MUST). 추측해서 넘어가지 않는다.
+- 원본 문서에서 읽을 수 없는 `group`, `outputs`, `reads`, `needs`는 **호출 지점 표** `port/transforms/call-sites.ts`에 손으로 적는다. 원본의 호출과 표가 1:1이 아니면 `port`는 실패한다(MUST) (Phase 2 Q2).
+- 호출 블록 주변의 한 줄짜리 호스트 표현("Agent 도구를 사용하여 N개 에이전트를 동시 호출" 등)은 **호출 문구 표**(원문, 대체문, 기대 횟수)로 바꾼다. 기대 횟수가 다르면 실패한다 (Phase 2 Q4).
+- 재시도 루프와 판정 분기는 변환하지 않는다. 원본 산문에 그대로 둔다 (Phase 2 Q3).
 
 ### 4.3 3계층: 오버레이 (Overlays)
 - 대상: 자동 변환이 불가능한 구간. design-big·small의 팀 오케스트레이션(`TeamCreate`/`SendMessage`/`TaskCreate`/`TeamDelete`), 리서치 자동 수행 지시 등
@@ -121,16 +128,24 @@ upstream/awesome-novel-studio  (서브모듈 커밋 고정)
 
 ```markdown
 ---
+id: OV-03                              # 감사 문서(audit/claude-dependencies.md 4장)의 OV 번호
 target: skills/design-big/SKILL.md
-anchor: "### Phase 2: 팀 구성"        # 원본 제목 앵커 (해당 제목부터 같은 수준의 다음 제목 전까지)
+anchor: "### Phase 2: 팀 구성"        # 원본 제목 앵커 (해당 제목부터 같은 수준 이하의 다음 제목 전까지)
 upstream_sha256: "<원본 구간 해시>"
+task: P2-T07
 reason: "TeamCreate/SendMessage를 블랙보드 핸드오프로 대체 (ADR-0003)"
 ---
 (대체 본문)
 ```
 
-- `port`는 원본 구간 해시가 `upstream_sha256`과 다르면 실패한다(MUST). 유지보수자는 원본 변경분을 검토해 오버레이를 고친 뒤 해시를 갱신한다(`ns port --accept <overlay>`).
-- 오버레이는 가능한 한 작게(제목 단위로) 유지한다(SHOULD).
+- 파일 위치: `port/overlays/<대상 슬러그>/<OV-id>.md` (예: `skills-design-big/OV-03.md`, `agents-concept-builder/OV-16.md`).
+- 제목은 코드 펜스 밖의 ATX 제목만 인정한다. 앵커는 대상 파일에서 정확히 한 번 나와야 한다(MUST).
+- **블록 앵커**: 제목 구간 전체가 아니라 그 안의 일부만 바꿔야 할 때는 `block_start`, `block_end`(구간 안의 정확한 줄 전체 문자열, 양끝 포함)를 더한다. 각각 정확히 한 번 나와야 한다. 같은 구간의 구조 변환 대상까지 손으로 쓰지 않기 위해서다(audit F-05, OV-23, Phase 2 Q4).
+- 해시는 **서브모듈 원본**에서 추출한 구간 바이트의 sha256이다. 교체는 규칙·구조 변환을 거친 내용에서 같은 앵커로 찾은 구간에 적용한다. 원본 변경 감지가 규칙 변경과 섞이지 않게 하기 위해서다.
+- 오버레이 본문은 이미 중립화된 텍스트로 쓴다(`{{NS_ROOT}}`, `/ns-*`, 능력 용어). 규칙·구조 변환은 오버레이 본문에 적용하지 않고, 사후 검사는 적용한다. 본문에 `ns-invoke` 블록을 쓸 수 있다.
+- `port`는 원본 구간 해시가 `upstream_sha256`과 다르면 실패한다(MUST). 실패 메시지에는 오버레이 ID, 대상, 앵커, 기대·실제 해시, lock에 기록된 원본 커밋의 구간과 현재 구간의 diff를 넣는다. 유지보수자는 원본 변경분을 검토해 오버레이를 고친 뒤 해시를 갱신한다(`ns port --accept <OV-id>`, 해시 줄만 바꾼다).
+- 오버레이는 가능한 한 작게(제목 단위, 필요하면 블록 단위로) 유지한다(SHOULD).
+- 적용한 오버레이 목록(ID, 대상, 앵커, 해시, 작업, 사유)은 lock과 `core/PORTED_FROM.md`에 기록한다.
 
 ### 4.4 중립 도구 용어
 `protocol/capabilities.md`에 정의한다. 정본에는 능력 용어만 남긴다.
@@ -150,30 +165,43 @@ reason: "TeamCreate/SendMessage를 블랙보드 핸드오프로 대체 (ADR-0003
 - 원본의 "Claude Code 내장 Grep 도구만 사용하고 Bash는 금지" 지시는 "검색 카운트(search.count) 능력으로 센다. 스크립트 작성·실행은 금지하되 단일 `grep -c` 명령은 허용"으로 중립화한다. 원 의도인 정확한 카운트와 임의 스크립트 금지를 보존하기 위해서다([audit/claude-dependencies.md](audit/claude-dependencies.md) F-03).
 
 ### 4.5 호출 블록 (Invocation Block)
-- `core/`에서 서브에이전트 호출은 ` ```ns-invoke ` 펜스 블록으로만 표현한다(MUST).
-- 스키마 (초안, P2에서 `protocol/invocation.md`로 확정):
+- `core/`에서 서브에이전트 호출은 ` ```ns-invoke ` 펜스 블록으로만 표현한다(MUST). 본문에 ```` ``` ````가 들어 있으면 바깥 펜스는 백틱 4개로 쓴다.
+- 스키마 (Phase 2 확정, 상세는 `protocol/invocation.md`):
 
 ```yaml
 # ns-invoke
-group: polish-phase1          # 호출 그룹 ID
+group: polish-p1-ep{NNN}      # 호출 그룹 ID (실행 시점 변수 가능)
 mode: parallel                # parallel | sequential
+needs: [web.search]           # (선택) 필요한 능력 ID. 있으면 실행 전 사전 점검 (protocol/research-fallback.md)
 roles:
   - role: rule-checker        # agents/<role>.md
-    reads: ["{EPISODE_DIR}/ep{NNN}.md", "{CHAR_DETAIL}"]
-    output: "{WORK_DIR}/_workspace/07_rule-checker_report_ep{NNN}.md"
-    prompt: |
+    note: "..."               # (선택) 원본 제목의 부가 문구 (예: CREATE 모드)
+    reads: ["{EPISODE_DIR}/ep{NNN}.md", "{CHAR_DETAIL}"]   # (선택)
+    outputs: ["{WORK_DIR}/_workspace/07_rule-checker_report_ep{NNN}.md"]   # 1개 이상
+    prompt: |                 # 형식 A·B2: 프롬프트 원문. 형식 B1은 brief: | (조립 명세 원문). 둘 중 정확히 하나
       (원본 프롬프트 본문 그대로)
-done_when: all_outputs_exist  # 블랙보드 완료 조건
+done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 ```
 
+- 문법은 YAML의 제한된 부분집합이다: `key: value`, 따옴표 문자열, 흐름 목록 `[a, b]`, `roles:` 아래의 맵 목록, 리터럴 블록 `|`. 전용 파서(`tools/lib/invoke.ts`)로 읽는다. 외부 YAML 라이브러리는 쓰지 않는다.
+- 변수 표기: `{{NAME}}`은 설치 시점에 렌더러가 채우고(`{{NS_ROOT}}` 등), `{NAME}`(원본의 `{NNN}`, `{WORK_DIR}` 등)은 실행 시점에 오케스트레이터가 채운다. 렌더러는 `{NAME}`을 건드리지 않는다.
+- 역할이 자기 `outputs` 파일을 직접 쓴다. 렌더러는 "출력을 이 경로에 저장하라"는 지시를 프롬프트 **뒤에 별도 문단으로** 붙인다(프롬프트 본문은 고치지 않는다). 원본 프롬프트의 `{<역할> 출력 요약}` 자리는 출력 파일을 읽어 채운다.
+- 블록은 호출 1회만 기술한다. 재시도·판정 분기는 원본 산문에 두고, 산문이 재호출을 지시하면 같은 그룹을 다시 실행하고 상태 파일의 `attempt`를 올린다.
 - 생성기는 호출 블록을 대상 호스트의 능력 수준에 맞는 자연어 실행 지시로 렌더링한다.
   - **L2**: 호스트의 서브에이전트 도구로 한 번에 병렬 호출 (Claude Code: Agent 도구, `subagent_type: general-purpose`)
   - **L1**: 서브에이전트를 순서대로 호출
-  - **L0**: 단일 에이전트가 역할 파일을 읽고 역할을 수행한 뒤 `output`에 결과를 쓴다. 다음 역할로 넘어가기 전에 이전 역할의 작업 맥락을 버리고 블랙보드 파일만 근거로 삼는다
+  - **L0**: 단일 에이전트가 역할 파일을 읽고 역할을 수행한 뒤 `outputs`에 결과를 쓴다. 다음 역할로 넘어가기 전에 이전 역할의 작업 맥락을 버리고 블랙보드 파일만 근거로 삼는다
+  - 실제 레벨이 원본 의도(병렬)보다 낮으면 스킬 시작 시 한 번 저하를 알린다 (`protocol/capability-levels.md`)
 
 ### 4.6 블랙보드 (Blackboard)
 - 에이전트 간 정보 전달은 모두 `_workspace/` 하위 파일로 한다(MUST). 원본 경로 규약(`_workspace/00_research/`, `07_*_report_ep{NNN}.md` 등)은 그대로 둔다.
 - 신규 규약: 그룹 상태 파일 `_workspace/_status/<group>.md` (역할별 `pending|done|failed`)와 핸드오프 파일 `_workspace/_handoff/<from>__<to>.md`. 이 둘이 `SendMessage`를 대체한다.
+- 상태 파일 형식(Phase 2 Q11): 고정 형식 마크다운. 머리 줄 `# <group>`, 그다음 `- <role>: <pending|done|failed> (attempt N)` 목록, 마지막 `updated: <단계 설명>`. 쓰는 주체는 오케스트레이터다.
+- 완료 판정 `all_outputs_exist`: 모든 역할의 `outputs` 파일이 있고 비어 있지 않다. 상태와 파일이 어긋나면 파일을 따른다.
+- 재시도는 원본 스킬의 에러 핸들링을 따르고, 프로토콜이 재시도 정책을 추가하지 않는다. 같은 그룹의 상태 파일이 있으면 완료된 역할은 건너뛰고 나머지만 실행한다(재개). 이 사실을 사용자에게 한 줄로 알린다.
+- 핸드오프(Phase 2 Q5, Q6): 보내는 역할(또는 오케스트레이터)이 원본이 지정한 전달 항목을 핸드오프 파일에 쓰고, 받는 역할은 자기 작업 전에 읽는다. 뒤 역할이 앞 역할에게 보내는 조정 요청은 같은 파일의 `## 조정 요청` 절에 쓰고, 오케스트레이터가 통합 검증 단계에서 처리한다(역할 재호출 없음).
+- 컨텍스트 파일(Phase 2 Q7): `design-small`의 리더 사전 로드(R7·R8 리서치, 큰 설계 요약)는 프롬프트에 붙여 넣지 않고 오케스트레이터가 `_workspace/00_design-small_context_{N}~{M}화.md`에 쓴다. 역할은 이 파일을 읽는다.
+- Pi의 L1/L2 작업 지시 파일 `_workspace/_tasks/<group>/<role>.md`(ADR-0012)도 블랙보드의 일부다. 새 경로는 `_status/`, `_handoff/`, `_tasks/`, `00_design-small_context_*`로 한정한다.
 
 ### 4.7 금지 토큰 (`core/` 대상, `port` 사후 검사와 `ns check`)
 `CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `TaskOutput`, `subagent_type`, `agent_type`, `general-purpose`, `run_in_background`, `Agent(`, `Agent 도구`, `Read(//**)`, `.claude/`, `Claude Code`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다. `에이전트 팀` 문구도 포함한다(audit F-06).
