@@ -16,6 +16,8 @@ export interface PortOptions {
   target: Target;
   forkVersion: string;
   rules: readonly Rule[];
+  /** 2계층 구조 변환 (생략하면 없음) */
+  transforms?: readonly Rule[];
   postchecks: readonly Postcheck[];
   /** 3계층 오버레이 (생략하면 없음) */
   overlays?: readonly Overlay[];
@@ -67,6 +69,7 @@ export function runPort(opts: PortOptions): PortOutcome {
   const result = runPipeline({
     files,
     rules: opts.rules,
+    transforms: opts.transforms ?? [],
     postchecks: opts.postchecks,
     overlays: opts.overlays ?? [],
     overlayErrors: opts.overlayErrors ?? [],
@@ -94,6 +97,9 @@ export function runPort(opts: PortOptions): PortOutcome {
       Object.entries(result.overlays).map(([id, { reason: _reason, ...rest }]): [string, LockOverlay] => [id, rest]),
     ),
     rules: Object.fromEntries(result.ruleCounts.map((r) => [r.id, r.count])),
+    ...(result.transformCounts.some((t) => t.count > 0)
+      ? { transforms: Object.fromEntries(result.transformCounts.map((t) => [t.id, t.count])) }
+      : {}),
     upstream: {
       commit: info.commit,
       committedAt: info.committedAt,
@@ -107,11 +113,19 @@ export function runPort(opts: PortOptions): PortOutcome {
   }
 
   warnings.push(...diffRuleCounts(prevLock, lock.rules));
+  warnings.push(...diffRuleCounts(prevLock, lock.transforms ?? {}, 'transforms'));
   warnings.push(...diffOverlays(prevLock, lock.overlays));
 
   const tree = new Map<string, string>();
   for (const f of result.files) tree.set(f.path, f.content);
-  tree.set(PORTED_FROM, renderPortedFrom({ lock, ruleCounts: result.ruleCounts, overlays: result.overlays, files: result.files }));
+  tree.set(PORTED_FROM, renderPortedFrom({
+    lock,
+    ruleCounts: result.ruleCounts,
+    transformCounts: result.transformCounts,
+    invoke: result.summaries['ns-invoke'] as { blocks: number; roles: number } | undefined,
+    overlays: result.overlays,
+    files: result.files,
+  }));
   const lockText = serializeLock(lock);
 
   if (opts.dryRun) {

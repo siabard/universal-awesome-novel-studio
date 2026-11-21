@@ -4,11 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { forbiddenTokens } from '../../../port/forbidden-tokens.ts';
 import { rules } from '../../../port/rules/index.ts';
+import { transforms } from '../../../port/transforms/index.ts';
+import { parseCapabilityIds } from '../invoke.ts';
 import { listAllFiles } from './output.ts';
 import { loadOverlays, type Overlay } from './overlay.ts';
 import {
   forbiddenTokenCheck,
   frontmatterCheck,
+  invokeCheck,
   nsRootLinkCheck,
   type DeferredEntry,
 } from './postcheck.ts';
@@ -18,6 +21,7 @@ export const DEFERRED_PATH = 'port/deferred-tokens.json';
 
 export interface RepoConfig {
   rules: readonly Rule[];
+  transforms: readonly Rule[];
   postchecks: readonly Postcheck[];
   overlays: readonly Overlay[];
   overlayErrors: readonly Issue[];
@@ -42,11 +46,18 @@ export interface PostcheckOptions {
   deferred: readonly DeferredEntry[];
   /** core/ 밖에서 {{NS_ROOT}} 아래에 설치되는 파일 */
   extraPaths?: readonly string[];
+  /** ns-invoke needs 검사용 능력 ID. 생략하면 ns-invoke 검사를 하지 않는다 */
+  capabilityIds?: ReadonlySet<string>;
 }
 
-/** 사후 검사 순서: 금지 토큰 -> frontmatter 규격 -> 링크 실존 */
+/** 사후 검사 순서: 금지 토큰 -> frontmatter 규격 -> 링크 실존 -> ns-invoke 스키마 */
 export function buildPostchecks(opts: PostcheckOptions): Postcheck[] {
-  return [forbiddenTokenCheck(forbiddenTokens, opts.deferred), frontmatterCheck(), nsRootLinkCheck(opts.extraPaths)];
+  return [
+    forbiddenTokenCheck(forbiddenTokens, opts.deferred),
+    frontmatterCheck(),
+    nsRootLinkCheck(opts.extraPaths),
+    ...(opts.capabilityIds ? [invokeCheck(opts.capabilityIds)] : []),
+  ];
 }
 
 export function loadRepoConfig(root: string): RepoConfig {
@@ -56,5 +67,13 @@ export function loadRepoConfig(root: string): RepoConfig {
   // 설치 시 {{NS_ROOT}}(.novel-studio/) 아래에는 agents/, skills/(core/)와 protocol/이 놓인다
   const extraPaths = listAllFiles(path.join(root, 'protocol')).map((p) => `protocol/${p}`);
   const { overlays, errors: overlayErrors } = loadOverlays(root);
-  return { rules, postchecks: buildPostchecks({ deferred, extraPaths }), overlays, overlayErrors, forkVersion: pkg.version };
+  const capabilityIds = parseCapabilityIds(fs.readFileSync(path.join(root, 'protocol', 'capabilities.md'), 'utf8'));
+  return {
+    rules,
+    transforms,
+    postchecks: buildPostchecks({ deferred, extraPaths, capabilityIds }),
+    overlays,
+    overlayErrors,
+    forkVersion: pkg.version,
+  };
 }

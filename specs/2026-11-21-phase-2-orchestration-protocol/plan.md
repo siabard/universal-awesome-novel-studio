@@ -124,29 +124,29 @@
 
 ## 6. 구조 변환 `agent-call -> ns-invoke` (P2-T05)
 
-- [ ] 6.1 `tools/lib/invoke.ts`: `ns-invoke` 파서와 직렬화기 (D2, D3)
+- [x] 6.1 `tools/lib/invoke.ts`: `ns-invoke` 파서와 직렬화기 (D2, D3)
   - 파서: 블록 본문 -> 구조체. 지원하지 않는 문법은 줄 번호와 함께 오류
   - 직렬화기: 구조체 -> 블록 본문. 키 순서 고정(`group`, `mode`, `needs`, `roles`, `done_when`; 역할 안 `role`, `note`, `reads`, `outputs`, `prompt`/`brief`), 리터럴 블록 들여쓰기 고정. `parse(serialize(x)) == x` 왕복 테스트
   - 펜스 길이 선택(D3)
-- [ ] 6.2 `port/transforms/call-sites.ts`: 호출 지점 표 (Q2)
+- [x] 6.2 `port/transforms/call-sites.ts`: 호출 지점 표 (Q2)
   - 키: (파일, 역할, 그 파일 안에서 같은 역할의 순번). 값: `group`, `outputs`, `reads`(선택), `needs`(선택)
   - 13개 그룹, 18개 역할을 requirements 3.3 표에서 옮긴다. 출력 경로는 원본 문서(보고서 저장 표, "출력:" 줄, 출력 경로 목록)에서 그대로 가져오고, 항목마다 근거 원본 줄 번호를 주석으로 단다
-  - `domain-researcher` 호출 4곳에는 `needs: [web.search]`를 단다 (Q8)
-- [ ] 6.3 `port/transforms/agent-call.ts`
+  - `domain-researcher` 호출 3곳(`propose`, `design-big`, `design-small`)에는 `needs: [web.search]`를 단다 (Q8). 2026-11-21 정정: 3.3 표 기준 3곳이다
+- [x] 6.3 `port/transforms/agent-call.ts`
   - 형식 A 인식: 펜스 안 `Agent("<role>"):` + `  prompt: "..."`, 병렬 표지(D5)
   - 형식 B1·B2 인식(Q1): `**Agent N: <role>**`(뒤 부가 문구는 `note`), `**서브에이전트: <role>**`, 항목 목록의 끝, B2의 `- 프롬프트:` 다음 펜스
   - 교체 범위(D6), 메커니즘 줄 삭제, 설명 목록 보존
   - 호출 문구 표(Q4): 원문, 대체문, 기대 횟수. 대상은 `polish` 19·219행, `rewrite` 20·242행 같은 한 줄 지시와 그림 안 표기. 기대 횟수 불일치는 실패
   - 실패 조건: 호출 지점 표와 원본 호출이 1:1이 아님, 병렬 판정 불가(D5), 펜스 안 인식 불가 줄(D4), 역할 파일 없음
   - 변환 인터페이스: 규칙과 같은 `{ id, description, apply, finish }` 형태로 두고 파이프라인 `[3] 구조 변환` 단계에서 실행한다. 적용 횟수는 lock `transforms`에 기록(D15)
-- [ ] 6.4 `ns-invoke` 스키마 사후 검사 (D16-1): `core/`의 모든 `ns-invoke` 블록을 파싱하고 필수 필드, `role` 실존(`agents/<role>.md`), `outputs` 비어 있지 않음, `needs`가 `capabilities.md` 능력 ID인지 검사. `tools/test/protocol.test.ts`에 `invocation.md` 예시 블록 파싱을 더한다
-- [ ] 6.5 테스트 (`tools/test/transforms/agent-call.test.ts`)
+- [x] 6.4 `ns-invoke` 스키마 사후 검사 (D16-1): `core/`의 모든 `ns-invoke` 블록을 파싱하고 필수 필드, `role` 실존(`agents/<role>.md`), `outputs` 비어 있지 않음, `needs`가 `capabilities.md` 능력 ID인지 검사. `tools/test/protocol.test.ts`에 `invocation.md` 예시 블록 파싱을 더한다
+- [x] 6.5 테스트 (`tools/test/transforms/agent-call.test.ts`)
   - 형식 A 병렬·단일, 형식 B1 병렬(배경 실행)·단일, 형식 B2
   - 프롬프트 보존(D4): **실제 원본의 모든 호출 지점**에 대해 원본에서 꺼낸 문자열과 변환 결과 블록을 파싱한 문자열이 바이트 단위로 같음
   - 실패: 표에 없는 호출, 표에만 있는 호출, 표지 없는 다중 호출, 표지 개수 불일치, 인식 불가 줄, 백틱 4개 펜스 충돌
   - 호출 문구 표: 바꿈 사례, 기대 횟수 불일치
-- [ ] 6.6 이 시점에는 `port/transforms/index.ts`에 변환을 등록하되 대상 파일을 아직 켜지 않는다. 파일별 적용은 그룹 7 ~ 10에서 작업 단위로 켠다(D26: 커밋마다 `core/` diff가 그 작업의 효과만 보이게). 켜는 방법은 호출 지점 표 항목의 `task` 필드로 하고, 모든 작업이 끝나면 필드를 지운다
-- [ ] 6.7 검증 V6을 수행하고 커밋한다 (`feat(P2-T05): ...`)
+- [x] 6.6 이 시점에는 `port/transforms/index.ts`에 변환을 등록하되 대상 파일을 아직 켜지 않는다. 파일별 적용은 그룹 7 ~ 10에서 작업 단위로 켠다(D26: 커밋마다 `core/` diff가 그 작업의 효과만 보이게). 켜는 방법은 호출 지점 표 항목의 `task` 필드로 하고, 모든 작업이 끝나면 필드를 지운다
+- [x] 6.7 검증 V6을 수행하고 커밋한다 (`feat(P2-T05): ...`)
 
 ## 7. 파이프라인형 스킬: `polish`, `create`, `rewrite`, `propose` (P2-T06)
 

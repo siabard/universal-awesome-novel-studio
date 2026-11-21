@@ -25,6 +25,8 @@ export interface PipelineInput {
   files: readonly SourceFile[];
   rules: readonly Rule[];
   postchecks: readonly Postcheck[];
+  /** 2계층 구조 변환 (P2-T05). 규칙과 같은 인터페이스. 생략하면 없음 */
+  transforms?: readonly Rule[];
   /** 3계층 오버레이 (P2-T04). 생략하면 없음 */
   overlays?: readonly Overlay[];
   /** 오버레이 파일을 읽다가 난 오류. 오버레이 단계의 오류로 보고한다 */
@@ -39,6 +41,8 @@ export interface PipelineResult {
   files: PortFile[];
   /** 규칙 ID -> 전체 적용 횟수 (적용 순서대로) */
   ruleCounts: { id: string; description: string; count: number }[];
+  /** 구조 변환 ID -> 전체 적용 횟수 (적용 순서대로) */
+  transformCounts: { id: string; description: string; count: number }[];
   /** 적용한 오버레이 ID -> 기록 */
   overlays: Record<string, OverlayRecord>;
   /** 사후 검사 ID -> 요약 */
@@ -62,42 +66,47 @@ export function runPipeline(input: PipelineInput): PipelineResult {
     warnings: [],
   });
 
-  // [2] 규칙: 선언 순서대로 모든 파일에 적용한다
+  // [2] 규칙, [3] 구조 변환: 선언 순서대로 모든 파일에 적용한다
   const ctx: RuleContext = { paths: files.map((f) => f.path) };
-  const ruleCounts: PipelineResult['ruleCounts'] = [];
   const seen = new Set<string>();
-  for (const rule of input.rules) {
-    const errors: Issue[] = [];
-    const warnings: Issue[] = [];
-    if (seen.has(rule.id)) {
-      errors.push({ id: rule.id, message: '규칙 ID가 중복되었다' });
+  const runStage = (list: readonly Rule[], label: string) => {
+    const counts: PipelineResult['ruleCounts'] = [];
+    for (const rule of list) {
+      const errors: Issue[] = [];
+      const warnings: Issue[] = [];
+      if (seen.has(rule.id)) {
+        errors.push({ id: rule.id, message: '규칙·변환 ID가 중복되었다' });
+      }
+      seen.add(rule.id);
+      const perFile = new Map<string, number>();
+      let total = 0;
+      files = files.map((file) => {
+        const r = rule.apply(file, ctx);
+        perFile.set(file.path, r.count);
+        total += r.count;
+        for (const e of r.errors ?? []) errors.push({ file: file.path, ...e });
+        for (const w of r.warnings ?? []) warnings.push({ file: file.path, ...w });
+        return { path: file.path, content: r.content };
+      });
+      errors.push(...(rule.finish?.(perFile) ?? []));
+      counts.push({ id: rule.id, description: rule.description, count: total });
+      stages.push({
+        stage: `${label} ${rule.id}`,
+        summary: `${total}회 적용`,
+        errors: errors.sort(compareIssues),
+        warnings: warnings.sort(compareIssues),
+      });
     }
-    seen.add(rule.id);
-    const perFile = new Map<string, number>();
-    let total = 0;
-    files = files.map((file) => {
-      const r = rule.apply(file, ctx);
-      perFile.set(file.path, r.count);
-      total += r.count;
-      for (const e of r.errors ?? []) errors.push({ file: file.path, ...e });
-      for (const w of r.warnings ?? []) warnings.push({ file: file.path, ...w });
-      return { path: file.path, content: r.content };
-    });
-    errors.push(...(rule.finish?.(perFile) ?? []));
-    ruleCounts.push({ id: rule.id, description: rule.description, count: total });
-    stages.push({
-      stage: `규칙 ${rule.id}`,
-      summary: `${total}회 적용`,
-      errors: errors.sort(compareIssues),
-      warnings: warnings.sort(compareIssues),
-    });
-  }
+    return counts;
+  };
+  const ruleCounts = runStage(input.rules, '규칙');
   if (input.rules.length === 0) {
     stages.push({ stage: '규칙', summary: '등록된 규칙 없음', errors: [], warnings: [] });
   }
-
-  // [3] 구조 변환: P2-T05에서 채운다
-  stages.push({ stage: '구조 변환', summary: '없음 (P2 예정)', errors: [], warnings: [] });
+  const transformCounts = runStage(input.transforms ?? [], '구조 변환');
+  if ((input.transforms ?? []).length === 0) {
+    stages.push({ stage: '구조 변환', summary: '없음', errors: [], warnings: [] });
+  }
 
   // [4] 오버레이: 원본 구간 해시를 확인하고 변환된 내용의 같은 구간을 바꾼다
   const overlayList = input.overlays ?? [];
@@ -142,6 +151,7 @@ export function runPipeline(input: PipelineInput): PipelineResult {
   return {
     files,
     ruleCounts,
+    transformCounts,
     overlays,
     summaries,
     stages,

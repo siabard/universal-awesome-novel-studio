@@ -62,14 +62,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V6.1 | 파서 왕복 | `node --test tools/test/invoke.test.ts` | `parse(serialize(x)) == x`, 지원하지 않는 문법은 줄 번호와 함께 오류 | |
-| V6.2 | 프롬프트 보존 (roadmap DoD) | `node --test tools/test/transforms/agent-call.test.ts`의 실제 원본 사례 | 18개 역할 모두 "원본에서 꺼낸 값 == 변환 블록을 파싱한 값"(바이트 단위, D4) | |
-| V6.3 | 병렬 판정 실패 (roadmap DoD) | 같은 테스트 | 표지 없는 다중 호출, 표지 개수 불일치가 실패로 보고됨 (추측하지 않음) | |
-| V6.4 | 호출 지점 표 1:1 | 같은 테스트 | 표에 없는 호출, 표에만 있는 호출이 각각 실패 | |
-| V6.5 | 호출 지점 표 근거 | `port/transforms/call-sites.ts` 열람 | 13개 그룹 18개 역할, 항목마다 `outputs` 근거 원본 줄 주석. `domain-researcher` 4곳에 `needs: [web.search]` | |
-| V6.6 | 스키마 사후 검사 | `node --test tools/test/postcheck.test.ts` | `ns-invoke` 위반 사례(필드 누락, 없는 역할, 빈 `outputs`, 모르는 `needs`, `prompt`·`brief` 동시)가 각각 실패 | |
-| V6.7 | 프로토콜 예시 | `node --test tools/test/protocol.test.ts` | `invocation.md`의 예시 블록이 모두 파싱되고 스키마 검사를 통과 | |
-| V6.8 | 무변경 | `<G6>`에서 `git diff <G5> -- core` | 변경 없음 (적용은 그룹 7 ~ 10에서 켠다, plan 6.6) | |
+| V6.1 | 파서 왕복 | `node --test tools/test/invoke.test.ts` | `parse(serialize(x)) == x`, 지원하지 않는 문법은 줄 번호와 함께 오류 || PASS 2026-11-21. invoke.test.ts 8/8 (왕복, 직렬화 형식, 펜스 길이, 오류 18종 줄 번호) |
+| V6.2 | 프롬프트 보존 (roadmap DoD) | `node --test tools/test/transforms/agent-call.test.ts`의 실제 원본 사례 | 18개 역할 모두 "원본에서 꺼낸 값 == 변환 블록을 파싱한 값"(바이트 단위, D4) || PASS 2026-11-21. 실제 원본 18개 역할 모두 규칙 적용 후 값 == 블록 재파싱 값. 형식 A 10, B1 4, B2 4. 병렬 그룹 3개(polish, rewrite, create) |
+| V6.3 | 병렬 판정 실패 (roadmap DoD) | 같은 테스트 | 표지 없는 다중 호출, 표지 개수 불일치가 실패로 보고됨 (추측하지 않음) || PASS 2026-11-21. 표지 없는 다중 호출, 표지 개수 불일치, 비동기 항목 하나, **병렬로** 없음이 실패 |
+| V6.4 | 호출 지점 표 1:1 | 같은 테스트 | 표에 없는 호출, 표에만 있는 호출이 각각 실패 || PASS 2026-11-21. 표에 없는 호출, 표에만 있는 항목, 그룹 불일치·중복, 켜기 혼합이 각각 실패 |
+| V6.5 | 호출 지점 표 근거 | `port/transforms/call-sites.ts` 열람 | 13개 그룹 18개 역할, 항목마다 `outputs` 근거 원본 줄 주석. `domain-researcher` 3곳에 `needs: [web.search]` (2026-11-21 정정: 4곳 -> 3곳) || PASS 2026-11-21. 13개 그룹 18개 역할, 출력 근거 줄 주석, domain-researcher 3곳 needs (4곳은 명세 오기, 정정) |
+| V6.6 | 스키마 사후 검사 | `node --test tools/test/postcheck.test.ts` | `ns-invoke` 위반 사례(필드 누락, 없는 역할, 빈 `outputs`, 모르는 `needs`, `prompt`·`brief` 동시)가 각각 실패 || PASS 2026-11-21. postcheck.test.ts: mode 누락, 없는 역할, 빈 outputs, outputs 누락, 모르는 needs, prompt+brief, group 중복, 닫히지 않은 블록 |
+| V6.7 | 프로토콜 예시 | `node --test tools/test/protocol.test.ts` | `invocation.md`의 예시 블록이 모두 파싱되고 스키마 검사를 통과 || PASS 2026-11-21. invocation.md 예시 블록 10개 파싱·스키마 통과(prompt, brief, 4백틱 포함) |
+| V6.8 | 무변경 | `<G6>`에서 `git diff <G5> -- core` | 변경 없음 (적용은 그룹 7 ~ 10에서 켠다, plan 6.6) || PASS 2026-11-21. 변환 등록, ENABLED_TASKS 비어 있음. git diff -- core, lock 없음. port:dry 0 |
 
 ## V7. 파이프라인형 스킬 (P2-T06)
 

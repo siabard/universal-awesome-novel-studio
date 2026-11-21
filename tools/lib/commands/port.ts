@@ -43,6 +43,7 @@ export async function run({ args, io, root }: CommandContext): Promise<ExitCode>
     },
     forkVersion: config.forkVersion,
     rules: config.rules,
+    transforms: config.transforms,
     postchecks: config.postchecks,
     overlays: config.overlays,
     overlayErrors: config.overlayErrors,

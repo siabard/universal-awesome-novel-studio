@@ -15,6 +15,10 @@ export function sha256(content: string): string {
 export interface PortedFromInput {
   lock: Lock;
   ruleCounts: { id: string; description: string; count: number }[];
+  /** 구조 변환 적용 횟수. 모두 0이면 절을 쓰지 않는다 */
+  transformCounts?: { id: string; description: string; count: number }[];
+  /** ns-invoke 사후 검사 요약 (블록 수, 역할 수) */
+  invoke?: { blocks: number; roles: number } | undefined;
   /** 적용한 오버레이 (사유 포함). 생략하면 없음 */
   overlays?: Record<string, OverlayRecord>;
   files: readonly PortFile[];
@@ -25,7 +29,14 @@ function cell(text: string): string {
   return text.replaceAll('|', '\\|');
 }
 
-export function renderPortedFrom({ lock, ruleCounts, overlays: records = {}, files }: PortedFromInput): string {
+export function renderPortedFrom({
+  lock,
+  ruleCounts,
+  transformCounts = [],
+  invoke,
+  overlays: records = {},
+  files,
+}: PortedFromInput): string {
   const u = lock.upstream;
   const lines: string[] = [
     '<!-- 생성 파일이다. 직접 편집하지 않는다. 저장소 루트에서 `node tools/ns.ts port`로 다시 만든다. -->',
@@ -55,6 +66,14 @@ export function renderPortedFrom({ lock, ruleCounts, overlays: records = {}, fil
     lines.push('| 순서 | 규칙 | 설명 | 적용 횟수 |', '|---|---|---|---|');
     ruleCounts.forEach((r, i) => {
       lines.push(`| ${i + 1} | \`${r.id}\` | ${cell(r.description)} | ${r.count} |`);
+    });
+  }
+  if (transformCounts.some((t) => t.count > 0)) {
+    lines.push('', '## 구조 변환', '');
+    if (invoke) lines.push(`\`ns-invoke\` 블록 ${invoke.blocks}개, 역할 호출 ${invoke.roles}개.`, '');
+    lines.push('| 순서 | 변환 | 설명 | 적용 횟수 |', '|---|---|---|---|');
+    transformCounts.forEach((t, i) => {
+      lines.push(`| ${i + 1} | \`${t.id}\` | ${cell(t.description)} | ${t.count} |`);
     });
   }
   lines.push('', '## 오버레이', '');

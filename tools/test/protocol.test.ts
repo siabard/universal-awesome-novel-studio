@@ -2,13 +2,14 @@
 // - 새 프로토콜 문서에는 금지 토큰이 없어야 한다 (capabilities.md의 호스트 매핑 표는 대상 밖, P4-T01에서 정한다)
 // - 보강 예정 토큰(D16-2)도 미리 막는다
 // - 상대 링크와 제목 앵커가 실존한다
-// invocation.md 예시 블록의 파싱 검사는 파서가 생기는 plan 그룹 6에서 더한다.
+// - invocation.md의 예시 ns-invoke 블록은 모두 파싱되고 스키마 검사를 통과한다 (V6.7)
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { forbiddenTokens } from '../../port/forbidden-tokens.ts';
+import { findInvokeBlocks, parseCapabilityIds, parseInvoke, validateInvoke } from '../lib/invoke.ts';
 import { scanTokens } from '../lib/port/postcheck.ts';
 import { REPO_ROOT } from './helpers.ts';
 
@@ -100,4 +101,20 @@ test('프로토콜 문서: 상대 링크와 앵커가 실존한다 (C2)', () => 
   }
   assert.deepEqual(problems, []);
   assert.ok(checked >= 20, `검사한 링크 수가 너무 적다: ${checked}`);
+});
+
+test('invocation.md: 예시 ns-invoke 블록이 모두 파싱되고 스키마 검사를 통과한다 (V6.7)', () => {
+  const doc = read('invocation.md');
+  const found = findInvokeBlocks(doc);
+  assert.ok(found.length >= 8, `예시 블록 수: ${found.length}`);
+  const capabilityIds = parseCapabilityIds(read('capabilities.md'));
+  const roleExists = (r: string) => fs.existsSync(path.join(REPO_ROOT, 'core', 'agents', `${r}.md`));
+  const forms = new Set<string>();
+  for (const b of found) {
+    const block = parseInvoke(b.body, b.line + 1);
+    assert.deepEqual(validateInvoke(block, { roleExists, capabilityIds }), [], `invocation.md:${b.line}`);
+    for (const r of block.roles) forms.add(r.brief !== undefined ? 'brief' : 'prompt');
+    if (b.fence === '````') forms.add('4-backtick');
+  }
+  assert.deepEqual([...forms].sort(), ['4-backtick', 'brief', 'prompt']);
 });

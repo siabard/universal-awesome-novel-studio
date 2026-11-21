@@ -220,3 +220,34 @@ test('링크 실존: 파일·디렉토리·설치 경로는 통과, 없는 경�
   // 대상 파일이 없으면 파일·디렉토리·설치 경로 모두 실패
   assert.equal(nsRootLinkCheck().run([files[0]!]).errors.length, 3);
 });
+
+// --- ns-invoke 스키마 (P2-T05, V6.6) ---
+
+test('ns-invoke 사후 검사: 위반 사례가 각각 실패하고 정상 블록은 통과한다', async () => {
+  const { invokeCheck } = await import('../lib/port/postcheck.ts');
+  const check = invokeCheck(new Set(['web.search']));
+  const agent = f('agents/a.md', '---\nname: a\ndescription: "a"\n---\n');
+  const wrap = (body: string) => f('skills/s/SKILL.md', `# S\n\n\`\`\`ns-invoke\n${body}\`\`\`\n`);
+  const ok = 'group: g\nmode: sequential\nneeds: [web.search]\nroles:\n  - role: a\n    outputs: ["o.md"]\n    prompt: |\n      p\n';
+  const good = check.run([agent, wrap(ok)]);
+  assert.deepEqual(good.errors, []);
+  assert.deepEqual(good.summary, { blocks: 1, roles: 1 });
+  const cases: [string, RegExp][] = [
+    ['group: g\nroles:\n  - role: a\n    outputs: ["o.md"]\n    prompt: |\n      p\n', /필수 키가 없다: mode/],
+    [ok.replace('role: a', 'role: ghost'), /agents\/ghost\.md/],
+    [ok.replace('outputs: ["o.md"]', 'outputs: []'), /빈 목록/],
+    [ok.replace('    outputs: ["o.md"]\n', ''), /outputs/],
+    [ok.replace('web.search', 'web.magic'), /모르는 능력 ID/],
+    [ok + '    brief: |\n      b\n', /키 순서|함께/],
+  ];
+  for (const [body, re] of cases) {
+    const r = check.run([agent, wrap(body)]);
+    assert.equal(r.errors.length, 1, body);
+    assert.match(r.errors[0]!.message, re, body);
+    assert.equal(r.errors[0]!.file, 'skills/s/SKILL.md');
+  }
+  const dup = check.run([agent, f('skills/s/SKILL.md', `\`\`\`ns-invoke\n${ok}\`\`\`\n\n\`\`\`ns-invoke\n${ok}\`\`\`\n`)]);
+  assert.match(dup.errors[0]!.message, /group이 중복/);
+  const unclosed = check.run([agent, f('skills/s/SKILL.md', `\`\`\`ns-invoke\n${ok}`)]);
+  assert.match(unclosed.errors[0]!.message, /닫히지/);
+});

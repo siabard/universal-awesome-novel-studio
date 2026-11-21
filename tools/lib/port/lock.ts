@@ -15,6 +15,8 @@ export interface Lock {
   overlays: Record<string, LockOverlay>;
   /** 규칙 ID -> 적용 횟수 */
   rules: Record<string, number>;
+  /** 구조 변환 ID -> 적용 횟수 (D15). 모두 0이면 생략한다 */
+  transforms?: Record<string, number>;
   upstream: { commit: string; committedAt: string; path: string; version: string };
 }
 
@@ -66,6 +68,7 @@ export function readLock(file: string): Lock | undefined {
     fork: data.fork,
     overlays: (data.overlays ?? {}) as Record<string, LockOverlay>,
     rules: data.rules ?? {},
+    ...(data.transforms ? { transforms: data.transforms } : {}),
     upstream: u,
   };
 }
@@ -85,18 +88,24 @@ export function diffOverlays(prev: Lock | undefined, next: Record<string, LockOv
   return warnings;
 }
 
-/** 이전 lock과 규칙 적용 횟수가 다르면 경고 문구를 돌려준다 (D8: 다르면 항상) */
-export function diffRuleCounts(prev: Lock | undefined, next: Record<string, number>): string[] {
+/** 이전 lock과 규칙(또는 구조 변환) 적용 횟수가 다르면 경고 문구를 돌려준다 (D8: 다르면 항상) */
+export function diffRuleCounts(
+  prev: Lock | undefined,
+  next: Record<string, number>,
+  kind: 'rules' | 'transforms' = 'rules',
+): string[] {
   if (!prev) return [];
   const warnings: string[] = [];
-  const ids = [...new Set([...Object.keys(prev.rules), ...Object.keys(next)])].sort();
+  const before = (kind === 'rules' ? prev.rules : prev.transforms) ?? {};
+  const label = kind === 'rules' ? '규칙' : '구조 변환';
+  const ids = [...new Set([...Object.keys(before), ...Object.keys(next)])].sort();
   for (const id of ids) {
-    const a = prev.rules[id];
+    const a = before[id];
     const b = next[id];
     if (a === b) continue;
-    if (a === undefined) warnings.push(`규칙 ${id}: 새 규칙 (적용 ${b}회)`);
-    else if (b === undefined) warnings.push(`규칙 ${id}: 제거됨 (이전 ${a}회)`);
-    else warnings.push(`규칙 ${id}: 적용 횟수 변경 ${a} -> ${b}`);
+    if (a === undefined) warnings.push(`${label} ${id}: 새 항목 (적용 ${b}회)`);
+    else if (b === undefined) warnings.push(`${label} ${id}: 제거됨 (이전 ${a}회)`);
+    else warnings.push(`${label} ${id}: 적용 횟수 변경 ${a} -> ${b}`);
   }
   return warnings;
 }

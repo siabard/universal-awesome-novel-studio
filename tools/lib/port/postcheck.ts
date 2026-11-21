@@ -3,6 +3,7 @@
 //   frontmatter       Agent Skills 규격 (P1-T09, ADR-0002)
 //   ns-root-links     {{NS_ROOT}} 링크 실존 (D13)
 
+import { findInvokeBlocks, InvokeError, parseInvoke, validateInvoke } from '../invoke.ts';
 import { compareStrings } from '../upstream.ts';
 import { parseFrontmatter, FrontmatterError } from '../frontmatter.ts';
 import { compareIssues, lineCol, type Issue, type PortFile, type Postcheck, type PostcheckResult } from './types.ts';
@@ -244,6 +245,59 @@ export function nsRootLinkCheck(extraPaths: readonly string[] = []): Postcheck {
         }
       }
       return { errors, summary: { links } };
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// ns-invoke 스키마 (Phase 2 D16-1)
+// ---------------------------------------------------------------------------
+
+/**
+ * core/의 모든 ns-invoke 블록을 파싱하고 필수 필드, 역할 실존(agents/<role>.md), outputs, needs 능력 ID,
+ * 한 파일 안 group 중복을 검사한다.
+ * @param capabilityIds protocol/capabilities.md 2장의 능력 ID
+ */
+export function invokeCheck(capabilityIds: ReadonlySet<string>): Postcheck {
+  return {
+    id: 'ns-invoke',
+    description: 'ns-invoke 블록의 문법과 스키마(필수 필드, 역할 실존, outputs, needs)를 검사한다',
+    run(files): PostcheckResult {
+      const paths = new Set(files.map((f) => f.path));
+      const errors: Issue[] = [];
+      let blocks = 0;
+      let roles = 0;
+      for (const f of files) {
+        let found;
+        try {
+          found = findInvokeBlocks(f.content);
+        } catch (e) {
+          if (!(e instanceof InvokeError)) throw e;
+          errors.push({ file: f.path, line: e.line, id: 'ns-invoke', message: e.message.slice(e.message.indexOf(': ') + 2) });
+          continue;
+        }
+        const groups = new Map<string, number>();
+        for (const b of found) {
+          let block;
+          try {
+            block = parseInvoke(b.body, b.line + 1);
+          } catch (e) {
+            if (!(e instanceof InvokeError)) throw e;
+            errors.push({ file: f.path, line: e.line, id: 'ns-invoke', message: e.message.slice(e.message.indexOf(': ') + 2) });
+            continue;
+          }
+          blocks++;
+          roles += block.roles.length;
+          for (const m of validateInvoke(block, { roleExists: (r) => paths.has(`agents/${r}.md`), capabilityIds })) {
+            errors.push({ file: f.path, line: b.line, id: 'ns-invoke', message: m });
+          }
+          const prev = groups.get(block.group);
+          if (prev !== undefined) {
+            errors.push({ file: f.path, line: b.line, id: 'ns-invoke', message: `group이 중복되었다: ${block.group} (줄 ${prev})` });
+          } else groups.set(block.group, b.line);
+        }
+      }
+      return { errors, summary: { blocks, roles } };
     },
   };
 }
