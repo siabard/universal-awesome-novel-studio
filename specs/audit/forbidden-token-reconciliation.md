@@ -3,7 +3,7 @@
 > 작업: P1-T04 (Phase 1 plan 4.7, 4.8) · 대조일: 2026-11-21
 > 대상: 규칙 0개 상태의 `core/`(원본 `bb72065`의 순수 복사본, P1-T03 커밋 `a5bcca8`)
 > 비교 기준: [claude-dependencies.md](claude-dependencies.md) 2.1(유형별 집계), 2.3(담당 작업별), 5장(전수 목록)
-> 관련: [port/forbidden-tokens.ts](../../port/forbidden-tokens.ts) · [port/deferred-tokens.json](../../port/deferred-tokens.json) · [Phase 1 requirements Q2, Q7](../2026-11-21-phase-1-port-foundation/requirements.md)
+> 관련: [port/forbidden-tokens.ts](../../port/forbidden-tokens.ts) · `port/deferred-tokens.json` (P2 Exit에서 삭제, 7장) · [Phase 1 requirements Q2, Q7](../2026-11-21-phase-1-port-foundation/requirements.md)
 
 ## 1. 방법
 

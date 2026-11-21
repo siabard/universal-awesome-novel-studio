@@ -138,7 +138,7 @@
 | V12.2 | 유예 목록 삭제 | `test ! -e port/deferred-tokens.json && echo deleted` | `deleted`. lock `deferred` 요약과 `PORTED_FROM.md` 유예 절이 "유예 없음" || PASS 2026-11-21. deleted. lock deferred {byTask:{}, total:0}, PORTED_FROM.md 유예 절 '유예 없음' |
 | V12.3 | 오버레이 기록 | `core/PORTED_FROM.md` | OV-01 ~ OV-23 23개가 모두 사유와 함께 있음. lock `overlays` 23개, 해시가 원본 구간 재계산 값과 같음 || PASS 2026-11-21. PORTED_FROM.md 표 23행(사유 포함), lock overlays 23개. port가 매 실행 원본 구간 해시를 재계산해 대조(불일치면 실패) |
 | V12.4 | 전체 검증 | `npm run verify; echo $?` | 종료 코드 `0` || PASS 2026-11-21. npm run verify 종료 코드 0 (테스트 135개) |
-| V12.5 | 재현성 (깨끗한 clone) | `git clone --recurse-submodules <저장소> /tmp/ns-p2-clone` 후 `npm ci && npm run verify` (서브모듈 URL은 로컬 원본으로 바꿔도 됨) | 종료 코드 `0`, `git status --short` 출력 없음 | |
+| V12.5 | 재현성 (깨끗한 clone) | `git clone --recurse-submodules <저장소> /tmp/ns-p2-clone` 후 `npm ci && npm run verify` (서브모듈 URL은 로컬 원본으로 바꿔도 됨) | 종료 코드 `0`, `git status --short` 출력 없음 || PASS 2026-11-21. /tmp/ns-p2-clone (a6ade37, 서브모듈 URL만 로컬 원본으로 바꿈): npm ci 0, npm run verify 0 (테스트 135개), git status --short 출력 없음 |
 | V12.6 | 원본 대비 전체 diff 요약 | `diff -r upstream/awesome-novel-studio/skills core/skills` 등으로 파일별 바뀐 줄 수 집계 | 바뀐 줄이 모두 규칙(P1)·구조 변환·오버레이 중 하나로 설명됨. 집계를 커밋 메시지 또는 `PORTED_FROM.md`로 남김 || PASS 2026-11-21. diff -r 집계: 32개 파일, 바뀐 줄 1691(diff 기준). 계층별(자체 LCS, 단계 간 겹침 포함): 규칙 336, 구조 변환 924, 오버레이 475. core/는 port 출력과 같으므로(port:dry) 모든 변경이 세 계층 중 하나에서 나온다. P2 Exit 커밋 메시지에 기록 |
 | V12.7 | 감사 대조 | `specs/audit/forbidden-token-reconciliation.md` P2 절 | 토큰 아닌 표기 11행의 처리 결과와 보강 토큰 목록이 있음 || PASS 2026-11-21. forbidden-token-reconciliation.md 7장 (11행 처리, 보강 토큰 4개, 작업별 삭제 수) |
 
@@ -157,17 +157,17 @@
 
 다음을 **모두** 만족하면 병합할 수 있다.
 
-- [ ] M1. V1 ~ V12의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다
-- [ ] M2. 공통 검증 C1 ~ C6을 통과했다
-- [ ] M3. roadmap.md P2 Exit Criteria를 충족한다
+- [x] M1. V1 ~ V12의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다
+- [x] M2. 공통 검증 C1 ~ C6을 통과했다
+- [x] M3. roadmap.md P2 Exit Criteria를 충족한다
   - `ns port`가 성공한다(남은 금지 토큰 0건) (V12.1)
   - 유예 목록 `port/deferred-tokens.json`이 비어 있고 파일을 삭제했다 (V10.6, V12.2)
   - 오버레이 목록과 각 오버레이의 사유가 `core/PORTED_FROM.md`에 기록되어 있다 (V12.3)
-- [ ] M4. 방법론 보존: 판정 게이트·재시도 조건(V7.4), 산출물 경로(V7.5, V8.6, V9.6), 프롬프트 본문(V6.2, V8.4, V9.4)이 원본과 같다
-- [ ] M5. roadmap.md의 P2-T01 ~ P2-T09가 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
+- [x] M4. 방법론 보존: 판정 게이트·재시도 조건(V7.4), 산출물 경로(V7.5, V8.6, V9.6), 프롬프트 본문(V6.2, V8.4, V9.4)이 원본과 같다
+- [x] M5. roadmap.md의 P2-T01 ~ P2-T09가 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
 - [ ] M6. 헌장(mission, tech_stack, roadmap)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다 (plan 0.4, 12.5, 12.6)
 - [x] M7. requirements.md 5장의 미결 사항(Q1 ~ Q12)이 모두 답변되어 반영되었다 (2026-11-21: 모두 추천안)
-- [ ] M8. 중간 리뷰 두 번(V4, V11)이 끝났다
+- [x] M8. 중간 리뷰 두 번(V4, V11)이 끝났다
 - [ ] M9. 사용자의 최종 승인을 받았다
 
 병합 방식: `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 후 `git submodule status`와 `npm run verify`를 다시 실행한다.
@@ -176,4 +176,4 @@
 
 | 날짜 | 판정 | 메모 |
 |---|---|---|
-| | | |
+| 2026-11-21 | 병합 가능 (M6, M9 대기) | V1 ~ V12 모두 PASS, N/A 없음. C1 ~ C6 통과(C2: 삭제된 유예 목록 링크 1건 고침. C3: 새 파일의 기호는 원본에서 그대로 옮긴 줄과 테스트 문자열뿐). 깨끗한 clone에서 verify 0. 헌장 변경(tech_stack 3·4.2·4.3·4.5·4.6·4.7, roadmap P2 체크와 P3-T01 DoD)은 최종 승인 때 함께 리뷰 받는다 |
