@@ -119,27 +119,27 @@
 
 ## 4. 사후 검사: 금지 토큰과 frontmatter 규격 (P1-T04, P1-T09)
 
-- [ ] 4.1 `port/forbidden-tokens.ts` (D11, Q7)
+- [x] 4.1 `port/forbidden-tokens.ts` (D11, Q7)
   - 항목: `{ id, pattern, description }`. 대상 ID 예: `claude-plugin-root`, `team-create`, `team-delete`, `send-message`, `task-create`, `task-get`, `task-output`, `subagent-type`, `agent-type`, `general-purpose`, `run-in-background`, `agent-call`(`Agent(`), `agent-tool`(`Agent 도구`), `read-permission`(`Read(//**)`), `dot-claude`(`.claude/`), `claude-code`(`Claude Code`), `tool-name`(감사 정규식), `command-unprefixed`(감사 정규식), `agent-team`(`에이전트 팀`, Q7)
   - 예외는 `hosts/*/` 렌더 템플릿뿐이며 P1의 검사 대상(`core/`)에는 예외가 없다
-- [ ] 4.2 유예 목록 (Q2)
+- [x] 4.2 유예 목록 (Q2)
   - `port/deferred-tokens.json`: `[{ "file": "skills/design-big/SKILL.md", "token": "send-message", "task": "P2-T07", "count": 17 }, ...]` 형식, 파일·토큰·작업 사전순
   - 검사: 파일·토큰별 실제 출현 수가 목록의 해당 파일·토큰 항목 합계와 정확히 같아야 한다. 목록에 없는 출현, 합계 초과, 합계 미달 모두 실패. `task`는 roadmap의 작업 ID 형식(`P\d-T\d\d`)이어야 한다
   - 한 파일·토큰이 여러 작업에 나뉘면(예: `design-big`의 `tool-name`은 P1-T06과 P2-T07) 작업별 항목을 따로 둔다. 배정은 감사 문서의 담당 열을 따른다
   - 유예 현황(작업별 합계)을 lock(`deferred`)과 `PORTED_FROM.md`에 기록한다
-- [ ] 4.3 `tools/lib/port/postcheck.ts`: 금지 토큰 검사
+- [x] 4.3 `tools/lib/port/postcheck.ts`: 금지 토큰 검사
   - 위반을 `파일:줄:열 [토큰 ID] 발췌` 형식으로 보고한다. 보고는 파일·줄 순으로 정렬한다
 - [ ] 4.4 frontmatter 규격 검사 (P1-T09)
   - 대상: `core/skills/*/SKILL.md`. 규칙: frontmatter 존재, `name`이 소문자·숫자·하이픈 64자 이하, 하이픈으로 시작·끝나지 않고 연속 하이픈 없음, `name` == 디렉토리명, `description` 존재, 1024자 이하
   - 에이전트 정의(`core/agents/*.md`)는 ADR-0002에 따라 `name`, `description` 존재와 `name` == 파일명(확장자 제외)만 검사한다
   - 위반은 `port` 실패로 보고한다
-- [ ] 4.5 `{{NS_ROOT}}` 링크 실존 검사 (D13). 이 시점에는 대상이 0건이지만 엔진 쪽 기능으로 여기서 만든다
-- [ ] 4.6 테스트 (`tools/test/postcheck.test.ts`): 토큰별 양성·음성 사례, 유예 목록의 초과·미달·누락·작업 ID 형식 오류, 빈 유예 목록이면 원본 그대로의 픽스처에서 실패, frontmatter 위반 사례(대문자, 디렉토리명 불일치, 1025자, frontmatter 없음), 링크 실존·부재
-- [ ] 4.7 감사 대조 (P1-T04 DoD "남은 토큰 수가 P0-T04 목록과 맞는다")
+- [x] 4.5 `{{NS_ROOT}}` 링크 실존 검사 (D13). 이 시점에는 대상이 0건이지만 엔진 쪽 기능으로 여기서 만든다
+- [x] 4.6 테스트 (`tools/test/postcheck.test.ts`): 토큰별 양성·음성 사례, 유예 목록의 초과·미달·누락·작업 ID 형식 오류, 빈 유예 목록이면 원본 그대로의 픽스처에서 실패, frontmatter 위반 사례(대문자, 디렉토리명 불일치, 1025자, frontmatter 없음), 링크 실존·부재
+- [x] 4.7 감사 대조 (P1-T04 DoD "남은 토큰 수가 P0-T04 목록과 맞는다")
   - 규칙 0개 상태에서 사후 검사가 보고하는 토큰 ID별·파일별 출현 수를 `claude-dependencies.md` 2.1 집계와 대조한다
   - 결과를 `specs/audit/forbidden-token-reconciliation.md`에 표로 남긴다. 패턴 범위가 달라 생기는 차이(예: 감사의 `agent-call` 유형은 `**Agent N: role**` 표기까지 세지만 금지 토큰 `Agent(`는 세지 않음)는 항목마다 이유를 적는다
   - F-06 결정(Q7)과, 감사 유형 중 금지 토큰으로 잡히지 않는 표기(`**Agent N: role**`, `**서브에이전트: role**`, `배경 실행`, `유휴`)를 어떻게 추적하는지 기록한다. 이 표기들은 P2-T05/T06 구조 변환이 처리하며, 토큰이 아니라 오버레이·변환 목록으로 추적한다
-- [ ] 4.8 유예 목록 초기화
+- [x] 4.8 유예 목록 초기화
   - 먼저 유예 목록이 빈 상태로 `port --dry-run`을 실행해 실패하는지 확인한다(roadmap P1-T04 DoD "지금 시점에서는 실패하는 것이 정상"). 보고된 출현 수를 4.7 대조표에 쓴다
   - 그다음 현재 출현 전부를 감사 문서의 담당 작업별로 유예 목록에 등록한다(P1-T05 ~ P1-T08, P2-T06 ~ P2-T09). 이제 `port`가 성공하고 `core/`는 여전히 원본 복사본이다
   - 감사 문서에서 담당을 바로 알 수 없는 출현(감사 정규식과 금지 토큰 패턴의 범위 차이로 생긴 것)은 4.7 대조표에 적고 담당을 정한다. 판단이 어려우면 사용자에게 묻는다

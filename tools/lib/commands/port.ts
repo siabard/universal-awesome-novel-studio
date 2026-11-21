@@ -38,6 +38,7 @@ export async function run({ args, io, root }: CommandContext): Promise<ExitCode>
     for (const s of r.stages) io.out(`[${s.stage}] ${s.summary}`);
   }
   for (const w of outcome.warnings) io.err(`경고: ${w}`);
+  if (r && r.errors.length > 0) io.err(`오류 ${r.errors.length}건 (파일 경로는 core/ 기준):`);
   for (const e of outcome.errors) io.err(`오류: ${e}`);
   if (dryRun) {
     for (const d of outcome.diffs) io.err(`  ${formatDiff(d)}`);
