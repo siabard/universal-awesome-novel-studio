@@ -75,7 +75,7 @@ test('리서치 사전 점검은 needs 블록 표지 주석 바로 앞에만 (D1
     const out = renderInvokeBlock(fixtureBlock(name), testContext('testhost', 'L2'));
     const has = out.startsWith('**리서치 사전 점검**');
     assert.equal(has, name === 'b2-needs', name);
-    if (has) assert.match(out, /^\*\*리서치 사전 점검\*\*[^\n]*\n\n<!-- ns-invoke group=fx-research /);
+    if (has) assert.match(out, /^\*\*리서치 사전 점검\*\*[^\n]*\n\n(?:- [^\n]*\n)+\n<!-- ns-invoke group=fx-research /);
     else assert.ok(out.startsWith('<!-- ns-invoke group='), name);
     assert.ok(out.endsWith('<!-- /ns-invoke -->\n'), name);
   }
@@ -91,6 +91,12 @@ test('출력 지시 문단: [읽을 파일]은 reads, [응답 파일]은 _replie
       assert.equal(p.includes('[읽을 파일]'), r.reads !== undefined, `${name}/${r.role}`);
       assert.equal(p.includes('[응답 파일]'), r.outputs.some((o) => o.includes('/_replies/')), `${name}/${r.role}`);
     }
+  }
+  const needs = fixtureBlock('b2-needs');
+  assert.ok(outputParagraph(needs, needs.roles[0]!, ctx).endsWith('[리서치 모드] 작업을 시작하기 전에 _workspace/00_research/_status.md의 mode를 확인하고 .novel-studio/protocol/research-fallback.md 2장의 표와 5장의 규칙대로 진행한다. search-only이면 웹 조회 없이 검색 결과의 스니펫으로 진행한다(같은 문서 3.4).'));
+  for (const name of BLOCKS.filter((n) => n !== 'b2-needs')) {
+    const b = fixtureBlock(name);
+    for (const r of b.roles) assert.ok(!outputParagraph(b, r, ctx).includes('[리서치 모드]'), name);
   }
   const rep = fixtureBlock('replies');
   assert.match(outputParagraph(rep, rep.roles[0]!, ctx), /"# quality-verifier 응답 \(fx-p3-ep\{NNN\}, attempt <N>\)"/);

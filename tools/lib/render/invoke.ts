@@ -75,6 +75,10 @@ export function outputParagraph(block: InvokeBlock, role: InvokeRole, ctx: Invok
   if (role.outputs.some((o) => o.includes('/_replies/') || o.startsWith('_replies/'))) {
     parts.push(fillFragment(ctx.frags.get('replies.md'), { ...ctx.install, ROLE: role.role, GROUP: block.group }));
   }
+  if (block.needs?.includes('web.search')) {
+    const status = `${workspaceBase(block)}00_research/_status.md`;
+    parts.push(fillFragment(ctx.frags.get('research-mode.md'), { ...ctx.install, RESEARCH_STATUS: status }));
+  }
   return parts.join('\n');
 }
 

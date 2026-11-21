@@ -14,7 +14,7 @@ const render = (level: Level) => renderTree(src, { host, level, mode: 'stub' });
 
 function section(content: string, group: string): string {
   const esc = group.replace(/[{}]/g, '\\$&');
-  const m = new RegExp(`(?:\\*\\*리서치 사전 점검\\*\\*[^\\n]*\\n\\n)?<!-- ns-invoke group=${esc} [\\s\\S]*?<!-- /ns-invoke -->\\n`).exec(content);
+  const m = new RegExp(`(?:\\*\\*리서치 사전 점검\\*\\*[^\\n]*\\n\\n(?:- [^\\n]*\\n)+\\n)?<!-- ns-invoke group=${esc} [\\s\\S]*?<!-- /ns-invoke -->\\n`).exec(content);
   assert.ok(m, group);
   return m[0];
 }

@@ -219,7 +219,7 @@ for (const v of variants) {
     let total = 0;
     for (const s of SKILLS) {
       const c = r.tree.get(`.novel-studio/skills/${s}/SKILL.md`)!.content;
-      for (const m of c.matchAll(/\*\*리서치 사전 점검\*\*[^\n]*\n\n<!-- ns-invoke group=(\S+) /g)) found.push(m[1]!);
+      for (const m of c.matchAll(/\*\*리서치 사전 점검\*\*[^\n]*\n\n(?:- [^\n]*\n)+\n<!-- ns-invoke group=(\S+) /g)) found.push(m[1]!);
       total += c.split('**리서치 사전 점검**').length - 1;
     }
     assert.equal(total, 3);
@@ -231,7 +231,7 @@ for (const v of variants) {
     for (const s of SKILLS) {
       let rendered = r.tree.get(`.novel-studio/skills/${s}/SKILL.md`)!.content;
       rendered = rendered.replace(/\n> \*\*실행 전 안내\*\*[^\n]*\n(?:>[^\n]*\n)*/, '');
-      rendered = rendered.replace(/(?:\*\*리서치 사전 점검\*\*[^\n]*\n\n)?<!-- ns-invoke [\s\S]*?<!-- \/ns-invoke -->\n/g, '@@BLOCK@@\n');
+      rendered = rendered.replace(/(?:\*\*리서치 사전 점검\*\*[^\n]*\n\n(?:- [^\n]*\n)+\n)?<!-- ns-invoke [\s\S]*?<!-- \/ns-invoke -->\n/g, '@@BLOCK@@\n');
       let original = substituted(v, s);
       const found = findInvokeBlocks(original);
       for (let i = found.length - 1; i >= 0; i--) {

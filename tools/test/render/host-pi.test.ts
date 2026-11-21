@@ -17,7 +17,7 @@ const SKILLS = fs.readdirSync(path.join(REPO_ROOT, 'core', 'skills')).sort();
 
 function section(content: string, group: string): string {
   const esc = group.replace(/[{}]/g, '\\$&');
-  const m = new RegExp(`(?:\\*\\*리서치 사전 점검\\*\\*[^\\n]*\\n\\n)?<!-- ns-invoke group=${esc} [\\s\\S]*?<!-- /ns-invoke -->\\n`).exec(content);
+  const m = new RegExp(`(?:\\*\\*리서치 사전 점검\\*\\*[^\\n]*\\n\\n(?:- [^\\n]*\\n)+\\n)?<!-- ns-invoke group=${esc} [\\s\\S]*?<!-- /ns-invoke -->\\n`).exec(content);
   assert.ok(m, group);
   return m[0];
 }

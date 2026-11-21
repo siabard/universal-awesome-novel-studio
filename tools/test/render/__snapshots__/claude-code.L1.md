@@ -234,7 +234,10 @@ Alive Enhancement Report 형식으로 출력.
 
 ## propose / propose-research
 
-**리서치 사전 점검** (`needs: web.search`): 아래 역할 호출 전에 `.novel-studio/protocol/research-fallback.md` 3.1의 사전 점검을 한다. 리서치 모드가 `manual`이면 같은 문서 3.5, `skipped`이면 3.6을 따르고 아래 역할 호출은 실행하지 않는다.
+**리서치 사전 점검** (`needs: web.search`): 아래 역할 호출 전에 `.novel-studio/protocol/research-fallback.md` 3.1의 사전 점검을 한다. 리서치 모드가 `manual`이면 같은 문서 3.5, `skipped`이면 3.6을 따르고 아래 역할 호출은 실행하지 않는다. 모드를 정한 뒤 사용자에게 아래 문구 중 해당하는 것을 그대로 한 번 출력한다(`web`이면 출력하지 않는다).
+
+- `search-only`, 또는 웹 조회 도구가 없는 `mcp`: `[알림] 이 호스트는 웹 검색은 되지만 웹 페이지 조회가 안 된다. 리서치는 검색 결과의 스니펫만으로 진행하므로 상세도가 낮을 수 있다.`
+- `skipped`: `[경고] 웹 리서치를 생략했다. 설계는 장르 DNA 프레임워크와 입력 정보만으로 진행하며, 전문 분야 고증이 약할 수 있다. 산출물 보고서에 리서치 미반영이 표시된다.`
 
 <!-- ns-invoke group=propose-research mode=sequential level=L1 -->
 **역할 호출 `propose-research`** (mode `sequential`, 역할 1개: `domain-researcher`. 능력 수준 L1)
@@ -278,5 +281,6 @@ Alive Enhancement Report 형식으로 출력.
 - _workspace/00_research/R1_장르DNA.md
 - _workspace/00_research/R2_플랫폼전략.md
 - _workspace/00_research/R5_기존작분석.md
+[리서치 모드] 작업을 시작하기 전에 _workspace/00_research/_status.md의 mode를 확인하고 .novel-studio/protocol/research-fallback.md 2장의 표와 5장의 규칙대로 진행한다. search-only이면 웹 조회 없이 검색 결과의 스니펫으로 진행한다(같은 문서 3.4).
 ```
 <!-- /ns-invoke -->

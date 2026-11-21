@@ -46,6 +46,8 @@ test('출력 지시 문단 문구가 invocation.md 6장과 같다 (D6)', () => {
   const replies = frags.get('replies.md').text.replace('{{ROLE}}', '<role>').replace('{{GROUP}}', '<group>').split('\n');
   assert.ok(doc.includes(`  ${replies[0]}`));
   assert.ok(doc.includes(`  ${replies[1]}`));
+  const rm = frags.get('research-mode.md').text.replace('{{RESEARCH_STATUS}}', '<_workspace>/00_research/_status.md');
+  assert.ok(doc.includes(`  ${rm}   (needs에 web.search가 있을 때만)`));
 });
 
 test('역할 정의 문단이 invocation.md 7.2, ADR-0014와 같다 (D12)', () => {
@@ -54,4 +56,12 @@ test('역할 정의 문단이 invocation.md 7.2, ADR-0014와 같다 (D12)', () =
   assert.ok(protocol('invocation.md').includes(`\n${text.replace('{{ROLE}}', '<role>')}\n`));
   const adr = fs.readFileSync(path.join(REPO_ROOT, 'specs', 'decisions', '0014-role-definition-delivery.md'), 'utf8');
   assert.ok(adr.includes('[역할 정의] 작업을 시작하기 전에 `.novel-studio/agents/<role>.md`를 읽고, 이 작업이 끝날 때까지 그 지침을 따른다.'));
+});
+
+test('리서치 사전 점검의 알림·경고 문구가 research-fallback.md 3.4, 3.6과 같다', () => {
+  const doc = protocol('research-fallback.md');
+  const text = frags.get('research-precheck.md').text;
+  const quoted = [...text.matchAll(/: `(\[(?:알림|경고)\][^`]+)`$/gm)].map((m) => m[1]!);
+  assert.equal(quoted.length, 2);
+  for (const q of quoted) assert.ok(doc.includes(`  > ${q}\n`), q);
 });
