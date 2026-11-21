@@ -48,7 +48,7 @@ TypeScript 제약 (MUST):
 ├── core/                       # [생성물, 커밋함] 호스트 중립 정본. 직접 편집 금지
 │   ├── agents/                 #   18개 에이전트 (변환 결과)
 │   ├── skills/                 #   10개 스킬 + references (변환 결과)
-│   └── PORTED_FROM.md          #   원본 커밋, 생성 시각, 적용된 규칙/오버레이 목록
+│   └── PORTED_FROM.md          #   원본 커밋·커밋 시각, 적용된 규칙/오버레이 목록, 파일 해시 (재현성을 위해 생성 시각은 기록하지 않음)
 ├── protocol/                   # [수작성] 호스트 중립 프로토콜. 설치 후 에이전트가 런타임에 읽음
 │   ├── capability-levels.md    #   L0/L1/L2 정의와 저하 규칙
 │   ├── invocation.md           #   ns-invoke 블록 의미론
@@ -176,7 +176,9 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건
 - 신규 규약: 그룹 상태 파일 `_workspace/_status/<group>.md` (역할별 `pending|done|failed`)와 핸드오프 파일 `_workspace/_handoff/<from>__<to>.md`. 이 둘이 `SendMessage`를 대체한다.
 
 ### 4.7 금지 토큰 (`core/` 대상, `port` 사후 검사와 `ns check`)
-`CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `TaskOutput`, `subagent_type`, `agent_type`, `general-purpose`, `run_in_background`, `Agent(`, `Agent 도구`, `Read(//**)`, `.claude/`, `Claude Code`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다.
+`CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `TaskOutput`, `subagent_type`, `agent_type`, `general-purpose`, `run_in_background`, `Agent(`, `Agent 도구`, `Read(//**)`, `.claude/`, `Claude Code`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다. `에이전트 팀` 문구도 포함한다(audit F-06).
+
+- P2가 끝날 때까지 아직 변환하지 않은 토큰은 유예 목록 `port/deferred-tokens.json`(파일, 토큰, 담당 작업, 개수)으로 관리한다. 사후 검사는 파일·토큰별 실제 출현 수가 목록 합계와 정확히 같을 때만 통과시킨다(많아도 적어도 실패). 담당 작업이 항목을 지우고, P2 Exit에서 파일을 삭제한다(Phase 1 requirements Q2).
 
 ## 5. 호스트 매트릭스
 
@@ -222,7 +224,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건
 
 | 명령 | 설명 |
 |---|---|
-| `upstream status` | 서브모듈 커밋, 원본 최신 커밋과의 차이, lock 파일과의 일치 여부 출력 |
+| `upstream status` | 서브모듈 커밋·버전, 작업 트리 변경 여부, lock 파일과의 일치 여부 출력. 네트워크에 접근하지 않는다. 원본 최신 커밋과의 비교는 P6-T06에서 추가한다 |
 | `port [--dry-run] [--accept <overlay>]` | 원본을 `core/`로 변환. 실패 사유(낡은 오버레이, 남은 금지 토큰, 변환 불가 패턴)를 파일:줄로 보고 |
 | `build --host <h> [--level Lx] [--out dist/<h>]` | 렌더링 결과를 디렉토리로 출력 (검토용) |
 | `install --host <h> --target <dir> [--level Lx] [--mode stub\|copy]` | 소설 디렉토리에 설치 |
