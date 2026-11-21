@@ -269,7 +269,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 - `ns build` 출력은 빈 디렉토리에 새로 설치한 결과와 같다(`install.json` 포함).
 
 - 호스트 스킬 디렉토리에는 **스텁(stub) SKILL.md**를 둔다. `name: ns-<name>`, 원본 description, "`.novel-studio/skills/<name>/SKILL.md`를 읽고 따르라"는 지시만 담는다(SHOULD). `--mode copy`를 주면 본문 전체를 복사한다(MAY).
-- `update`는 `install.json`의 해시와 비교해 사용자가 고친 파일을 덮어쓰지 않는다(MUST). 충돌이 나면 `.new` 파일로 남기고 알린다.
+- `update`는 `install.json`의 해시와 비교해 사용자가 고친 파일을 덮어쓰지 않는다(MUST). 충돌이 나면 `.new` 파일로 남기고 알린다. `install`도 같은 규칙을 쓴다. 기록에 없는 경로에 이미 다른 내용의 파일이 있으면(호스트 전환 뒤 남은 수정 파일 등) 덮어쓰지 않고 `.new`를 쓴다.
 - 같은 인자로 `install`을 두 번 실행하면 두 번째 실행은 파일을 하나도 바꾸지 않는다(멱등).
 - `uninstall`은 `install.json`에 기록되고 해시가 같은 파일만 지운다. 고친 파일은 남기고 알린다. `WRITING_RULES.md`(seed)와 기록에 없는 경로는 건드리지 않는다.
 

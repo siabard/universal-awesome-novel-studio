@@ -106,14 +106,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V9.1 | 단위 테스트 | `node --test tools/test/install.test.ts` | 통과. plan 9.4의 사례가 모두 있음 | |
-| V9.2 | build와 동일 (D1) | 같은 테스트 | 빈 디렉토리 설치 결과 == `build` 출력 (5개 호스트) | |
-| V9.3 | 멱등 (roadmap DoD) | 같은 테스트 | 두 번째 설치에서 바뀐 파일 0개 (`install.json` 포함) | |
-| V9.4 | `AGENTS.md` 블록만 갱신 (roadmap DoD) | 같은 테스트 | 블록 밖 바이트 보존, 마커 손상 시 실패하고 파일 무변경 | |
-| V9.5 | `WRITING_RULES.md` (roadmap DoD, Q8) | 같은 테스트 | 없을 때만 생성. 기존 `CLAUDE.md`에 사용자 내용이 있으면 생성하지 않고 안내 | |
-| V9.6 | `install.json` (D16) | 열람 | 호스트, 수준, 모드, 원본 버전·커밋(lock과 같음), 포크 버전, 파일 해시. 시각 없음 | |
-| V9.7 | 호스트 전환 (Q2) | 같은 테스트 | 옵션 없이 다른 호스트 설치 시 종료 코드 `2`. `--switch-host` 시 이전 호스트 디렉토리 제거, 소설 산출물 해시 무변경 | |
-| V9.8 | ADR (roadmap DoD) | `specs/decisions/0013-*.md` | `.agents/skills/` 결정과 다중 호스트 처리(H-03)가 구현과 일치, 상태 `채택` | |
+| V9.1 | 단위 테스트 | `node --test tools/test/install.test.ts` | 통과. plan 9.4의 사례가 모두 있음 | PASS (2026-11-21). 9개 테스트, plan 9.4 사례 모두 |
+| V9.2 | build와 동일 (D1) | 같은 테스트 | 빈 디렉토리 설치 결과 == `build` 출력 (5개 호스트) | PASS (2026-11-21). 5개 호스트 + Pi L2 모델 지정 + 픽스처 copy 모드 |
+| V9.3 | 멱등 (roadmap DoD) | 같은 테스트 | 두 번째 설치에서 바뀐 파일 0개 (`install.json` 포함) | PASS (2026-11-21). 내용과 mtime 모두 무변경 |
+| V9.4 | `AGENTS.md` 블록만 갱신 (roadmap DoD) | 같은 테스트 | 블록 밖 바이트 보존, 마커 손상 시 실패하고 파일 무변경 | PASS (2026-11-21) |
+| V9.5 | `WRITING_RULES.md` (roadmap DoD, Q8) | 같은 테스트 | 없을 때만 생성. 기존 `CLAUDE.md`에 사용자 내용이 있으면 생성하지 않고 안내 | PASS (2026-11-21) |
+| V9.6 | `install.json` (D16) | 열람 | 호스트, 수준, 모드, 원본 버전·커밋(lock과 같음), 포크 버전, 파일 해시. 시각 없음 | PASS (2026-11-21). `install.json` 필드는 V1 `core-invariants.test.ts`와 같은 생성기. 시각 없음 |
+| V9.7 | 호스트 전환 (Q2) | 같은 테스트 | 옵션 없이 다른 호스트 설치 시 종료 코드 `2`. `--switch-host` 시 이전 호스트 디렉토리 제거, 소설 산출물 해시 무변경 | PASS (2026-11-21) |
+| V9.8 | ADR (roadmap DoD) | `specs/decisions/0013-*.md` | `.agents/skills/` 결정과 다중 호스트 처리(H-03)가 구현과 일치, 상태 `채택` | PASS (2026-11-21). ADR-0013 결과 절에 구현 대조 한 줄 추가, 상태 `채택` |
 
 ## V10. `update` / `uninstall` (P3-T08)
 

@@ -46,6 +46,7 @@ ADR-0005는 하네스를 소설 디렉토리의 `.novel-studio/`에 설치하고
 - 같은 소설을 두 호스트에서 번갈아 쓰려면 `--switch-host`로 전환해야 한다. 동시 설치는 P6 백로그로 남긴다.
 - Oh My Pi는 `.claude/skills/`도 읽으므로, Claude Code 설치가 남은 디렉토리에서 Oh My Pi를 열면 Claude Code용 스킬이 보인다. 한 디렉토리 한 호스트 규칙과 `--switch-host`로 이 상황을 막는다. 사용자가 손으로 만든 파일은 막지 못하므로 호스트 가이드(P5-T02)에서 안내한다.
 - `install.json`의 `files`는 `managed`, `block`, `seed` 세 종류로 기록한다.
+- 구현 대조(2026-11-21, P3-T07): 결정 1 ~ 4가 `tools/lib/install/apply.ts`와 `hosts/*/host.json`에 그대로 구현되었다. Oh My Pi는 스킬 이름 명령이 도구 없이 확장되지 않아(모델이 읽어 수행) 명령 파일 12개를 유지했다(대화형 자동완성의 중복 표시는 P4-T07에서 확인, [p3-host-load.md](../audit/p3-host-load.md) 3장). `--switch-host`로 지운 뒤 남은 사용자 수정 파일 위에는 새 호스트 설치가 덮어쓰지 않고 `.new`를 쓴다.
 
 ## 검토한 대안
 - **공통 위치 `.agents/skills/`**: 레이아웃이 하나로 줄어든다. 하지만 여러 호스트가 같은 위치를 읽으므로, Pi용 L2 지시(서브프로세스 명령)가 Oh My Pi나 OpenCode에서도 보인다.

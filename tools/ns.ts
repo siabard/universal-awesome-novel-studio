@@ -50,21 +50,21 @@ const COMMANDS: Command[] = [
   },
   {
     name: 'install',
-    usage: 'install --host <h> --target <dir> [--level Lx] [--mode stub|copy]',
-    summary: '소설 디렉토리에 설치한다',
-    plannedPhase: 'P3',
+    usage: 'install --host <h> --target <dir> [--level Lx] [--mode stub|copy] [--model m] [--thinking t] [--switch-host]',
+    summary: '소설 디렉토리에 설치한다 (같은 호스트면 업데이트 규칙으로 다시 설치, 다른 호스트면 --switch-host 필요)',
+    run: async (ctx) => (await import('./lib/commands/install.ts')).runInstall(ctx),
   },
   {
     name: 'update',
     usage: 'update --target <dir>',
     summary: 'install.json 기준으로 다시 설치한다 (사용자 수정 보호)',
-    plannedPhase: 'P3',
+    run: async (ctx) => (await import('./lib/commands/install.ts')).runUpdate(ctx),
   },
   {
     name: 'uninstall',
     usage: 'uninstall --target <dir>',
     summary: '설치 파일을 제거한다 (소설 산출물은 건드리지 않음)',
-    plannedPhase: 'P3',
+    run: async (ctx) => (await import('./lib/commands/install.ts')).runUninstall(ctx),
   },
   {
     name: 'check',

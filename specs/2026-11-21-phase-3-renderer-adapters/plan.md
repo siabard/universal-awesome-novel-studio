@@ -181,16 +181,16 @@
 
 ## 9. `install` (P3-T07)
 
-- [ ] 9.1 ADR-0013이 0.4에서 쓴 내용과 구현이 맞는지 확인하고, 구현 중 바뀐 점이 있으면 고친다
-- [ ] 9.2 `tools/lib/install/`: 렌더링 트리를 대상에 쓰는 설치기
+- [x] 9.1 ADR-0013이 0.4에서 쓴 내용과 구현이 맞는지 확인하고, 구현 중 바뀐 점이 있으면 고친다
+- [x] 9.2 `tools/lib/install/`: 렌더링 트리를 대상에 쓰는 설치기
   - 대상 검사(D17): 저장소 안이면 사용법 오류, 없으면 만든다
   - 기존 설치 확인: 같은 호스트면 업데이트 규칙(그룹 10과 공유하는 함수), 다른 호스트면 Q2 처리(`--switch-host`)
   - 컨텍스트 파일 블록 병합(D15): 블록 밖 바이트 보존, 마커 손상 시 실패
   - `WRITING_RULES.md` 생성 조건(Q8)
   - `install.json` 기록(D16), 마지막에 쓴다
   - 사후 검사: 노출 이름 검사(D25)
-- [ ] 9.3 `ns install --host <h> --target <dir> [--level Lx] [--mode stub|copy] [--model m] [--thinking t] [--switch-host]`
-- [ ] 9.4 테스트 (`tools/test/install.test.ts`, 임시 디렉토리)
+- [x] 9.3 `ns install --host <h> --target <dir> [--level Lx] [--mode stub|copy] [--model m] [--thinking t] [--switch-host]`
+- [x] 9.4 테스트 (`tools/test/install.test.ts`, 임시 디렉토리)
   - 빈 디렉토리 설치 결과 == `build` 출력 (D1)
   - 멱등: 두 번째 설치에서 바뀐 파일 0개(내용 기준) (D18)
   - 기존 `AGENTS.md`(사용자 내용 있음)의 블록 밖 바이트 보존, 블록 갱신, 마커 손상 실패
@@ -198,20 +198,21 @@
   - 다른 호스트 설치 위 `install`: 옵션 없으면 종료 코드 2, `--switch-host`면 이전 호스트 파일 제거 후 설치, 소설 산출물 무변경 (Q2)
   - 수준 변경 재설치(`--level L0` -> `L2`): 렌더링된 스킬만 바뀜
   - 저장소 안 대상 거부
-- [ ] 9.5 검증 V9를 수행하고 커밋한다 (`feat(P3-T07): ...`)
+  - 구현 메모 (2026-11-21): 설치·업데이트·제거 공용 로직은 `tools/lib/install/apply.ts`(`applyRender`, `removeInstall`)와 `record.ts`. 기록에 없는 경로에 다른 내용의 파일이 있으면 덮어쓰지 않고 `.new`(tech_stack 6장에 추가). 마커 검사를 쓰기 전에 모두 끝낸다. `update`·`uninstall` 명령도 같은 파일(`tools/lib/commands/install.ts`)이라 이 커밋에 들어가고, 그룹 10 커밋은 수명주기 테스트와 기록이다
+- [x] 9.5 검증 V9를 수행하고 커밋한다 (`feat(P3-T07): ...`)
 
 ## 10. `update` / `uninstall` (P3-T08)
 
-- [ ] 10.1 `ns update --target <dir>`: `install.json`의 호스트·수준·모드·모델로 다시 렌더링하고 D19 규칙으로 쓴다. 결과 요약(갱신 N, 보호 `.new` N, 재생성 N, 제거 N)
-- [ ] 10.2 `ns uninstall --target <dir>`: D20 규칙. 결과 요약과 남긴 파일 목록
-- [ ] 10.3 테스트 (`tools/test/lifecycle.test.ts`)
+- [x] 10.1 `ns update --target <dir>`: `install.json`의 호스트·수준·모드·모델로 다시 렌더링하고 D19 규칙으로 쓴다. 결과 요약(갱신 N, 보호 `.new` N, 재생성 N, 제거 N)
+- [x] 10.2 `ns uninstall --target <dir>`: D20 규칙. 결과 요약과 남긴 파일 목록
+- [x] 10.3 테스트 (`tools/test/lifecycle.test.ts`)
   - 사용자 수정 파일 -> `update`가 `.new`를 만들고 원래 파일은 바이트 그대로
   - 사용자 수정이 새 내용과 같음 -> `.new` 없음
   - 사용자가 지운 파일 -> 재생성과 알림
   - 새 렌더링에서 빠진 파일(픽스처로 스킬 하나 제거) -> 수정 안 했으면 삭제, 했으면 보존
   - `uninstall`: 소설 산출물 픽스처(`design/`, `episode/`, `revision/`, `_workspace/` 상태·핸드오프·응답 파일 포함, `novel-config.md`, `WRITING_RULES.md`)의 해시가 전후로 같음. 고친 관리 파일은 남음. 블록만 지워지고 블록 밖 바이트 보존. 블록뿐이던 파일은 삭제. 빈 디렉토리 정리. `install.json` 삭제
   - `install.json`이 없는 디렉토리에서 `update`·`uninstall`은 종료 코드 2
-- [ ] 10.4 검증 V10을 수행하고 커밋한다 (`feat(P3-T08): ...`)
+- [x] 10.4 검증 V10을 수행하고 커밋한다 (`feat(P3-T08): ...`)
 
 ## 11. `ns-` 슬래시 커맨드 (P3-T09)
 

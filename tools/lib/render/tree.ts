@@ -314,8 +314,25 @@ export function renderTree(src: Sources, opts: RenderOptions): RenderResult {
   return { tree: sorted, installJson: installJson(src, opts, sorted), notices };
 }
 
+export interface FileRecord {
+  kind: FileKind;
+  sha256: string;
+}
+
+/** 트리의 파일 기록 (경로 사전순). block은 블록 내용, 그 밖은 파일 내용의 해시다 */
+export function treeRecords(tree: Tree): Record<string, FileRecord> {
+  const files: Record<string, FileRecord> = {};
+  for (const [p, f] of tree) files[p] = { kind: f.kind, sha256: sha256(f.content) };
+  return files;
+}
+
 /** install.json (D16). 설치 시각은 기록하지 않는다 */
 export function installJson(src: Sources, opts: RenderOptions, tree: Tree): string {
+  return installJsonFor(src, opts, treeRecords(tree));
+}
+
+/** 파일 기록을 받아 install.json을 만든다 (설치기가 실제로 쓴 기록을 넘긴다) */
+export function installJsonFor(src: Sources, opts: RenderOptions, files: Record<string, FileRecord>): string {
   const lock = JSON.parse(readText(src.lockFile)) as { upstream?: { version?: unknown; commit?: unknown } };
   const pkg = JSON.parse(readText(src.packageFile)) as { version?: unknown };
   const u = lock.upstream;
@@ -323,8 +340,6 @@ export function installJson(src: Sources, opts: RenderOptions, tree: Tree): stri
     throw new RenderError(`${rel(src, src.lockFile)}: upstream.version, upstream.commit이 없다`);
   }
   if (typeof pkg.version !== 'string') throw new RenderError(`${rel(src, src.packageFile)}: version이 없다`);
-  const files: Record<string, { kind: FileKind; sha256: string }> = {};
-  for (const [p, f] of tree) files[p] = { kind: f.kind, sha256: sha256(f.content) };
   const data: Record<string, unknown> = {
     schema: INSTALL_SCHEMA,
     host: opts.host.id,
