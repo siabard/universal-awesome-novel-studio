@@ -50,13 +50,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V5.1 | 단위 테스트 | `node --test tools/test/overlay.test.ts` | 통과. plan 5.5의 사례가 모두 있음 | |
-| V5.2 | 펜스 안 가짜 제목 | 테스트 + 실제 원본으로 `findSection(core/skills/design-big/SKILL.md, "## 데이터 흐름")` | 펜스 안 `# novel-config.md`가 구간을 끊지 않음 | |
-| V5.3 | 해시 불일치 실패 (roadmap DoD) | 테스트: 원본 픽스처 구간을 고친 사본으로 `port` | 종료 코드 `1`, 메시지에 오버레이 ID, 대상, 앵커, 기대·실제 해시, 구간 diff | |
-| V5.4 | `--accept` | 테스트 | `upstream_sha256` 줄만 바뀌고(파일의 다른 바이트 동일), 이후 `port` 성공. 없는 ID는 종료 코드 `2` | |
-| V5.5 | 블록 앵커 결정 (F-05) | tech_stack 4.3, 커밋 메시지 | 블록 앵커 지원 여부와 이유가 기록됨 | |
-| V5.6 | 무변경 | `<G5>`에서 `npm run port:dry; echo $?`와 `git diff <G4> -- core` | 종료 코드 `0`, `core/` 변경 없음 (오버레이 0개) | |
-| V5.7 | 런타임 의존 | `package.json` `dependencies` | 없음 (diff 자체 구현) | |
+| V5.1 | 단위 테스트 | `node --test tools/test/overlay.test.ts` | 통과. plan 5.5의 사례가 모두 있음 || PASS 2026-11-21. overlay.test.ts 20/20 (섹션·블록·diff·형식 오류·적용 순서·겹침·해시 불일치·accept·결정성·실패 시 무변경) |
+| V5.2 | 펜스 안 가짜 제목 | 테스트 + 실제 원본으로 `findSection(core/skills/design-big/SKILL.md, "### Phase 5: novel-config.md 초안 자동 생성")` (2026-11-21 정정: 가짜 제목은 `## 데이터 흐름`이 아니라 Phase 5와 완료 안내의 펜스 안에 있다) | 펜스 안 `# novel-config.md`가 구간을 끊지 않음 || PASS 2026-11-21. Phase 5와 완료 안내 구간이 펜스 안 가짜 제목을 포함하고 다음 실제 제목에서 끝남 |
+| V5.3 | 해시 불일치 실패 (roadmap DoD) | 테스트: 원본 픽스처 구간을 고친 사본으로 `port` | 종료 코드 `1`, 메시지에 오버레이 ID, 대상, 앵커, 기대·실제 해시, 구간 diff || PASS 2026-11-21. 테스트에서 port 실패, 메시지에 [OV-02], 대상, 앵커, 기대·실제 sha256, -/+ diff, --accept 안내. core/와 lock 무변경 |
+| V5.4 | `--accept` | 테스트 | `upstream_sha256` 줄만 바뀌고(파일의 다른 바이트 동일), 이후 `port` 성공. 없는 ID는 종료 코드 `2` || PASS 2026-11-21. 해시 값만 바뀜(나머지 바이트 동일), 이후 port 성공. 없는 ID·--dry-run 동시·값 없음은 종료 코드 2 |
+| V5.5 | 블록 앵커 결정 (F-05) | tech_stack 4.3, 커밋 메시지 | 블록 앵커 지원 여부와 이유가 기록됨 || PASS 2026-11-21. 블록 앵커 지원(block_start/block_end). tech_stack 4.3(0.4에서 기록)과 P2-T04 커밋 메시지 |
+| V5.6 | 무변경 | `<G5>`에서 `npm run port:dry; echo $?`와 `git diff <G4> -- core` | 종료 코드 `0`, `core/` 변경 없음 (오버레이 0개) || PASS 2026-11-21. port:dry 종료 코드 0, git diff -- core 없음 (오버레이 0개) |
+| V5.7 | 런타임 의존 | `package.json` `dependencies` | 없음 (diff 자체 구현) || PASS 2026-11-21. dependencies 없음. diff는 tools/lib/port/diff.ts 자체 구현(LCS) |
 
 ## V6. 구조 변환 (P2-T05)
 

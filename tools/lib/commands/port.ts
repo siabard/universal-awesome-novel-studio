@@ -1,8 +1,9 @@
-// ns port [--dry-run] (P1-T03, D4, D5)
+// ns port [--dry-run | --accept <OV-id>] (P1-T03, D4, D5; P2-T04 D13)
 
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { EXIT_FAIL, EXIT_OK, type CommandContext, type ExitCode } from '../cli.ts';
+import { EXIT_FAIL, EXIT_OK, UsageError, type CommandContext, type ExitCode } from '../cli.ts';
+import { acceptOverlay } from '../port/accept.ts';
 import { loadRepoConfig } from '../port/config.ts';
 import { LOCK_PATH } from '../port/lock.ts';
 import { formatDiff } from '../port/output.ts';
@@ -12,11 +13,24 @@ import { UPSTREAM_PATH } from '../upstream.ts';
 export async function run({ args, io, root }: CommandContext): Promise<ExitCode> {
   const { values } = parseArgs({
     args,
-    options: { 'dry-run': { type: 'boolean', default: false } },
+    options: { 'dry-run': { type: 'boolean', default: false }, accept: { type: 'string' } },
     strict: true,
     allowPositionals: false,
   });
   const dryRun = values['dry-run'] === true;
+  if (values.accept !== undefined) {
+    if (dryRun) throw new UsageError('--accept와 --dry-run은 함께 쓸 수 없다');
+    if (values.accept === '') throw new UsageError('--accept에 오버레이 ID가 필요하다 (예: OV-03)');
+    const r = acceptOverlay({
+      root,
+      upstreamDir: path.join(root, UPSTREAM_PATH),
+      lockFile: path.join(root, LOCK_PATH),
+      id: values.accept,
+    });
+    for (const l of r.lines) io.out(l);
+    for (const e of r.errors) io.err(`오류: ${e}`);
+    return r.ok ? EXIT_OK : EXIT_FAIL;
+  }
   const config = loadRepoConfig(root);
   const outcome = runPort({
     upstreamDir: path.join(root, UPSTREAM_PATH),
@@ -30,6 +44,8 @@ export async function run({ args, io, root }: CommandContext): Promise<ExitCode>
     forkVersion: config.forkVersion,
     rules: config.rules,
     postchecks: config.postchecks,
+    overlays: config.overlays,
+    overlayErrors: config.overlayErrors,
     dryRun,
   });
 

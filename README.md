@@ -24,6 +24,7 @@ npm run verify                   # 타입 검사 + 테스트 + core/ 재현성 �
 node tools/ns.ts --help          # ns 명령 목록
 node tools/ns.ts upstream status # 원본 서브모듈 상태
 npm run port                     # 원본에서 core/를 다시 생성 (core/는 직접 고치지 않습니다)
+node tools/ns.ts port --accept OV-03  # 원본 구간이 바뀐 오버레이의 해시 갱신 (구간 diff를 보여 줍니다)
 ```
 
 ## 문서

@@ -1,12 +1,13 @@
 // ns port 실행 흐름: 무결성 검사 -> 로드 -> 파이프라인 -> (dry-run 비교 | 쓰기)
 // 모든 경로를 인자로 받아 테스트가 실제 core/를 건드리지 않게 한다.
 
-import { loadUpstream, checkIntegrity, listTargetFiles, readUpstreamInfo } from '../upstream.ts';
-import { diffRuleCounts, readLock, serializeLock, type Lock } from './lock.ts';
+import { loadUpstream, checkIntegrity, listTargetFiles, readAtCommit, readUpstreamInfo } from '../upstream.ts';
+import { diffOverlays, diffRuleCounts, readLock, serializeLock, type Lock, type LockOverlay } from './lock.ts';
+import type { Overlay } from './overlay.ts';
 import { compareOutput, writeOutput, type OutputDiff, type Target } from './output.ts';
 import { runPipeline, type PipelineResult } from './pipeline.ts';
 import { PORTED_FROM, renderPortedFrom } from './ported-from.ts';
-import { formatIssue, type Postcheck, type Rule } from './types.ts';
+import { formatIssue, type Issue, type Postcheck, type Rule } from './types.ts';
 
 export interface PortOptions {
   upstreamDir: string;
@@ -16,6 +17,10 @@ export interface PortOptions {
   forkVersion: string;
   rules: readonly Rule[];
   postchecks: readonly Postcheck[];
+  /** 3계층 오버레이 (생략하면 없음) */
+  overlays?: readonly Overlay[];
+  /** 오버레이 파일 읽기 오류 */
+  overlayErrors?: readonly Issue[];
   dryRun: boolean;
 }
 
@@ -51,7 +56,27 @@ export function runPort(opts: PortOptions): PortOutcome {
     return { ok: false, errors: [`원본 로드 실패: ${(e as Error).message}`], warnings, diffs: [] };
   }
 
-  const result = runPipeline({ files, rules: opts.rules, postchecks: opts.postchecks });
+  let prevLock: Lock | undefined;
+  try {
+    prevLock = readLock(opts.target.lockFile);
+  } catch (e) {
+    warnings.push(`이전 lock을 읽지 못했다: ${(e as Error).message}`);
+  }
+  const prevCommit = prevLock?.upstream.commit;
+
+  const result = runPipeline({
+    files,
+    rules: opts.rules,
+    postchecks: opts.postchecks,
+    overlays: opts.overlays ?? [],
+    overlayErrors: opts.overlayErrors ?? [],
+    ...(prevCommit
+      ? {
+          previous: (rel: string) => readAtCommit(opts.upstreamDir, prevCommit, rel),
+          previousLabel: `lock 커밋 ${prevCommit.slice(0, 7)}`,
+        }
+      : {}),
+  });
   warnings.push(...result.warnings.map(formatIssue));
 
   const deferred: DeferredSummary = { total: 0, byTask: {} };
@@ -65,7 +90,9 @@ export function runPort(opts: PortOptions): PortOutcome {
   const lock: Lock = {
     deferred,
     fork: { version: opts.forkVersion },
-    overlays: {},
+    overlays: Object.fromEntries(
+      Object.entries(result.overlays).map(([id, { reason: _reason, ...rest }]): [string, LockOverlay] => [id, rest]),
+    ),
     rules: Object.fromEntries(result.ruleCounts.map((r) => [r.id, r.count])),
     upstream: {
       commit: info.commit,
@@ -79,17 +106,12 @@ export function runPort(opts: PortOptions): PortOutcome {
     return { ok: false, errors: result.errors.map(formatIssue), warnings, result, lock, diffs: [] };
   }
 
-  let prevLock: Lock | undefined;
-  try {
-    prevLock = readLock(opts.target.lockFile);
-  } catch (e) {
-    warnings.push(`이전 lock을 읽지 못했다: ${(e as Error).message}`);
-  }
   warnings.push(...diffRuleCounts(prevLock, lock.rules));
+  warnings.push(...diffOverlays(prevLock, lock.overlays));
 
   const tree = new Map<string, string>();
   for (const f of result.files) tree.set(f.path, f.content);
-  tree.set(PORTED_FROM, renderPortedFrom({ lock, ruleCounts: result.ruleCounts, files: result.files }));
+  tree.set(PORTED_FROM, renderPortedFrom({ lock, ruleCounts: result.ruleCounts, overlays: result.overlays, files: result.files }));
   const lockText = serializeLock(lock);
 
   if (opts.dryRun) {

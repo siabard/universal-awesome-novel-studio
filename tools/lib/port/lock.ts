@@ -1,14 +1,18 @@
 // port/upstream.lock.json 읽기·쓰기 (D6, D7)
 
 import fs from 'node:fs';
+import type { OverlayRecord } from './overlay.ts';
+
+/** lock에 남기는 오버레이 기록. 사유는 PORTED_FROM.md에만 둔다 */
+export type LockOverlay = Omit<OverlayRecord, 'reason'>;
 
 export const LOCK_PATH = 'port/upstream.lock.json';
 
 export interface Lock {
   deferred: { total: number; byTask: Record<string, number> };
   fork: { version: string };
-  /** 오버레이 ID -> 원본 구간 sha256 (P2-T04에서 채움) */
-  overlays: Record<string, string>;
+  /** 오버레이 ID -> 대상, 앵커, 원본 구간 sha256, 작업 (P2-T04, D15) */
+  overlays: Record<string, LockOverlay>;
   /** 규칙 ID -> 적용 횟수 */
   rules: Record<string, number>;
   upstream: { commit: string; committedAt: string; path: string; version: string };
@@ -60,10 +64,25 @@ export function readLock(file: string): Lock | undefined {
   return {
     deferred: data.deferred ?? { total: 0, byTask: {} },
     fork: data.fork,
-    overlays: data.overlays ?? {},
+    overlays: (data.overlays ?? {}) as Record<string, LockOverlay>,
     rules: data.rules ?? {},
     upstream: u,
   };
+}
+
+/** 이전 lock과 오버레이 목록·해시가 다르면 경고 문구를 돌려준다 (D15) */
+export function diffOverlays(prev: Lock | undefined, next: Record<string, LockOverlay>): string[] {
+  if (!prev) return [];
+  const warnings: string[] = [];
+  const ids = [...new Set([...Object.keys(prev.overlays), ...Object.keys(next)])].sort();
+  for (const id of ids) {
+    const a = prev.overlays[id];
+    const b = next[id];
+    if (a === undefined) warnings.push(`오버레이 ${id}: 새 오버레이 (${b!.target})`);
+    else if (b === undefined) warnings.push(`오버레이 ${id}: 제거됨 (${a.target})`);
+    else if (stableJson(a) !== stableJson(b)) warnings.push(`오버레이 ${id}: 기록 변경 (대상, 구간, 해시 또는 작업)`);
+  }
+  return warnings;
 }
 
 /** 이전 lock과 규칙 적용 횟수가 다르면 경고 문구를 돌려준다 (D8: 다르면 항상) */

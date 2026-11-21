@@ -159,3 +159,13 @@ export function checkIntegrity(dir: string, expected?: readonly string[], displa
   }
   return { errors, warnings };
 }
+
+/** 원본의 특정 커밋에 있던 파일 내용. 커밋이나 파일을 얻을 수 없으면 undefined (Phase 2 D13) */
+export function readAtCommit(dir: string, commit: string, rel: string): string | undefined {
+  if (!/^[0-9a-f]{7,40}$/.test(commit)) return undefined;
+  try {
+    return git(dir, ['show', `${commit}:${rel}`]);
+  } catch {
+    return undefined;
+  }
+}

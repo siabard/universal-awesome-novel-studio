@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { UPSTREAM_URL } from '../upstream.ts';
 import type { Lock } from './lock.ts';
+import type { OverlayRecord } from './overlay.ts';
 import type { PortFile } from './types.ts';
 
 export const PORTED_FROM = 'PORTED_FROM.md';
@@ -14,6 +15,8 @@ export function sha256(content: string): string {
 export interface PortedFromInput {
   lock: Lock;
   ruleCounts: { id: string; description: string; count: number }[];
+  /** 적용한 오버레이 (사유 포함). 생략하면 없음 */
+  overlays?: Record<string, OverlayRecord>;
   files: readonly PortFile[];
 }
 
@@ -22,7 +25,7 @@ function cell(text: string): string {
   return text.replaceAll('|', '\\|');
 }
 
-export function renderPortedFrom({ lock, ruleCounts, files }: PortedFromInput): string {
+export function renderPortedFrom({ lock, ruleCounts, overlays: records = {}, files }: PortedFromInput): string {
   const u = lock.upstream;
   const lines: string[] = [
     '<!-- 생성 파일이다. 직접 편집하지 않는다. 저장소 루트에서 `node tools/ns.ts port`로 다시 만든다. -->',
@@ -55,12 +58,24 @@ export function renderPortedFrom({ lock, ruleCounts, files }: PortedFromInput): 
     });
   }
   lines.push('', '## 오버레이', '');
-  const overlays = Object.keys(lock.overlays).sort();
+  const overlays = Object.keys(records).sort();
   if (overlays.length === 0) {
     lines.push('없음');
   } else {
-    lines.push('| 오버레이 | 원본 구간 sha256 |', '|---|---|');
-    for (const id of overlays) lines.push(`| \`${id}\` | \`${lock.overlays[id]}\` |`);
+    lines.push(
+      '원본 구간을 손으로 쓴 본문으로 바꾼 곳이다 (`port/overlays/`). 해시는 원본(서브모듈) 구간의 sha256이다.',
+      '',
+      '| 오버레이 | 대상 | 구간 | 작업 | 원본 구간 sha256 | 사유 |',
+      '|---|---|---|---|---|---|',
+    );
+    for (const id of overlays) {
+      const r = records[id]!;
+      const where =
+        r.blockStart === undefined
+          ? `\`${r.anchor}\``
+          : `\`${r.anchor}\` 안 \`${r.blockStart}\` ~ \`${r.blockEnd}\``;
+      lines.push(`| \`${id}\` | \`${r.target}\` | ${cell(where)} | ${r.task} | \`${r.sha256}\` | ${cell(r.reason)} |`);
+    }
   }
   lines.push(
     '',

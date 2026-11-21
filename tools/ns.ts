@@ -38,8 +38,8 @@ const COMMANDS: Command[] = [
   },
   {
     name: 'port',
-    usage: 'port [--dry-run]',
-    summary: '원본을 core/로 변환한다. --dry-run은 쓰지 않고 커밋된 결과와 비교한다',
+    usage: 'port [--dry-run | --accept <OV-id>]',
+    summary: '원본을 core/로 변환한다. --dry-run은 쓰지 않고 커밋된 결과와 비교한다. --accept는 오버레이의 원본 구간 해시를 갱신한다',
     run: async (ctx) => (await import('./lib/commands/port.ts')).run(ctx),
   },
   {

@@ -5,19 +5,22 @@ import path from 'node:path';
 import { forbiddenTokens } from '../../../port/forbidden-tokens.ts';
 import { rules } from '../../../port/rules/index.ts';
 import { listAllFiles } from './output.ts';
+import { loadOverlays, type Overlay } from './overlay.ts';
 import {
   forbiddenTokenCheck,
   frontmatterCheck,
   nsRootLinkCheck,
   type DeferredEntry,
 } from './postcheck.ts';
-import type { Postcheck, Rule } from './types.ts';
+import type { Issue, Postcheck, Rule } from './types.ts';
 
 export const DEFERRED_PATH = 'port/deferred-tokens.json';
 
 export interface RepoConfig {
   rules: readonly Rule[];
   postchecks: readonly Postcheck[];
+  overlays: readonly Overlay[];
+  overlayErrors: readonly Issue[];
   forkVersion: string;
 }
 
@@ -52,5 +55,6 @@ export function loadRepoConfig(root: string): RepoConfig {
   const deferred = readDeferred(path.join(root, DEFERRED_PATH));
   // 설치 시 {{NS_ROOT}}(.novel-studio/) 아래에는 agents/, skills/(core/)와 protocol/이 놓인다
   const extraPaths = listAllFiles(path.join(root, 'protocol')).map((p) => `protocol/${p}`);
-  return { rules, postchecks: buildPostchecks({ deferred, extraPaths }), forkVersion: pkg.version };
+  const { overlays, errors: overlayErrors } = loadOverlays(root);
+  return { rules, postchecks: buildPostchecks({ deferred, extraPaths }), overlays, overlayErrors, forkVersion: pkg.version };
 }

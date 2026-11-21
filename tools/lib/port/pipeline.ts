@@ -3,6 +3,7 @@
 // 이 모듈은 메모리 안에서만 동작한다. 파일 쓰기는 output.ts가 맡는다.
 
 import { compareStrings, type SourceFile } from '../upstream.ts';
+import { applyOverlays, type Overlay, type OverlayRecord } from './overlay.ts';
 import {
   compareIssues,
   type Issue,
@@ -24,6 +25,13 @@ export interface PipelineInput {
   files: readonly SourceFile[];
   rules: readonly Rule[];
   postchecks: readonly Postcheck[];
+  /** 3계층 오버레이 (P2-T04). 생략하면 없음 */
+  overlays?: readonly Overlay[];
+  /** 오버레이 파일을 읽다가 난 오류. 오버레이 단계의 오류로 보고한다 */
+  overlayErrors?: readonly Issue[];
+  /** lock에 기록된 이전 원본 커밋의 파일 (해시 불일치 diff용) */
+  previous?: (rel: string) => string | undefined;
+  previousLabel?: string;
 }
 
 export interface PipelineResult {
@@ -31,6 +39,8 @@ export interface PipelineResult {
   files: PortFile[];
   /** 규칙 ID -> 전체 적용 횟수 (적용 순서대로) */
   ruleCounts: { id: string; description: string; count: number }[];
+  /** 적용한 오버레이 ID -> 기록 */
+  overlays: Record<string, OverlayRecord>;
   /** 사후 검사 ID -> 요약 */
   summaries: Record<string, Record<string, unknown>>;
   stages: StageReport[];
@@ -86,9 +96,35 @@ export function runPipeline(input: PipelineInput): PipelineResult {
     stages.push({ stage: '규칙', summary: '등록된 규칙 없음', errors: [], warnings: [] });
   }
 
-  // [3] 구조 변환, [4] 오버레이: P2에서 채운다
+  // [3] 구조 변환: P2-T05에서 채운다
   stages.push({ stage: '구조 변환', summary: '없음 (P2 예정)', errors: [], warnings: [] });
-  stages.push({ stage: '오버레이', summary: '없음 (P2 예정)', errors: [], warnings: [] });
+
+  // [4] 오버레이: 원본 구간 해시를 확인하고 변환된 내용의 같은 구간을 바꾼다
+  const overlayList = input.overlays ?? [];
+  const loadErrors = [...(input.overlayErrors ?? [])];
+  let overlays: Record<string, OverlayRecord> = {};
+  if (overlayList.length === 0 && loadErrors.length === 0) {
+    stages.push({ stage: '오버레이', summary: '없음', errors: [], warnings: [] });
+  } else {
+    const applied = applyOverlays({
+      files,
+      originals: new Map(input.files.map((f) => [f.path, f.content])),
+      overlays: overlayList,
+      ...(input.previous ? { previous: input.previous } : {}),
+      ...(input.previousLabel ? { previousLabel: input.previousLabel } : {}),
+    });
+    const errors = [...loadErrors, ...applied.errors].sort(compareIssues);
+    if (errors.length === 0) {
+      files = applied.files;
+      overlays = applied.records;
+    }
+    stages.push({
+      stage: '오버레이',
+      summary: errors.length === 0 ? `${Object.keys(applied.records).length}개 적용` : `실패 ${errors.length}건`,
+      errors,
+      warnings: [],
+    });
+  }
 
   // [5] 사후 검사
   const summaries: PipelineResult['summaries'] = {};
@@ -106,6 +142,7 @@ export function runPipeline(input: PipelineInput): PipelineResult {
   return {
     files,
     ruleCounts,
+    overlays,
     summaries,
     stages,
     errors: stages.flatMap((s) => s.errors),
