@@ -19,12 +19,9 @@ const site = (role: string, extra: Partial<CallSite> = {}): CallSite => ({
   n: 1,
   group: `g-${role}`,
   outputs: [`out/${role}.md`],
-  task: 'T',
   ...extra,
 });
-const on = new Set(['T']);
-const apply = (content: string, sites: CallSite[], enabled = on) =>
-  agentCallTransform(sites, enabled).apply({ path: 'x.md', content }, ctx);
+const apply = (content: string, sites: CallSite[]) => agentCallTransform(sites).apply({ path: 'x.md', content }, ctx);
 const blocks = (content: string) => findInvokeBlocks(content).map((b) => parseInvoke(b.body, b.line + 1));
 
 // --- 형식 A ---
@@ -200,7 +197,7 @@ test('형식 B 실패: 명세 없음, 종류 지정 줄 없음, 인식할 수 �
 
 // --- 호출 지점 표 1:1 (V6.4) ---
 
-test('호출 지점 표: 표에 없는 호출, 표에만 있는 항목, 그룹 불일치, 그룹 중복, 켜기 혼합, 역할 정의 없음', () => {
+test('호출 지점 표: 표에 없는 호출, 표에만 있는 항목, 그룹 불일치, 그룹 중복, 역할 정의 없음', () => {
   const one = '```\nAgent("a"):\n  prompt: "x"\n```\n';
   assert.match(apply(one, []).errors![0]!.message, /표에 없는 호출: a #1/);
   assert.match(apply(one, [site('a'), site('b')]).errors![0]!.message, /표에만 있는 항목: b #1/);
@@ -208,43 +205,31 @@ test('호출 지점 표: 표에 없는 호출, 표에만 있는 항목, 그룹 �
   assert.match(apply(par, [site('a', { group: 'x' }), site('b', { group: 'y' })]).errors![0]!.message, /서로 다른 group/);
   const twoSeq = one + '\n' + one.replace('"a"', '"b"');
   assert.match(apply(twoSeq, [site('a', { group: 'same' }), site('b', { group: 'same' })]).errors![0]!.message, /중복/);
-  assert.match(apply(par, [site('a', { group: 'g' }), site('b', { group: 'g', task: 'U' })]).errors![0]!.message, /섞여/);
   assert.match(apply(one.replace('"a"', '"zzz"'), [site('zzz')]).errors![0]!.message, /역할 정의가 없다/);
-  const t = agentCallTransform([site('a', { file: 'missing.md' })], on);
+  const t = agentCallTransform([site('a', { file: 'missing.md' })]);
   assert.match(t.finish!(new Map([['x.md', 0]]))[0]!.message, /원본에 없다: missing.md/);
-});
-
-test('꺼진 작업: 1:1 검사는 하되 바꾸지 않는다', () => {
-  const one = '```\nAgent("a"):\n  prompt: "x"\n```\n';
-  const r = apply(one, [site('a')], new Set());
-  assert.equal(r.content, one);
-  assert.equal(r.count, 0);
-  assert.deepEqual(r.errors, undefined);
-  assert.match(apply(one, [], new Set()).errors![0]!.message, /표에 없는/);
 });
 
 // --- 호출 문구 표 ---
 
-test('호출 문구 표: 바꿈, 기대 횟수 불일치, 꺼진 작업', () => {
-  const p: CallPhrase[] = [{ file: 'x.md', from: 'Agent 도구로 호출', to: '역할 호출', expected: 2, task: 'T' }];
+test('호출 문구 표: 바꿈, 기대 횟수 불일치', () => {
+  const p: CallPhrase[] = [{ file: 'x.md', from: 'Agent 도구로 호출', to: '역할 호출', expected: 2 }];
   const f = (content: string): PortFile => ({ path: 'x.md', content });
-  const r = callPhraseTransform(p, on).apply(f('Agent 도구로 호출, Agent 도구로 호출'), ctx);
+  const r = callPhraseTransform(p).apply(f('Agent 도구로 호출, Agent 도구로 호출'), ctx);
   assert.equal(r.content, '역할 호출, 역할 호출');
   assert.equal(r.count, 2);
-  assert.match(callPhraseTransform(p, on).apply(f('Agent 도구로 호출'), ctx).errors![0]!.message, /기대 2, 실제 1/);
-  assert.equal(callPhraseTransform(p, new Set()).apply(f('Agent 도구로 호출, Agent 도구로 호출'), ctx).count, 0);
+  assert.match(callPhraseTransform(p).apply(f('Agent 도구로 호출'), ctx).errors![0]!.message, /기대 2, 실제 1/);
 });
 
 // --- 실제 원본 (V6.2, V6.5) ---
 
 const upstream = loadUpstream(path.join(REPO_ROOT, 'upstream/awesome-novel-studio'));
-const allTasks = new Set(callSites.map((s) => s.task));
 
 function portAll() {
   return runPipeline({
     files: upstream,
     rules,
-    transforms: [agentCallTransform(callSites, allTasks), callPhraseTransform(callPhrases, allTasks)],
+    transforms: [agentCallTransform(callSites), callPhraseTransform(callPhrases)],
     postchecks: [],
   });
 }

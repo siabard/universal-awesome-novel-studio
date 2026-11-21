@@ -360,7 +360,7 @@ export function findCalls(content: string): { groups: FoundGroup[]; issues: Issu
 }
 
 /** 호출 지점 표를 적용하는 구조 변환 */
-export function agentCallTransform(sites: readonly CallSite[], enabled: ReadonlySet<string>): Rule {
+export function agentCallTransform(sites: readonly CallSite[]): Rule {
   return {
     id: 'agent-call',
     description: '원본 역할 호출(형식 A, B1, B2)을 ns-invoke 블록으로 바꾼다. 수는 바꾼 역할 수',
@@ -373,7 +373,7 @@ export function agentCallTransform(sites: readonly CallSite[], enabled: Readonly
 
       const seen = new Map<string, number>();
       const used = new Set<CallSite>();
-      const plans: { g: FoundGroup; block: InvokeBlock; on: boolean }[] = [];
+      const plans: { g: FoundGroup; block: InvokeBlock }[] = [];
       for (const g of groups) {
         const roles: InvokeRole[] = [];
         const siteList: CallSite[] = [];
@@ -402,12 +402,6 @@ export function agentCallTransform(sites: readonly CallSite[], enabled: Readonly
           err(errors, g.calls[0]!.line, `한 그룹의 호출에 서로 다른 group이 적혀 있다: ${[...ids].join(', ')}`);
           continue;
         }
-        const tasks = new Set(siteList.map((s) => s.task));
-        const on = siteList.every((s) => enabled.has(s.task));
-        if (!on && siteList.some((s) => enabled.has(s.task))) {
-          err(errors, g.calls[0]!.line, `한 그룹의 호출에 켜진 작업과 꺼진 작업이 섞여 있다: ${[...tasks].join(', ')}`);
-          continue;
-        }
         const needs = [...new Set(siteList.flatMap((s) => s.needs ?? []))];
         const block: InvokeBlock = { group: siteList[0]!.group, mode: g.mode, ...(needs.length ? { needs } : {}), roles };
         try {
@@ -416,7 +410,7 @@ export function agentCallTransform(sites: readonly CallSite[], enabled: Readonly
           err(errors, g.calls[0]!.line, (e as Error).message);
           continue;
         }
-        plans.push({ g, block, on });
+        plans.push({ g, block });
       }
       for (const s of mine) {
         if (!used.has(s)) errors.push({ id: 'agent-call', message: `호출 지점 표에만 있는 항목: ${s.role} #${s.n} (원본에 해당 호출이 없다)` });
@@ -428,8 +422,7 @@ export function agentCallTransform(sites: readonly CallSite[], enabled: Readonly
 
       let content = file.content;
       let count = 0;
-      for (const { g, block, on } of [...plans].reverse()) {
-        if (!on) continue;
+      for (const { g, block } of [...plans].reverse()) {
         const replacement = (g.keep === '' ? '' : `${g.keep}\n`) + renderInvoke(block);
         content = content.slice(0, g.start) + replacement + content.slice(g.end);
         count += block.roles.length;
@@ -453,7 +446,6 @@ export interface CallPhrase {
   to: string;
   /** 파일 안 기대 출현 횟수 */
   expected: number;
-  task: string;
 }
 
 const INVOCATION = '`{{NS_ROOT}}/protocol/invocation.md`';
@@ -465,7 +457,6 @@ export const callPhrases: readonly CallPhrase[] = [
     from: 'Phase 1 (병렬 진단 — Agent 도구로 4개 동시 호출)',
     to: 'Phase 1 (병렬 진단 — 4개 역할 동시 호출)',
     expected: 1,
-    task: 'P2-T06',
   },
   // polish/SKILL.md:219
   {
@@ -473,7 +464,6 @@ export const callPhrases: readonly CallPhrase[] = [
     from: '**Agent 도구를 사용하여 4개 에이전트를 한 번의 메시지에 동시 호출한다.**',
     to: `**4개 역할을 동시에 호출한다.** (호출 방식은 아래 블록과 ${INVOCATION}를 따른다)`,
     expected: 1,
-    task: 'P2-T06',
   },
   // rewrite/SKILL.md:20 (팀 구조 그림)
   {
@@ -481,7 +471,6 @@ export const callPhrases: readonly CallPhrase[] = [
     from: 'Phase 1 (분석 — Agent 2개 병렬 호출)',
     to: 'Phase 1 (분석 — 2개 역할 병렬 호출)',
     expected: 1,
-    task: 'P2-T06',
   },
   // rewrite/SKILL.md:242
   {
@@ -489,11 +478,10 @@ export const callPhrases: readonly CallPhrase[] = [
     from: '**Agent 도구를 사용하여 2개 에이전트를 한 번의 메시지에 동시 호출한다.**',
     to: `**2개 역할을 동시에 호출한다.** (호출 방식은 아래 블록과 ${INVOCATION}를 따른다)`,
     expected: 1,
-    task: 'P2-T06',
   },
 ];
 
-export function callPhraseTransform(phrases: readonly CallPhrase[], enabled: ReadonlySet<string>): Rule {
+export function callPhraseTransform(phrases: readonly CallPhrase[]): Rule {
   return {
     id: 'call-phrase',
     description: '호출 블록 주변의 호출 방식 문구를 중립 문구로 바꾼다 (호출 문구 표)',
@@ -507,7 +495,6 @@ export function callPhraseTransform(phrases: readonly CallPhrase[], enabled: Rea
           errors.push({ id: 'call-phrase', message: `호출 문구 출현 횟수가 다르다: 기대 ${p.expected}, 실제 ${n}: ${JSON.stringify(p.from)}` });
           continue;
         }
-        if (!enabled.has(p.task)) continue;
         content = content.replaceAll(p.from, p.to);
         count += n;
       }

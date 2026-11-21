@@ -43,6 +43,7 @@ TypeScript 제약 (MUST):
 ├── port/                       # [수작성] 변환 정의
 │   ├── rules/                  #   1계층: 기계적 치환 규칙 (TS 모듈)
 │   ├── transforms/             #   2계층: 구조 변환 (Agent 호출 -> ns-invoke 등)
+│   │   ├── index.ts            #     구조 변환 목록 (적용 순서)
 │   │   ├── agent-call.ts       #     호출 패턴(형식 A·B) 파싱·변환, 호출 문구 표
 │   │   └── call-sites.ts       #     호출 지점 표 (group, outputs, reads, needs)
 │   ├── overlays/               #   3계층: 구간 대체 오버레이 (<대상 슬러그>/<OV-id>.md, 앵커와 해시 frontmatter)
@@ -205,7 +206,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 - 응답 파일(Phase 2 D27): 원본에서 역할이 대답으로만 돌려주던 판정·실행 보고서는 역할이 `_workspace/_replies/<group>/<role>.md`에 쓴다. 첫 줄은 `# <role> 응답 (<group>, attempt N)`이고 해당 역할의 `outputs`에 명시한다. 출력이 모두 호출 전부터 있던 파일인 역할은 반드시 둔다. 완료 판정은 첫 줄의 `attempt`도 확인한다.
 
 ### 4.7 금지 토큰 (`core/` 대상, `port` 사후 검사와 `ns check`)
-`CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `TaskOutput`, `subagent_type`, `agent_type`, `general-purpose`, `run_in_background`, `Agent(`, `Agent 도구`, `Read(//**)`, `.claude/`, `Claude Code`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다. `에이전트 팀` 문구도 포함한다(audit F-06).
+`CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `TaskOutput`, `subagent_type`, `agent_type`, `general-purpose`, `run_in_background`, `Agent(`, `Agent 도구`, `Read(//**)`, `.claude/`, `Claude Code`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다. `에이전트 팀` 문구도 포함한다(audit F-06). Phase 2에서 원본 호출 표기 4종을 더했다(D16-2): `**Agent N:` 제목, `**서브에이전트:` 제목, `배경 실행`·`배경 에이전트`, `Agent N회 호출`·`Agent N개`. 대상은 `core/` 전체이며 생성 파일 `core/PORTED_FROM.md`도 포함한다.
 
 - P2가 끝날 때까지 아직 변환하지 않은 토큰은 유예 목록 `port/deferred-tokens.json`(파일, 토큰, 담당 작업, 개수)으로 관리한다. 사후 검사는 파일·토큰별 실제 출현 수가 목록 합계와 정확히 같을 때만 통과시킨다(많아도 적어도 실패). 담당 작업이 항목을 지우고, P2 Exit에서 파일을 삭제한다(Phase 1 requirements Q2).
 

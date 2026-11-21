@@ -127,20 +127,20 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V11.1 | 보고 | plan 11.1 보고 내용 | 사용자에게 전달됨 | |
-| V11.2 | 반영 | 리뷰 지적 사항 목록 | 모두 반영되었거나, 보류 사유와 사용자 동의가 기록됨. 고친 항목의 검증(V7 ~ V10)을 다시 수행 | |
+| V11.1 | 보고 | plan 11.1 보고 내용 | 사용자에게 전달됨 || PASS 2026-11-21. 작업별 core/ 변경, 오버레이 23개, 검토표, 게이트 대조, 금지 토큰 0건, 정정·결정 사항 6건 보고 |
+| V11.2 | 반영 | 리뷰 지적 사항 목록 | 모두 반영되었거나, 보류 사유와 사용자 동의가 기록됨. 고친 항목의 검증(V7 ~ V10)을 다시 수행 || PASS 2026-11-21. 결정: 오버레이 밖 '리더' 표현(에러 표 2줄)은 추천안대로 그대로 둔다(OV-24 만들지 않음). 고친 항목 없음, V7 ~ V10 재수행 불필요 |
 
 ## V12. Phase 종료 검사 (roadmap P2 Exit Criteria)
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V12.1 | `port` 성공, 금지 토큰 0건 | `npm run port; echo $?`와 사후 검사 보고 | 종료 코드 `0`, 금지 토큰 위반 0건, 유예 0건 | |
-| V12.2 | 유예 목록 삭제 | `test ! -e port/deferred-tokens.json && echo deleted` | `deleted`. lock `deferred` 요약과 `PORTED_FROM.md` 유예 절이 "유예 없음" | |
-| V12.3 | 오버레이 기록 | `core/PORTED_FROM.md` | OV-01 ~ OV-23 23개가 모두 사유와 함께 있음. lock `overlays` 23개, 해시가 원본 구간 재계산 값과 같음 | |
-| V12.4 | 전체 검증 | `npm run verify; echo $?` | 종료 코드 `0` | |
+| V12.1 | `port` 성공, 금지 토큰 0건 | `npm run port; echo $?`와 사후 검사 보고 | 종료 코드 `0`, 금지 토큰 위반 0건, 유예 0건 || PASS 2026-11-21. npm run port 종료 코드 0, 금지 토큰 위반 0, 유예 0 |
+| V12.2 | 유예 목록 삭제 | `test ! -e port/deferred-tokens.json && echo deleted` | `deleted`. lock `deferred` 요약과 `PORTED_FROM.md` 유예 절이 "유예 없음" || PASS 2026-11-21. deleted. lock deferred {byTask:{}, total:0}, PORTED_FROM.md 유예 절 '유예 없음' |
+| V12.3 | 오버레이 기록 | `core/PORTED_FROM.md` | OV-01 ~ OV-23 23개가 모두 사유와 함께 있음. lock `overlays` 23개, 해시가 원본 구간 재계산 값과 같음 || PASS 2026-11-21. PORTED_FROM.md 표 23행(사유 포함), lock overlays 23개. port가 매 실행 원본 구간 해시를 재계산해 대조(불일치면 실패) |
+| V12.4 | 전체 검증 | `npm run verify; echo $?` | 종료 코드 `0` || PASS 2026-11-21. npm run verify 종료 코드 0 (테스트 135개) |
 | V12.5 | 재현성 (깨끗한 clone) | `git clone --recurse-submodules <저장소> /tmp/ns-p2-clone` 후 `npm ci && npm run verify` (서브모듈 URL은 로컬 원본으로 바꿔도 됨) | 종료 코드 `0`, `git status --short` 출력 없음 | |
-| V12.6 | 원본 대비 전체 diff 요약 | `diff -r upstream/awesome-novel-studio/skills core/skills` 등으로 파일별 바뀐 줄 수 집계 | 바뀐 줄이 모두 규칙(P1)·구조 변환·오버레이 중 하나로 설명됨. 집계를 커밋 메시지 또는 `PORTED_FROM.md`로 남김 | |
-| V12.7 | 감사 대조 | `specs/audit/forbidden-token-reconciliation.md` P2 절 | 토큰 아닌 표기 11행의 처리 결과와 보강 토큰 목록이 있음 | |
+| V12.6 | 원본 대비 전체 diff 요약 | `diff -r upstream/awesome-novel-studio/skills core/skills` 등으로 파일별 바뀐 줄 수 집계 | 바뀐 줄이 모두 규칙(P1)·구조 변환·오버레이 중 하나로 설명됨. 집계를 커밋 메시지 또는 `PORTED_FROM.md`로 남김 || PASS 2026-11-21. diff -r 집계: 32개 파일, 바뀐 줄 1691(diff 기준). 계층별(자체 LCS, 단계 간 겹침 포함): 규칙 336, 구조 변환 924, 오버레이 475. core/는 port 출력과 같으므로(port:dry) 모든 변경이 세 계층 중 하나에서 나온다. P2 Exit 커밋 메시지에 기록 |
+| V12.7 | 감사 대조 | `specs/audit/forbidden-token-reconciliation.md` P2 절 | 토큰 아닌 표기 11행의 처리 결과와 보강 토큰 목록이 있음 || PASS 2026-11-21. forbidden-token-reconciliation.md 7장 (11행 처리, 보강 토큰 4개, 작업별 삭제 수) |
 
 ## 공통 검증 (모든 커밋 전)
 

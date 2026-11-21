@@ -103,7 +103,7 @@ export function renderPortedFrom({
   );
   const tasks = Object.keys(lock.deferred.byTask).sort();
   if (tasks.length === 0) {
-    lines.push('없음');
+    lines.push('유예 없음. 남은 금지 토큰이 없으면 유예 목록 파일을 두지 않는다 (P2 Exit에서 삭제).');
   } else {
     lines.push('| 담당 작업 | 개수 |', '|---|---|');
     for (const t of tasks) lines.push(`| ${t} | ${lock.deferred.byTask[t]} |`);

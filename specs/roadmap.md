@@ -121,49 +121,49 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 ### P2-A. 규약 정의
 
-- [ ] **P2-T01** 능력 수준 규약
+- [x] **P2-T01** 능력 수준 규약
   - 산출물: `protocol/capability-levels.md`
   - DoD: L0/L1/L2의 정의, 저하 규칙, 저하 시 사용자 알림 문구, L0에서 역할 전환 시 맥락 격리 절차(역할 시작 선언 -> 역할 파일 읽기 -> 출력 파일 쓰기 -> 역할 종료 선언 -> 다음 역할은 블랙보드 파일만 근거)가 명시되어 있다.
   - 의존: P0-T02
-- [ ] **P2-T02** 호출 블록 규약
+- [x] **P2-T02** 호출 블록 규약
   - 산출물: `protocol/invocation.md` (`ns-invoke` 스키마, 필드 의미, 변수 치환 규칙, 레벨별 렌더링 의미론)
   - DoD: 원본의 모든 호출 패턴(병렬 fan-out, 순차, REWRITE 재시도 루프, 백그라운드 실행)을 이 스키마로 표현할 수 있다. 원본의 두 호출 표기, 즉 형식 A(프롬프트 원문이 있는 `Agent("role"): prompt:`)와 형식 B(`**Agent N: role**` 아래 "프롬프트에 포함할 정보" 명세)를 모두 담는다(P0-T04 F-01).
   - 의존: P2-T01
-- [ ] **P2-T03** 블랙보드 규약
+- [x] **P2-T03** 블랙보드 규약
   - 산출물: `protocol/blackboard.md` (`_status/`, `_handoff/` 형식, 완료 판정, 재시도와 실패 처리, 세션 중단 후 재개 규칙)
   - DoD: 원본의 `SendMessage`, `TaskCreate`, `TaskGet` 사용처마다 대체 방식이 정의되어 있다.
   - 의존: P2-T01
 
 ### P2-B. 엔진 확장
 
-- [ ] **P2-T04** 오버레이 엔진
+- [x] **P2-T04** 오버레이 엔진
   - 산출물: 제목 앵커 구간 추출, `upstream_sha256` 검증, 구간 교체, `ns port --accept <overlay>`
   - DoD: 원본 구간이 바뀌면 `port`가 실패하고 해당 오버레이와 원본 diff를 보여 준다. 픽스처 기반 단위 테스트가 있다. 제목보다 작은 블록 단위 앵커(예: `create` Step 1의 배경 실행 대기 블록, OV-23)를 지원할지 결정하고 기록한다(P0-T04 F-05).
   - 의존: P1-T03
-- [ ] **P2-T05** 구조 변환 `agent-call -> ns-invoke`
+- [x] **P2-T05** 구조 변환 `agent-call -> ns-invoke`
   - DoD: 원본의 `Agent("<role>"): prompt: ...` 패턴을 파싱해 `ns-invoke`로 바꾸고, 프롬프트 본문을 한 글자도 바꾸지 않는다(테스트로 확인). 병렬 여부를 판단할 수 없는 패턴은 실패로 보고한다.
   - 유예 목록: 구조 변환이 지우는 토큰이 있으면 해당 작업(P2-T06 ~ P2-T08) 항목의 개수를 실제 값으로 고친다(Phase 1 Q2).
   - 의존: P2-T02, P1-T03
 
 ### P2-C. 스킬별 적용
 
-- [ ] **P2-T06** 파이프라인형 스킬: `polish`, `create`, `rewrite`, `propose`
+- [x] **P2-T06** 파이프라인형 스킬: `polish`, `create`, `rewrite`, `propose`
   - DoD: 네 스킬의 서브에이전트 호출이 모두 `ns-invoke`로 바뀐다. 자동 변환이 안 되는 구간(`run_in_background` 문구, REWRITE 최대 2회 루프 설명 등)은 최소 범위의 오버레이로 처리한다. 재시도 조건과 판정 게이트가 원본과 같다.
   - 유예 목록: `port/deferred-tokens.json`에서 담당이 `P2-T06`인 항목을 모두 지운다(Phase 1 Q2).
   - 의존: P2-T04, P2-T05, P2-T03
-- [ ] **P2-T07** 팀형 스킬: `design-big`과 관련 에이전트 정의 오버레이
+- [x] **P2-T07** 팀형 스킬: `design-big`과 관련 에이전트 정의 오버레이
   - 범위: `skills/design-big/SKILL.md`와 에이전트 정의 4개의 팀 통신 섹션(`concept-builder`, `character-architect`, `plot-hook-engineer`의 `## 팀 통신 프로토콜`, `domain-researcher`의 `## 협업`)이다(P0-T04 F-02, OV-16 ~ OV-19). 에이전트 쪽은 핸드오프 파일 작성 규약(`protocol/blackboard.md`)을 가리키게 한다
   - DoD: `TeamCreate`와 `SendMessage` 흐름(concept-builder -> character-architect -> plot-hook-engineer의 의존 핸드오프)을 블랙보드 핸드오프와 순차·병렬 `ns-invoke`로 다시 구성한다. 팀 종료와 정리 절차를 제거하거나 대체한다. 최종 산출물(부트스트랩, 캐릭터시트, 플롯훅가이드, `novel-config.md`)이 원본과 같다.
   - 유예 목록: `port/deferred-tokens.json`에서 담당이 `P2-T07`인 항목을 모두 지운다(Phase 1 Q2).
   - 의존: P2-T04, P2-T03
-- [ ] **P2-T08** 팀형 스킬: `design-small` 오버레이
+- [x] **P2-T08** 팀형 스킬: `design-small` 오버레이
   - DoD: 리더 중계 핸드오프와 `TeamDelete` 안전 점검을 블랙보드 상태 파일 점검으로 대체한다.
   - 유예 목록: `port/deferred-tokens.json`에서 담당이 `P2-T08`인 항목을 모두 지운다(Phase 1 Q2).
   - 의존: P2-T07
 
 ### P2-D. 리서치 폴백
 
-- [ ] **P2-T09** 웹 리서치 폴백 (ADR-0006)
+- [x] **P2-T09** 웹 리서치 폴백 (ADR-0006)
   - 산출물: `protocol/research-fallback.md`, `domain-researcher`와 `genre-dna-framework.md`의 웹 검색 지시를 이 절차 참조로 바꾸는 오버레이 또는 규칙
   - DoD: 절차 순서는 (1) 호스트 웹 검색 (2) 설정된 MCP 검색 도구 (3) 사용자에게 MCP 설치 여부 질문(호스트별 설치 안내 링크) (4) 수동 리서치 모드(`_workspace/00_research/`에 자료 투입) 또는 리서치 생략 경고다. 검색은 되지만 페이지 조회가 안 되는 호스트(Claude Code 2.1.322는 `WebFetch` 없음, P0-T02 H-06)에서는 검색 결과 스니펫만으로 진행하는 단계를 둔다. 호스트별 MCP 설치 안내는 설정 파일 경로 대신 각 호스트의 CLI 명령(`claude mcp add`, `pi mcp add`, `agy mcp add` 등)으로 쓴다. 사용자 체크포인트 없이 자동 실행하던 원본 동작은 (1)(2)가 가능한 경우에만 유지한다.
   - 유예 목록: `port/deferred-tokens.json`에서 담당이 `P2-T09`인 항목을 모두 지운다(Phase 1 Q2).
@@ -182,6 +182,13 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 - [ ] **P3-T01** 렌더러 코어
   - 산출물: `{{NS_ROOT}}` 치환, `ns-invoke` 블록을 L0/L1/L2 지시문으로 렌더링, 호스트 템플릿 적용, `ns build`
   - DoD: 같은 블록에 대해 레벨별 스냅샷 테스트가 있다. 렌더링 결과에 플레이스홀더가 남지 않는다.
+  - P2에서 넘어온 사항 (Phase 2 requirements):
+    - 출력 지시 문단: 프롬프트 본문 뒤에 `[출력]`, `[읽을 파일]`(`reads`가 있을 때), `[응답 파일]`(`_replies/` 출력이 있을 때) 문단을 붙인다. 프롬프트 본문은 고치지 않는다 (D7, D27, `protocol/invocation.md` 6장)
+    - `brief` 블록은 오케스트레이터가 명세대로 프롬프트를 조립하라는 지시로 렌더링한다 (invocation.md 7.2)
+    - 저하 알림: L1·L0 설치에서 스킬 시작 시 1회 알림 문구를 넣는다 (D21, `protocol/capability-levels.md` 3.3). `{{LEVEL}}`을 채운다
+    - 리서치 사전 점검: `needs: [web.search]` 블록 앞에 `protocol/research-fallback.md` 3.1의 점검 지시를 렌더링한다 (Q8)
+    - `{{MCP_INSTALL_GUIDE}}`를 `hosts/<host>/mcp-install.md`로 채운다 (Q10). 프로토콜 문서도 렌더링 대상이다
+    - 그룹 상태 파일 갱신 시점(invocation.md 7.1)과 역할 정의 적용(서브에이전트 정의 등록 또는 "먼저 역할 파일을 읽어라")을 레벨별 지시에 넣는다
   - 의존: P2-T02, P1-T03
 
 ### P3-B. 호스트 어댑터

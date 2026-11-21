@@ -117,3 +117,46 @@
 - 검사: 파일·토큰별 실제 출현 수가 해당 항목들의 `count` 합과 정확히 같아야 한다. 목록에 없는 출현, 합계 초과, 합계 미달 모두 `port` 실패다.
 - 각 규칙 작업(P1-T05, T06, T08)은 자기 담당 항목을 지운다. 규칙이 P2 담당 구간의 개수도 바꾸면(예: `ns-root`는 오버레이 구간 안의 `CLAUDE_PLUGIN_ROOT` 20건도 바꾼다) 해당 P2 항목을 실제 값으로 고치고 커밋 메시지 본문에 적는다.
 - P1 종료 시 `P1-*` 항목은 0건이어야 한다(validation V11.2). P2 Exit에서 파일을 삭제한다.
+
+## 7. P2 결과 (2026-11-21, validation V12.7)
+
+### 7.1 유예 목록 정리
+
+| 담당 | 지운 항목 | 지운 토큰 수 | 처리 | 커밋 |
+|---|---|---|---|---|
+| P2-T06 | 10 | 31 | 구조 변환(형식 A·B1·B2) 11개 그룹 16개 역할, 호출 문구 표 4줄, OV-23 | `9761c00` |
+| P2-T07 | 14 | 41 | `design-big` Phase 1.5 구조 변환, OV-01 ~ OV-07, OV-16 ~ OV-19 | `dbc8d31` |
+| P2-T08 | 11 | 50 | `design-small` Phase 1.5 구조 변환, OV-08 ~ OV-15 | `1a305bb` |
+| P2-T09 | 3 | 9 | `tool-names` 구문 표 3줄(D25), OV-20 ~ OV-22 | `2c91e6c` |
+| 합계 | 38 | 131 | | |
+
+P2 Exit에서 `port/deferred-tokens.json`을 삭제했다. 이후 `core/`에 금지 토큰이 하나라도 생기면 `port`가 실패한다. `core/PORTED_FROM.md` 자체도 금지 토큰 검사를 받는다(P2-T06에서 추가).
+
+### 7.2 3장 "토큰 아닌 표기" 11행의 처리
+
+| 감사 ID | 표기 | 처리 |
+|---|---|---|
+| D-072 | `Agent 2회 호출` | OV-23 (블록 오버레이) |
+| D-076 | `배경 에이전트` | OV-23 |
+| D-078 | `**Agent 1: episode-architect**` | 구조 변환 형식 B1 (`create-p1-ep{NNN}` 병렬 그룹) |
+| D-085 | `**Agent 2: continuity-bridge**` | 구조 변환 형식 B1 (같은 그룹) |
+| D-088 | `**Agent 3: episode-creator**` | 구조 변환 형식 B1 (`create-p2-ep{NNN}`) |
+| D-092 | `**Agent 4: quality-verifier**` | 구조 변환 형식 B1 (`create-p3-ep{NNN}`, `note: "CREATE 모드"`) |
+| D-119 | `**서브에이전트: domain-researcher**` (design-big) | 구조 변환 형식 B2 (`design-big-research`) |
+| D-152 | `유휴` | OV-04 |
+| D-172 | `**서브에이전트: domain-researcher**` (design-small) | 구조 변환 형식 B2 (`design-small-research-{N}-{M}`) |
+| D-251 | `**서브에이전트: domain-researcher**` (propose) | 구조 변환 형식 B2 (`propose-research`) |
+| D-254 | `**서브에이전트: proposal-generator**` | 구조 변환 형식 B2 (`propose-proposals`) |
+
+같은 줄의 토큰으로 추적하던 D-073 `배경 실행`은 OV-23, D-163 `유휴`는 OV-07이 지웠다. 표 밖에서 발견한 `rewrite/SKILL.md:20`의 `Agent 2개 병렬 호출`은 호출 문구 표가 지웠다.
+
+### 7.3 보강 토큰 (D16-2)
+
+| 토큰 ID | 패턴 | 추가한 작업 | 넣을 때 `core/` 출현 |
+|---|---|---|---|
+| `agent-heading` | `\*\*Agent [0-9]+:` | P2-T06 | 0 |
+| `background-agent` | `배경 (실행\|에이전트)` | P2-T06 | 0 |
+| `agent-n-call` | `Agent [0-9]+(회\|개)` | P2-T06 | 0 |
+| `subagent-heading` | `\*\*서브에이전트:` | P2-T08 | 0 |
+
+`유휴`는 일반 명사로 쓰일 수 있어 넣지 않았다(D16). 양성·음성 사례는 `tools/test/postcheck.test.ts`에 있다.
