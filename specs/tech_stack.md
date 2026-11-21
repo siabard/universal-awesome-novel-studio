@@ -16,6 +16,8 @@
 | 집필 규칙 파일 | `CLAUDE.md` 대신 `WRITING_RULES.md`. `CLAUDE.md`는 읽기 전용 폴백 | [0007](decisions/0007-writing-rules-file.md) |
 | 검증 | 로컬 전용: 정적 검사 + 단위 테스트 + 골든 프로젝트 스모크. CI 없음 | [0008](decisions/0008-local-only-validation.md) |
 | 명령·노출 이름 | 모든 슬래시 커맨드와 호스트 스킬 이름에 `ns-` 접두사 | [0011](decisions/0011-slash-command-ns-prefix.md) |
+| 설치 레이아웃 | 호스트 전용 위치(`.agents/skills/`는 Generic만), 한 소설 디렉토리에 한 호스트, 기존 `CLAUDE.md` 규칙이 있으면 `WRITING_RULES.md`를 만들지 않음 | [0013](decisions/0013-install-layout-single-host.md) |
+| 역할 정의 전달 | 모든 호스트·수준에서 작업 지시 첫 단계에 `.novel-studio/agents/<role>.md`를 읽게 한다. 호스트 에이전트 등록·시스템 프롬프트 주입은 쓰지 않음 | [0014](decisions/0014-role-definition-delivery.md) |
 
 ## 2. 런타임과 언어
 
@@ -59,15 +61,16 @@ TypeScript 제약 (MUST):
 │   ├── capabilities.md         #   중립 도구 용어집 (파일 읽기, 검색, 웹 검색 ...)
 │   └── research-fallback.md    #   웹 리서치 폴백 절차
 ├── hosts/                      # [수작성] 호스트 어댑터
-│   ├── claude-code/            #   host.json + 렌더 템플릿 + mcp-install.md (MCP 검색 서버 설치 안내, 호스트마다 둔다)
+│   ├── claude-code/            #   host.json + render/ (L1·L2 렌더 조각) + notes.md (AGENTS.md 블록의 호스트 안내) + mcp-install.md (MCP 검색 서버 설치 안내)
 │   ├── pi/
 │   ├── oh-my-pi/
 │   ├── antigravity/
 │   └── generic/
 ├── templates/                  # 설치 템플릿 (AGENTS.md 블록, WRITING_RULES.md 등)
+│   └── render/                 #   호스트 공통 렌더 조각 (역할 정의 문단, 출력 지시 문단, L0 역할 연기, 저하 알림, 리서치 사전 점검, 스텁, 명령 파일). 금지 토큰 0건
 ├── tools/                      # TypeScript 생성기 (ns CLI)
 │   ├── ns.ts                   #   진입점
-│   ├── lib/                    #   frontmatter, invoke(ns-invoke 파서), port, render, install, check ...
+│   ├── lib/                    #   frontmatter, invoke(ns-invoke 파서), port/, render/, install/, check ...
 │   └── test/                   #   node:test 단위 테스트 + 픽스처
 ├── examples/mini-novel/        # 5화 골든 프로젝트
 ├── docs/                       # 튜토리얼, 호스트별 가이드, 원본 업데이트 가이드
@@ -193,6 +196,8 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
   - **L1**: 서브에이전트를 순서대로 호출
   - **L0**: 단일 에이전트가 역할 파일을 읽고 역할을 수행한 뒤 `outputs`에 결과를 쓴다. 다음 역할로 넘어가기 전에 이전 역할의 작업 맥락을 버리고 블랙보드 파일만 근거로 삼는다
   - 실제 레벨이 원본 의도(병렬)보다 낮으면 스킬 시작 시 한 번 저하를 알린다 (`protocol/capability-levels.md`)
+- **역할 정의 전달**([ADR-0014](decisions/0014-role-definition-delivery.md)): 모든 호스트·수준에서 역할에게 주는 작업 지시는 `[역할 정의] 작업을 시작하기 전에 .novel-studio/agents/<role>.md를 읽고 ... 따른다` 문단으로 시작한다. 그다음 원본 프롬프트(본문 그대로), 출력 지시 문단이 온다. 서브에이전트는 호스트의 범용 종류로 띄우고, 호스트 에이전트 등록(`.claude/agents/` 등)과 시스템 프롬프트 주입은 쓰지 않는다.
+- 설치본에서 블록은 표지 주석 `<!-- ns-invoke group=... -->` ~ `<!-- /ns-invoke -->` 안의 수준별 실행 지시와 역할별 "보낼 내용" 펜스로 바뀐다. 모델이 YAML을 해석하지 않는다 (Phase 3 Q1, D5).
 
 ### 4.6 블랙보드 (Blackboard)
 - 에이전트 간 정보 전달은 모두 `_workspace/` 하위 파일로 한다(MUST). 원본 경로 규약(`_workspace/00_research/`, `07_*_report_ep{NNN}.md` 등)은 그대로 둔다.
@@ -227,28 +232,46 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 | MCP | 지원 (`claude mcp`) | 내장 (`pi mcp`, `.pi/mcp.json`) | 지원 (프로젝트 설정 허용, 파일명 확인 필요) | 지원 (`agy mcp add`, 사용자 전역 설정만 있음. 프로젝트 범위 옵션 없음) | 미정 |
 | 특이사항 | 에이전트 팀 도구(`TeamCreate` 등)가 실험 플래그를 켜도 없음 (print 모드) | 프로젝트 스킬·명령은 project trust 승인 필요 (`AGENTS.md`는 승인 없이 로드) | Pi와 설정 디렉토리가 다름 (`.omp/`) | CLI와 IDE가 별도 표면 (설정 디렉토리 `~/.gemini/antigravity-cli/`와 `~/.gemini/antigravity/`). 규칙 파일(`.agent/rules/`)은 frontmatter `trigger: always_on`이 있어야 로드 | 동작 보장 없음 |
 
-- `.agents/skills/`는 Claude Code를 제외한 모든 실측 호스트가 읽는다. 공통 설치 위치로 쓸지는 P3에서 결정한다 (host-capabilities H-03).
+- `.agents/skills/`는 Claude Code를 제외한 모든 실측 호스트가 읽는다(host-capabilities H-03). 설치는 호스트 전용 위치(`.pi/skills/`, `.omp/skills/`, `.agent/skills/`)를 쓰고, `.agents/skills/`는 Generic만 쓴다([ADR-0013](decisions/0013-install-layout-single-host.md)).
+- 명령 생성 방식([ADR-0013](decisions/0013-install-layout-single-host.md)): Claude Code는 스킬 이름이 명령이고 별칭 2개만 `.claude/commands/`. Pi와 Oh My Pi는 `prompts/` 명령 파일(Oh My Pi는 스킬 이름 명령과 중복 표시되면 별칭만). Antigravity는 별칭도 스킬. Generic은 명령 없음.
 - 능력 수준은 `host.json`의 기본값을 쓰고, 설치 시 `--level`로 낮출 수 있다(MAY). 호스트 능력보다 높게 설정하면 안 된다(MUST NOT).
-- Pi의 L1/L2는 bash로 `pi -p` 서브프로세스를 띄우는 방식으로 렌더링한다([ADR-0012](decisions/0012-pi-subagent-path.md), 평가: [audit/pi-subagent-options.md](audit/pi-subagent-options.md)). 이 경로는 **선택 사항**이며, 기본값 L0로도 완주해야 한다(MUST). 기본값은 P4-T06 스모크 결과로 다시 결정한다.
+- Pi의 L1/L2는 bash로 `pi -p` 서브프로세스를 띄우는 방식으로 렌더링한다([ADR-0012](decisions/0012-pi-subagent-path.md), 평가: [audit/pi-subagent-options.md](audit/pi-subagent-options.md)). 이 경로는 **선택 사항**이며, 기본값 L0로도 완주해야 한다(MUST). 기본값은 P4-T06 스모크 결과로 다시 결정한다. 자식 명령은 `--append-system-prompt`를 쓰지 않고, 작업 지시 파일이 역할 정의 문단으로 시작한다([ADR-0014](decisions/0014-role-definition-delivery.md)).
+- 설치 옵션 `--model`, `--thinking`은 자식 프로세스 모델을 지정하는 호스트(Pi)에서만 받는다. 다른 호스트에 주면 사용법 오류다.
 
 ## 6. 설치 산출물 레이아웃 (소설 디렉토리)
 
 ```
 <novel-dir>/
 ├── AGENTS.md                    # 마커 블록 <!-- novel-studio:begin/end -->으로 삽입 (기존 내용 보존)
-├── WRITING_RULES.md             # 없을 때만 템플릿으로 생성
+├── CLAUDE.md                    # Claude Code만: 마커 블록 안에 @AGENTS.md
+├── WRITING_RULES.md             # 없을 때만 템플릿으로 생성 (기존 CLAUDE.md에 사용자 내용이 있으면 만들지 않음, ADR-0013)
 ├── novel-config.md              # /ns-design-big이 생성 (원본 동일)
 ├── design/ episode/ revision/ _workspace/   # 원본 동일
 ├── .novel-studio/
-│   ├── install.json             # host, level, 원본 커밋·버전, 포크 버전, 파일 해시
+│   ├── install.json             # schema, host, level, mode, 원본 커밋·버전, 포크 버전, (Pi) model·thinking, 파일 해시와 종류(managed/block/seed). 시각은 기록하지 않음
 │   ├── agents/                  # 렌더링된 에이전트 정의 (원본 이름 유지)
 │   ├── skills/                  # 렌더링된 스킬 본문 + references (원본 이름 유지)
 │   └── protocol/                # 렌더링된 프로토콜 문서
-└── <host 디렉토리>              # 예: .pi/skills/ns-<name>/SKILL.md (스텁), .pi/prompts/ns-<name>.md
+└── <host 디렉토리>              # 호스트 하나만 (ADR-0013). 예: .pi/skills/ns-<name>/SKILL.md (스텁), .pi/prompts/ns-<name>.md
 ```
+
+| 호스트 | 호스트 디렉토리 |
+|---|---|
+| Claude Code | `.claude/skills/ns-<name>/` 10개, `.claude/commands/ns-lint.md`·`ns-revise.md` |
+| Pi | `.pi/skills/ns-<name>/` 10개, `.pi/prompts/ns-<name>.md` 12개 |
+| Oh My Pi | `.omp/skills/ns-<name>/` 10개, `.omp/prompts/` (P3-T04 실측으로 확정) |
+| Antigravity | `.agent/skills/ns-<name>/` 10개 + 별칭 스킬 2개 |
+| Generic | `.agents/skills/ns-<name>/` 10개 |
+
+- 역할 정의는 `.novel-studio/agents/`에만 있다. 호스트 에이전트 등록 디렉토리(`.claude/agents/` 등)는 만들지 않는다([ADR-0014](decisions/0014-role-definition-delivery.md)).
+- 한 소설 디렉토리에는 한 호스트만 설치한다. 다른 호스트로 바꾸려면 `install --switch-host`를 쓴다. 소설 산출물과 `_workspace/`는 그대로다([ADR-0013](decisions/0013-install-layout-single-host.md)).
+- 컨텍스트 파일(`AGENTS.md`, `CLAUDE.md`)의 마커 블록은 설치·업데이트 때 항상 덮어쓰고 블록 밖은 바이트 그대로 둔다. 마커가 손상되어 있으면 쓰지 않고 실패한다.
+- `ns build` 출력은 빈 디렉토리에 새로 설치한 결과와 같다(`install.json` 포함).
 
 - 호스트 스킬 디렉토리에는 **스텁(stub) SKILL.md**를 둔다. `name: ns-<name>`, 원본 description, "`.novel-studio/skills/<name>/SKILL.md`를 읽고 따르라"는 지시만 담는다(SHOULD). `--mode copy`를 주면 본문 전체를 복사한다(MAY).
 - `update`는 `install.json`의 해시와 비교해 사용자가 고친 파일을 덮어쓰지 않는다(MUST). 충돌이 나면 `.new` 파일로 남기고 알린다.
+- 같은 인자로 `install`을 두 번 실행하면 두 번째 실행은 파일을 하나도 바꾸지 않는다(멱등).
+- `uninstall`은 `install.json`에 기록되고 해시가 같은 파일만 지운다. 고친 파일은 남기고 알린다. `WRITING_RULES.md`(seed)와 기록에 없는 경로는 건드리지 않는다.
 
 ## 7. CLI 명세 (`node tools/ns.ts <command>`)
 
@@ -256,8 +279,8 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 |---|---|
 | `upstream status` | 서브모듈 커밋·버전, 작업 트리 변경 여부, lock 파일과의 일치 여부 출력. 네트워크에 접근하지 않는다. 원본 최신 커밋과의 비교는 P6-T06에서 추가한다 |
 | `port [--dry-run] [--accept <overlay>]` | 원본을 `core/`로 변환. 실패 사유(낡은 오버레이, 남은 금지 토큰, 변환 불가 패턴)를 파일:줄로 보고 |
-| `build --host <h> [--level Lx] [--out dist/<h>]` | 렌더링 결과를 디렉토리로 출력 (검토용) |
-| `install --host <h> --target <dir> [--level Lx] [--mode stub\|copy]` | 소설 디렉토리에 설치 |
+| `build --host <h> [--level Lx] [--mode stub\|copy] [--model m] [--thinking t] [--out dist/<h>]` | 렌더링 결과를 디렉토리로 출력 (검토용, 빈 디렉토리 설치 결과와 같음). 출력이 `dist/` 아래면 비우고 쓰고, `dist/` 밖이면 없거나 빈 디렉토리에만 쓴다 |
+| `install --host <h> --target <dir> [--level Lx] [--mode stub\|copy] [--model m] [--thinking t] [--switch-host]` | 소설 디렉토리에 설치. 같은 호스트면 업데이트 규칙으로 다시 설치. 다른 호스트가 있으면 `--switch-host`가 있어야 한다. `--model`·`--thinking`은 Pi만. 대상이 이 저장소 안이면 거부 |
 | `update --target <dir>` | `install.json` 기준 재설치. 사용자 수정 보호 |
 | `uninstall --target <dir>` | 설치 파일 제거. 소설 산출물(`design/`, `episode/` 등)은 절대 건드리지 않음 (MUST) |
 | `check [--target <dir>]` | 정적 검사. 인자가 없으면 저장소(`core/`, `protocol/`, 서브모듈 무결성), `--target`이면 설치 결과 |

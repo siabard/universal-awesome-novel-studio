@@ -23,4 +23,6 @@
 | [0009](0009-slash-command-policy.md) | 슬래시 커맨드 정책 | 대체됨(-> 0011) |
 | [0010](0010-upstream-submodule-port-pipeline.md) | 원본 서브모듈 분리와 변환(Port) 파이프라인 | 채택 |
 | [0011](0011-slash-command-ns-prefix.md) | 슬래시 커맨드와 노출 이름에 `ns-` 접두사 일괄 적용 | 채택 |
-| [0012](0012-pi-subagent-path.md) | Pi의 L1/L2 경로: `pi -p` 서브프로세스 | 채택 |
+| [0012](0012-pi-subagent-path.md) | Pi의 L1/L2 경로: `pi -p` 서브프로세스 | 채택 (일부 0014로 대체) |
+| [0013](0013-install-layout-single-host.md) | 설치 레이아웃: 호스트 전용 위치, 한 디렉토리 한 호스트, 집필 규칙 파일 생성 조건 | 채택 |
+| [0014](0014-role-definition-delivery.md) | 역할 정의 전달: 호스트 등록 없이 작업 지시 첫 단계에서 읽기 | 채택 |

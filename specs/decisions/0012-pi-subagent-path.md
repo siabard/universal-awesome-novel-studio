@@ -1,6 +1,6 @@
 # ADR-0012 Pi의 L1/L2 경로: `pi -p` 서브프로세스
 
-- 상태: 채택
+- 상태: 채택 (자식 명령의 역할 정의 전달 부분 `--append-system-prompt`는 [0014](0014-role-definition-delivery.md)로 대체)
 - 관련: [ADR-0003](0003-capability-levels-blackboard.md), [ADR-0004](0004-build-time-rendering-typescript.md), [audit/pi-subagent-options.md](../audit/pi-subagent-options.md)
 
 ## 맥락

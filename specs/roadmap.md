@@ -212,13 +212,13 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 ### P3-C. 설치 수명주기와 명령
 
 - [ ] **P3-T07** `install`
-  - DoD: `.novel-studio/`와 호스트 디렉토리를 만들고 `install.json`을 기록한다. 비 Claude 호스트의 스킬을 공통 위치 `.agents/skills/`에 둘지 호스트 전용 위치에 둘지 결정하고 ADR로 남긴다(P0-T02 H-03, 한 디렉토리에 여러 호스트를 설치할 때의 중복 인식 포함). 기존 `AGENTS.md`는 마커 블록만 갱신한다. `WRITING_RULES.md`는 없을 때만 만든다. 두 번 실행해도 결과가 같다(멱등).
+  - DoD: `.novel-studio/`와 호스트 디렉토리를 만들고 `install.json`을 기록한다. 비 Claude 호스트의 스킬을 공통 위치 `.agents/skills/`에 둘지 호스트 전용 위치에 둘지 결정하고 ADR로 남긴다(P0-T02 H-03, 한 디렉토리에 여러 호스트를 설치할 때의 중복 인식 포함). 결정: 호스트 전용 위치, 한 디렉토리 한 호스트([ADR-0013](decisions/0013-install-layout-single-host.md)). 기존 `AGENTS.md`는 마커 블록만 갱신한다. `WRITING_RULES.md`는 없을 때만 만든다. 두 번 실행해도 결과가 같다(멱등).
   - 의존: P3-T02
 - [ ] **P3-T08** `update` / `uninstall`
   - DoD: 해시 비교로 사용자가 고친 파일을 보호한다(`.new` 생성). `uninstall`은 소설 산출물을 절대 건드리지 않는다. 두 동작 모두 테스트로 확인한다.
   - 의존: P3-T07
 - [ ] **P3-T09** `ns-` 슬래시 커맨드 생성 (ADR-0011)
-  - DoD: `/ns-propose`, `/ns-design`, `/ns-design-big`, `/ns-design-small`, `/ns-bootstrap`, `/ns-character`, `/ns-plot-hook`, `/ns-create`, `/ns-polish`, `/ns-rewrite`와 별칭 `/ns-lint`, `/ns-revise`가 Tier 1 호스트에서 생성된다. 인자 전달(`/ns-create EP001-EP005`)이 동작한다. 호스트에 노출되는 이름 중 `ns-` 접두사가 없는 것이 0건이다(`ns check --target`).
+  - DoD: `/ns-propose`, `/ns-design`, `/ns-design-big`, `/ns-design-small`, `/ns-bootstrap`, `/ns-character`, `/ns-plot-hook`, `/ns-create`, `/ns-polish`, `/ns-rewrite`와 별칭 `/ns-lint`, `/ns-revise`가 Tier 1 호스트에서 생성된다. 인자 전달(`/ns-create EP001-EP005`)이 동작한다. 호스트에 노출되는 이름 중 `ns-` 접두사가 없는 것이 0건이다. 이 검사는 `build`·`install`의 사후 검사(노출 이름 검사 함수)로 돌고, P4-T01에서 `ns check --target`으로 묶는다(Phase 3 Q6).
   - 의존: P3-T02, P3-T03
 
 **Exit Criteria**: Tier 1 호스트 두 곳에 `install`이 성공하고, 각 호스트에서 `/ns-propose`를 실행할 수 있다.
