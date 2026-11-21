@@ -17,9 +17,9 @@ rewrite 스킬은 아래 전용 키를 추가로 사용한다.
 
 | 문서 키 | 기본값 | 용도 | 참조 에이전트 |
 |---------|--------|------|-------------|
-| writing_rules | CLAUDE.md | 집필 규칙 바이블 — 문체, 시점, 에피소드 구성 원칙 | revision-analyst, episode-rewriter, quality-verifier |
+| writing_rules | WRITING_RULES.md (없고 `CLAUDE.md`만 있으면 `CLAUDE.md`를 읽기 전용 폴백으로 사용) | 집필 규칙 바이블 — 문체, 시점, 에피소드 구성 원칙 | revision-analyst, episode-rewriter, quality-verifier |
 
-novel-config.md에 이 키가 없으면 프로젝트 루트의 `CLAUDE.md`를 기본값으로 사용한다.
+novel-config.md에 이 키가 없으면 프로젝트 루트의 `WRITING_RULES.md`를 기본값으로 사용한다. `WRITING_RULES.md`가 없고 `CLAUDE.md`만 있으면 `CLAUDE.md`를 읽기 전용 폴백으로 사용한다(수정하지 않는다).
 프로젝트별로 집필 규칙이 다르면 별도 파일 경로를 지정한다.
 
 ### 2. character_dialogue_dna (Rewrite 전용 설정 섹션)

@@ -5,5 +5,6 @@ import type { Rule } from '../../tools/lib/port/types.ts';
 import { crossSkillRef } from './cross-skill-ref.ts';
 import { nsRoot } from './ns-root.ts';
 import { toolNames } from './tool-names.ts';
+import { writingRules } from './writing-rules.ts';
 
-export const rules: readonly Rule[] = [nsRoot, crossSkillRef, toolNames];
+export const rules: readonly Rule[] = [nsRoot, crossSkillRef, toolNames, writingRules];

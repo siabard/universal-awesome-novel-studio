@@ -83,11 +83,11 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V7.1 | 폴백 문맥만 남음 | `grep -rn 'CLAUDE\.md' core` | 모든 출현이 기본값 정의 줄 5곳의 폴백 문구 안에 있음 (roadmap DoD) | |
-| V7.2 | 정본 의미 보존 | `core/skills/polish/references/12-axes.md` 33·55행 부근 열람 | "WRITING_RULES.md의 보이스표가 정본", "WRITING_RULES.md 호칭표" (roadmap DoD) | |
-| V7.3 | 기본값 | `grep -rn 'writing_rules' core` | 기본값이 모두 `WRITING_RULES.md` | |
-| V7.4 | 템플릿 (Q6-A) | `templates/WRITING_RULES.md` 열람 | 용도·폴백 안내, Q6 목록의 항목 제목과 한 줄 안내. 내용 예시 없음. 장르 한정 항목 표시 | |
-| V7.5 | 적용 횟수와 테스트 | lock의 `writing-rules`, `node --test tools/test/rules/writing-rules.test.ts` | 횟수 20 (감사 19줄 20회), 테스트 통과 | |
+| V7.1 | 폴백 문맥만 남음 | `grep -rn 'CLAUDE\.md' core` | 모든 출현이 기본값 정의 줄 5곳의 폴백 문구 안에 있음 (roadmap DoD) | PASS 2026-11-21: 5줄 (`design-big`:313, `project-config-template.md`:36, `rewrite`:227, `rewrite/references/design-document-map.md`:20, 22), 모두 폴백 문구 안. `PORTED_FROM.md`에는 없음 |
+| V7.2 | 정본 의미 보존 | `core/skills/polish/references/12-axes.md` 33·55행 부근 열람 | "WRITING_RULES.md의 보이스표가 정본", "WRITING_RULES.md 호칭표" (roadmap DoD) | PASS 2026-11-21: 33행 "WRITING_RULES.md의 보이스표가 정본.", 55행 "WRITING_RULES.md 호칭표와 일치하는가?" |
+| V7.3 | 기본값 | `grep -rn 'writing_rules' core` | 기본값이 모두 `WRITING_RULES.md` | PASS 2026-11-21: 기본값 표기 4곳(`design-big`:313, `project-config-template.md`:36, `rewrite`:196·227, `design-document-map.md`:20)이 모두 `WRITING_RULES.md` |
+| V7.4 | 템플릿 (Q6-A) | `templates/WRITING_RULES.md` 열람 | 용도·폴백 안내, Q6 목록의 항목 제목과 한 줄 안내. 내용 예시 없음. 장르 한정 항목 표시 | PASS 2026-11-21: 용도·`writing_rules`·`CLAUDE.md` 이전·폴백 안내(주석), Q6 항목 11개 + 장르 한정 3개 제목과 한 줄 안내. 내용 예시 없음 |
+| V7.5 | 적용 횟수와 테스트 | lock의 `writing-rules`, `node --test tools/test/rules/writing-rules.test.ts` | 횟수 20 (감사 19줄 20회), 테스트 통과 | PASS 2026-11-21: lock `writing-rules` 20, 테스트 5개 통과 |
 
 ## V8. 규칙 `command-prefix` (P1-T08)
 

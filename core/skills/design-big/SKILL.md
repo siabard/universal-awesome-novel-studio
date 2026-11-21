@@ -310,7 +310,7 @@ project:
 | character_detail | {DESIGN_DIR}/{작품가제}_캐릭터시트.md | 보이스표, 비언어 태그 |
 | dialogue_dna | {DESIGN_DIR}/{작품가제}_캐릭터시트.md#dialogue-dna | Dialogue DNA (대사 고유성) — 캐릭터시트 내 섹션 |
 | bootstrap | {DESIGN_DIR}/{작품가제}_부트스트랩.md | 세계관, 매크로 수치 |
-| writing_rules | CLAUDE.md | 집필 규칙 |
+| writing_rules | WRITING_RULES.md | 집필 규칙 (없고 `CLAUDE.md`만 있으면 `CLAUDE.md`를 읽기 전용 폴백으로 사용) |
 
 ### EP 범위별 설정문서
 | EP 범위 | 레이블 | 플롯 가이드 경로 | 세부 플롯 가이드 (선택) | 세부 캐릭터 시트 (선택) |

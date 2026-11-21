@@ -16,7 +16,8 @@
   "rules": {
     "cross-skill-ref": 6,
     "ns-root": 51,
-    "tool-names": 53
+    "tool-names": 53,
+    "writing-rules": 20
   },
   "upstream": {
     "commit": "bb720652a3ef0aadebe731309a4bc8d21a686aa4",

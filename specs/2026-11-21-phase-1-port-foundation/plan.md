@@ -181,17 +181,17 @@
 
 ## 7. 규칙 `writing-rules`와 템플릿 (P1-T07)
 
-- [ ] 7.1 `port/rules/writing-rules.ts` (D15)
+- [x] 7.1 `port/rules/writing-rules.ts` (D15)
   - 일반 출현: `CLAUDE.md` -> `WRITING_RULES.md`
   - 기본값 정의 줄 5곳(D-159, D-250, D-273, D-284, D-285)은 폴백 문구를 붙인 대체문으로 바꾼다. 줄 식별은 줄 번호가 아니라 원문 구문 일치로 한다
   - `12-axes.md`의 "CLAUDE.md의 보이스표가 정본"(D-246), "CLAUDE.md 호칭표"(D-247)는 일반 출현 치환으로 "WRITING_RULES.md의 보이스표가 정본"이 되어 의미(집필 규칙 파일이 정본)가 유지되는지 확인한다
-- [ ] 7.2 `templates/WRITING_RULES.md` 작성 (Q6)
+- [x] 7.2 `templates/WRITING_RULES.md` 작성 (Q6)
   - 머리말: 파일 용도, `novel-config.md`의 `writing_rules`가 이 파일을 가리킨다는 사실, 이전 프로젝트의 `CLAUDE.md` 이전 안내
   - 항목 제목과 한 줄 작성 안내만 둔다. 내용 예시는 쓰지 않는다
   - 항목: 문체·시점·에피소드 구성, 에피소드 집필 프로세스, 금지 표현 목록, 침묵 상한, 영어 규칙, 캐릭터 보이스표, 호칭표, 비언어 태그표, 수치 추적 항목, 캐릭터 능력 매트릭스, 시대 고증 규칙. 원본 예시 작품 전용 항목(수확량 기준표, 면적 추적표, 재무 기준)은 "(장르에 해당할 때만)"으로 표시한다
-- [ ] 7.3 단위 테스트: 일반 출현, 기본값 정의 줄 5종, 파일명 일부(`MYCLAUDE.md`, `CLAUDE.md.bak`) 경계
-- [ ] 7.4 등록, `npm run port`, `core/`에서 `CLAUDE.md`가 폴백 문구 안에만 남았는지 grep으로 확인
-- [ ] 7.5 검증 V7을 수행하고 커밋한다
+- [x] 7.3 단위 테스트: 일반 출현, 기본값 정의 줄 5종, 파일명 일부(`MYCLAUDE.md`, `CLAUDE.md.bak`) 경계
+- [x] 7.4 등록, `npm run port`, `core/`에서 `CLAUDE.md`가 폴백 문구 안에만 남았는지 grep으로 확인
+- [x] 7.5 검증 V7을 수행하고 커밋한다
 
 ## 8. 규칙 `command-prefix` (P1-T08)
 

@@ -33,8 +33,8 @@ Phase 3 (검증 — 순차)
 |---------|------|-------|
 | revision-analyst | 설정문서↔에피소드 괴리 분석. 플롯 비트·수치·시간·자금 흐름·커스텀 축 정합성 | 1 (병렬) |
 | character-sculptor | 캐릭터 입체성 진단. 경악 방식·비언어·내면·관계망·고유 긴장점 반영도 | 1 (병렬) |
-| episode-rewriter | 2개 보고서를 통합하여 에피소드를 재작성. CLAUDE.md 집필 규칙 준수 | 2 (순차) |
-| quality-verifier | 재작성 결과를 설정문서·CLAUDE.md 규칙과 대조 검증 (REWRITE 모드) | 3 (순차) |
+| episode-rewriter | 2개 보고서를 통합하여 에피소드를 재작성. WRITING_RULES.md 집필 규칙 준수 | 2 (순차) |
+| quality-verifier | 재작성 결과를 설정문서·WRITING_RULES.md 규칙과 대조 검증 (REWRITE 모드) | 3 (순차) |
 
 ---
 
@@ -193,7 +193,7 @@ LOOP:
    - 커스텀 축 존재 여부 확인 → {CUSTOM_AXES}
 
 3. 필수 문서 로드:
-   - {WRITING_RULES} — 집필 규칙 바이블 (novel-config.md의 writing_rules, 기본값: CLAUDE.md)
+   - {WRITING_RULES} — 집필 규칙 바이블 (novel-config.md의 writing_rules, 기본값: WRITING_RULES.md)
    - {CHAR_CORE} — 캐릭터 핵심 문서 (novel-config.md의 character_core)
    - {CHAR_DETAIL} — 캐릭터 상세 문서 (novel-config.md의 character_detail)
    - {PLOT_MACRO} — 전체 플롯 구조 (novel-config.md의 plot_macro)
@@ -224,7 +224,7 @@ novel-config.md의 **"EP 범위별 설정문서"** 테이블에서 해당 EP의 
 {BOOTSTRAP} = novel-config.md의 공통 문서 중 bootstrap 경로
 {VERIFY} = novel-config.md의 보조 참조 중 verification 경로 (있을 경우)
 {DIALOGUE_DNA} = novel-config.md의 Rewrite 전용 설정 중 character_dialogue_dna 경로 (없으면 {CHAR_DETAIL})
-{WRITING_RULES} = novel-config.md의 writing_rules 경로 (기본값: CLAUDE.md)
+{WRITING_RULES} = novel-config.md의 writing_rules 경로 (기본값: WRITING_RULES.md. 없고 `CLAUDE.md`만 있으면 `CLAUDE.md`를 읽기 전용 폴백으로 사용)
 {EPISODE_DIR} = novel-config.md의 episode_dir 경로
 {GUARD_RAILS} = novel-config.md의 보존 가드레일 목록
 {REWRITE_GUARD_RAILS} = novel-config.md의 Rewrite 보존 가드레일 (있을 경우)

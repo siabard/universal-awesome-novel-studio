@@ -33,7 +33,7 @@ project:
 | character_detail | design/character_sheet_detail.md | 보이스표, 호칭표, 비언어 태그, 관계 변화, 호칭 전환 조건 |
 | dialogue_dna | design/character_sheet.md#dialogue-dna | Dialogue DNA (대사 고유성 정의). 캐릭터시트 내 섹션 또는 별도 파일. 없으면 character_detail로 대체 |
 | bootstrap | design/bootstrap.md | 매크로 수치, 세계관 규칙, 시간선 |
-| writing_rules | CLAUDE.md | 집필 규칙 바이블 (rewrite 전용, 기본값: 프로젝트 루트의 CLAUDE.md) |
+| writing_rules | WRITING_RULES.md | 집필 규칙 바이블 (rewrite 전용, 기본값: 프로젝트 루트의 WRITING_RULES.md. 없고 `CLAUDE.md`만 있으면 `CLAUDE.md`를 읽기 전용 폴백으로 사용) |
 
 #### 호칭 전환 조건 (선택)
 관계 변화에 따라 호칭이 바뀌는 경우 아래 형식으로 기술한다.
