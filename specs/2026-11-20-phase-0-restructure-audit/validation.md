@@ -66,13 +66,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V6.1 | 산출물 구조 | `ls examples/mini-novel/_baseline/claude-code/{novel-config.md,design,episode,revision}` | 모두 존재 | |
-| V6.2 | 에피소드 수 | `ls examples/mini-novel/_baseline/claude-code/episode/ep00[1-5].md \| wc -l` | `5` | |
-| V6.3 | 설계 문서 | `design/` 열람, `novel-config.md`의 EP 범위 표 | 부트스트랩, 캐릭터시트, 플롯훅가이드와 작은 설계(EP001-EP025) 산출물이 있고, EP 범위 표에 세부 플롯 가이드 경로가 들어 있음 (Q9) | |
-| V6.4 | 판정 기록 | `revision/fix_plan.md`와 `RUN_LOG.md` | 5화 모두 윤문 판정 기록이 있고, create 단계의 PASS/REWRITE 결과가 로그에 있음 | |
-| V6.5 | 환경 기록 | `RUN_LOG.md` | Claude Code 버전, 모델 `claude-opus-5-5`, effort medium, 원본 커밋(V1.2와 같음), 실험 플래그, 실행 날짜, `TeamCreate` 사전 점검 결과와 팀 대체 경로(Q10)가 있음 | |
-| V6.6 | 무결성 목록 | `MANIFEST.md` | 모든 파일의 해시가 있고, `shasum -a 256`으로 다시 계산한 값과 같음 | |
-| V6.7 | 샌드박스 분리 | `git status --short` | 저장소에 `examples/` 외의 생성물(예: `AGENTS.md`, `.pi/`, `_workspace/`)이 없음 | |
+| V6.1 | 산출물 구조 | `ls examples/mini-novel/_baseline/claude-code/{novel-config.md,design,episode,revision}` | 모두 존재 | PASS 2026-11-21 |
+| V6.2 | 에피소드 수 | `ls examples/mini-novel/_baseline/claude-code/episode/ep00[1-5].md \| wc -l` | `5` | PASS 2026-11-21: 5 |
+| V6.3 | 설계 문서 | `design/` 열람, `novel-config.md`의 EP 범위 표 | 부트스트랩, 캐릭터시트, 플롯훅가이드와 작은 설계(EP001-EP025) 산출물이 있고, EP 범위 표에 세부 플롯 가이드 경로가 들어 있음 (Q9) | PASS 2026-11-21: 큰 설계 3종 + 세부 2종, EP001~EP025 행에 세부 경로 |
+| V6.4 | 판정 기록 | `revision/fix_plan.md`와 `RUN_LOG.md` | 5화 모두 윤문 판정 기록이 있고, create 단계의 PASS/REWRITE 결과가 로그에 있음 | PASS 2026-11-21: fix_plan 5/5 [x], create·polish 판정 RUN_LOG 기록 |
+| V6.5 | 환경 기록 | `RUN_LOG.md` | Claude Code 버전, 모델 `claude-opus-5-5`, effort medium, 원본 커밋(V1.2와 같음), 실험 플래그, 실행 날짜, `TeamCreate` 사전 점검 결과와 팀 대체 경로(Q10)가 있음 | PASS 2026-11-21: 사전 점검 TeamCreate 없음, 대체 경로 기록 (종료 시각은 보충 기록) |
+| V6.6 | 무결성 목록 | `MANIFEST.md` | 모든 파일의 해시가 있고, `shasum -a 256`으로 다시 계산한 값과 같음 | PASS 2026-11-21: 91개 해시 일치 |
+| V6.7 | 샌드박스 분리 | `git status --short` | 저장소에 `examples/` 외의 생성물(예: `AGENTS.md`, `.pi/`, `_workspace/`)이 없음 | PASS 2026-11-21: 생성물은 `examples/` 안에만 있음 |
 
 ## 공통 검증 (모든 커밋 전)
 
@@ -87,16 +87,16 @@
 
 다음을 **모두** 만족하면 병합할 수 있다.
 
-- [ ] M1. V0 ~ V6의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다
-- [ ] M2. 공통 검증 C1 ~ C4를 통과했다
-- [ ] M3. roadmap.md P0 Exit Criteria를 충족한다
+- [ ] M1. V0 ~ V6의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다 (2026-11-21: V0.2만 N/A, 사유 기재. 사용자 승인 대기)
+- [x] M2. 공통 검증 C1 ~ C4를 통과했다 (2026-11-21. C3 예외: `RUN_LOG.md` 68줄의 화살표는 사용자 기록에 옮긴 Claude 출력이라 수정하지 않음)
+- [x] M3. roadmap.md P0 Exit Criteria를 충족한다 (2026-11-21)
   - 원본이 서브모듈로 분리되어 있다
   - 호스트 매트릭스에 `(검증)` 항목이 없다
   - 종속성 목록의 모든 항목에 처리 계층과 작업 ID가 배정되어 있다
   - 기준선 스냅샷이 있다
-- [ ] M4. roadmap.md의 P0-T01 ~ P0-T06이 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
+- [x] M4. roadmap.md의 P0-T01 ~ P0-T06이 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다 (2026-11-21)
 - [x] M5. requirements.md 5장의 미결 사항(Q1 ~ Q8)이 모두 답변되어 반영되었다 (2026-11-20)
-- [ ] M6. 헌장(mission, tech_stack)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다. 변경 예: 매트릭스 갱신, ADR-0012 추가
+- [x] M6. 헌장(mission, tech_stack)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다. 변경 예: 매트릭스 갱신, ADR-0012 추가 (2026-11-21: Q11 승인, ADR-0012와 매트릭스 갱신은 중간 리뷰 보고)
 - [ ] M7. 사용자의 최종 승인을 받았다
 
 병합 방식: `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 후 `git submodule status`로 서브모듈 상태를 다시 확인한다.
@@ -105,4 +105,4 @@
 
 | 날짜 | 판정 | 메모 |
 |---|---|---|
-| | | |
+| 2026-11-21 | M2~M6 충족. M1(V0.2 N/A 승인), M7(최종 승인) 대기 | V0.2는 N/A(P0-T01 이전 기준 항목, V1.6으로 대체). 3단계 대화 저장 누락은 기준선 판정에 영향 없음(결과는 RUN_LOG에 기록) |

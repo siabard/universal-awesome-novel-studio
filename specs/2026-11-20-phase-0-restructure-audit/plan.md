@@ -101,17 +101,17 @@
   - 사전 점검: 대화형 세션에서 `TeamCreate` 도구가 있는지 확인하고 결과를 기록한다. 없어도 그대로 진행한다 (Q10)
   - 단계: `claude --plugin-dir <repo>/upstream/awesome-novel-studio` -> `/propose`(Q5 입력, 기획안 선택 기준 명시) -> `/design-big` -> `novel-config.md` 검토 포인트 확인(mini-scale 5장) -> `/design-small` EP001-EP025 (Q9) -> `/create EP001-EP005` -> `/polish`
   - 각 단계에서 관찰할 것: 판정 게이트 결과, 오류, 소요 시간
-- [ ] 7.2 기준선 실행 안내 (Q4: 사용자가 Claude Code 대화형으로 실행)
+- [x] 7.2 기준선 실행 안내 (Q4: 사용자가 Claude Code 대화형으로 실행)
   - 실행 직전에 에이전트가 RUNBOOK을 바탕으로 사용자에게 자세히 설명한다. 설명할 내용은 사전 환경 설정(모델·effort 지정, 에이전트 팀 실험 플래그 등 환경 변수), 샌드박스 디렉토리 준비, 실행 명령, 단계별 입력 예문, 기획안 선택 기준, 각 단계에서 확인할 판정과 산출물, 중단·오류 시 대처, 산출물 수집 방법이다
-- [ ] 7.2b 사용자가 기준선을 실행하고, 에이전트는 사용자가 알려 준 관찰 결과를 `RUN_LOG.md`에 기록한다
-- [ ] 7.3 산출물을 `examples/mini-novel/_baseline/claude-code/`로 복사한다
+- [x] 7.2b 사용자가 기준선을 실행하고, 에이전트는 사용자가 알려 준 관찰 결과를 `RUN_LOG.md`에 기록한다
+- [x] 7.3 산출물을 `examples/mini-novel/_baseline/claude-code/`로 복사한다
   - 대상: `novel-config.md`, `design/`, `episode/`, `revision/`, `_workspace/`(보고서 파일)
   - `MANIFEST.md`(파일 목록, 크기, 해시)와 `RUN_LOG.md`(환경, 단계별 판정, 이상 사항)를 함께 둔다
-- [ ] 7.4 검증 V6을 수행하고 커밋한다
+- [x] 7.4 검증 V6을 수행하고 커밋한다
 
 ## 8. 마무리
 
-- [ ] 8.1 roadmap.md에서 P0-T01 ~ P0-T06을 `- [x]`로 바꾼다. 상단 작업 브랜치 표기를 Phase별 브랜치 운영으로 고친다 (D7)
-- [ ] 8.2 이 디렉토리의 `plan.md` 체크박스를 실제 상태와 맞춘다
-- [ ] 8.3 validation.md의 머지 판정 체크리스트를 수행하고 결과를 기록한다
+- [x] 8.1 roadmap.md에서 P0-T01 ~ P0-T06을 `- [x]`로 바꾼다. 상단 작업 브랜치 표기를 Phase별 브랜치 운영으로 고친다 (D7)
+- [x] 8.2 이 디렉토리의 `plan.md` 체크박스를 실제 상태와 맞춘다
+- [x] 8.3 validation.md의 머지 판정 체크리스트를 수행하고 결과를 기록한다
 - [ ] 8.4 사용자 승인 후 `master`에 병합한다

@@ -1,7 +1,7 @@
 # Roadmap — 단계별 구축 전략
 
 > 1인 작업 기준이다. 일정과 마감 없이 **순서와 의존 관계**만 정의한다.
-> 작업 브랜치: `feature/universal-agent-support` (기준: `master`)
+> 작업 브랜치: Phase마다 `master`에서 `feature/phase-N-<이름>` 브랜치를 만들고, Phase 명세는 `specs/YYYY-MM-DD-phase-N-<이름>/`(plan, requirements, validation)에 둔다. 예: Phase 0은 `feature/phase-0-restructure-audit`, [명세](2026-11-20-phase-0-restructure-audit/requirements.md)
 > 관련 문서: [mission.md](mission.md) · [tech_stack.md](tech_stack.md) · [decisions/](decisions/README.md)
 
 ## 표기 규칙
@@ -27,7 +27,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 목표: 원본을 서브모듈로 분리하고, 변환 대상을 빠짐없이 파악하고, 회귀 비교에 쓸 기준선을 확보한다.
 
-- [ ] **P0-T01** 저장소 재구성과 원본 서브모듈 도입 (ADR-0010)
+- [x] **P0-T01** 저장소 재구성과 원본 서브모듈 도입 (ADR-0010)
   - 산출물
     - `upstream/awesome-novel-studio/` 서브모듈 (`.gitmodules`)
     - 루트의 원본 스냅샷 제거: `agents/`, `skills/`, `.claude-plugin/`, `README.md`, `README_KO.md`, `index.html`, `.nojekyll`. `.claude/settings.json`은 원본 저장소에 있는 파일이면 제거하고, 로컬 설정이면 추적에서만 뺀다
@@ -39,23 +39,23 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
     - `git clone --recurse-submodules`로 새로 받았을 때 서브모듈이 채워진다.
     - 루트에 원본 파일이 남아 있지 않다.
   - 의존: 없음
-- [ ] **P0-T02** 호스트 능력 검증
+- [x] **P0-T02** 호스트 능력 검증
   - 산출물: `specs/audit/host-capabilities.md`. tech_stack.md 5장의 `(검증)` 항목을 모두 확정한다.
   - DoD: Claude Code, Pi, Oh My Pi, Antigravity 각각에 대해 컨텍스트 파일, 스킬 위치, 슬래시 커맨드(`ns-` 이름 사용 가능 여부 포함), 서브에이전트, 웹 검색, MCP의 동작을 직접 실행해 확인하고 기록한다. tech_stack.md 매트릭스를 갱신한다.
   - 의존: 없음
-- [ ] **P0-T03** Pi 서브에이전트 경로 평가
+- [x] **P0-T03** Pi 서브에이전트 경로 평가
   - 산출물: `specs/audit/pi-subagent-options.md`. 결론은 ADR로 남긴다 (ADR-0012 예정).
   - DoD: (a) `subagent` 예제 확장과 (b) bash `pi -p` 서브프로세스 방식을 비교한다. 병렬성, 컨텍스트 격리, 설치 부담, 런타임 의존을 평가하고 L1/L2 채택 여부를 결정한다.
   - 의존: P0-T02
-- [ ] **P0-T04** Claude 종속성 전수 목록과 변환 계층 배정
+- [x] **P0-T04** Claude 종속성 전수 목록과 변환 계층 배정
   - 산출물: `specs/audit/claude-dependencies.md` (원본 파일:줄, 토큰 유형, **처리 계층**: rule / transform / overlay, 담당 작업 ID)
   - DoD: tech_stack.md 4.7의 금지 토큰, 도구 이름 지시어, 명령 표기, 깨진 상대참조(`bootstrap`, `character`, `plot-hook`의 `references/genre-dna-framework.md`)가 모두 목록에 있고, 각 항목에 처리 계층과 작업 ID가 배정되어 있다.
   - 의존: P0-T01
-- [ ] **P0-T05** 소규모(5화) 적합성 분석
+- [x] **P0-T05** 소규모(5화) 적합성 분석
   - 산출물: `specs/audit/mini-scale-analysis.md`
   - DoD: 원본 프롬프트 중 25화 단위, 300화 규모를 전제한 규칙(예: 핵심 역량 모듈 10개 이상, 무료 구간 전략)을 찾아 정리하고, 5화 튜토리얼에서 각각을 어떻게 다룰지 결정한다. 선택지는 `novel-config.md` 설정으로 우회 / 튜토리얼에서 안내 / 오버레이(방법론 변경이므로 최후 수단)다.
   - 의존: P0-T04
-- [ ] **P0-T06** Claude Code 회귀 기준선 확보
+- [x] **P0-T06** Claude Code 회귀 기준선 확보
   - 산출물: `examples/mini-novel/_baseline/claude-code/` (원본 하네스로 만든 5화 산출물 스냅샷)
   - DoD: 서브모듈의 원본을 Claude Code 로컬 플러그인(`--plugin-dir upstream/awesome-novel-studio`)으로 불러와 propose -> design-big -> create(EP001-EP005) -> polish를 완주한다. 산출물 파일 목록, `novel-config.md`, `fix_plan.md` 판정 기록을 보존한다.
   - 의존: P0-T01, P0-T05
@@ -276,7 +276,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - DoD: `npm run verify`가 통과하고 Tier 1 스모크가 PASS다. 모든 문서 링크가 유효하다.
   - 의존: P5-T01 ~ P5-T05
 
-**Exit Criteria**: `feature/universal-agent-support`를 `master`에 병합할 준비가 끝났다.
+**Exit Criteria**: P5 작업 브랜치를 `master`에 병합할 준비가 끝났다.
 
 ---
 
