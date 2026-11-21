@@ -31,13 +31,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V3.1 | 파일 목록 | `protocol/blackboard.md` | 새 경로가 `_status/`, `_handoff/`, `_tasks/`, `00_design-small_context_*`, `_replies/`(D27, 리뷰 1 확정 대상)뿐이고 원본 경로는 바뀌지 않음 | |
-| V3.2 | 상태 파일 | 같은 문서 | 경로, 형식(Q11), 예시, 쓰는 주체(오케스트레이터, D18), 상태 값 `pending`/`done`/`failed`와 `attempt` | |
-| V3.3 | 완료 판정 | 같은 문서 | `all_outputs_exist` 정의(파일 존재 + 비어 있지 않음), 상태와 파일이 어긋날 때 파일 우선 | |
-| V3.4 | 재시도·재개 | 같은 문서 | 재시도는 원본 에러 핸들링을 따른다(D18). 재개 규칙과 사용자 알림(D19) | |
-| V3.5 | 대체 표 (roadmap DoD) | 같은 문서의 대체 표와 `claude-dependencies.md` 5장 | 원본의 `SendMessage`, `TaskCreate`, `TaskGet`, `TeamCreate`, `TeamDelete`, 유휴 알림 사용처 **모두**에 대체 방식이 있음. 사용처를 감사 행 ID(D-xxx)로 대조해 누락 0 | |
-| V3.6 | 핸드오프 | 같은 문서 | 경로, 쓰는 주체, 내용(원본 전달 항목), 읽는 시점, `## 조정 요청` 절과 처리 시점(Q5, Q6) | |
-| V3.7 | 중립성 | `node --test tools/test/protocol.test.ts` | 금지 토큰 0건 | |
+| V3.1 | 파일 목록 | `protocol/blackboard.md` | 새 경로가 `_status/`, `_handoff/`, `_tasks/`, `00_design-small_context_*`, `_replies/`(D27, 리뷰 1 확정 대상)뿐이고 원본 경로는 바뀌지 않음 || PASS 2026-11-21. 2.2 새 경로 5개(_replies/는 D27 제안, 리뷰 1 확정 대상), 2.1 원본 경로 그대로 |
+| V3.2 | 상태 파일 | 같은 문서 | 경로, 형식(Q11), 예시, 쓰는 주체(오케스트레이터, D18), 상태 값 `pending`/`done`/`failed`와 `attempt` || PASS 2026-11-21. 3장 경로, 고정 형식과 정규식, 예시, 오케스트레이터만 씀, 상태 값과 attempt |
+| V3.3 | 완료 판정 | 같은 문서 | `all_outputs_exist` 정의(파일 존재 + 비어 있지 않음), 상태와 파일이 어긋날 때 파일 우선 || PASS 2026-11-21. 4.1 조건 3개, 파일 우선, 판정 한계 명시 |
+| V3.4 | 재시도·재개 | 같은 문서 | 재시도는 원본 에러 핸들링을 따른다(D18). 재개 규칙과 사용자 알림(D19) || PASS 2026-11-21. 4.2 원본 에러 처리 따름, 5장 재개 표와 알림 문구 |
+| V3.5 | 대체 표 (roadmap DoD) | 같은 문서의 대체 표와 `claude-dependencies.md` 5장 | 원본의 `SendMessage`, `TaskCreate`, `TaskGet`, `TeamCreate`, `TeamDelete`, 유휴 알림 사용처 **모두**에 대체 방식이 있음. 사용처를 감사 행 ID(D-xxx)로 대조해 누락 0 || PASS 2026-11-21. 10장 표 14행. 감사 5장 팀 기능 48행과 D-ID 대조: 누락 0, 중복 0 (스크립트 대조) |
+| V3.6 | 핸드오프 | 같은 문서 | 경로, 쓰는 주체, 내용(원본 전달 항목), 읽는 시점, `## 조정 요청` 절과 처리 시점(Q5, Q6) || PASS 2026-11-21. 7장 경로·형식·쓰는 때·읽는 때, 7.3 조정 요청과 처리 결과 절 |
+| V3.7 | 중립성 | `node --test tools/test/protocol.test.ts` | 금지 토큰 0건 || PASS 2026-11-21. node --test tools/test/protocol.test.ts 10/10 |
 
 ## V4. 중간 리뷰 1 (규약)
 

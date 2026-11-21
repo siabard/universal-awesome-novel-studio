@@ -76,7 +76,7 @@
 
 ## 3. 블랙보드 규약 (P2-T03)
 
-- [ ] 3.1 `protocol/blackboard.md` 작성
+- [x] 3.1 `protocol/blackboard.md` 작성
   - `_workspace/` 디렉토리 목록: 원본 경로(`00_research/`, `0N_<role>_*.md` 등)는 그대로이고 새로 추가하는 것은 `_status/`, `_handoff/`, `_tasks/`(ADR-0012, Pi L1/L2), `00_design-small_context_{N}~{M}화.md`(Q7)뿐이다
   - 상태 파일(Q11): 경로 `_workspace/_status/<group>.md`(실행 시점 변수를 채운 그룹 ID), 형식, 예시. 쓰는 주체는 오케스트레이터(D18)
   - 완료 판정: `done_when: all_outputs_exist` = 모든 역할의 `outputs` 파일이 있고 비어 있지 않음. 상태가 `done`이어도 파일이 없으면 미완료
@@ -84,10 +84,10 @@
   - 재개(D19): 같은 그룹 상태 파일이 있을 때의 처리, 사용자 알림 한 줄
   - 핸드오프 파일(Q5, Q6, D23): 경로 `_workspace/_handoff/<from>__<to>.md`, 쓰는 주체(보내는 역할 또는 오케스트레이터), 내용(원본이 지정한 전달 항목), 읽는 시점(받는 역할이 자기 작업 전에). 조정 요청은 같은 형식에 `## 조정 요청` 절로 쓰고 오케스트레이터가 통합 검증 단계에서 처리
   - 대체 표(roadmap DoD): 원본의 `SendMessage`, `TaskCreate`, `TaskGet`, `TeamCreate`, `TeamDelete`, 유휴 알림 사용처마다 대체 방식(파일, 상태 확인, 그룹 실행, 상태 마감). 사용처 목록은 감사 문서의 행 ID로 근거를 단다
-- [ ] 3.2 프로토콜 문서 정적 테스트 `tools/test/protocol.test.ts` (D17)
+- [x] 3.2 프로토콜 문서 정적 테스트 `tools/test/protocol.test.ts` (D17)
   - `capability-levels.md`, `invocation.md`, `blackboard.md`(이후 `research-fallback.md`)에 금지 토큰 0건
   - `invocation.md`의 예시 `ns-invoke` 블록은 이 시점에는 파싱하지 않는다. 파서가 생기는 그룹 6에서 같은 테스트에 파싱 검사를 더한다
-- [ ] 3.3 검증 V3을 수행하고 커밋한다
+- [x] 3.3 검증 V3을 수행하고 커밋한다
 
 ## 4. 중간 리뷰 1: 규약 (Q12)
 
