@@ -1,0 +1,83 @@
+// core/PORTED_FROM.md 생성 (D9, Q3-A). 생성 시각·호스트명·절대경로를 넣지 않는다 (D6).
+
+import { createHash } from 'node:crypto';
+import { UPSTREAM_URL } from '../upstream.ts';
+import type { Lock } from './lock.ts';
+import type { PortFile } from './types.ts';
+
+export const PORTED_FROM = 'PORTED_FROM.md';
+
+export function sha256(content: string): string {
+  return createHash('sha256').update(content, 'utf8').digest('hex');
+}
+
+export interface PortedFromInput {
+  lock: Lock;
+  ruleCounts: { id: string; description: string; count: number }[];
+  files: readonly PortFile[];
+}
+
+/** 표 셀 안의 `|`를 이스케이프한다 */
+function cell(text: string): string {
+  return text.replaceAll('|', '\\|');
+}
+
+export function renderPortedFrom({ lock, ruleCounts, files }: PortedFromInput): string {
+  const u = lock.upstream;
+  const lines: string[] = [
+    '<!-- 생성 파일이다. 직접 편집하지 않는다. 저장소 루트에서 `node tools/ns.ts port`로 다시 만든다. -->',
+    '',
+    '# PORTED_FROM',
+    '',
+    '`core/`는 원본 서브모듈에서 `node tools/ns.ts port`로 생성한 호스트 중립 정본이다.',
+    '이 디렉토리의 파일을 직접 고치면 아래 해시와 달라져 검사(`port --dry-run`, `ns check`)에서 실패한다.',
+    '',
+    '## 원본',
+    '',
+    '| 항목 | 값 |',
+    '|---|---|',
+    `| 저장소 | ${UPSTREAM_URL} |`,
+    `| 경로 | \`${u.path}\` |`,
+    `| 커밋 | \`${u.commit}\` |`,
+    `| 커밋 시각 | ${u.committedAt} |`,
+    `| 원본 버전 | ${u.version} |`,
+    `| 포크 버전 | ${lock.fork.version} |`,
+    '',
+    '## 적용 규칙',
+    '',
+  ];
+  if (ruleCounts.length === 0) {
+    lines.push('없음');
+  } else {
+    lines.push('| 순서 | 규칙 | 설명 | 적용 횟수 |', '|---|---|---|---|');
+    ruleCounts.forEach((r, i) => {
+      lines.push(`| ${i + 1} | \`${r.id}\` | ${cell(r.description)} | ${r.count} |`);
+    });
+  }
+  lines.push('', '## 오버레이', '');
+  const overlays = Object.keys(lock.overlays).sort();
+  if (overlays.length === 0) {
+    lines.push('없음');
+  } else {
+    lines.push('| 오버레이 | 원본 구간 sha256 |', '|---|---|');
+    for (const id of overlays) lines.push(`| \`${id}\` | \`${lock.overlays[id]}\` |`);
+  }
+  lines.push(
+    '',
+    '## 금지 토큰 유예 현황',
+    '',
+    '아직 변환하지 않은 금지 토큰의 담당 작업별 개수다 (`port/deferred-tokens.json`).',
+    '',
+  );
+  const tasks = Object.keys(lock.deferred.byTask).sort();
+  if (tasks.length === 0) {
+    lines.push('없음');
+  } else {
+    lines.push('| 담당 작업 | 개수 |', '|---|---|');
+    for (const t of tasks) lines.push(`| ${t} | ${lock.deferred.byTask[t]} |`);
+    lines.push(`| 합계 | ${lock.deferred.total} |`);
+  }
+  lines.push('', '## 파일 해시 (sha256)', '', `파일 ${files.length}개.`, '', '| 파일 | sha256 |', '|---|---|');
+  for (const f of files) lines.push(`| \`${f.path}\` | \`${sha256(f.content)}\` |`);
+  return lines.join('\n') + '\n';
+}

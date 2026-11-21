@@ -1,0 +1,17 @@
+{
+  "deferred": {
+    "byTask": {},
+    "total": 0
+  },
+  "fork": {
+    "version": "0.0.0"
+  },
+  "overlays": {},
+  "rules": {},
+  "upstream": {
+    "commit": "bb720652a3ef0aadebe731309a4bc8d21a686aa4",
+    "committedAt": "2026-04-14T19:14:32+09:00",
+    "path": "upstream/awesome-novel-studio",
+    "version": "1.1.0"
+  }
+}

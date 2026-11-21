@@ -40,7 +40,7 @@ const COMMANDS: Command[] = [
     name: 'port',
     usage: 'port [--dry-run]',
     summary: '원본을 core/로 변환한다. --dry-run은 쓰지 않고 커밋된 결과와 비교한다',
-    plannedPhase: 'P1-T03',
+    run: async (ctx) => (await import('./lib/commands/port.ts')).run(ctx),
   },
   {
     name: 'build',

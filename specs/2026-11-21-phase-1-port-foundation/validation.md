@@ -33,14 +33,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V3.1 | 순수 복사 | 그룹 3 커밋에서 `diff -r upstream/awesome-novel-studio/agents core/agents && diff -r upstream/awesome-novel-studio/skills core/skills` | 차이 없음 | |
-| V3.2 | 대상 범위 (Q1-A) | `find core -type f \| sort` | `core/PORTED_FROM.md`와 마크다운 38개뿐 | |
-| V3.3 | 재현성 | `npm run port:dry; echo $?` | 차이 없음, 종료 코드 `0` | |
-| V3.4 | 재현성 테스트 | `node --test tools/test/port-engine.test.ts` | 두 번 실행한 출력이 바이트 단위로 같음. dry-run 차이 감지, 지운 파일 정리 사례 통과 | |
-| V3.5 | lock 내용 | `port/upstream.lock.json` 열람 | 원본 경로·커밋·커밋 시각·버전, 포크 버전 `0.0.0`, 규칙(빈 객체), 오버레이(빈 객체), 유예 요약이 있고 키가 사전순 | |
-| V3.6 | PORTED_FROM | `core/PORTED_FROM.md` 열람 | 직접 편집 금지 안내, 원본 URL·커밋·버전, 규칙·오버레이·유예 표, 파일 38개의 sha256 표. 생성 시각 없음 (Q3-A) | |
-| V3.7 | 해시 일치 | `PORTED_FROM.md`의 해시 표와 `shasum -a 256` 재계산 비교 | 38개 모두 일치 | |
-| V3.8 | 실패 시 무변경 | 테스트 또는 수동: 사후 검사를 일부러 실패시킨 뒤 `git status --short core port` | `core/`, lock에 변경 없음 (D4) | |
+| V3.1 | 순수 복사 | 그룹 3 커밋에서 `diff -r upstream/awesome-novel-studio/agents core/agents && diff -r upstream/awesome-novel-studio/skills core/skills` | 차이 없음 | PASS 2026-11-21: `diff -r` 차이 없음 |
+| V3.2 | 대상 범위 (Q1-A) | `find core -type f \| sort` | `core/PORTED_FROM.md`와 마크다운 38개뿐 | PASS 2026-11-21: `core/PORTED_FROM.md`와 마크다운 38개, 총 39개 |
+| V3.3 | 재현성 | `npm run port:dry; echo $?` | 차이 없음, 종료 코드 `0` | PASS 2026-11-21: 종료 코드 0, "재현성 확인" |
+| V3.4 | 재현성 테스트 | `node --test tools/test/port-engine.test.ts` | 두 번 실행한 출력이 바이트 단위로 같음. dry-run 차이 감지, 지운 파일 정리 사례 통과 | PASS 2026-11-21: 9개 사례 통과 (바이트 복사, 두 번 실행 동일, dry-run 차이 보고(변경·누락·추가 파일, lock), 정리, 원본 변경 시 무변경, 규칙 횟수 경고) |
+| V3.5 | lock 내용 | `port/upstream.lock.json` 열람 | 원본 경로·커밋·커밋 시각·버전, 포크 버전 `0.0.0`, 규칙(빈 객체), 오버레이(빈 객체), 유예 요약이 있고 키가 사전순 | PASS 2026-11-21: 경로·커밋·커밋 시각·버전 `1.1.0`, 포크 `0.0.0`, `rules`·`overlays` 빈 객체, 유예 요약 `{byTask:{}, total:0}`, 키 사전순 |
+| V3.6 | PORTED_FROM | `core/PORTED_FROM.md` 열람 | 직접 편집 금지 안내, 원본 URL·커밋·버전, 규칙·오버레이·유예 표, 파일 38개의 sha256 표. 생성 시각 없음 (Q3-A) | PASS 2026-11-21: 편집 금지 안내, 원본 URL·커밋·커밋 시각·버전, 규칙·오버레이·유예 절(모두 "없음"), sha256 표 38행. 생성 시각 없음 |
+| V3.7 | 해시 일치 | `PORTED_FROM.md`의 해시 표와 `shasum -a 256` 재계산 비교 | 38개 모두 일치 | PASS 2026-11-21: 표에서 뽑은 38개를 `shasum -a 256 -c`로 확인, 모두 일치 |
+| V3.8 | 실패 시 무변경 | 테스트 또는 수동: 사후 검사를 일부러 실패시킨 뒤 `git status --short core port` | `core/`, lock에 변경 없음 (D4) | PASS 2026-11-21: 테스트 "사후 검사 실패: 기존 출력과 lock을 바꾸지 않는다"와 "규칙 오류는 port를 실패시킨다"로 확인 |
 
 ## V4. 사후 검사: 금지 토큰과 frontmatter 규격 (P1-T04, P1-T09)
 

@@ -81,14 +81,14 @@
 
 ## 3. 포팅 엔진 골격 (P1-T03)
 
-- [ ] 3.1 `tools/lib/port/pipeline.ts`: 단계 파이프라인
+- [x] 3.1 `tools/lib/port/pipeline.ts`: 단계 파이프라인
   - 단계: 로드 -> 규칙 -> 구조 변환(P1에서는 빈 단계) -> 오버레이(빈 단계) -> 사후 검사(그룹 4에서 채움)
   - 단계마다 보고(적용 횟수, 경고, 오류)를 모은다. 오류가 하나라도 있으면 실패
   - 규칙 레지스트리는 `port/rules/index.ts`에서 읽는다 (D2). 이 시점에는 빈 배열
-- [ ] 3.2 출력 쓰기 (D4)
+- [x] 3.2 출력 쓰기 (D4)
   - 결과를 임시 디렉토리(`os.tmpdir()` 아래)에 먼저 쓰고, 사후 검사 통과 시 `core/agents/`, `core/skills/`를 교체한다
   - `core/`에 원본에 없는 파일이 있으면 지운다(`core/PORTED_FROM.md` 제외)
-- [ ] 3.3 `tools/lib/port/lock.ts`: `port/upstream.lock.json` 읽기·쓰기 (D6, D7)
+- [x] 3.3 `tools/lib/port/lock.ts`: `port/upstream.lock.json` 읽기·쓰기 (D6, D7)
   - 형식 예시:
     ```json
     {
@@ -100,22 +100,22 @@
     }
     ```
   - 키는 사전순 정렬. 규칙 적용 횟수가 이전 lock과 다르면 경고 (D8)
-- [ ] 3.4 `tools/lib/port/ported-from.ts`: `core/PORTED_FROM.md` 생성 (D9, Q3)
+- [x] 3.4 `tools/lib/port/ported-from.ts`: `core/PORTED_FROM.md` 생성 (D9, Q3)
   - 머리말: 직접 편집 금지, `node tools/ns.ts port`로 재생성한다는 안내
   - 원본 URL, 커밋, 커밋 시각, 버전, 포크 버전
   - 적용 규칙 표(ID, 설명, 횟수), 오버레이 표(P1에서는 "없음"), 유예 현황 표(작업별 합계, Q2)
   - 출력 파일 sha256 표(경로 사전순)
-- [ ] 3.5 `ns port [--dry-run]` 연결 (D5)
+- [x] 3.5 `ns port [--dry-run]` 연결 (D5)
   - `--dry-run`: 쓰지 않고 `core/`, `port/upstream.lock.json`과 비교. 다르면 다른 파일 목록과 각 파일의 첫 차이 줄 번호를 보고하고 종료 코드 1
   - `--accept <overlay>`는 P2-T04에서 구현한다. P1에서는 옵션을 받지 않는다
-- [ ] 3.6 테스트 (`tools/test/port-engine.test.ts`)
+- [x] 3.6 테스트 (`tools/test/port-engine.test.ts`)
   - 합성 픽스처(`tools/test/fixtures/upstream-mini/`)를 임시 출력 디렉토리로 포팅: 규칙 0개면 바이트 단위 복사
   - 재현성: 같은 입력으로 두 번 실행한 출력 디렉토리 전체가 바이트 단위로 같다
   - dry-run: 출력 한 파일을 고치면 차이를 보고하고 실패한다
   - 정리: 원본에서 지운 파일이 출력에서도 사라진다
   - 엔진 함수는 원본 경로·출력 경로를 인자로 받게 만들어 테스트가 실제 `core/`를 건드리지 않게 한다
-- [ ] 3.7 실제 원본으로 `npm run port`를 실행해 최초 `core/`(원본 38개 파일의 순수 복사본), `PORTED_FROM.md`, lock을 만든다
-- [ ] 3.8 검증 V3을 수행하고 커밋한다. 이 커밋의 `core/`는 원본과 같아야 한다 (이후 규칙 커밋의 diff 기준점, D22)
+- [x] 3.7 실제 원본으로 `npm run port`를 실행해 최초 `core/`(원본 38개 파일의 순수 복사본), `PORTED_FROM.md`, lock을 만든다
+- [x] 3.8 검증 V3을 수행하고 커밋한다. 이 커밋의 `core/`는 원본과 같아야 한다 (이후 규칙 커밋의 diff 기준점, D22)
 
 ## 4. 사후 검사: 금지 토큰과 frontmatter 규격 (P1-T04, P1-T09)
 
