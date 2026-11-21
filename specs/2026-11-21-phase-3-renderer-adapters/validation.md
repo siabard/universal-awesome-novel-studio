@@ -119,12 +119,12 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V10.1 | 단위 테스트 (roadmap DoD) | `node --test tools/test/lifecycle.test.ts` | 통과. plan 10.3의 사례가 모두 있음 | |
-| V10.2 | 사용자 수정 보호 | 같은 테스트 | 고친 파일 바이트 그대로, `<path>.new` 생성, 경고 목록 출력, 종료 코드 `0` | |
-| V10.3 | 소설 산출물 보호 (roadmap DoD, MUST) | 같은 테스트 | `uninstall` 전후로 `design/`, `episode/`, `revision/`, `_workspace/`(새 경로 포함), `novel-config.md`, `WRITING_RULES.md`의 해시 동일 | |
-| V10.4 | 블록 제거 | 같은 테스트 | `AGENTS.md`·`CLAUDE.md`의 블록만 제거, 블록뿐이던 파일 삭제 | |
-| V10.5 | 정리 | 같은 테스트 | 설치가 만든 빈 디렉토리와 `install.json` 삭제. 고친 관리 파일은 남고 목록에 나옴 | |
-| V10.6 | 사용법 오류 | 테스트 | `install.json` 없는 디렉토리에서 `update`·`uninstall`은 종료 코드 `2` | |
+| V10.1 | 단위 테스트 (roadmap DoD) | `node --test tools/test/lifecycle.test.ts` | 통과. plan 10.3의 사례가 모두 있음 | PASS (2026-11-21). `lifecycle.test.ts` 8개, plan 10.3 사례 모두 |
+| V10.2 | 사용자 수정 보호 | 같은 테스트 | 고친 파일 바이트 그대로, `<path>.new` 생성, 경고 목록 출력, 종료 코드 `0` | PASS (2026-11-21) |
+| V10.3 | 소설 산출물 보호 (roadmap DoD, MUST) | 같은 테스트 | `uninstall` 전후로 `design/`, `episode/`, `revision/`, `_workspace/`(새 경로 포함), `novel-config.md`, `WRITING_RULES.md`의 해시 동일 | PASS (2026-11-21). `_status/`, `_handoff/`, `_replies/`, `_tasks/`, `00_research/_status.md` 포함 |
+| V10.4 | 블록 제거 | 같은 테스트 | `AGENTS.md`·`CLAUDE.md`의 블록만 제거, 블록뿐이던 파일 삭제 | PASS (2026-11-21) |
+| V10.5 | 정리 | 같은 테스트 | 설치가 만든 빈 디렉토리와 `install.json` 삭제. 고친 관리 파일은 남고 목록에 나옴 | PASS (2026-11-21). 기록에 없는 `.claude/settings.local.json`, 사용자 스킬은 그대로 |
+| V10.6 | 사용법 오류 | 테스트 | `install.json` 없는 디렉토리에서 `update`·`uninstall`은 종료 코드 `2` | PASS (2026-11-21) |
 
 ## V11. `ns-` 슬래시 커맨드 (P3-T09)
 
