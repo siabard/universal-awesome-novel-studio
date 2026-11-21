@@ -4,7 +4,7 @@
 > 작업 브랜치: `feature/phase-0-restructure-audit` (기준: `master` @ `4cdc824`)
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) · [decisions/](../decisions/README.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **착수 승인 대기**. 사용자 결정(5장)은 반영했다. 사용자가 착수를 지시하기 전에는 사전 작업 외의 작업을 하지 않는다.
+> 상태: **완료** (2026-11-21 사용자 승인, `master` 병합).
 
 ## 1. 목적
 
