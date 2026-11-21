@@ -7,6 +7,7 @@ import { rules } from '../../../port/rules/index.ts';
 import { listAllFiles } from './output.ts';
 import {
   forbiddenTokenCheck,
+  frontmatterCheck,
   nsRootLinkCheck,
   type DeferredEntry,
 } from './postcheck.ts';
@@ -40,9 +41,9 @@ export interface PostcheckOptions {
   extraPaths?: readonly string[];
 }
 
-/** 사후 검사 순서: 금지 토큰 -> 링크 실존 */
+/** 사후 검사 순서: 금지 토큰 -> frontmatter 규격 -> 링크 실존 */
 export function buildPostchecks(opts: PostcheckOptions): Postcheck[] {
-  return [forbiddenTokenCheck(forbiddenTokens, opts.deferred), nsRootLinkCheck(opts.extraPaths)];
+  return [forbiddenTokenCheck(forbiddenTokens, opts.deferred), frontmatterCheck(), nsRootLinkCheck(opts.extraPaths)];
 }
 
 export function loadRepoConfig(root: string): RepoConfig {

@@ -8,6 +8,7 @@ import { buildPostchecks, DEFERRED_PATH, readDeferred } from '../lib/port/config
 import { runPipeline } from '../lib/port/pipeline.ts';
 import {
   forbiddenTokenCheck,
+  frontmatterCheck,
   nsRootLinkCheck,
   scanTokens,
   type DeferredEntry,
@@ -172,6 +173,38 @@ test('실제 원본: 빈 유예 목록이면 실패하고, 출현 수는 저장�
   assert.ok(tokenErrors.every((e) => /^[a-z/A-Z0-9_.-]+:\d+:\d+ \[[a-z-]+\] /.test(formatIssue(e))));
   const withList = runPipeline({ files, rules, postchecks: buildPostchecks({ deferred }) });
   assert.deepEqual(withList.errors.filter((e) => e.id !== 'ns-root-links').map(formatIssue), []);
+});
+
+// --- frontmatter 규격 ---
+
+const skill = (name: string, desc = '설명', dir = name) => f(`skills/${dir}/SKILL.md`, `---\nname: ${name}\ndescription: "${desc}"\n---\n본문\n`);
+const fmErrors = (...files: PortFile[]) => frontmatterCheck().run(files).errors.map(formatIssue);
+
+test('frontmatter: 규격을 지키면 통과 (description 1024자 포함)', () => {
+  assert.deepEqual(fmErrors(skill('design-big', 'a'.repeat(1024)), skill('a1-b2'), f('agents/x-y.md', '---\nname: x-y\ndescription: d\n---\n'), f('skills/a/references/r.md', '# no fm\n')), []);
+});
+
+test('frontmatter: 위반 사례', () => {
+  assert.deepEqual(fmErrors(skill('Create', '설명', 'Create')), [
+    'skills/Create/SKILL.md:2 [frontmatter] name은 소문자·숫자·하이픈만 쓰고, 하이픈으로 시작·끝나거나 연속될 수 없다: Create',
+  ]);
+  assert.deepEqual(fmErrors(skill('create', '설명', 'creates')), ['skills/creates/SKILL.md:2 [frontmatter] name(create)이 디렉토리명(creates)과 다르다']);
+  assert.deepEqual(fmErrors(skill('x', 'a'.repeat(1025))), ['skills/x/SKILL.md:3 [frontmatter] description이 1024자를 넘는다 (1025자)']);
+  assert.deepEqual(fmErrors(f('skills/x/SKILL.md', '# 제목\n')), ['skills/x/SKILL.md:1 [frontmatter] frontmatter가 없다']);
+  for (const bad of ['-a', 'a-', 'a--b', 'a_b']) {
+    assert.equal(fmErrors(skill(bad)).length, 1, bad);
+  }
+  const long = 'a'.repeat(65);
+  assert.deepEqual(fmErrors(skill(long)), [`skills/${long}/SKILL.md:2 [frontmatter] name이 64자를 넘는다 (65자)`]);
+  assert.deepEqual(fmErrors(f('skills/x/SKILL.md', '---\nname: x\n---\n')), ['skills/x/SKILL.md:1 [frontmatter] description이 없다']);
+  assert.deepEqual(fmErrors(f('skills/x/SKILL.md', '---\nname: x\ndescription: |\n---\n')), ['skills/x/SKILL.md:3 [frontmatter] 지원하지 않는 문법: 여러 줄 스칼라(|)']);
+});
+
+test('frontmatter: 에이전트 정의는 name·description 존재와 파일명 일치만 본다 (ADR-0002)', () => {
+  assert.deepEqual(fmErrors(f('agents/Foo_Bar.md', '---\nname: Foo_Bar\ndescription: d\n---\n')), []);
+  assert.deepEqual(fmErrors(f('agents/a.md', '---\nname: b\ndescription: d\n---\n')), ['agents/a.md:2 [frontmatter] name(b)이 파일명(a)과 다르다']);
+  assert.deepEqual(fmErrors(f('agents/a.md', '---\nname: a\n---\n')), ['agents/a.md:1 [frontmatter] description이 없다']);
+  assert.deepEqual(fmErrors(f('agents/a.md', '본문\n')), ['agents/a.md:1 [frontmatter] frontmatter가 없다']);
 });
 
 // --- {{NS_ROOT}} 링크 ---

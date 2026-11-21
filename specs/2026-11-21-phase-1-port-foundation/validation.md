@@ -51,8 +51,8 @@
 | V4.3 | 감사 대조 | `specs/audit/forbidden-token-reconciliation.md` 열람 | 토큰 ID별 출현 수가 감사 2.1 집계와 같거나, 다른 항목마다 원인(패턴 범위 차이)이 적혀 있음. 감사 유형 중 토큰으로 잡히지 않는 표기의 추적 방법이 적혀 있음 | PASS 2026-11-21: 토큰 ID별 출현이 감사와 같거나, 차이(토큰 아닌 유형 23건, 토큰 아닌 표기 13건, `agent-team` +2)마다 원인 기록. 토큰 아닌 표기 11행의 추적 수단 기록 (대조 문서 2, 3장) |
 | V4.4 | 유예 목록 정합성 | `port/deferred-tokens.json`의 작업별 합계와 감사 문서 2.3의 작업별 행 수를 대조 | 차이가 있으면 대조 문서에 이유가 있음 (행 수와 출현 수의 차이, 한 줄 여러 토큰 등) | PASS 2026-11-21: 작업별 합계 P1-T05 31, P1-T06 69, P1-T08 49, P2-T06 31, P2-T07 53, P2-T08 58, P2-T09 9 (합 300). 감사 행 수와의 차이 이유를 대조 문서 4장에 기록 |
 | V4.5 | 유예 반영 후 성공 | `npm run port:dry; echo $?` | 종료 코드 `0`, `core/`는 여전히 원본 복사본 | PASS 2026-11-21: 종료 코드 0, `diff -r`로 `core/`가 원본 복사본임을 확인 |
-| V4.6 | frontmatter 규격 | `npm run port:dry` 보고, 위반 픽스처 테스트 | 원본 `SKILL.md` 10개, 에이전트 18개 위반 0건. 픽스처의 대문자 name, 디렉토리명 불일치, 1025자 description, frontmatter 없음이 각각 실패로 보고됨 | |
-| V4.7 | 에이전트 팀 토큰 (Q7-A) | `grep -rn '에이전트 팀' core` 와 유예 목록 대조 | 2건, 담당 P2-T07, P2-T08 | PASS 2026-11-21: 2건 (`design-big`:7, `design-small`:7), 유예 목록 담당 P2-T07, P2-T08 |
+| V4.6 | frontmatter 규격 | `npm run port:dry` 보고, 위반 픽스처 테스트 | 원본 `SKILL.md` 10개, 에이전트 18개 위반 0건. 픽스처의 대문자 name, 디렉토리명 불일치, 1025자 description, frontmatter 없음이 각각 실패로 보고됨 | PASS 2026-11-21: 원본 `SKILL.md` 10개·에이전트 18개 위반 0건 (description 최장 359자, 문자 단위). 픽스처의 대문자 name, 디렉토리명 불일치, 1025자 description, frontmatter 없음, 하이픈 규칙 4종, 65자 name, 에이전트 파일명 불일치가 각각 실패로 보고됨 |
+| V4.7 | 에이전트 팀 토큰 (Q7-A) | `grep -rn '에이전트 팀' core` 와 유예 목록 대조 | 2건, 담당 P2-T07, P2-T08 | PASS 2026-11-21: 2건 (`design-big`:10, `design-small`:10), 유예 목록 담당 P2-T07, P2-T08 |
 
 ## V5. 규칙 `ns-root`, `cross-skill-ref` (P1-T05)
 

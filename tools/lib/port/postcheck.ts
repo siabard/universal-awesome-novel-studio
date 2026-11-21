@@ -1,8 +1,10 @@
 // 사후 검사 단계 (tech_stack 4장 [5]):
 //   forbidden-tokens  금지 토큰 + 유예 목록 (P1-T04, D11, Q2)
+//   frontmatter       Agent Skills 규격 (P1-T09, ADR-0002)
 //   ns-root-links     {{NS_ROOT}} 링크 실존 (D13)
 
 import { compareStrings } from '../upstream.ts';
+import { parseFrontmatter, FrontmatterError } from '../frontmatter.ts';
 import { compareIssues, lineCol, type Issue, type PortFile, type Postcheck, type PostcheckResult } from './types.ts';
 
 // ---------------------------------------------------------------------------
@@ -141,6 +143,70 @@ export function forbiddenTokenCheck(
         total += e.count;
       }
       return { errors: errors.sort(compareIssues), summary: { deferred: { byTask, total } } };
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// frontmatter 규격 (P1-T09)
+// ---------------------------------------------------------------------------
+
+const NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const NAME_MAX = 64;
+const DESCRIPTION_MAX = 1024;
+const SKILL_RE = /^skills\/([^/]+)\/SKILL\.md$/;
+const AGENT_RE = /^agents\/([^/]+)\.md$/;
+
+export function frontmatterCheck(): Postcheck {
+  return {
+    id: 'frontmatter',
+    description: 'SKILL.md는 Agent Skills 규격, 에이전트 정의는 name·description과 파일명 일치를 검사한다',
+    run(files): PostcheckResult {
+      const errors: Issue[] = [];
+      for (const f of files) {
+        const skill = SKILL_RE.exec(f.path);
+        const agent = AGENT_RE.exec(f.path);
+        if (!skill && !agent) continue;
+        const expectedName = (skill ?? agent)![1]!;
+        const err = (line: number | undefined, message: string) =>
+          errors.push({ file: f.path, ...(line !== undefined ? { line } : {}), id: 'frontmatter', message });
+        let fm;
+        try {
+          fm = parseFrontmatter(f.content, f.path);
+        } catch (e) {
+          if (e instanceof FrontmatterError) {
+            err(e.line, e.message.slice(e.message.indexOf(': ') + 2));
+            continue;
+          }
+          throw e;
+        }
+        if (!fm) {
+          err(1, 'frontmatter가 없다');
+          continue;
+        }
+        const name = fm.data['name'];
+        const description = fm.data['description'];
+        if (typeof name !== 'string' || name === '') {
+          err(fm.lines['name'] ?? 1, 'name이 없다');
+        } else {
+          const line = fm.lines['name'];
+          if (skill) {
+            if (name.length > NAME_MAX) err(line, `name이 ${NAME_MAX}자를 넘는다 (${name.length}자)`);
+            if (!NAME_RE.test(name)) {
+              err(line, `name은 소문자·숫자·하이픈만 쓰고, 하이픈으로 시작·끝나거나 연속될 수 없다: ${name}`);
+            }
+          }
+          if (name !== expectedName) {
+            err(line, `name(${name})이 ${skill ? '디렉토리명' : '파일명'}(${expectedName})과 다르다`);
+          }
+        }
+        if (typeof description !== 'string' || description.trim() === '') {
+          err(fm.lines['description'] ?? 1, 'description이 없다');
+        } else if (skill && [...description].length > DESCRIPTION_MAX) {
+          err(fm.lines['description'], `description이 ${DESCRIPTION_MAX}자를 넘는다 (${[...description].length}자)`);
+        }
+      }
+      return { errors };
     },
   };
 }
