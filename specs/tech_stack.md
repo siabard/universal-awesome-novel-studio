@@ -189,7 +189,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 
 - 문법은 YAML의 제한된 부분집합이다: `key: value`, 따옴표 문자열, 흐름 목록 `[a, b]`, `roles:` 아래의 맵 목록, 리터럴 블록 `|`. 전용 파서(`tools/lib/invoke.ts`)로 읽는다. 외부 YAML 라이브러리는 쓰지 않는다.
 - 변수 표기: `{{NAME}}`은 설치 시점에 렌더러가 채우고(`{{NS_ROOT}}` 등), `{NAME}`(원본의 `{NNN}`, `{WORK_DIR}` 등)은 실행 시점에 오케스트레이터가 채운다. 렌더러는 `{NAME}`을 건드리지 않는다.
-- 역할이 자기 `outputs` 파일을 직접 쓴다. 렌더러는 "출력을 이 경로에 저장하라"는 지시를 프롬프트 **뒤에 별도 문단으로** 붙인다(프롬프트 본문은 고치지 않는다). 원본 프롬프트의 `{<역할> 출력 요약}` 자리는 출력 파일을 읽어 채운다.
+- 역할이 자기 `outputs` 파일을 직접 쓴다. 렌더러는 "출력을 이 경로에 저장하라"는 지시를 프롬프트 **뒤에 별도 문단으로** 붙인다(프롬프트 본문은 고치지 않는다). `needs: [web.search]` 그룹의 역할에는 리서치 모드를 확인하라는 `[리서치 모드]` 문단도 붙인다(Phase 3 Exit 실행에서 발견, `protocol/invocation.md` 6장). 원본 프롬프트의 `{<역할> 출력 요약}` 자리는 출력 파일을 읽어 채운다.
 - 블록은 호출 1회만 기술한다. 재시도·판정 분기는 원본 산문에 두고, 산문이 재호출을 지시하면 같은 그룹을 다시 실행하고 상태 파일의 `attempt`를 올린다.
 - 생성기는 호출 블록을 대상 호스트의 능력 수준에 맞는 자연어 실행 지시로 렌더링한다.
   - **L2**: 호스트의 서브에이전트 도구로 한 번에 병렬 호출 (Claude Code: Agent 도구, `subagent_type: general-purpose`)
@@ -232,6 +232,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 | MCP | 지원 (`claude mcp`) | 내장 (`pi mcp`, `.pi/mcp.json`) | 지원 (프로젝트 설정 허용, 파일명 확인 필요) | 지원 (`agy mcp add`, 사용자 전역 설정만 있음. 프로젝트 범위 옵션 없음) | 미정 |
 | 특이사항 | 에이전트 팀 도구(`TeamCreate` 등)가 실험 플래그를 켜도 없음 (print 모드) | 프로젝트 스킬·명령은 project trust 승인 필요 (`AGENTS.md`는 승인 없이 로드) | Pi와 설정 디렉토리가 다름 (`.omp/`) | CLI와 IDE가 별도 표면 (설정 디렉토리 `~/.gemini/antigravity-cli/`와 `~/.gemini/antigravity/`). 규칙 파일(`.agent/rules/`)은 frontmatter `trigger: always_on`이 있어야 로드 | 동작 보장 없음 |
 
+- Phase 3 재실측(2026-11-21, Claude Code 2.1.330, Pi 1.5.2, Oh My Pi 19.0.1, Antigravity CLI 1.5.13, [audit/p3-host-load.md](audit/p3-host-load.md)): 스킬 본문의 `$ARGUMENTS`를 치환하는 호스트는 Claude Code뿐이다(Pi `/skill:`, Antigravity는 인자를 뒤에 붙이고, Oh My Pi는 스킬 이름을 도구 없이 확장하지 않는다). 그래서 `host.json`은 명령 파일용 `argsToken`과 스킬용 `skillArgsToken`을 따로 둔다. Antigravity의 범용 서브에이전트는 `invoke_subagent`의 `TypeName: "self"`, Oh My Pi는 `task`의 기본 에이전트(`agent` 생략)다.
 - `.agents/skills/`는 Claude Code를 제외한 모든 실측 호스트가 읽는다(host-capabilities H-03). 설치는 호스트 전용 위치(`.pi/skills/`, `.omp/skills/`, `.agent/skills/`)를 쓰고, `.agents/skills/`는 Generic만 쓴다([ADR-0013](decisions/0013-install-layout-single-host.md)).
 - 명령 생성 방식([ADR-0013](decisions/0013-install-layout-single-host.md)): Claude Code는 스킬 이름이 명령이고 별칭 2개만 `.claude/commands/`. Pi와 Oh My Pi는 `prompts/` 명령 파일(Oh My Pi는 스킬 이름 명령과 중복 표시되면 별칭만). Antigravity는 별칭도 스킬. Generic은 명령 없음.
 - 능력 수준은 `host.json`의 기본값을 쓰고, 설치 시 `--level`로 낮출 수 있다(MAY). 호스트 능력보다 높게 설정하면 안 된다(MUST NOT).

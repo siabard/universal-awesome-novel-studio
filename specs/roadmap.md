@@ -179,7 +179,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 ### P3-A. 렌더러
 
-- [ ] **P3-T01** 렌더러 코어
+- [x] **P3-T01** 렌더러 코어
   - 산출물: `{{NS_ROOT}}` 치환, `ns-invoke` 블록을 L0/L1/L2 지시문으로 렌더링, 호스트 템플릿 적용, `ns build`
   - DoD: 같은 블록에 대해 레벨별 스냅샷 테스트가 있다. 렌더링 결과에 플레이스홀더가 남지 않는다.
   - P2에서 넘어온 사항 (Phase 2 requirements):
@@ -193,31 +193,31 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 ### P3-B. 호스트 어댑터
 
-- [ ] **P3-T02** `hosts/pi/` 어댑터
+- [x] **P3-T02** `hosts/pi/` 어댑터
   - 산출물: `.pi/skills/ns-<name>/` 스텁, `.pi/prompts/ns-<name>.md` 슬래시 커맨드, `AGENTS.md` 블록, project trust 안내 문구
   - DoD: `ns build --host pi` 결과를 Pi에서 불러오면 경고 없이 스킬과 커맨드가 로드된다.
   - 의존: P3-T01
-- [ ] **P3-T03** `hosts/claude-code/` 어댑터
+- [x] **P3-T03** `hosts/claude-code/` 어댑터
   - 산출물: `.claude/skills/ns-<name>/`, `CLAUDE.md`(`@AGENTS.md` import), L2 렌더 템플릿(Agent 도구 병렬 호출)
   - DoD: 렌더링 결과의 호출 지시가 원본 Claude Code 호출 방식과 의미상 같다.
   - 의존: P3-T01
-- [ ] **P3-T04** `hosts/oh-my-pi/` 어댑터
+- [x] **P3-T04** `hosts/oh-my-pi/` 어댑터
   - 범위: Oh My Pi는 `.pi/`를 읽지 않으므로 Pi 어댑터를 재사용하지 않는다. `.omp/skills/`(또는 `.agents/skills/`)와 `.omp/prompts/`로 설치하고, L2는 `task` 도구로 렌더링한다(P0-T02 H-01)
   - 의존: P3-T01, P0-T02
-- [ ] **P3-T05** `hosts/antigravity/` 어댑터
+- [x] **P3-T05** `hosts/antigravity/` 어댑터
   - 의존: P3-T01, P0-T02
-- [ ] **P3-T06** `hosts/generic/` 어댑터 (`.agents/skills/ns-<name>/` + `AGENTS.md`, L0)
+- [x] **P3-T06** `hosts/generic/` 어댑터 (`.agents/skills/ns-<name>/` + `AGENTS.md`, L0)
   - 의존: P3-T01
 
 ### P3-C. 설치 수명주기와 명령
 
-- [ ] **P3-T07** `install`
+- [x] **P3-T07** `install`
   - DoD: `.novel-studio/`와 호스트 디렉토리를 만들고 `install.json`을 기록한다. 비 Claude 호스트의 스킬을 공통 위치 `.agents/skills/`에 둘지 호스트 전용 위치에 둘지 결정하고 ADR로 남긴다(P0-T02 H-03, 한 디렉토리에 여러 호스트를 설치할 때의 중복 인식 포함). 결정: 호스트 전용 위치, 한 디렉토리 한 호스트([ADR-0013](decisions/0013-install-layout-single-host.md)). 기존 `AGENTS.md`는 마커 블록만 갱신한다. `WRITING_RULES.md`는 없을 때만 만든다. 두 번 실행해도 결과가 같다(멱등).
   - 의존: P3-T02
-- [ ] **P3-T08** `update` / `uninstall`
+- [x] **P3-T08** `update` / `uninstall`
   - DoD: 해시 비교로 사용자가 고친 파일을 보호한다(`.new` 생성). `uninstall`은 소설 산출물을 절대 건드리지 않는다. 두 동작 모두 테스트로 확인한다.
   - 의존: P3-T07
-- [ ] **P3-T09** `ns-` 슬래시 커맨드 생성 (ADR-0011)
+- [x] **P3-T09** `ns-` 슬래시 커맨드 생성 (ADR-0011)
   - DoD: `/ns-propose`, `/ns-design`, `/ns-design-big`, `/ns-design-small`, `/ns-bootstrap`, `/ns-character`, `/ns-plot-hook`, `/ns-create`, `/ns-polish`, `/ns-rewrite`와 별칭 `/ns-lint`, `/ns-revise`가 Tier 1 호스트에서 생성된다. 인자 전달(`/ns-create EP001-EP005`)이 동작한다. 호스트에 노출되는 이름 중 `ns-` 접두사가 없는 것이 0건이다. 이 검사는 `build`·`install`의 사후 검사(노출 이름 검사 함수)로 돌고, P4-T01에서 `ns check --target`으로 묶는다(Phase 3 Q6).
   - 의존: P3-T02, P3-T03
 
@@ -231,6 +231,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 - [ ] **P4-T01** `ns check` (저장소 모드와 설치 모드)
   - DoD: tech_stack.md 9장의 정적 검사 항목(서브모듈 무변경, `core/` 직접 수정 감지 포함)을 모두 구현한다. 일부러 위반을 넣은 픽스처로 각 검사가 실패하는지 테스트한다.
+  - DoD (Phase 3에서 넘어옴): `--target` 설치 모드는 노출 이름 검사(`tools/lib/render/exposure.ts`의 `checkExposure`, `postcheckTree`)를 다시 쓴다. 설치본의 금지 토큰 허용 기준을 정한다(`hosts/*/` 조각에서 온 호스트 도구 이름은 허용, `templates/render/`·정본에서 온 문장은 금지). `ns-invoke` 표지 주석(`<!-- ns-invoke group=... -->`)으로 그룹을 찾아 설치본을 검사한다.
   - 의존: P3-T01
 - [ ] **P4-T02** 골든 프로젝트 정의
   - 산출물: `examples/mini-novel/` (입력 시나리오: 장르, 플랫폼, 컨셉 키워드; 5화용 `novel-config.md` 예시; 기대 산출물 명세 `expected.md`)
@@ -245,11 +246,14 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - 의존: P4-T03
 - [ ] **P4-T05** Tier 1 스모크 실행: Claude Code (회귀)
   - DoD: 변환된 하네스로 5화를 완주하고 `verify-project`를 통과한다. 기준선과의 차이를 `specs/audit/smoke-results.md`에 기록한다.
+  - DoD (Phase 3에서 넘어옴): `polish`·`rewrite`의 역할 정의 전달 차이(원본은 등록 서브에이전트, 포트는 범용 서브에이전트 + 역할 파일 읽기, ADR-0014)를 기준선과 판정·산출물로 비교한다([render-equivalence-claude-code.md](audit/render-equivalence-claude-code.md) 1 ~ 6번). 스텁/복사 모드 기본값을 정한다(ADR-0005). [p3-exit-run.md](audit/p3-exit-run.md) 3장 #4, #5(작업 지시에 줄 추가, 서브에이전트의 세션 기록 읽기)가 반복되는지 본다.
   - 의존: P4-T04, P3-T03
 - [ ] **P4-T06** Tier 1 스모크 실행: Pi
   - DoD: L0(그리고 P0-T03에서 채택했다면 L1/L2)로 5화를 완주하고 `verify-project`를 통과한다. 리서치 폴백과 MCP 질문 흐름을 확인한다.
+  - DoD (Phase 3에서 넘어옴): Pi의 기본 능력 수준과 스텁/복사 모드 기본값을 다시 정한다(ADR-0012, ADR-0005). L0 오케스트레이터가 고정 문구(L0 알림, 리서치 경고)를 글자 그대로 출력하는 횟수를 센다([p3-exit-run.md](audit/p3-exit-run.md) 3장 #3).
   - 의존: P4-T04, P3-T02
 - [ ] **P4-T07** Tier 2 스모크 실행: Oh My Pi, Antigravity
+  - DoD (Phase 3에서 넘어옴): Oh My Pi L2 `task` 형식의 기능 실측(P3에서는 공급자 429로 못 함)과 대화형 `/` 자동완성의 같은 이름 중복 표시, Antigravity IDE 체크리스트([p3-host-load.md](audit/p3-host-load.md) 3.3, 4.3).
   - 의존: P4-T04, P3-T04, P3-T05
 - [ ] **P4-T08** 원본 업데이트 리허설
   - 산출물: `tools/test/fixtures/upstream-next/` (원본에 변경을 가한 합성 픽스처: 오버레이 대상 구간 수정, 새 `Agent(` 호출 추가, 새 `${CLAUDE_PLUGIN_ROOT}` 참조, 새 스킬 추가). 가능하면 실제 원본의 최신 커밋으로도 수행한다.
@@ -257,6 +261,7 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - 의존: P2-T04, P2-T05, P1-T04
 - [ ] **P4-T09** 발견 결함 수정 루프
   - DoD: 스모크와 리허설에서 나온 결함을 모두 수정하거나 알려진 제약으로 문서화한다. Tier 1 재검증을 통과한다.
+  - 입력 (Phase 3에서 넘어옴): [p3-exit-run.md](audit/p3-exit-run.md) 3장의 P4-T09 분류 항목 3건.
   - 의존: P4-T05, P4-T06, P4-T08
 
 **Exit Criteria**: `npm run verify`가 통과한다. Tier 1 두 호스트의 스모크 결과가 PASS다. 원본 업데이트 리허설이 성공했다.
@@ -302,3 +307,4 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 - [ ] **P6-T04** Pi 전용 확장(Extension) 패키지: L2 병렬 실행과 진행률 UI (P0-T03 결과에 따라)
 - [ ] **P6-T05** 원본(upstream)에 기여: 깨진 상대참조 수정 등 호스트와 무관한 결함
 - [ ] **P6-T06** 원본 업데이트 감지 보조: `ns upstream status`에 원본 최신 릴리스 비교와 변경 파일 요약 추가
+- [ ] **P6-T07** 한 소설 디렉토리에 여러 호스트 동시 설치 (Phase 3 Q2에서 한 디렉토리 한 호스트로 정함, [ADR-0013](decisions/0013-install-layout-single-host.md))
