@@ -44,9 +44,9 @@ const COMMANDS: Command[] = [
   },
   {
     name: 'build',
-    usage: 'build --host <h> [--level Lx] [--out dist/<h>]',
-    summary: '호스트별 렌더링 결과를 디렉토리로 출력한다',
-    plannedPhase: 'P3',
+    usage: 'build --host <h> [--level Lx] [--mode stub|copy] [--model m] [--thinking t] [--out dist/<h>]',
+    summary: '호스트별 렌더링 결과를 디렉토리로 출력한다 (빈 디렉토리에 설치한 결과와 같다)',
+    run: async (ctx) => (await import('./lib/commands/build.ts')).run(ctx),
   },
   {
     name: 'install',
@@ -82,7 +82,7 @@ const COMMANDS: Command[] = [
     name: 'hosts',
     usage: 'hosts',
     summary: '지원 호스트와 기본 능력 수준을 출력한다',
-    plannedPhase: 'P3',
+    run: async (ctx) => (await import('./lib/commands/hosts.ts')).run(ctx),
   },
 ];
 

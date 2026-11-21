@@ -1,0 +1,13 @@
+{
+  "id": "generic",
+  "name": "Generic (AGENTS.md)",
+  "tier": 3,
+  "defaultLevel": "L0",
+  "maxLevel": "L0",
+  "levelReason": "서브에이전트 도구를 알 수 없으므로 L0만 렌더링한다 (Phase 3 D11)",
+  "skillsDir": ".agents/skills",
+  "commands": { "skillNames": false, "filesDir": null, "files": "none", "aliasSkills": false },
+  "argsToken": null,
+  "contextFiles": ["AGENTS.md"],
+  "childModelOptions": false
+}

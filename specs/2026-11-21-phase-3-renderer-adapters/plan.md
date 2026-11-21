@@ -64,17 +64,17 @@
 
 ## 1. 렌더러 코어 (P3-T01)
 
-- [ ] 1.1 `tools/lib/render/hosts.ts`: `host.json` 로더와 검사 (D3, D11)
+- [x] 1.1 `tools/lib/render/hosts.ts`: `host.json` 로더와 검사 (D3, D11)
   - 필수 키, 값 범위(`L0`/`L1`/`L2`), `defaultLevel <= maxLevel`, 디렉토리 이름 규칙. 오류는 파일 경로와 키를 적는다
   - `hosts/<h>/host.json` 5개를 이 단계에서 값만 채워 만든다. 렌더 조각은 각 어댑터 작업에서 더한다
-- [ ] 1.2 `tools/lib/render/placeholders.ts`: 설치 시점 변수 치환 (D2)
+- [x] 1.2 `tools/lib/render/placeholders.ts`: 설치 시점 변수 치환 (D2)
   - 허용 집합 밖의 `{{X}}`는 오류(파일:줄). 치환 후 `\{\{[A-Z_]+\}\}` 0건 검사
   - 조각 파일 맨 앞 HTML 주석 제거 규칙
-- [ ] 1.3 프로토콜 문서와 템플릿을 고친다
+- [x] 1.3 프로토콜 문서와 템플릿을 고친다
   - `protocol/invocation.md` 7.1 5번과 7.2: "호스트가 역할 정의를 등록해 두지 않았다면" 조건을 없애고, 모든 수준에서 작업 지시가 역할 정의 문단으로 시작한다고 적는다. 7.2의 "`prompt`: 변수를 채운 값 + 출력 지시 문단"을 "역할 정의 문단 + 변수를 채운 값 + 출력 지시 문단"으로 (D12, ADR-0014)
   - `templates/AGENTS.block.md`의 "서브에이전트에게 역할을 맡길 때는 ... 역할 정의로 준다"를 같은 규칙(작업 지시 첫 단계에서 읽게 한다)으로 고친다
   - `protocol/invocation.md` 5장 표의 설명 문구에서 이중 중괄호 문자열을 없앤다 (D2). 뜻은 바꾸지 않는다("설치 시점 변수(이중 중괄호)는 설치할 때 이미 채워져 있다" 식). `tools/test/protocol.test.ts`에 "프로토콜 문서의 이중 중괄호는 허용 집합의 실제 자리표시자뿐" 검사를 더한다
-- [ ] 1.4 `templates/render/` 공통 조각 (D4 ~ D10)
+- [x] 1.4 `templates/render/` 공통 조각 (D4 ~ D10)
   - `role-definition.md`(`[역할 정의]`, D12): 모든 호스트·수준의 작업 지시 첫 문단
   - `output.md`(`[출력]`), `reads.md`(`[읽을 파일]`), `replies.md`(`[응답 파일]`): invocation.md 6장 문구 그대로
   - `group-L0.md`, `role-L0.md`: capability-levels.md 4장 절차
@@ -83,28 +83,31 @@
   - `research-precheck.md` (D10)
   - `skill-stub.md`, `command.md` (D13, D14)
   - `mcp-install-generic.md`: `hosts/<h>/mcp-install.md`가 없는 호스트(Generic)의 `{{MCP_INSTALL_GUIDE}}` 공통 문구
-- [ ] 1.5 `tools/lib/render/invoke.ts`: 블록 하나를 수준별 텍스트로 (D5 ~ D8)
+  - 구현 메모 (2026-11-21): 그룹 실행 지시는 `group-head.md`(1 ~ 2단계) + `run-<L>.md`(3 ~ 4단계, L0는 공통, L1/L2는 `hosts/<h>/render/`) + `group-tail.md`(5단계)로 나누었다. `group-L0.md`/`role-L0.md`/`brief.md`는 `run-L0.md`, `mode-note-L0-parallel.md`, 공통 역할 항목 `role.md`(호스트가 `role-<L>.md`로 바꿀 수 있음), `task-prompt.md`, `task-brief.md`가 되었다. 그 밖에 `header-notice.md`, `notice-L0.md`, `notice-L1.md`, `header-protocol.md`, `prefix-note.md`, `args.md`, `alias-stub.md`, `command-alias.md`, `level-note-L<n>.md`, `mode-note-L1-parallel.md`. 호스트 조각에서 쓸 수 있는 선택 조각: `run-<L>-<mode>.md`, `exec-<L>.md`(자식 프로세스 명령 줄), `notice-no-model.md`(D9 (2))
+- [x] 1.5 `tools/lib/render/invoke.ts`: 블록 하나를 수준별 텍스트로 (D5 ~ D8)
   - 입력: 파싱된 블록(`tools/lib/invoke.ts`), 호스트 조각 묶음, 수준, 설치 값
   - 상태 파일 기준 디렉토리 도출(D8), 펜스 길이 선택, 표지 주석, 역할 순서 = 선언 순서
   - L0는 공통 조각, L1/L2는 `hosts/<h>/render/` 조각. 조각이 없는 수준을 요청하면 오류
-- [ ] 1.6 `tools/lib/render/skill.ts`, `tools/lib/render/tree.ts`
+- [x] 1.6 `tools/lib/render/skill.ts`, `tools/lib/render/tree.ts`
   - 스킬: 블록 교체, 머리 안내 삽입(D9, 첫 H1 찾기는 `tools/lib/port/sections.ts`의 펜스 인식 규칙 재사용), 사전 점검 삽입(D10), 변수 치환
   - 에이전트 18개, 스킬 references, 프로토콜 5개(`{{LEVEL}}`, `{{MCP_INSTALL_GUIDE}}`) 렌더링 -> `.novel-studio/` 트리
   - `AGENTS.md` 블록(`{{HOST}}`, `{{LEVEL}}`, `{{LEVEL_NOTE}}`, `{{HOST_NOTES}}`), `WRITING_RULES.md` seed
   - 어댑터 인터페이스: 어댑터는 공통 트리에 호스트 디렉토리 파일(스텁, 명령, 추가 컨텍스트 파일)을 더한다. 역할 정의를 호스트에 등록하는 자리는 두지 않는다(D12). 이 단계에서는 인터페이스와 빈 구현만 둔다
-- [ ] 1.7 `ns build --host <h> [--level Lx] [--mode stub|copy] [--out <dir>]` (D1, D21, D24)
+  - 구현 메모 (2026-11-21): 스텁·별칭 스킬·명령 파일·컨텍스트 파일 블록은 `host.json` 값(D3)만으로 렌더러가 만든다(호스트 분기 코드 없음). `tools/lib/render/adapters.ts`의 `extraFiles`는 `host.json`으로 표현할 수 없는 파일이 생길 때만 쓰며 지금은 비어 있다. 실제 호스트 빌드에는 `hosts/<h>/notes.md`(D15)와 L1/L2 조각, Claude Code는 `hosts/claude-code/CLAUDE.block.md`가 필요하므로 각 어댑터 작업(그룹 3, 4, 6 ~ 8)에서 더한다. 그 전에는 `ns build --host <h>`가 "호스트 안내 파일이 없다"로 실패한다(종료 코드 1)
+- [x] 1.7 `ns build --host <h> [--level Lx] [--mode stub|copy] [--out <dir>]` (D1, D21, D24)
   - 출력 디렉토리 규칙, 사용법 오류(모르는 호스트, 최대 수준 초과, 호스트에 맞지 않는 옵션)는 종료 코드 2
   - `install.json`도 쓴다(D1, D16). 원본 커밋·버전은 `port/upstream.lock.json`, 포크 버전은 `package.json`
   - 사후 검사: 자리표시자 0건, 노출 이름 검사(D25는 함수 틀만, 어댑터가 생기면 채움)
-- [ ] 1.8 `ns hosts` (D26). `tools/ns.ts`의 `plannedPhase` 표시를 구현된 명령에서 지운다
-- [ ] 1.9 테스트
+  - 구현 메모 (2026-11-21): 노출 이름 검사는 `host.json`의 `commands` 값으로 기대 목록을 정하므로 이 단계에서 완성했다(`tools/lib/render/exposure.ts`, 위반 픽스처 3종 포함). 사후 검사는 렌더링되지 않은 `ns-invoke` 펜스(스킬), 호스트 에이전트 등록 경로, `--append-system-prompt`도 본다. 그룹 11.1은 5개 호스트 × 지원 수준 통과 확인만 남는다
+- [x] 1.8 `ns hosts` (D26). `tools/ns.ts`의 `plannedPhase` 표시를 구현된 명령에서 지운다
+- [x] 1.9 테스트
   - `tools/test/render/placeholders.test.ts`, `hosts.test.ts`: 오류 사례 포함
   - `tools/test/render/invoke.test.ts`: 픽스처 블록(형식 A `parallel` 4역할, B1 `brief` `parallel` 2역할 백틱 4개 펜스, B2 + `needs`, `reads` 있는 블록, `_replies/` 있는 블록)을 테스트용 호스트로 L0/L1/L2 렌더링한 **스냅샷** (D22, roadmap DoD)
   - `tools/test/render/core-invariants.test.ts`: 실제 `core/`를 테스트용 호스트의 L0/L1/L2로 렌더링해 불변식(D22) 검사. 프롬프트 보존(D6)은 18블록 × 3수준
   - `tools/test/cli.test.ts`: `build`, `hosts`의 사용법 오류와 종료 코드
   - 결정성: 같은 입력으로 `build`를 두 번 하면 출력 트리가 바이트 단위로 같다
-- [ ] 1.10 `package.json` scripts에 `build`(`node tools/ns.ts build`)를 더한다. `verify`는 바꾸지 않는다(빌드 검사는 `npm test`가 한다)
-- [ ] 1.11 검증 V1을 수행하고 커밋한다 (`feat(P3-T01): ...`)
+- [x] 1.10 `package.json` scripts에 `build`(`node tools/ns.ts build`)를 더한다. `verify`는 바꾸지 않는다(빌드 검사는 `npm test`가 한다)
+- [x] 1.11 검증 V1을 수행하고 커밋한다 (`feat(P3-T01): ...`)
 
 ## 2. 중간 리뷰 1: 렌더링 문구
 

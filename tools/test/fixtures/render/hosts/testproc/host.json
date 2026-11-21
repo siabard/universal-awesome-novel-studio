@@ -1,0 +1,12 @@
+{
+  "id": "testproc",
+  "name": "Test Proc",
+  "tier": 2,
+  "defaultLevel": "L0",
+  "maxLevel": "L2",
+  "skillsDir": ".testproc/skills",
+  "commands": { "skillNames": false, "filesDir": ".testproc/prompts", "files": "all", "aliasSkills": false },
+  "argsToken": "$ARGUMENTS",
+  "contextFiles": ["AGENTS.md"],
+  "childModelOptions": true
+}

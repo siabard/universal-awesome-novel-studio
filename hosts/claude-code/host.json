@@ -1,0 +1,12 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "tier": 1,
+  "defaultLevel": "L2",
+  "maxLevel": "L2",
+  "skillsDir": ".claude/skills",
+  "commands": { "skillNames": true, "filesDir": ".claude/commands", "files": "aliases", "aliasSkills": false },
+  "argsToken": "$ARGUMENTS",
+  "contextFiles": ["AGENTS.md", "CLAUDE.md"],
+  "childModelOptions": false
+}

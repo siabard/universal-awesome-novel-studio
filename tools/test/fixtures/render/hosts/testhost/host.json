@@ -1,0 +1,12 @@
+{
+  "id": "testhost",
+  "name": "Test Host",
+  "tier": 2,
+  "defaultLevel": "L2",
+  "maxLevel": "L2",
+  "skillsDir": ".testhost/skills",
+  "commands": { "skillNames": true, "filesDir": ".testhost/commands", "files": "aliases", "aliasSkills": false },
+  "argsToken": "$ARGUMENTS",
+  "contextFiles": ["AGENTS.md"],
+  "childModelOptions": false
+}

@@ -11,6 +11,7 @@ import { test } from 'node:test';
 import { forbiddenTokens } from '../../port/forbidden-tokens.ts';
 import { findInvokeBlocks, parseCapabilityIds, parseInvoke, validateInvoke } from '../lib/invoke.ts';
 import { scanTokens } from '../lib/port/postcheck.ts';
+import { INSTALL_VARS } from '../lib/render/placeholders.ts';
 import { REPO_ROOT } from './helpers.ts';
 
 const PROTOCOL = path.join(REPO_ROOT, 'protocol');
@@ -111,4 +112,21 @@ test('research-fallback.md: MCP 안내는 자리표시자 하나뿐이고 호스
     assert.ok(fs.existsSync(p), p);
     assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /\p{Extended_Pictographic}/u, p);
   }
+});
+
+test('프로토콜 문서의 이중 중괄호는 허용 집합의 실제 자리표시자뿐이다 (Phase 3 D2)', () => {
+  const bad: string[] = [];
+  for (const name of fs.readdirSync(PROTOCOL).filter((n) => n.endsWith('.md'))) {
+    for (const m of read(name).matchAll(/\{\{([^}]*)\}\}/g)) {
+      if (!(INSTALL_VARS as readonly string[]).includes(m[1]!)) bad.push(`${name}: ${m[0]}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('invocation.md: 역할 정의 전달 규칙이 하나다 (Phase 3 D12, ADR-0014)', () => {
+  const doc = read('invocation.md');
+  assert.doesNotMatch(doc, /등록해 두지 않았다면/);
+  assert.match(doc, /모든 수준에서 역할에게 주는 작업 지시는 역할 정의 문단\(7\.2\)으로 시작하며/);
+  assert.match(doc, /- `prompt`: 역할 정의 문단 \+ 변수를 채운 값 \+ 6장의 출력 지시 문단/);
 });

@@ -46,7 +46,7 @@
 ### 작업 규칙
 
 - 명령을 실행하기 전에 `.novel-studio/protocol/`의 문서를 읽는다. 특히 도구 용어는 `.novel-studio/protocol/capabilities.md`를 따른다. 스킬 문서의 "파일 읽기(read)", "검색 카운트(search.count)" 같은 표기는 능력 용어이며, 이 호스트에서 쓸 도구는 그 문서의 매핑 표에서 고른다.
-- 서브에이전트에게 역할을 맡길 때는 `.novel-studio/agents/<역할>.md`를 역할 정의로 준다. 서브에이전트를 쓸 수 없는 수준이면 직접 그 파일을 읽고 역할을 수행한다.
+- 역할에게 작업을 맡길 때는 작업 지시의 첫 단계로 `.novel-studio/agents/<역할>.md`를 읽게 한다. 서브에이전트, 자식 프로세스, 직접 수행 모두 같다. 서브에이전트를 쓸 수 없는 수준이면 직접 그 파일을 읽고 역할을 수행한다.
 - 소설 산출물(`design/`, `episode/`, `revision/`, `_workspace/`, `novel-config.md`)은 스킬 절차가 정한 경로에만 쓴다.
 
 ### 집필 규칙 파일

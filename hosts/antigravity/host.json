@@ -1,0 +1,12 @@
+{
+  "id": "antigravity",
+  "name": "Antigravity",
+  "tier": 2,
+  "defaultLevel": "L2",
+  "maxLevel": "L2",
+  "skillsDir": ".agent/skills",
+  "commands": { "skillNames": true, "filesDir": null, "files": "none", "aliasSkills": true },
+  "argsToken": null,
+  "contextFiles": ["AGENTS.md"],
+  "childModelOptions": false
+}

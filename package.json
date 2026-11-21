@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tools/test/**/*.test.ts\"",
     "port": "node tools/ns.ts port",
+    "build": "node tools/ns.ts build",
     "port:dry": "node tools/ns.ts port --dry-run",
     "verify": "npm run typecheck && npm test && npm run port:dry"
   },

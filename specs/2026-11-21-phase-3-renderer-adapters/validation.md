@@ -17,23 +17,23 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V1.1 | 레벨별 스냅샷 (roadmap DoD) | `node --test tools/test/render/invoke.test.ts` | 같은 픽스처 블록 5종(형식 A `parallel`, B1 `brief` 백틱 4개, B2 + `needs`, `reads`, `_replies/`)의 L0/L1/L2 스냅샷이 있고 통과 | |
-| V1.2 | 자리표시자 0건 (roadmap DoD) | `node --test tools/test/render/core-invariants.test.ts`와 `grep -rnE '\{\{[A-Z_]+\}\}' dist/` (모든 호스트·수준 빌드 후) | 출력 없음. 허용 집합 밖 `{{X}}` 입력은 파일:줄과 함께 실패 | |
-| V1.3 | 프롬프트 보존 (D6) | 같은 불변식 테스트 | 18블록 × L0/L1/L2 모두 렌더링된 펜스에서 앞의 역할 정의 문단과 뒤의 출력 지시 문단을 뗀 값 == 블록 `prompt`/`brief` (바이트 단위) | |
-| V1.3a | 역할 정의 전달 규칙 하나 (D12, ADR-0014) | 불변식 테스트: 모든 호스트·수준 빌드 | 모든 역할 작업 지시의 첫 문단이 `templates/render/role-definition.md`에서 온 같은 문단(역할 이름만 다름). 어떤 빌드에도 호스트 에이전트 등록 파일(`.claude/agents/` 등)과 `--append-system-prompt`가 없음 | |
-| V1.3b | 프로토콜 정합 (D12) | `protocol/invocation.md` 7.1·7.2, `templates/AGENTS.block.md` 열람 | "등록해 두지 않았다면" 조건이 없어지고, 작업 지시가 역할 정의 문단으로 시작한다는 규칙과 렌더러 동작이 같음 | |
-| V1.4 | 블록 교체 | 같은 테스트 | 렌더링된 스킬에 `ns-invoke` 펜스 0개, 표지 주석 18쌍(스킬별 개수: propose 2, design-big 4, design-small 3, create 3, polish 3, rewrite 3) | |
-| V1.5 | 출력 지시 문단 (D6) | 스냅샷 열람 | 문구가 invocation.md 6장과 같음. `[읽을 파일]`은 `reads`가 있을 때만, `[응답 파일]`은 `_replies/` 출력이 있을 때만 | |
-| V1.6 | `brief` 렌더링 (D7) | `create-p1` 스냅샷 | 조립 지시(항목 전부, "반드시 포함" 글자 그대로, 지시 추가 금지) + 명세 원문 + 출력 지시 문단 | |
-| V1.7 | 상태 파일 경로 (D8) | 불변식 테스트 | 18블록의 상태 파일 경로가 기대값과 같음(예: `{WORK_DIR}/_workspace/_status/polish-p1-ep{NNN}.md`, `_workspace/_status/propose-research.md`, `{REWRITE_WORK_DIR}/_workspace/_status/rewrite-p1-ep{NNN}.md`). 기준 없는 픽스처 블록은 실패 | |
-| V1.8 | 머리 안내 (D9) | 불변식 테스트와 스냅샷 | L1: `parallel` 그룹이 있는 스킬 3개(polish, rewrite, create)에만 L1 알림. L0: 그룹이 있는 스킬 6개에 L0 알림. L2: 알림 없음. 그룹 없는 스킬 4개는 렌더링 전후가 변수 치환 외에 같음 | |
-| V1.9 | 리서치 사전 점검 (D10) | 불변식 테스트 | `needs: [web.search]` 블록 3개 앞에만 사전 점검 문단. 모르는 능력 ID 픽스처는 실패 | |
-| V1.10 | 프로토콜 렌더링 | `dist/<h>/.novel-studio/protocol/` 열람 | 5개 문서. `{{LEVEL}}`이 설치 수준, `{{MCP_INSTALL_GUIDE}}`가 호스트 안내(유지보수자 주석 제거됨)로 채워짐. invocation.md 5장 표가 뜻이 통함(D2) | |
-| V1.11 | 공통 조각 중립성 (D4) | `node --test tools/test/render/` 안의 조각 검사 | `templates/render/`의 금지 토큰 0건 | |
-| V1.12 | 결정성 | 테스트: 같은 입력으로 `build` 두 번 | 출력 트리 바이트 동일 | |
-| V1.13 | CLI | `node tools/ns.ts build --host nope; echo $?`, `--level L3`, Generic에 `--level L1`, Claude Code에 `--model x` | 각각 종료 코드 `2`와 한국어 메시지. `node tools/ns.ts hosts`가 5개 호스트 표 출력 | |
-| V1.14 | 출력 디렉토리 규칙 (D21) | 테스트: `dist/` 밖의 비어 있지 않은 디렉토리로 `--out` | 종료 코드 `2`, 디렉토리 무변경 | |
-| V1.15 | 런타임 의존 | `package.json` `dependencies` | 없음 | |
+| V1.1 | 레벨별 스냅샷 (roadmap DoD) | `node --test tools/test/render/invoke.test.ts` | 같은 픽스처 블록 5종(형식 A `parallel`, B1 `brief` 백틱 4개, B2 + `needs`, `reads`, `_replies/`)의 L0/L1/L2 스냅샷이 있고 통과 | PASS (2026-11-21). `tools/test/render/__snapshots__/` 블록 5종 × L0/L1/L2 (testhost) + `a-parallel`, `replies` (testproc, 모델 지정) |
+| V1.2 | 자리표시자 0건 (roadmap DoD) | `node --test tools/test/render/core-invariants.test.ts`와 `grep -rnE '\{\{[A-Z_]+\}\}' dist/` (모든 호스트·수준 빌드 후) | 출력 없음. 허용 집합 밖 `{{X}}` 입력은 파일:줄과 함께 실패 | PASS (2026-11-21, 픽스처 호스트 testhost·testproc × L0/L1/L2). 실제 5개 호스트의 `dist/` grep은 `notes.md`·L1/L2 조각이 생기는 각 어댑터 검증(V3, V4, V6 ~ V8)에서 한다. 허용 집합 밖 입력은 `placeholders.test.ts` |
+| V1.3 | 프롬프트 보존 (D6) | 같은 불변식 테스트 | 18블록 × L0/L1/L2 모두 렌더링된 펜스에서 앞의 역할 정의 문단과 뒤의 출력 지시 문단을 뗀 값 == 블록 `prompt`/`brief` (바이트 단위) | PASS (2026-11-21). 18블록(역할 23개) × L0/L1/L2 × 호스트 2개 + 모델 지정 + copy. brief는 명세 펜스 == `brief` |
+| V1.3a | 역할 정의 전달 규칙 하나 (D12, ADR-0014) | 불변식 테스트: 모든 호스트·수준 빌드 | 모든 역할 작업 지시의 첫 문단이 `templates/render/role-definition.md`에서 온 같은 문단(역할 이름만 다름). 어떤 빌드에도 호스트 에이전트 등록 파일(`.claude/agents/` 등)과 `--append-system-prompt`가 없음 | PASS (2026-11-21). 모든 작업 지시 펜스의 첫 문단이 역할 정의 문단. 사후 검사가 에이전트 등록 경로와 `--append-system-prompt`를 거부(`exposure.test.ts`) |
+| V1.3b | 프로토콜 정합 (D12) | `protocol/invocation.md` 7.1·7.2, `templates/AGENTS.block.md` 열람 | "등록해 두지 않았다면" 조건이 없어지고, 작업 지시가 역할 정의 문단으로 시작한다는 규칙과 렌더러 동작이 같음 | PASS (2026-11-21). invocation.md 7.1 5번, 7.2, 5장 표, AGENTS.block.md 작업 규칙. `protocol.test.ts`가 대조 |
+| V1.4 | 블록 교체 | 같은 테스트 | 렌더링된 스킬에 `ns-invoke` 펜스 0개, 표지 주석 18쌍(스킬별 개수: propose 2, design-big 4, design-small 3, create 3, polish 3, rewrite 3) | PASS (2026-11-21) |
+| V1.5 | 출력 지시 문단 (D6) | 스냅샷 열람 | 문구가 invocation.md 6장과 같음. `[읽을 파일]`은 `reads`가 있을 때만, `[응답 파일]`은 `_replies/` 출력이 있을 때만 | PASS (2026-11-21). `fragments.test.ts`가 6장 문구와 대조, `invoke.test.ts`가 조건 확인 |
+| V1.6 | `brief` 렌더링 (D7) | `create-p1` 스냅샷 | 조립 지시(항목 전부, "반드시 포함" 글자 그대로, 지시 추가 금지) + 명세 원문 + 출력 지시 문단 | PASS (2026-11-21). 스냅샷 `b1-brief.testhost.md` (실제 `create-p1`은 불변식 테스트) |
+| V1.7 | 상태 파일 경로 (D8) | 불변식 테스트 | 18블록의 상태 파일 경로가 기대값과 같음(예: `{WORK_DIR}/_workspace/_status/polish-p1-ep{NNN}.md`, `_workspace/_status/propose-research.md`, `{REWRITE_WORK_DIR}/_workspace/_status/rewrite-p1-ep{NNN}.md`). 기준 없는 픽스처 블록은 실패 | PASS (2026-11-21). 18개 기대값 표와 대조. 기준 없는 픽스처는 실패 |
+| V1.8 | 머리 안내 (D9) | 불변식 테스트와 스냅샷 | L1: `parallel` 그룹이 있는 스킬 3개(polish, rewrite, create)에만 L1 알림. L0: 그룹이 있는 스킬 6개에 L0 알림. L2: 알림 없음. 그룹 없는 스킬 4개는 렌더링 전후가 변수 치환 외에 같음 | PASS (2026-11-21) |
+| V1.9 | 리서치 사전 점검 (D10) | 불변식 테스트 | `needs: [web.search]` 블록 3개 앞에만 사전 점검 문단. 모르는 능력 ID 픽스처는 실패 | PASS (2026-11-21). 모르는 능력 ID(`web.fetch`) 픽스처는 실패 |
+| V1.10 | 프로토콜 렌더링 | `dist/<h>/.novel-studio/protocol/` 열람 | 5개 문서. `{{LEVEL}}`이 설치 수준, `{{MCP_INSTALL_GUIDE}}`가 호스트 안내(유지보수자 주석 제거됨)로 채워짐. invocation.md 5장 표가 뜻이 통함(D2) | PASS (2026-11-21, testhost: `mcp-install.md`가 없어 공통 문구). 호스트별 `mcp-install.md` 반영은 각 어댑터 검증에서 다시 본다 |
+| V1.11 | 공통 조각 중립성 (D4) | `node --test tools/test/render/` 안의 조각 검사 | `templates/render/`의 금지 토큰 0건 | PASS (2026-11-21). 조각 28개 |
+| V1.12 | 결정성 | 테스트: 같은 입력으로 `build` 두 번 | 출력 트리 바이트 동일 | PASS (2026-11-21). 메모리 트리 비교 + `ns build` 두 번 출력 비교 |
+| V1.13 | CLI | `node tools/ns.ts build --host nope; echo $?`, `--level L3`, Generic에 `--level L1`, Claude Code에 `--model x` | 각각 종료 코드 `2`와 한국어 메시지. `node tools/ns.ts hosts`가 5개 호스트 표 출력 | PASS (2026-11-21) |
+| V1.14 | 출력 디렉토리 규칙 (D21) | 테스트: `dist/` 밖의 비어 있지 않은 디렉토리로 `--out` | 종료 코드 `2`, 디렉토리 무변경 | PASS (2026-11-21) |
+| V1.15 | 런타임 의존 | `package.json` `dependencies` | 없음 | PASS (2026-11-21). `dependencies` 없음 |
 
 ## V2. 중간 리뷰 1 (렌더링 문구)
 
