@@ -5,14 +5,12 @@
   { "file": "agents/domain-researcher.md", "token": "send-message", "task": "P2-T07", "count": 1 },
   { "file": "agents/domain-researcher.md", "token": "tool-name", "task": "P2-T09", "count": 7 },
   { "file": "agents/plot-hook-engineer.md", "token": "send-message", "task": "P2-T07", "count": 1 },
-  { "file": "skills/create/SKILL.md", "token": "command-unprefixed", "task": "P1-T08", "count": 16 },
   { "file": "skills/create/SKILL.md", "token": "general-purpose", "task": "P2-T06", "count": 4 },
   { "file": "skills/create/SKILL.md", "token": "run-in-background", "task": "P2-T06", "count": 3 },
   { "file": "skills/create/SKILL.md", "token": "subagent-type", "task": "P2-T06", "count": 4 },
   { "file": "skills/create/SKILL.md", "token": "task-output", "task": "P2-T06", "count": 1 },
   { "file": "skills/design-big/SKILL.md", "token": "agent-team", "task": "P2-T07", "count": 1 },
   { "file": "skills/design-big/SKILL.md", "token": "agent-type", "task": "P2-T07", "count": 3 },
-  { "file": "skills/design-big/SKILL.md", "token": "command-unprefixed", "task": "P1-T08", "count": 1 },
   { "file": "skills/design-big/SKILL.md", "token": "general-purpose", "task": "P2-T07", "count": 4 },
   { "file": "skills/design-big/SKILL.md", "token": "send-message", "task": "P2-T07", "count": 12 },
   { "file": "skills/design-big/SKILL.md", "token": "subagent-type", "task": "P2-T07", "count": 1 },
@@ -35,11 +33,8 @@
   { "file": "skills/design/references/genre-dna-framework.md", "token": "tool-name", "task": "P2-T09", "count": 1 },
   { "file": "skills/polish/SKILL.md", "token": "agent-call", "task": "P2-T06", "count": 6 },
   { "file": "skills/polish/SKILL.md", "token": "agent-tool", "task": "P2-T06", "count": 3 },
-  { "file": "skills/polish/SKILL.md", "token": "command-unprefixed", "task": "P1-T08", "count": 15 },
-  { "file": "skills/polish/references/design-document-map.md", "token": "command-unprefixed", "task": "P1-T08", "count": 1 },
   { "file": "skills/propose/SKILL.md", "token": "general-purpose", "task": "P2-T06", "count": 2 },
   { "file": "skills/propose/SKILL.md", "token": "subagent-type", "task": "P2-T06", "count": 2 },
   { "file": "skills/rewrite/SKILL.md", "token": "agent-call", "task": "P2-T06", "count": 4 },
-  { "file": "skills/rewrite/SKILL.md", "token": "agent-tool", "task": "P2-T06", "count": 2 },
-  { "file": "skills/rewrite/SKILL.md", "token": "command-unprefixed", "task": "P1-T08", "count": 16 }
+  { "file": "skills/rewrite/SKILL.md", "token": "agent-tool", "task": "P2-T06", "count": 2 }
 ]

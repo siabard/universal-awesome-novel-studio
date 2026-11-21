@@ -93,12 +93,12 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V8.1 | 접두사 없는 명령 0건 | 감사 문서의 `command` 재현 명령을 `core`에 실행 | `project-config-template.md:272`("윤문/rewrite") 1줄 외 출력 없음 | |
-| V8.2 | `/ns-*` 표기 | `grep -rnoE '/ns-[a-z-]+' core \| sort \| uniq -c` | 원본에 나온 명령·별칭만 있음. 총 출현이 감사 값(49)과 같음 | |
-| V8.3 | 경로 보존 | `grep -rn 'skills/ns-' core` | 출력 없음 | |
-| V8.4 | frontmatter | `create`, `polish`, `rewrite` `SKILL.md`의 description | `/ns-create`, `/ns-polish`, `/ns-lint`, `/ns-rewrite`, `/ns-revise` 표기. 1024자 이하 (V4.6 재확인) | |
-| V8.5 | 경계 사례 테스트 | `node --test tools/test/rules/command-prefix.test.ts` | plan 8.2의 바꿈·바꾸지 않음 사례 모두 통과 | |
-| V8.6 | 적용 횟수 | lock의 `command-prefix` | `49` | |
+| V8.1 | 접두사 없는 명령 0건 | 감사 문서의 `command` 재현 명령을 `core`에 실행 | `project-config-template.md:272`("윤문/rewrite") 1줄 외 출력 없음 | PASS 2026-11-21: `project-config-template.md:272`("윤문/rewrite") 1줄 외 출력 없음 |
+| V8.2 | `/ns-*` 표기 | `grep -rnoE '/ns-[a-z-]+' core \| sort \| uniq -c` | 원본에 나온 명령·별칭만 있음. 총 출현이 감사 값(49)과 같음 | PASS 2026-11-21: `/ns-create` 13, `/ns-polish` 18, `/ns-rewrite` 16, `/ns-lint` 1, `/ns-revise` 1, 합계 49 |
+| V8.3 | 경로 보존 | `grep -rn 'skills/ns-' core` | 출력 없음 | PASS 2026-11-21: 출력 없음 |
+| V8.4 | frontmatter | `create`, `polish`, `rewrite` `SKILL.md`의 description | `/ns-create`, `/ns-polish`, `/ns-lint`, `/ns-rewrite`, `/ns-revise` 표기. 1024자 이하 (V4.6 재확인) | PASS 2026-11-21: create `/ns-create`, polish `/ns-polish`·`/ns-lint`, rewrite `/ns-rewrite`·`/ns-revise`. frontmatter 검사 통과(1024자 이하) |
+| V8.5 | 경계 사례 테스트 | `node --test tools/test/rules/command-prefix.test.ts` | plan 8.2의 바꿈·바꾸지 않음 사례 모두 통과 | PASS 2026-11-21: 4개 테스트 통과 (바꿈 12종, 바꾸지 않음 9종, 명령·별칭 12개, 멱등) |
+| V8.6 | 적용 횟수 | lock의 `command-prefix` | `49` | PASS 2026-11-21: `49` (감사 33줄 49회와 같음) |
 
 ## V9. 중간 리뷰
 

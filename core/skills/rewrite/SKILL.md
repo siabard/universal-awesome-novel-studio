@@ -1,6 +1,6 @@
 ---
 name: rewrite
-description: "에피소드 재작성(rewrite) 스킬. 설정문서(캐릭터시트, 플롯가이드, 부트스트랩) 변경에 따라 기존 에피소드를 분석하고 재작성한다. '/rewrite', '/revise', '/rewrite {프로젝트명}', '/rewrite EP051', '/rewrite {프로젝트명} EP001-EP010' 으로 실행. '에피소드 재작성', '리바이즈', '리라이트', 'rewrite', 'revise' 모두 트리거. 설정문서가 바뀌어서 에피소드를 다시 써야 할 때, 캐릭터 입체성이 부족해서 대폭 수정이 필요할 때 사용."
+description: "에피소드 재작성(rewrite) 스킬. 설정문서(캐릭터시트, 플롯가이드, 부트스트랩) 변경에 따라 기존 에피소드를 분석하고 재작성한다. '/ns-rewrite', '/ns-revise', '/ns-rewrite {프로젝트명}', '/ns-rewrite EP051', '/ns-rewrite {프로젝트명} EP001-EP010' 으로 실행. '에피소드 재작성', '리바이즈', '리라이트', 'rewrite', 'revise' 모두 트리거. 설정문서가 바뀌어서 에피소드를 다시 써야 할 때, 캐릭터 입체성이 부족해서 대폭 수정이 필요할 때 사용."
 ---
 
 # Rewrite — 에피소드 재작성 팀 오케스트레이터
@@ -41,12 +41,12 @@ Phase 3 (검증 — 순차)
 ## 실행 방법
 
 ```
-/rewrite                    ← 기본 프로젝트의 다음 미완료 에피소드부터
-/rewrite EP042              ← EP042부터 시작
-/rewrite start              ← EP001부터 전체 시작
-/rewrite EP027-EP076        ← 특정 범위
-/rewrite {프로젝트명}        ← 특정 프로젝트 지정 (예: /rewrite 36억평)
-/rewrite {프로젝트명} EP042  ← 특정 프로젝트 + 특정 에피소드
+/ns-rewrite                    ← 기본 프로젝트의 다음 미완료 에피소드부터
+/ns-rewrite EP042              ← EP042부터 시작
+/ns-rewrite start              ← EP001부터 전체 시작
+/ns-rewrite EP027-EP076        ← 특정 범위
+/ns-rewrite {프로젝트명}        ← 특정 프로젝트 지정 (예: /ns-rewrite 36억평)
+/ns-rewrite {프로젝트명} EP042  ← 특정 프로젝트 + 특정 에피소드
 ```
 
 ---
@@ -76,7 +76,7 @@ LOOP:
           ```
        2. **완료 안내**:
           ```
-          rewrite 완료. `/polish`를 실행하면 rewrite된 에피소드의 문장 품질을 교정합니다.
+          rewrite 완료. `/ns-polish`를 실행하면 rewrite된 에피소드의 문장 품질을 교정합니다.
           fix_plan.md에서 EP{시작}~EP{끝}이 재윤문 대상으로 리셋되었습니다.
           rewrite → polish 순서를 권장합니다.
           ```
@@ -87,13 +87,13 @@ LOOP:
 - **멈추지 않는다**: 에피소드 하나를 끝내면 즉시 다음으로 진행한다.
 - **사용자 입력을 기다리지 않는다**: 자동으로 계속한다.
 - **종료 조건**: rewrite-plan.md의 모든 항목이 `[x]`일 때만 멈춘다.
-- **중단 시 재개**: `/rewrite`를 다시 치면 마지막 미완료 에피소드부터 이어간다.
+- **중단 시 재개**: `/ns-rewrite`를 다시 치면 마지막 미완료 에피소드부터 이어간다.
 
 ---
 
 ## 설정문서 변경 영향도 자동 분석 (Rewrite Trigger)
 
-`/rewrite`를 실행하면 Step 0 이후에 **설정문서 변경 분석**을 자동 수행한다.
+`/ns-rewrite`를 실행하면 Step 0 이후에 **설정문서 변경 분석**을 자동 수행한다.
 이전 rewrite 또는 create 시점의 설정문서와 현재 설정문서를 비교하여 rewrite 대상 EP를 자동 결정한다.
 
 ### 변경 분류 기준
@@ -509,7 +509,7 @@ rewrite의 quality-verifier는 6카테고리 QA만 수행하므로, polish의 12
 재작성 과정에서 새로운 SILENCE 패턴, UNIFORM 반복, TRANS(번역체) 등이
 발생할 수 있으므로, 아래 명령으로 윤문을 재실행하세요:
 
-/polish {프로젝트명} EP{시작}
+/ns-polish {프로젝트명} EP{시작}
 
 재작성 범위: EP{시작}~EP{끝}
 ```

@@ -1,19 +1,19 @@
 {
   "deferred": {
     "byTask": {
-      "P1-T08": 49,
       "P2-T06": 31,
       "P2-T07": 41,
       "P2-T08": 50,
       "P2-T09": 9
     },
-    "total": 180
+    "total": 131
   },
   "fork": {
     "version": "0.0.0"
   },
   "overlays": {},
   "rules": {
+    "command-prefix": 49,
     "cross-skill-ref": 6,
     "ns-root": 51,
     "tool-names": 53,

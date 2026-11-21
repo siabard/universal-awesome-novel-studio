@@ -195,14 +195,14 @@
 
 ## 8. 규칙 `command-prefix` (P1-T08)
 
-- [ ] 8.1 `port/rules/command-prefix.ts` (D16)
+- [x] 8.1 `port/rules/command-prefix.ts` (D16)
   - 대상 이름: `design-big`, `design-small`, `plot-hook`, `propose`, `design`, `bootstrap`, `character`, `create`, `polish`, `lint`, `rewrite`, `revise` (긴 이름 우선)
   - `/name` -> `/ns-name`. 경계 조건은 감사 정규식과 같다
-- [ ] 8.2 경계 사례 단위 테스트
+- [x] 8.2 경계 사례 단위 테스트
   - 바꿈: 줄 첫머리 `/polish`, 작은따옴표·백틱 안 `'/create EP051'`, 표 셀 `| '/create' |`, 코드 블록 안 `/rewrite EP042`, 화살표 앞 `'/rewrite' -> '/polish'`, frontmatter description 안 명령, `/polish {프로젝트명}`
   - 바꾸지 않음: `skills/create/`, `{{NS_ROOT}}/skills/polish/references/`, `./create`, `윤문/rewrite`(감사 오탐), `/creates`, `/create-x`, `/ns-create`(이미 접두사), URL 경로 `https://.../polish`
-- [ ] 8.3 등록, `npm run port`. 적용 횟수를 감사 값(33줄, 49회)과 대조하고 차이가 있으면 이유를 확인한다
-- [ ] 8.4 검증 V8을 수행하고 커밋한다
+- [x] 8.3 등록, `npm run port`. 적용 횟수를 감사 값(33줄, 49회)과 대조하고 차이가 있으면 이유를 확인한다
+- [x] 8.4 검증 V8을 수행하고 커밋한다
 
 ## 9. 중간 리뷰 (Q9)
 

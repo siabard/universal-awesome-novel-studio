@@ -5,6 +5,8 @@
 // 패턴은 감사 문서(specs/audit/claude-dependencies.md 2.1)의 재현 정규식을 따른다.
 // 차이는 specs/audit/forbidden-token-reconciliation.md에 적는다.
 
+import { unprefixedCommandPattern } from './commands.ts';
+
 export interface ForbiddenToken {
   id: string;
   /** g 플래그 필수 */
@@ -13,7 +15,6 @@ export interface ForbiddenToken {
 }
 
 const TOOL_NAMES = 'Read|Write|Edit|Glob|Grep|Bash|WebSearch|WebFetch';
-const COMMANDS = 'design-big|design-small|plot-hook|propose|design|bootstrap|character|create|polish|lint|rewrite|revise';
 
 export const forbiddenTokens: readonly ForbiddenToken[] = [
   { id: 'claude-plugin-root', pattern: /CLAUDE_PLUGIN_ROOT/g, description: 'Claude 플러그인 경로 변수. {{NS_ROOT}}를 쓴다' },
@@ -39,9 +40,9 @@ export const forbiddenTokens: readonly ForbiddenToken[] = [
     description: '호스트 도구 이름 지시어. protocol/capabilities.md의 능력 용어를 쓴다',
   },
   {
-    // 감사 정규식의 앞 글자 조건에 모든 문자(\p{L})·숫자(\p{N})를 더해 "윤문/rewrite" 같은 일반 표기를 제외한다
+    // 경계 조건은 port/commands.ts 참조
     id: 'command-unprefixed',
-    pattern: new RegExp(`(?<![\\p{L}\\p{N}_./{}$-])/(?:${COMMANDS})(?![A-Za-z0-9_/-])`, 'gu'),
+    pattern: unprefixedCommandPattern(),
     description: '접두사 없는 명령 표기. /ns-<name>을 쓴다 (ADR-0011)',
   },
   { id: 'agent-team', pattern: /에이전트 팀/g, description: 'Claude Code 에이전트 팀 실행 모드 선언 (audit F-06)' },
