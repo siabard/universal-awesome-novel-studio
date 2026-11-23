@@ -102,16 +102,17 @@
 
 ## 4. `ns verify-project` (P4-T03)
 
-- [ ] 4.1 `tools/lib/verify/novel-config.ts`: 최소 파서(D14). 실패 시 찾지 못한 부분을 이름으로 보고
-- [ ] 4.2 `tools/lib/verify/records.ts`: `create-plan.md`, `fix_plan.md` 항목 파서(D15), 상태 파일 파서(blackboard.md 3.1), 응답 파일 첫 줄 파서(6장), `_status.md` 모드 파서(research-fallback.md 4장)
-- [ ] 4.3 `tools/lib/verify/rules.ts`: 부록 A 항목, 프로필(D12), `--episodes`(D13). 그룹 기대 목록은 골든 경로 기준으로 화 번호를 펼쳐 만든다
-- [ ] 4.4 `tools/lib/commands/verify-project.ts`와 `tools/ns.ts` 등록. 출력(D16), 사용법 오류(디렉토리 없음, `--episodes` 범위, 모르는 프로필)
-- [ ] 4.5 테스트 `tools/test/verify-project.test.ts` (D17)
+- [x] 4.1 `tools/lib/verify/novel-config.ts`: 최소 파서(D14). 실패 시 찾지 못한 부분을 이름으로 보고
+- [x] 4.2 `tools/lib/verify/records.ts`: `create-plan.md`, `fix_plan.md` 항목 파서(D15), 상태 파일 파서(blackboard.md 3.1), 응답 파일 첫 줄 파서(6장), `_status.md` 모드 파서(research-fallback.md 4장)
+- [x] 4.3 `tools/lib/verify/rules.ts`: 부록 A 항목, 프로필(D12), `--episodes`(D13). 그룹 기대 목록은 골든 경로 기준으로 화 번호를 펼쳐 만든다
+- [x] 4.4 `tools/lib/commands/verify-project.ts`와 `tools/ns.ts` 등록. 출력(D16), 사용법 오류(디렉토리 없음, `--episodes` 범위, 모르는 프로필)
+- [x] 4.5 테스트 `tools/test/verify-project.test.ts` (D17)
   - 합성 픽스처 `tools/test/fixtures/verify/{upstream,ported}/`: 그대로 PASS, 위반마다 해당 항목만 FAIL(에피소드 누락, 설계 문서 누락, 필수 필드 누락, 허용 밖 플랫폼, EP 범위 중첩, `[ ]` 남음, `[△]` -> WARN, 상태 `pending` 남음, 응답 파일 `attempt` 불일치, `WRITING_RULES.md` 없음)
   - 실제 기준선 `examples/mini-novel/_baseline/claude-code/`: 자동 판별 `upstream`, FAIL 0, V-C5·V-B* N/A
   - `--profile ported`로 기준선을 검사하면 V-B*가 FAIL(프로필 강제가 동작함)
   - `expected.md` 표 == `rules.ts` 규칙(D10)
-- [ ] 4.6 검증 V4를 수행하고 커밋한다 (`feat(P4-T03): add ns verify-project`)
+  - 구현 메모 (2026-11-23): (1) 합성 픽스처는 파일로 커밋하지 않고 `tools/test/verify-fixture.ts`가 임시 디렉토리에 만든다(화마다 파일이 수십 개라 생성기가 읽기 쉽다). (2) 판정 항목은 V-J1 ~ V-J4 넷이다(plan 3 구현 메모). (3) 상태 파일이 없을 때도 응답 파일 존재는 따로 본다(V-B3). 상태 파일이 하나도 없는 디렉토리를 `ported`로 강제하면 V-B1은 볼 것이 없어 PASS, 없다는 사실은 V-B2가 FAIL로 알린다. (4) 기준선: PASS 17, N/A 5
+- [x] 4.6 검증 V4를 수행하고 커밋한다 (`feat(P4-T03): add ns verify-project`)
 
 ## 5. 중간 리뷰 1: 검사 도구
 

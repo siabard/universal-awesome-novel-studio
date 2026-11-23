@@ -74,9 +74,9 @@ const COMMANDS: Command[] = [
   },
   {
     name: 'verify-project',
-    usage: 'verify-project <dir> [--episodes N]',
-    summary: '골든 기준으로 프로젝트 산출물의 구조를 검사한다',
-    plannedPhase: 'P4',
+    usage: 'verify-project <dir> [--episodes N] [--profile upstream|ported]',
+    summary: '골든 기준(examples/mini-novel/expected.md)으로 소설 디렉토리의 산출물 구조와 판정 기록을 검사한다',
+    run: async (ctx) => (await import('./lib/commands/verify-project.ts')).run(ctx),
   },
   {
     name: 'hosts',

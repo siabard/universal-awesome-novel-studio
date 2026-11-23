@@ -56,13 +56,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V4.1 | 단위 테스트 | `node --test tools/test/verify-project.test.ts` | 통과. plan 4.5의 위반마다 해당 항목만 FAIL(또는 WARN) | |
-| V4.2 | 기준선 통과 (roadmap DoD) | `node tools/ns.ts verify-project examples/mini-novel/_baseline/claude-code; echo $?` | 프로필 `upstream`(자동), FAIL 0, V-C5·V-B1 ~ V-B4 N/A, 종료 코드 `0` | |
-| V4.3 | 검사 범위 (roadmap DoD) | 출력 열람 | 파일 존재·명명(V-S), `novel-config.md` 필수 필드(V-C), 에피소드 수(V-E), 판정 기록(V-J), 블랙보드 상태(V-B)가 모두 항목으로 나옴 | |
-| V4.4 | 프로필 강제 | `... --profile ported` (기준선) | V-B*·V-C5가 FAIL, 종료 코드 `1` | |
-| V4.5 | 명세 일치 (D10) | 같은 테스트 | `expected.md` 검사 표 == `rules.ts` | |
-| V4.6 | 사용법 오류 | 없는 디렉토리, `--episodes 0`, `--profile x` | 종료 코드 `2` | |
-| V4.7 | 의존 없음 | `package.json` `dependencies`, `tools/lib/verify/` import | 런타임 의존 없음, YAML 라이브러리 없음 | |
+| V4.1 | 단위 테스트 | `node --test tools/test/verify-project.test.ts` | 통과. plan 4.5의 위반마다 해당 항목만 FAIL(또는 WARN) | PASS (2026-11-23). `verify-project.test.ts` 14개. 위반마다 해당 항목(연쇄는 같은 원인만: 원고 누락 -> V-S5·V-E1, 세부 플롯 가이드 누락 -> V-S3·V-C4, 응답 파일 누락 -> V-J4·V-B3) |
+| V4.2 | 기준선 통과 (roadmap DoD) | `node tools/ns.ts verify-project examples/mini-novel/_baseline/claude-code; echo $?` | 프로필 `upstream`(자동), FAIL 0, V-C5·V-B1 ~ V-B4 N/A, 종료 코드 `0` | PASS (2026-11-23). upstream 자동, PASS 17, FAIL 0, N/A 5, 종료 코드 0 |
+| V4.3 | 검사 범위 (roadmap DoD) | 출력 열람 | 파일 존재·명명(V-S), `novel-config.md` 필수 필드(V-C), 에피소드 수(V-E), 판정 기록(V-J), 블랙보드 상태(V-B)가 모두 항목으로 나옴 | PASS (2026-11-23). V-S1 ~ V-S8, V-C1 ~ V-C5, V-E1, V-J1 ~ V-J4, V-B1 ~ V-B4 |
+| V4.4 | 프로필 강제 | `... --profile ported` (기준선) | V-B2 ~ V-B4·V-C5가 FAIL(상태 파일이 없어 V-B1은 볼 것이 없다), 종료 코드 `1` | PASS (2026-11-23). V-B2 ~ V-B4·V-C5 FAIL, 종료 코드 1 |
+| V4.5 | 명세 일치 (D10) | 같은 테스트 | `expected.md` 검사 표 == `rules.ts` | PASS (2026-11-23). 3장 표 == `RULES`, 6장 == `GOLDEN_GROUPS` == 정본 블록 15개 |
+| V4.6 | 사용법 오류 | 없는 디렉토리, `--episodes 0`, `--profile x` | 종료 코드 `2` | PASS (2026-11-23). 없는 디렉토리, 인자 0개·2개, `--episodes 0`, `--profile x` 모두 종료 코드 2 |
+| V4.7 | 의존 없음 | `package.json` `dependencies`, `tools/lib/verify/` import | 런타임 의존 없음, YAML 라이브러리 없음 | PASS (2026-11-23). `dependencies` 없음, import는 `node:fs`, `node:path`와 저장소 모듈뿐 |
 
 ## V5. 중간 리뷰 1 (검사 도구)
 
