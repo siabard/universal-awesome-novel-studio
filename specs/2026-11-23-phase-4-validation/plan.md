@@ -134,12 +134,13 @@
 
 ## 7. 스모크 체크리스트 (P4-T04)
 
-- [ ] 7.1 `docs/smoke/claude-code.md`: 고정 조건(L2, stub, `claude-opus-5-5` medium), 준비, 단계별 표(D18), 리서치 `search-only` 알림 문구(글자 그대로), U1(자동완성 12개), Q5의 `rewrite` 비교 절, 마무리 명령
-- [ ] 7.2 `docs/smoke/pi.md`: L0와 L2 두 절. L0 알림 문구, 역할 시작·종료 선언 형식, 리서치 질문 문구와 답(Q4), L0 수동 리서치 자료 투입 시점과 파일 목록, "MCP 준비" 절(requirements 5.1의 확정판: `duckduckgo-mcp-server`의 고정 버전·도구 이름·속도 제한, `uvx` 전제, `pi mcp add -l ddg-search -- uvx duckduckgo-mcp-server==<버전>`, `pi mcp list`, 제거 방법), L2 `_tasks/`·`.log`·`.exit`, 모델 지정(Q3), U2·U3(trust 화면, 승인 전 안내)
-- [ ] 7.3 `docs/smoke/oh-my-pi.md`, `docs/smoke/antigravity.md`: Q6 범위. Oh My Pi `task` 병렬 관찰 방법(도구 호출 구간 겹침), 대화형 `/` 자동완성 중복 표시. Antigravity CLI 절과 IDE 사용자 절(p3-host-load 4.3)
-- [ ] 7.4 `specs/audit/smoke-results.md` 양식 (D21 ~ D23): 실행별 절의 빈 표, 기준선 비교 표, 관찰 항목 표, 이상 사항 표
-- [ ] 7.5 체크리스트의 고정 문구가 `templates/render/`·`protocol/`의 현재 문구와 같은지 테스트로 고정한다(`tools/test/smoke-docs.test.ts`: 문구 블록을 조각 파일에서 읽어 대조)
-- [ ] 7.6 검증 V7을 수행하고 커밋한다 (`docs(P4-T04): add host smoke checklists`)
+- [x] 7.1 `docs/smoke/claude-code.md`: 고정 조건(L2, stub, `claude-opus-5-5` medium), 준비, 단계별 표(D18), 리서치 `search-only` 알림 문구(글자 그대로), U1(자동완성 12개), Q5의 `rewrite` 비교 절, 마무리 명령
+- [x] 7.2 `docs/smoke/pi.md`: L0와 L2 두 절. L0 알림 문구, 역할 시작·종료 선언 형식, 리서치 질문 문구와 답(Q4), L0 수동 리서치 자료 투입 시점과 파일 목록, "MCP 준비" 절(requirements 5.1의 확정판: `duckduckgo-mcp-server`의 고정 버전·도구 이름·속도 제한, `uvx` 전제, `pi mcp add -l ddg-search -- uvx duckduckgo-mcp-server==<버전>`, `pi mcp list`, 제거 방법), L2 `_tasks/`·`.log`·`.exit`, 모델 지정(Q3), U2·U3(trust 화면, 승인 전 안내)
+- [x] 7.3 `docs/smoke/oh-my-pi.md`, `docs/smoke/antigravity.md`: Q6 범위. Oh My Pi `task` 병렬 관찰 방법(도구 호출 구간 겹침), 대화형 `/` 자동완성 중복 표시. Antigravity CLI 절과 IDE 사용자 절(p3-host-load 4.3)
+- [x] 7.4 `specs/audit/smoke-results.md` 양식 (D21 ~ D23): 실행별 절의 빈 표, 기준선 비교 표, 관찰 항목 표, 이상 사항 표
+- [x] 7.5 체크리스트의 고정 문구가 `templates/render/`·`protocol/`의 현재 문구와 같은지 테스트로 고정한다(`tools/test/smoke-docs.test.ts`: 문구 블록을 조각 파일에서 읽어 대조)
+  - 구현 메모 (2026-11-23): (1) Pi L2의 역할 프로세스(`pi -p --no-session`)는 `-a`가 없어 프로젝트 범위 `.pi/mcp.json`을 읽으려면 샌드박스를 **영구 신뢰**해야 한다. 그래서 U2·U3(신뢰 화면)을 L2 샌드박스에서 실행 전에 사용자가 하고, 그 승인을 영구 신뢰로 쓴다(`docs/smoke/pi.md` 3·7장). 사용자 전역 `~/.pi/agent/trust.json`에 경로가 남으므로 V10.8에 기록한다. MCP 등록은 그 뒤에 한다 (2) Tier 2 사용자 확인 항목에 ID를 붙였다(Oh My Pi O1, Antigravity A1 ~ A3) (3) `smoke-results.md`에 결함 목록 절을 두고 P3 이월 3건과 리허설 알려진 제약 2건을 먼저 적었다
+- [x] 7.6 검증 V7을 수행하고 커밋한다 (`docs(P4-T04): add host smoke checklists`)
 
 ## 8. 중간 리뷰 2: 스모크 착수 승인
 

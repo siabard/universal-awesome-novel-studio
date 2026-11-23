@@ -31,4 +31,4 @@ node tools/ns.ts verify-project <dir> --episodes 1
 
 ## 기준선 비교
 
-스모크 결과는 `specs/audit/smoke-results.md`(P4-T04에서 만든다)에 적는다. 비교 항목은 [expected.md](expected.md) 5장이다. 판정 결과(PASS/REWRITE/REVISE 횟수)와 글자수의 차이는 LLM 출력이 비결정적이라 실패가 아니라 기록 대상이다.
+스모크 결과는 [specs/audit/smoke-results.md](../../specs/audit/smoke-results.md)에 적는다. 비교 항목은 [expected.md](expected.md) 5장이다. 판정 결과(PASS/REWRITE/REVISE 횟수)와 글자수의 차이는 LLM 출력이 비결정적이라 실패가 아니라 기록 대상이다.

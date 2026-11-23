@@ -87,11 +87,11 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V7.1 | 산출물 (roadmap) | `ls docs/smoke/` | `claude-code.md`, `pi.md`, `oh-my-pi.md`, `antigravity.md` | |
-| V7.2 | 단계와 기대 관찰 (roadmap DoD) | 열람 | 설치부터 완주(Tier 2는 Q6 범위)까지 단계별 확인 항목과 기대 관찰 결과가 있음. 저하 알림·리서치 문구 포함 | |
-| V7.3 | 고정 문구 일치 | `node --test tools/test/smoke-docs.test.ts` | 체크리스트의 고정 문구 == `templates/render/`·`protocol/`의 현재 문구 | |
-| V7.4 | 대화형 항목 | 열람 | U1(Claude Code), U2·U3(Pi), Antigravity IDE, Oh My Pi 자동완성 중복 표시가 "사용자 확인" 절에 있음 | |
-| V7.5 | 기록 양식 | `specs/audit/smoke-results.md` | D21 ~ D23의 표가 있음 | |
+| V7.1 | 산출물 (roadmap) | `ls docs/smoke/` | `claude-code.md`, `pi.md`, `oh-my-pi.md`, `antigravity.md` | PASS (2026-11-23). 4개 |
+| V7.2 | 단계와 기대 관찰 (roadmap DoD) | 열람 | 설치부터 완주(Tier 2는 Q6 범위)까지 단계별 확인 항목과 기대 관찰 결과가 있음. 저하 알림·리서치 문구 포함 | PASS (2026-11-23). 준비·실행·단계별 기대 관찰·마무리. Tier 2는 Q6 축약 범위 |
+| V7.3 | 고정 문구 일치 | `node --test tools/test/smoke-docs.test.ts` | 체크리스트의 고정 문구 == `templates/render/`·`protocol/`의 현재 문구 | PASS (2026-11-23). `smoke-docs.test.ts`. 문구 하나를 바꾸면 실패함을 확인 |
+| V7.4 | 대화형 항목 | 열람 | U1(Claude Code), U2·U3(Pi), Antigravity IDE, Oh My Pi 자동완성 중복 표시가 "사용자 확인" 절에 있음 | PASS (2026-11-23). U1, U2·U3, O1, A1 ~ A3 (테스트가 확인) |
+| V7.5 | 기록 양식 | `specs/audit/smoke-results.md` | D21 ~ D23의 표가 있음 | PASS (2026-11-23). 실행 절 양식 N.1 ~ N.6, 실행 목록, 결함 목록 |
 
 ## V8. 중간 리뷰 2 (스모크 착수 승인)
 
