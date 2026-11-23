@@ -261,6 +261,6 @@
 | R-11 | upstream-rehearsal.md 3장 #11 | 블록 오버레이 경계 줄은 규칙이 바꾸는 줄이면 안 됨 | a | 알려진 제약 (`docs/upstream-sync.md` 2장) | 닫힘 |
 | CC-1 | 1.6 #4 | Claude Code 큰 설계가 `novel-config.md`의 `project:` 블록을 `yaml` 펜스 없이 씀 -> `verify-project` FAIL 18 | c | 렌더링 완화 후보(design-big Phase 5에 템플릿의 펜스 유지 명시) 또는 `verify-project` 파서 완화. 결정 필요 | 열림 |
 | CC-2 | 1.6 #2 | 기록된 `search-only` 재사용 때 3.4 알림 미출력(큰 설계·작은 설계). `research-fallback.md` 3.1 0번이 5번(저하 알림)으로 이어지지 않음 | a | `protocol/research-fallback.md` 3.1 0번에 "`search-only`·조회 도구 없는 `mcp`이면 5번의 알림을 한 번 낸다" 추가. 사용자 확인 후 수정 | 열림 |
-| PL0-1 | 2.6 #5 | Pi L0 윤문 후 EP004 4,969자 (D22 (4) 범위 밖) | c / d 후보 | 원인 조사. 가설(미확인): 윤문의 분량 변화 한도가 create 하한(5,000)을 따로 보지 않는다(원본 방법론이면 d) | 열림 |
+| PL0-1 | 2.6 #5 | Pi L0 윤문 후 EP004 4,969자 (D22 (4) 범위 밖) | d | 확인: 윤문의 분량 기준은 상대 변화 ±15%뿐이다(`core/skills/polish/SKILL.md:429`, `core/agents/revision-executor.md:89`, `revision-reviewer.md:84`). EP004는 5,061 -> 4,969(-1.8%)로 그 기준 안이고, create의 하한(5,000)은 윤문에서 다시 보지 않는다. 원본 방법론이라 고치지 않고 P6-T05 후보로 넘기자고 제안(D28 (d)). D22 (4)를 이 경우 어떻게 판정할지는 사용자 결정 | 열림 |
 | PL0-2 | 2.6 #2 | Pi L0 집필·윤문에서 역할 파일 재읽기 생략(4/30, 8/32), 시작 선언 누락 | c | 렌더링 완화 후보(L0 절차 3-2에 "이 대화에서 이미 읽었어도 다시 읽는다") 또는 알려진 제약. Q12 판단 입력 | 열림 |
 | PL0-3 | 2.6 #4 | create REWRITE 절차(판정 파일 삭제)와 재작성 모드(판정 파일 읽기) 순서 충돌 보고 | d 후보 | 원본 스킬 대조 후 P6-T05 후보 또는 결함 아님 | 열림 |
