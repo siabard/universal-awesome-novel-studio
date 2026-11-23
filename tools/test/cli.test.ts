@@ -40,17 +40,14 @@ test('하위 명령 없는 upstream은 종료 코드 2', () => {
 });
 
 test('미구현 명령은 예정 Phase와 함께 종료 코드 2', () => {
-  for (const [cmd, phase] of [
-    ['check', 'P4'],
-    ['verify-project', 'P4'],
-  ] as const) {
+  for (const [cmd, phase] of [['verify-project', 'P4']] as const) {
     const r = ns(cmd);
     assert.equal(r.code, 2, cmd);
     assert.match(r.stderr, new RegExp(`아직 구현되지 않음: ${cmd} \\(${phase} 예정\\)`));
   }
   // 구현된 명령은 도움말에 예정 표시가 없다
   const help = ns('--help').stdout;
-  for (const cmd of ['build', 'hosts', 'install', 'update', 'uninstall']) assert.doesNotMatch(help, new RegExp(`^  ${cmd} .*예정\\)$`, 'm'), cmd);
+  for (const cmd of ['build', 'hosts', 'install', 'update', 'uninstall', 'check']) assert.doesNotMatch(help, new RegExp(`^  ${cmd} .*예정\\)$`, 'm'), cmd);
 });
 
 test('잘못된 최상위 옵션은 종료 코드 2', () => {

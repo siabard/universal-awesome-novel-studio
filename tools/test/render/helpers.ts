@@ -28,6 +28,7 @@ export function testInstall(level: Level, host = 'Test Host'): InstallValues {
     HOST: host,
     HOST_NOTES: '',
     MCP_INSTALL_GUIDE: '',
+    HOST_CAPABILITIES: '',
   };
 }
 

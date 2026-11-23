@@ -49,8 +49,8 @@
 - [x] 0.2 `specs/2026-11-23-phase-4-validation/`에 `requirements.md`, `plan.md`, `validation.md`를 작성한다
 - [x] 0.3 Q1 ~ Q12의 답을 requirements.md 5장에 반영한다 (2026-11-23. 모두 추천안이다. Q4·Q6·Q10의 조건으로 3.4·3.5·5.1·5.2·6장, D33(복제 시 네트워크 미사용), D37(신규: Pi MCP 등록 규칙), 이 계획의 6.5·6.6·7.2·8.1·10.3·11.1, validation V6·V10·V11을 고쳤다)
 - [x] 0.3a Q4-1의 답을 반영한다 (2026-11-23: `duckduckgo-mcp-server`. requirements 3.5·5.1·5.2·6장, D37, Q4-1, 이 계획의 7.2·8.1·10.3, validation V10.3·V10.9를 고쳤다)
-- [ ] 0.3b 문서(requirements, plan, validation) 리뷰를 마치고 지적 사항을 반영한다
-- [ ] 0.4 헌장과 ADR을 고친다. 헌장 변경이므로 머지 판정 M6 대상이다
+- [x] 0.3b 문서(requirements, plan, validation) 리뷰를 마치고 지적 사항을 반영한다 (2026-11-23 사용자 승인, 지적 사항 없음)
+- [x] 0.4 헌장과 ADR을 고친다. 헌장 변경이므로 머지 판정 M6 대상이다 (2026-11-23 tech_stack 3·4.4·4.7·7·9장 반영. Q9의 `port` 실패 규칙 문장은 구현 방식이 정해지는 그룹 6.1에서 4장·8장에 넣는다)
   - tech_stack 3장 레이아웃: `tools/lib/check/`, `tools/lib/verify/`, `examples/mini-novel/` 구성(D8), `docs/smoke/`, `docs/upstream-sync.md`. Q8 (A)이면 `hosts/<host>/capabilities.md`
   - tech_stack 4.5 또는 4.7: Q8 결과(`{{HOST_CAPABILITIES}}` 또는 구간 예외), 설치본 금지 토큰 허용 기준(D4)
   - tech_stack 4장 [5] 또는 8장: Q9 (A)이면 원본 파일 목록 변화가 `port` 실패 사유라는 점
@@ -59,23 +59,24 @@
   - roadmap P4: 이 Phase에서 확정한 DoD 문구 보정이 필요하면(예: P4-T05의 `rewrite` 비교 방식, Q5) 고친다
   - roadmap P6: 백로그 P6-T08 "웹 검색 MCP 구현 조사와 대안 검토"를 더한다 (2026-11-23 사용자 지시, 반영함)
   - ADR-0015는 그룹 13에서 쓴다(결과가 필요하다). mission은 바꾸지 않는다
-- [ ] 0.5 사용자의 착수 지시를 받는다
+- [x] 0.5 사용자의 착수 지시를 받는다 (2026-11-23)
 
 ## 1. `ns check` 저장소 모드 (P4-T01)
 
-- [ ] 1.1 `tools/lib/check/repo.ts`: 검사 목록 R1 ~ R9 (D1). 각 항목은 `{ id, name, run(): CheckResult }`. 결과는 `PASS|FAIL|WARN|SKIP`와 상세 줄(`파일:줄 내용`)
+- [x] 1.1 `tools/lib/check/repo.ts`: 검사 목록 R1 ~ R9 (D1). 각 항목은 `{ id, name, run(): CheckResult }`. 결과는 `PASS|FAIL|WARN|SKIP`와 상세 줄(`파일:줄 내용`)
   - R1: `checkIntegrity` + 서브모듈 HEAD == lock 커밋
   - R2: `core/` 실제 파일 목록·sha256 vs `core/PORTED_FROM.md` "파일 해시" 표 (표 파서는 `tools/lib/port/ported-from.ts` 옆에 둔다)
   - R3: lock, `PORTED_FROM.md`, `package.json` 버전 대조
   - R4 ~ R7: `tools/lib/port/postcheck.ts` 함수 호출(D2). R4 대상은 `core/`, `protocol/`, `templates/`
   - R8: `loadHosts`와 자리표시자 허용 집합 검사(`tools/lib/render/placeholders.ts`)를 `hosts/`, `protocol/`, `templates/` 문서에 적용
   - R9: `port/deferred-tokens.json` 부재
-- [ ] 1.2 Q8 (A)이면: `protocol/capabilities.md` 3장 표를 `hosts/<h>/capabilities.md` 4개로 나누고 `{{HOST_CAPABILITIES}}`를 둔다. Generic은 `templates/render/capabilities-generic.md`. 렌더러 변수 집합(Phase 3 D2)에 더하고 `tools/test/protocol.test.ts`의 `capabilities.md` 제외를 없앤다. 표의 근거 열과 주석은 조각으로 옮긴다(뜻은 바꾸지 않는다). Q8 (B)이면 구간 예외 규칙을 R4 설정에 두고 테스트로 고정한다
-- [ ] 1.3 출력 형식(D6)과 `tools/lib/commands/check.ts`, `tools/ns.ts`의 `check` 등록(`plannedPhase` 제거)
-- [ ] 1.4 테스트 `tools/test/check-repo.test.ts` (D7)
+- [x] 1.2 Q8 (A)이면: `protocol/capabilities.md` 3장 표를 `hosts/<h>/capabilities.md` 4개로 나누고 `{{HOST_CAPABILITIES}}`를 둔다. Generic은 `templates/render/capabilities-generic.md`. 렌더러 변수 집합(Phase 3 D2)에 더하고 `tools/test/protocol.test.ts`의 `capabilities.md` 제외를 없앤다. 표의 근거 열과 주석은 조각으로 옮긴다(뜻은 바꾸지 않는다). Q8 (B)이면 구간 예외 규칙을 R4 설정에 두고 테스트로 고정한다
+- [x] 1.3 출력 형식(D6)과 `tools/lib/commands/check.ts`, `tools/ns.ts`의 `check` 등록(`plannedPhase` 제거)
+- [x] 1.4 테스트 `tools/test/check-repo.test.ts` (D7)
   - 실제 저장소: 모든 항목 PASS
   - 위반 픽스처(임시 복사본): R1 서브모듈 파일 수정·커밋 불일치, R2 `core/` 파일 한 줄 수정·파일 추가·삭제, R3 lock 커밋 변조, R4 `core/`·`protocol/`·`templates/render/`에 금지 토큰, R5 `name` 불일치, R6 없는 `{{NS_ROOT}}` 링크, R7 깨진 `ns-invoke` 블록, R8 모르는 `{{X}}`, R9 유예 목록 파일 존재. 각각 그 항목만 FAIL
-- [ ] 1.5 검증 V1을 수행하고 커밋한다 (`feat(P4-T01): add ns check repository mode`)
+  - 구현 메모 (2026-11-23): R6은 `core/`뿐 아니라 `protocol/`·`templates/`의 `{{NS_ROOT}}` 링크도 본다. R7은 `ns-invoke` 스키마만 본다(원본 호출과 호출 지점 표의 1:1 대조는 원본 재변환이 필요하므로 `port --dry-run`의 몫). R8은 정본 문서의 변수 집합 검사에 더해 5개 호스트 × 지원 수준 × stub/copy 22조합을 메모리에서 렌더링하고 `postcheckTree`를 돌린다(약 0.2초). Q8 (A): `protocol/capabilities.md` 머리말의 도구 이름 예시(`Read`, `Grep`)도 지웠다. 표의 주석 "tech_stack 4.4 표 기준"은 설치본에서 뜻이 없으므로 "실측 목록이 아니라 기존 문서 기준"으로 옮겼다
+- [x] 1.5 검증 V1을 수행하고 커밋한다 (`feat(P4-T01): add ns check repository mode`)
 
 ## 2. `ns check` 설치 모드와 `verify` 통합 (P4-T01)
 

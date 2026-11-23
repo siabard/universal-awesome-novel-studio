@@ -6,7 +6,7 @@
 // - 집합 밖의 변수는 파일:줄과 함께 오류다. 치환 결과에는 이중 중괄호 변수가 하나도 없어야 한다.
 // - 이스케이프 문법은 없다. 설명하려고 적은 이중 중괄호 문구는 문서에서 고친다.
 
-export const INSTALL_VARS = ['NS_ROOT', 'LEVEL', 'LEVEL_NOTE', 'HOST', 'HOST_NOTES', 'MCP_INSTALL_GUIDE'] as const;
+export const INSTALL_VARS = ['NS_ROOT', 'LEVEL', 'LEVEL_NOTE', 'HOST', 'HOST_NOTES', 'MCP_INSTALL_GUIDE', 'HOST_CAPABILITIES'] as const;
 export type InstallVar = (typeof INSTALL_VARS)[number];
 
 /** 하네스 루트 (invocation.md 5장, ADR-0005) */

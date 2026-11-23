@@ -119,11 +119,14 @@ export function installValues(src: Sources, opts: RenderOptions, frags: Fragment
   const notes = hostFile(src, opts.host.id, 'notes.md');
   if (!notes) throw new RenderError(`${rel(src, path.join(src.hostsDir, opts.host.id, 'notes.md'))}: 호스트 안내 파일이 없다 (D15)`);
   const mcp = hostFile(src, opts.host.id, 'mcp-install.md') ?? frags.get('mcp-install-generic.md');
+  // protocol/capabilities.md 3장의 호스트 매핑 (Phase 4 Q8). 호스트 도구 이름은 hosts/<h>/에만 둔다
+  const caps = hostFile(src, opts.host.id, 'capabilities.md') ?? frags.get('capabilities-generic.md');
   const v2 = { ...base, LEVEL_NOTE: levelNote };
   return {
     ...v2,
     HOST_NOTES: fill(notes.text, v2, notes.file),
     MCP_INSTALL_GUIDE: fill(mcp.text, v2, mcp.file),
+    HOST_CAPABILITIES: fill(caps.text, v2, caps.file),
   };
 }
 

@@ -1,5 +1,5 @@
 // 프로토콜 문서 정적 검사 (Phase 2 D17, plan 3.2)
-// - 새 프로토콜 문서에는 금지 토큰이 없어야 한다 (capabilities.md의 호스트 매핑 표는 대상 밖, P4-T01에서 정한다)
+// - 프로토콜 문서에는 금지 토큰이 없어야 한다 (capabilities.md 포함. 호스트 매핑은 hosts/<h>/capabilities.md, Phase 4 Q8)
 // - 보강 토큰(D16-2)은 port/forbidden-tokens.ts에 모두 들어 있어 금지 토큰 검사에 포함된다
 // - 상대 링크와 제목 앵커가 실존한다
 // - invocation.md의 예시 ns-invoke 블록은 모두 파싱되고 스키마 검사를 통과한다 (V6.7)
@@ -16,8 +16,8 @@ import { REPO_ROOT } from './helpers.ts';
 
 const PROTOCOL = path.join(REPO_ROOT, 'protocol');
 
-/** 호스트 중립이어야 하는 프로토콜 문서 (D17) */
-const NEUTRAL_DOCS = ['capability-levels.md', 'invocation.md', 'blackboard.md', 'research-fallback.md'];
+/** 호스트 중립이어야 하는 프로토콜 문서 (D17, Phase 4 Q8: capabilities.md 포함) */
+const NEUTRAL_DOCS = ['capabilities.md', 'capability-levels.md', 'invocation.md', 'blackboard.md', 'research-fallback.md'];
 
 const read = (name: string) => fs.readFileSync(path.join(PROTOCOL, name), 'utf8');
 
@@ -122,6 +122,17 @@ test('프로토콜 문서의 이중 중괄호는 허용 집합의 실제 자리�
     }
   }
   assert.deepEqual(bad, []);
+});
+
+test('capabilities.md: 호스트 매핑은 자리표시자 하나이고 호스트별 매핑 파일이 능력 ID를 모두 덮는다 (Phase 4 Q8)', () => {
+  const doc = read('capabilities.md');
+  assert.equal([...doc.matchAll(/\{\{HOST_CAPABILITIES\}\}/g)].length, 1);
+  const ids = [...parseCapabilityIds(doc)].sort();
+  for (const host of ['claude-code', 'pi', 'oh-my-pi', 'antigravity']) {
+    const p = path.join(REPO_ROOT, 'hosts', host, 'capabilities.md');
+    const rows = [...fs.readFileSync(p, 'utf8').matchAll(/^\| `([a-z.]+)` \|/gm)].map((m) => m[1]!).sort();
+    assert.deepEqual(rows, ids, p);
+  }
 });
 
 test('invocation.md: 역할 정의 전달 규칙이 하나다 (Phase 3 D12, ADR-0014)', () => {

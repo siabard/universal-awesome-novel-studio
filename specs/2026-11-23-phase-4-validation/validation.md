@@ -11,21 +11,21 @@
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
 | V0.1 | 미결 사항 답변 | requirements.md 5장 | Q1 ~ Q12, Q4-1 모두 결정이 적혀 있음. 조건이 붙은 답(Q4, Q6, Q10)은 D 항목·plan·validation에 반영됨 | PASS (2026-11-23). Q1 ~ Q12, Q4-1(`duckduckgo-mcp-server`) 반영 |
-| V0.1a | 문서 리뷰 | plan 0.3b | 리뷰 지적 사항이 모두 반영되었거나 보류 사유와 사용자 동의가 기록됨 | |
-| V0.2 | 헌장 반영 | tech_stack 3·4·7·9장, roadmap P4 | plan 0.4의 항목이 모두 반영됨. mission 무변경 | |
+| V0.1a | 문서 리뷰 | plan 0.3b | 리뷰 지적 사항이 모두 반영되었거나 보류 사유와 사용자 동의가 기록됨 | PASS (2026-11-23). 사용자 승인, 지적 사항 없음 |
+| V0.2 | 헌장 반영 | tech_stack 3·4·7·9장, roadmap P4 | plan 0.4의 항목이 모두 반영됨. mission 무변경 | PASS (2026-11-23). tech_stack 3·4.4·4.7·7·9장, roadmap P6-T08. Q9 문장은 그룹 6.1에서 넣는다. mission 무변경 |
 
 ## V1. `ns check` 저장소 모드 (P4-T01)
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V1.1 | 실제 저장소 통과 | `node tools/ns.ts check; echo $?` | R1 ~ R9 모두 PASS, 종료 코드 `0` | |
-| V1.2 | 위반 픽스처 (roadmap DoD) | `node --test tools/test/check-repo.test.ts` | plan 1.4의 위반마다 해당 항목만 FAIL, 종료 코드 `1`, 상세 줄에 파일:줄 | |
-| V1.3 | `core/` 직접 수정 감지 (roadmap DoD) | 같은 테스트 | `core/` 파일 한 줄 수정·추가·삭제가 각각 R2 FAIL로 보고됨(파일 경로, 기대·실제 해시) | |
-| V1.4 | 서브모듈 무변경 감지 (roadmap DoD) | 같은 테스트 | 서브모듈 작업 트리 변경, lock과 다른 커밋이 각각 R1 FAIL | |
-| V1.5 | 검사 함수 재사용 (D2) | `tools/lib/check/` 열람 | 금지 토큰·frontmatter·링크·`ns-invoke`·서브모듈 무결성 판정 로직을 새로 쓰지 않고 기존 함수를 호출함 | |
-| V1.6 | 쓰기 없음 | 테스트: `check` 전후 저장소 파일 해시 | 변화 없음 | |
-| V1.7 | `capabilities.md` 처리 (Q8) | Q8 (A): `grep -n "Claude Code\|WebSearch\|Bash" protocol/capabilities.md`, `dist/<h>/.novel-studio/protocol/capabilities.md` 열람. Q8 (B): R4 설정과 테스트 | (A) 정본 출력 없음. 설치본에는 해당 호스트의 매핑만 있고 `{{HOST_CAPABILITIES}}`가 채워짐. `protocol.test.ts`에 `capabilities.md` 제외가 없음. (B) 예외가 `## 3. 호스트 매핑` 구간으로 한정되고 구간 밖 토큰은 FAIL | |
-| V1.8 | 프로토콜 렌더링 회귀 (Q8 (A)) | `npm test` (Phase 3 `core-invariants`, `fragments`, 호스트 테스트) | 통과. 스냅샷 변경은 `capabilities.md` 관련 부분뿐 | |
+| V1.1 | 실제 저장소 통과 | `node tools/ns.ts check; echo $?` | R1 ~ R9 모두 PASS, 종료 코드 `0` | PASS (2026-11-23). R1 ~ R9 PASS, 종료 코드 0, 약 0.3초 |
+| V1.2 | 위반 픽스처 (roadmap DoD) | `node --test tools/test/check-repo.test.ts` | plan 1.4의 위반마다 해당 항목만 FAIL, 종료 코드 `1`, 상세 줄에 파일:줄 | PASS (2026-11-23). `check-repo.test.ts` 12개. R1 ~ R9 위반 각각. 연쇄 실패는 원인이 같은 경우만(lock 커밋 변조 -> R1·R3, core/ 금지 토큰 -> R2·R4, name 변경 -> R5·R8 복사 모드 렌더링) |
+| V1.3 | `core/` 직접 수정 감지 (roadmap DoD) | 같은 테스트 | `core/` 파일 한 줄 수정·추가·삭제가 각각 R2 FAIL로 보고됨(파일 경로, 기대·실제 해시) | PASS (2026-11-23). 수정(기대·실제 해시), 추가, 삭제 각각 R2 FAIL |
+| V1.4 | 서브모듈 무변경 감지 (roadmap DoD) | 같은 테스트 | 서브모듈 작업 트리 변경, lock과 다른 커밋이 각각 R1 FAIL | PASS (2026-11-23). 임시 git 사본: 다른 커밋, 작업 트리 변경 |
+| V1.5 | 검사 함수 재사용 (D2) | `tools/lib/check/` 열람 | 금지 토큰·frontmatter·링크·`ns-invoke`·서브모듈 무결성 판정 로직을 새로 쓰지 않고 기존 함수를 호출함 | PASS (2026-11-23). `checkIntegrity`, `scanTokens`, `frontmatterCheck`, `nsRootLinkCheck`, `invokeCheck`, `postcheckTree` 호출 |
+| V1.6 | 쓰기 없음 | 테스트: `check` 전후 저장소 파일 해시 | 변화 없음 | PASS (2026-11-23). 전후 파일 목록·크기·mtime 같음 |
+| V1.7 | `capabilities.md` 처리 (Q8) | Q8 (A): `grep -n "Claude Code\|WebSearch\|Bash" protocol/capabilities.md`, `dist/<h>/.novel-studio/protocol/capabilities.md` 열람. Q8 (B): R4 설정과 테스트 | (A) 정본 출력 없음. 설치본에는 해당 호스트의 매핑만 있고 `{{HOST_CAPABILITIES}}`가 채워짐. `protocol.test.ts`에 `capabilities.md` 제외가 없음. (B) 예외가 `## 3. 호스트 매핑` 구간으로 한정되고 구간 밖 토큰은 FAIL | PASS (2026-11-23). 정본 `capabilities.md`에 호스트 도구 이름 없음, `protocol.test.ts`에서 제외 삭제, 호스트별 매핑이 능력 ID 9개를 모두 덮음(테스트). 설치본에 그 호스트 매핑만 들어감 |
+| V1.8 | 프로토콜 렌더링 회귀 (Q8 (A)) | `npm test` (Phase 3 `core-invariants`, `fragments`, 호스트 테스트) | 통과. 스냅샷 변경은 `capabilities.md` 관련 부분뿐 | PASS (2026-11-23). `npm test` 398개 통과, 스냅샷 변경 없음 |
 
 ## V2. `ns check` 설치 모드와 `verify` 통합 (P4-T01)
 

@@ -58,10 +58,10 @@ TypeScript 제약 (MUST):
 │   ├── capability-levels.md    #   L0/L1/L2 정의와 저하 규칙
 │   ├── invocation.md           #   ns-invoke 블록 의미론
 │   ├── blackboard.md           #   _workspace 규약, 상태/핸드오프 파일
-│   ├── capabilities.md         #   중립 도구 용어집 (파일 읽기, 검색, 웹 검색 ...)
+│   ├── capabilities.md         #   중립 도구 용어집 (파일 읽기, 검색, 웹 검색 ...). 호스트 매핑 표는 설치 시 {{HOST_CAPABILITIES}}로 채운다
 │   └── research-fallback.md    #   웹 리서치 폴백 절차
 ├── hosts/                      # [수작성] 호스트 어댑터
-│   ├── claude-code/            #   host.json + render/ (L1·L2 렌더 조각) + notes.md (AGENTS.md 블록의 호스트 안내) + mcp-install.md (MCP 검색 서버 설치 안내)
+│   ├── claude-code/            #   host.json + render/ (L1·L2 렌더 조각) + notes.md (AGENTS.md 블록의 호스트 안내) + mcp-install.md (MCP 검색 서버 설치 안내) + capabilities.md (능력 -> 이 호스트 도구 매핑, Phase 4 Q8)
 │   ├── pi/
 │   ├── oh-my-pi/
 │   ├── antigravity/
@@ -70,10 +70,11 @@ TypeScript 제약 (MUST):
 │   └── render/                 #   호스트 공통 렌더 조각 (역할 정의 문단, 출력 지시 문단, L0 역할 연기, 저하 알림, 리서치 사전 점검, 스텁, 명령 파일). 금지 토큰 0건
 ├── tools/                      # TypeScript 생성기 (ns CLI)
 │   ├── ns.ts                   #   진입점
-│   ├── lib/                    #   frontmatter, invoke(ns-invoke 파서), port/, render/, install/, check ...
+│   ├── lib/                    #   frontmatter, invoke(ns-invoke 파서), port/, render/, install/, check/(ns check), verify/(ns verify-project) ...
 │   └── test/                   #   node:test 단위 테스트 + 픽스처
-├── examples/mini-novel/        # 5화 골든 프로젝트
-├── docs/                       # 튜토리얼, 호스트별 가이드, 원본 업데이트 가이드
+├── examples/mini-novel/        # 5화 골든 프로젝트: README, scenario.md(입력·답변 원칙), novel-config.example.md, expected.md(기대 산출물 명세),
+│                               #   _baseline/claude-code/(P0-T06 기준선), _smoke/<host>-<level>/(스모크 판정 기록 사본)
+├── docs/                       # smoke/<host>.md(스모크 체크리스트), upstream-sync.md(원본 업데이트 절차), 튜토리얼, 호스트별 가이드
 ├── specs/                      # 헌장 + decisions/ (ADR) + audit/
 ├── dist/                       # 빌드 산출물 (gitignore)
 ├── index.html                  # 이 프로젝트의 랜딩 페이지 (새로 작성)
@@ -165,7 +166,8 @@ reason: "TeamCreate/SendMessage를 블랙보드 핸드오프로 대체 (ADR-0003
 | 웹 검색 (web.search) | WebSearch | 없음 -> MCP 또는 폴백 (ADR-0006) |
 | 웹 조회 (web.fetch) | 없음 -> 검색 스니펫으로 진행 | 없음 -> MCP 또는 폴백 (ADR-0006) |
 
-- 위 매핑은 2026-11-20 실측 기준이다(Claude Code 2.1.322에는 `Grep`, `Glob`, `WebFetch` 도구가 없다). 전체 호스트 매핑은 P1-T06에서 `protocol/capabilities.md`로 확정한다.
+- 위 매핑은 2026-11-20 실측 기준이다(Claude Code 2.1.322에는 `Grep`, `Glob`, `WebFetch` 도구가 없다). 전체 호스트 매핑은 P1-T06에서 `protocol/capabilities.md`로 확정했다.
+- 호스트 도구 이름이 들어가는 매핑 표는 `hosts/<host>/capabilities.md`(그 호스트 한 열)에 두고, 설치할 때 `protocol/capabilities.md`의 `{{HOST_CAPABILITIES}}` 자리에 채운다. Generic은 공통 문구(`templates/render/capabilities-generic.md`)를 쓴다. 정본 `protocol/`에는 호스트 도구 이름이 없다(G1, Phase 4 Q8).
 - 원본의 "Claude Code 내장 Grep 도구만 사용하고 Bash는 금지" 지시는 "검색 카운트(search.count) 능력으로 센다. 스크립트 작성·실행은 금지하되 단일 `grep -c` 명령은 허용"으로 중립화한다. 원 의도인 정확한 카운트와 임의 스크립트 금지를 보존하기 위해서다([audit/claude-dependencies.md](audit/claude-dependencies.md) F-03).
 
 ### 4.5 호출 블록 (Invocation Block)
@@ -213,6 +215,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 ### 4.7 금지 토큰 (`core/` 대상, `port` 사후 검사와 `ns check`)
 `CLAUDE_PLUGIN_ROOT`, `TeamCreate`, `TeamDelete`, `SendMessage`, `TaskCreate`, `TaskGet`, `TaskOutput`, `subagent_type`, `agent_type`, `general-purpose`, `run_in_background`, `Agent(`, `Agent 도구`, `Read(//**)`, `.claude/`, `Claude Code`, 도구 이름 지시어, 접두사 없는 명령 표기(`/create` 등). 예외는 `hosts/*/` 렌더 템플릿뿐이다. 목록은 `port/forbidden-tokens.ts` 한 곳에서 관리한다. `에이전트 팀` 문구도 포함한다(audit F-06). Phase 2에서 원본 호출 표기 4종을 더했다(D16-2): `**Agent N:` 제목, `**서브에이전트:` 제목, `배경 실행`·`배경 에이전트`, `Agent N회 호출`·`Agent N개`. 대상은 `core/` 전체이며 생성 파일 `core/PORTED_FROM.md`도 포함한다.
 
+- 설치본(`ns check --target`)의 금지 토큰은 **줄 출처**로 판정한다. 호스트 조각(`hosts/<h>/render/*.md`, `notes.md`, `mcp-install.md`, `capabilities.md`, `CLAUDE.block.md`)의 줄 패턴(`{{VAR}}` 자리는 임의 문자열)에 맞는 줄의 출현만 허용하고, `templates/`·`core/`·`protocol/`에서 온 줄의 출현은 실패다. `{{HOST}}` 자리에 들어간 `host.json`의 `name` 값은 허용한다(Phase 4 D4).
 - P2가 끝날 때까지 아직 변환하지 않은 토큰은 유예 목록 `port/deferred-tokens.json`(파일, 토큰, 담당 작업, 개수)으로 관리한다. 사후 검사는 파일·토큰별 실제 출현 수가 목록 합계와 정확히 같을 때만 통과시킨다(많아도 적어도 실패). 담당 작업이 항목을 지우고, P2 Exit에서 파일을 삭제한다(Phase 1 requirements Q2).
 
 ## 5. 호스트 매트릭스
@@ -284,8 +287,8 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 | `install --host <h> --target <dir> [--level Lx] [--mode stub\|copy] [--model m] [--thinking t] [--switch-host]` | 소설 디렉토리에 설치. 같은 호스트면 업데이트 규칙으로 다시 설치. 다른 호스트가 있으면 `--switch-host`가 있어야 한다. `--model`·`--thinking`은 Pi만. 대상이 이 저장소 안이면 거부 |
 | `update --target <dir>` | `install.json` 기준 재설치. 사용자 수정 보호 |
 | `uninstall --target <dir>` | 설치 파일 제거. 소설 산출물(`design/`, `episode/` 등)은 절대 건드리지 않음 (MUST) |
-| `check [--target <dir>]` | 정적 검사. 인자가 없으면 저장소(`core/`, `protocol/`, 서브모듈 무결성), `--target`이면 설치 결과 |
-| `verify-project <dir> [--episodes N]` | 결과 동등성 구조 검사 (골든 기준) |
+| `check [--target <dir>] [--strict]` | 정적 검사. 쓰지 않고 재생성하지 않는다. 인자가 없으면 저장소(R1 ~ R9: 서브모듈 무결성, `core/` 해시, lock 일치, 금지 토큰, frontmatter, 링크, `ns-invoke`, `hosts/`, 유예 목록 부재), `--target`이면 설치 결과(I1 ~ I8). 설치본의 사용자 수정은 경고이고 `--strict`면 실패 |
+| `verify-project <dir> [--episodes N] [--profile upstream\|ported]` | 결과 동등성 구조 검사 (골든 기준, `examples/mini-novel/expected.md`). 기본 5화. 프로필은 `.novel-studio/install.json` 유무로 자동 판별(원본 하네스 산출물은 `upstream`: 블랙보드·`WRITING_RULES.md` 검사 N/A) |
 | `hosts` | 지원 호스트와 기본 능력 수준 출력 |
 
 종료 코드: 성공 `0`, 검사 실패 `1`, 사용법 오류 `2`. 메시지는 한국어로 출력한다.
@@ -307,13 +310,13 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 | 타입 | `tsc --noEmit` | `tools/`, `port/` |
 | 단위 테스트 | `node --test` | frontmatter 파서, 규칙, 구조 변환, 오버레이 적용, 렌더러, 설치·업데이트 로직 |
 | 포팅 검사 | `ns port --dry-run` | 원본에서 `core/`를 재생성한 결과와 커밋된 `core/`가 같은지 (재현성) |
-| 정적 검사 | `ns check` | frontmatter 규격(name은 소문자·숫자·하이픈 64자 이하이고 디렉토리명과 같을 것, description 1024자 이하), `{{NS_ROOT}}` 링크 실존, 금지 토큰, `ns-invoke` 스키마, 서브모듈 무변경 |
+| 정적 검사 | `ns check` | frontmatter 규격(name은 소문자·숫자·하이픈 64자 이하이고 디렉토리명과 같을 것, description 1024자 이하), `{{NS_ROOT}}` 링크 실존, 금지 토큰(`core/`, `protocol/`, `templates/`), `ns-invoke` 스키마, 서브모듈 무변경, `core/` 직접 수정(`PORTED_FROM.md` 해시). `--target`: 설치 기록, 노출 이름, 자리표시자, 표지 주석, 줄 출처 금지 토큰, 컨텍스트 블록 |
 | 구조 검사 | `ns verify-project` | 골든 프로젝트 산출물, `novel-config.md` 필수 필드, 판정 기록 |
 | 스모크 | 수동 체크리스트 `docs/smoke/<host>.md` | 호스트별 5화 완주. 결과는 `specs/audit/smoke-results.md`에 기록 |
 
 npm scripts (`package.json`): `port`, `typecheck`, `test`, `check`, `verify` (= typecheck + test + `port --dry-run` + check).
 
-- P1 시점의 scripts는 `typecheck`, `test`, `port`, `port:dry`, `verify`(= typecheck + test + `port --dry-run`)다. `check`는 `ns check`를 구현하는 P4-T01에서 추가하고 그때 `verify`에 넣는다 (Phase 1 requirements D19).
+- `check`는 P4-T01에서 추가해 `verify`에 넣었다(Phase 1 requirements D19). `port --dry-run`은 재생성 비교, `check`는 재생성 없는 정적 검사로 역할이 나뉜다.
 
 ## 10. 버전 정책
 - `install.json`과 `core/PORTED_FROM.md`에 원본 버전(`upstream: 1.1.0`), 원본 커밋 해시, 포크 버전(`fork: 0.x.y`, SemVer)을 기록한다.

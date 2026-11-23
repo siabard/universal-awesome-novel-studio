@@ -1,12 +1,12 @@
 # 능력 용어집 (Capabilities)
 
 > 이 문서는 설치 후 `.novel-studio/protocol/capabilities.md`에 놓이며, 에이전트가 작업 중에 읽는다.
-> 정본(`core/`)의 스킬·에이전트 문서는 호스트 도구 이름(예: 특정 호스트의 `Read`, `Grep`) 대신 이 문서의 **능력 용어**만 쓴다.
+> 정본(`core/`)의 스킬·에이전트 문서는 특정 호스트의 도구 이름 대신 이 문서의 **능력 용어**만 쓴다.
 > 관련: tech_stack 4.4 · 실측 근거 `specs/audit/host-capabilities.md` 1장 (2026-11-20)
 
 ## 1. 읽는 법
 
-- 문서에 "파일 읽기(read)"처럼 **능력 용어 + 괄호 ID**가 나오면, 그 능력을 지정한 지시다. 아래 매핑 표에서 지금 호스트의 도구를 골라 쓴다.
+- 문서에 "파일 읽기(read)"처럼 **능력 용어 + 괄호 ID**가 나오면, 그 능력을 지정한 지시다. 3장 매핑에서 그 능력의 도구를 쓴다.
 - "읽는다", "수정한다"처럼 괄호 ID가 없는 동사는 일반 동작이다. 호스트의 어떤 도구로 해도 된다.
 - 지시가 특정 능력을 **금지**하면(예: "파일 탐색(find)으로 훑지 않는다") 그 능력에 해당하는 모든 도구와 셸 명령을 쓰지 않는다.
 - 호스트에 해당 능력이 없으면 각 절의 "능력이 없을 때"를 따른다.
@@ -27,22 +27,9 @@
 
 ## 3. 호스트 매핑
 
-표기: 도구 이름은 호스트가 노출하는 이름 그대로다. "셸"은 그 호스트의 셸 실행 도구로 명령을 실행한다는 뜻이다. 근거 열의 **실측**은 host-capabilities.md 1장의 확인 값, **문서**는 호스트 CLI 도움말(`pi --help`, `omp --help`) 기준이다.
+이 설치의 호스트({{HOST}})에서 각 능력에 쓰는 도구다. 도구 이름은 호스트가 노출하는 이름 그대로다. "셸"은 그 호스트의 셸 실행 도구로 명령을 실행한다는 뜻이다. 괄호의 **실측**은 직접 실행해 확인한 값, **문서**는 호스트 CLI 도움말 기준이다.
 
-| 능력 | Claude Code (Tier 1) | Pi (Tier 1) | Oh My Pi (Tier 2) | Antigravity (Tier 2) |
-|---|---|---|---|---|
-| `read` | `Read` | `read` (문서) | `read` (문서) | `read_file` (실측) |
-| `write` | `Write` | `write` (문서) | `write` (문서) | `write_file` (실측) |
-| `edit` | `Edit` | `edit` (문서) | `edit` (문서) | `edit_file` (실측) |
-| `find` | 셸 `find`/`ls` (`Glob` 없음, 실측) | 셸 `find`/`ls` (실측) | `glob` (실측) | 셸 `find`/`ls` via `run_command` (실측) |
-| `search` | 셸 `grep -n` (`Grep` 없음, 실측) | 셸 `grep -n` (실측) | `grep` (실측) | 셸 `grep -n` via `run_command` (실측) |
-| `search.count` | 셸 단일 `grep -c` (실측) | 셸 단일 `grep -c` (실측) | `grep`의 카운트 모드 또는 셸 단일 `grep -c` (실측) | 셸 단일 `grep -c` via `run_command` (실측) |
-| `shell` | `Bash` (실측) | `bash` (실측) | `bash` (실측) | `run_command` (실측) |
-| `web.search` | `WebSearch` (실측) | 없음 (실측) | `web_search` (실측) | `search_web` (실측) |
-| `web.fetch` | 없음 (`WebFetch` 없음, 실측) | 없음 (실측) | `read`에 URL 지정 (문서, 미실측) | 미확인 (실측 도구 목록에 조회 도구 없음) |
-
-- Claude Code의 `Read`, `Write`, `Edit`는 tech_stack 4.4 표 기준이다. 실측(2.1.322)에서 없다고 확인된 것은 `Grep`, `Glob`, `WebFetch`다.
-- 기타(Generic, Tier 3) 호스트는 위와 같은 뜻의 도구를 찾아 쓰고, 없으면 셸로 대신한다.
+{{HOST_CAPABILITIES}}
 
 ## 4. 능력별 규칙
 

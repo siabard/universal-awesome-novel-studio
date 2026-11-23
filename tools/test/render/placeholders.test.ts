@@ -6,7 +6,7 @@ import { fence, fillFragment } from '../../lib/render/fragments.ts';
 import { fill, findPlaceholders, INSTALL_VARS, PlaceholderError, stripLeadingComment } from '../../lib/render/placeholders.ts';
 
 test('허용 집합은 6개다 (D2)', () => {
-  assert.deepEqual([...INSTALL_VARS], ['NS_ROOT', 'LEVEL', 'LEVEL_NOTE', 'HOST', 'HOST_NOTES', 'MCP_INSTALL_GUIDE']);
+  assert.deepEqual([...INSTALL_VARS], ['NS_ROOT', 'LEVEL', 'LEVEL_NOTE', 'HOST', 'HOST_NOTES', 'MCP_INSTALL_GUIDE', 'HOST_CAPABILITIES']);
 });
 
 test('fill: 변수를 채우고 실행 시점 변수 {NAME}은 건드리지 않는다', () => {

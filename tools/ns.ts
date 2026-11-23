@@ -68,9 +68,9 @@ const COMMANDS: Command[] = [
   },
   {
     name: 'check',
-    usage: 'check [--target <dir>]',
-    summary: '저장소 또는 설치 결과를 정적 검사한다',
-    plannedPhase: 'P4',
+    usage: 'check [--target <dir>] [--strict]',
+    summary: '저장소 또는 설치 결과를 정적 검사한다 (쓰지 않는다. --strict는 설치본의 사용자 수정도 실패로 본다)',
+    run: async (ctx) => (await import('./lib/commands/check.ts')).run(ctx),
   },
   {
     name: 'verify-project',
