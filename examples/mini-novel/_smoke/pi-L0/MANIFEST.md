@@ -1,0 +1,132 @@
+# MANIFEST — pi-L0 산출물
+
+> 샌드박스: `~/novels/ns-sandbox/p4/pi-L0/` · 만든 시각: 2026-11-24 08:21 +0900
+> 대상: 설치 파일(`.novel-studio/`, 호스트 디렉토리, `AGENTS.md`·`CLAUDE.md`·`WRITING_RULES.md`), `.git/`, `_logs/`를 뺀 산출물 전체. 이 디렉토리에 사본이 있는 파일은 sha256이 같아야 한다.
+
+| 경로 | 바이트 | sha256 |
+|---|---|---|
+| `_workspace/00_concept_analysis.md` | 2790 | `22b75bf75c21a2ec7cb0e188d06c36912c364908c9302db60092336f3e3a6aad` |
+| `_workspace/00_design-small_context_1~25화.md` | 100760 | `15fffd1994e18b04c1446db82a355a368288e5b3a286b876b4ec2d0a240f9374` |
+| `_workspace/00_research/R1_장르DNA.md` | 19341 | `b69ce441a3f2ae4c8e4362768200e2010bde2f0b2940972e6c8752a1df1ca9aa` |
+| `_workspace/00_research/R2_플랫폼전략.md` | 9174 | `13d67042c93a8cabc384617004d6bd9b33d00895646c3ef74fc79618ff288c8a` |
+| `_workspace/00_research/R3_업계구조.md` | 18165 | `a610f4b142b66bd36c3771c12eac14117f6d53aa4e5028c6c0e283f1b860ac37` |
+| `_workspace/00_research/R4_사건연표.md` | 21706 | `264f7251345f2ae885499a50eedb15ecd01f27196ef3910f28844c166fd8779f` |
+| `_workspace/00_research/R5_기존작분석.md` | 29018 | `321f9d1b8b9ae8236402da3dd2c32013fc02ed5bd559632b575e3227d9b2b293` |
+| `_workspace/00_research/R6_갈등사례.md` | 21603 | `0f34c78f4f63096778dba4e9a45380d19a8d2f7f9ac00a6f13fcfe8557e22ac4` |
+| `_workspace/00_research/R7_전문지식_1~25화.md` | 46557 | `4acff2eb13d2227bcd67bf7688cb41b37def54e547a23d23554c8455ef0cf31c` |
+| `_workspace/00_research/R8_사건상세_1~25화.md` | 23696 | `9f4fba1fbba5c2ba38295f44d508040e053e9d61c9eb53f232dd6843da72ce4e` |
+| `_workspace/00_research/_status.md` | 237 | `2a029eea97556095364e2ffea3d995d2031fee1fe7c7aae51d4f9fe41835f87c` |
+| `_workspace/01_concept-builder_bootstrap.md` | 36679 | `a3ba5ef371ee59cf1e1b18bba19bf2a3f7fbc766c4e6cae959992602d600492f` |
+| `_workspace/01_proposals.md` | 20280 | `4dcd8792f9d705e6991fcc3f93a511879e9a1a89f7d6bee88262a9c3c693418d` |
+| `_workspace/02_character-architect_sheet.md` | 39900 | `48d04c752abe8abd7eadb28612d1525b80bcf2519a9f8266889e7420cbde6b01` |
+| `_workspace/03_plot-hook-engineer_guide.md` | 45671 | `a0d3903ebf58c9b39faef4f862531999fcadd52b62201a436f8a87ee0a007b7b` |
+| `_workspace/04_character-architect_detail.md` | 44265 | `def0a426f3bcc68b589ed396bf01d07cb3233b90954be966cebc03f66f254d0c` |
+| `_workspace/05_plot-hook-engineer_detail.md` | 67032 | `63761016dfc69e6aaef7686c3cf951df186b4b04af9dfd67f5f13b2555d11ec0` |
+| `_workspace/_handoff/character-architect__plot-hook-engineer.md` | 8962 | `53995ac6cc64856419d0bd6675bcca27976c230fd53405b44f1a1b797e314c14` |
+| `_workspace/_handoff/concept-builder__character-architect.md` | 7794 | `6c27a8500c6ca0ecae95c1509bef27fde37f85aa00faf08200619fa748c531a2` |
+| `_workspace/_handoff/concept-builder__plot-hook-engineer.md` | 7048 | `17a3fa7645bd560ec5e4a6a558a46f5b1bf1ee9c546ccd94a3956b43eb23c104` |
+| `_workspace/_handoff/orchestrator__plot-hook-engineer.md` | 5621 | `c0f1584c9b74eebb8588a3bae9ed5d7f59e5ce16f87f36bc68660db7ba364105` |
+| `_workspace/_status/design-big-character.md` | 131 | `9098195cc2b12d2d7b96c2d1621fda803c85a685848138e3eb7e79189dc3b9c1` |
+| `_workspace/_status/design-big-concept.md` | 125 | `c51e2ebc9fe45f78049edf4b365fb30c53287c19b2b9b0cb77d583a652bc42a2` |
+| `_workspace/_status/design-big-plot.md` | 156 | `e4cfbf76da0c5b34c20db55842ba5113835b7fe011e4010d53ee46c8ce8b10cb` |
+| `_workspace/_status/design-small-character-1-25.md` | 150 | `122b317afb6514555bedbeeb667308f80bc9be4ecf3cef0ae3456795912947eb` |
+| `_workspace/_status/design-small-plot-1-25.md` | 144 | `e1e0397f60ef32dc6aee8ee91c6c02bf3ef46c9f4de46da5a7763efed3464e75` |
+| `_workspace/_status/propose-proposals.md` | 113 | `cc17d523ef88efc7325e49d75ad1abab5a2335820d96bffdd54c969383efffa2` |
+| `design/회귀한 약사가 동네 약국을 살림_부트스트랩.md` | 36679 | `a3ba5ef371ee59cf1e1b18bba19bf2a3f7fbc766c4e6cae959992602d600492f` |
+| `design/회귀한 약사가 동네 약국을 살림_세부캐릭터시트_1~25화.md` | 44265 | `def0a426f3bcc68b589ed396bf01d07cb3233b90954be966cebc03f66f254d0c` |
+| `design/회귀한 약사가 동네 약국을 살림_세부플롯훅가이드_1~25화.md` | 67032 | `63761016dfc69e6aaef7686c3cf951df186b4b04af9dfd67f5f13b2555d11ec0` |
+| `design/회귀한 약사가 동네 약국을 살림_캐릭터시트.md` | 39900 | `48d04c752abe8abd7eadb28612d1525b80bcf2519a9f8266889e7420cbde6b01` |
+| `design/회귀한 약사가 동네 약국을 살림_플롯훅가이드.md` | 45671 | `a0d3903ebf58c9b39faef4f862531999fcadd52b62201a436f8a87ee0a007b7b` |
+| `episode/ep001.md` | 11970 | `49e4a01601b97421f131359200d39a370ff18b28f8bdceaca9f37223e784b390` |
+| `episode/ep002.md` | 11521 | `d9fdd6def041221951465a3a3000e01799609382c0ad238dbd63e2eb6bd80d53` |
+| `episode/ep003.md` | 12071 | `a78ba54a805355b4d1840032464ee9c5c0164790c75b9f9bce7ad9c7c908712a` |
+| `episode/ep004.md` | 11493 | `8c45569e7c0938c7ff1b6321e7f4299567cb51eefa1539462ef49e4eb42cc26f` |
+| `episode/ep005.md` | 11523 | `99a72e58824922a306e15cc69477422616a9310475d6eeefafaff756d2c6d0ea` |
+| `novel-config.md` | 8415 | `48707a953fba41773150adbacb334231ba5d85bbb3b0dae1785842ed57e1a0be` |
+| `revision/.design-hashes` | 834 | `4d2dbe099ca02ff2adaf447624da215c7df6e5ac0399b5958a6bcaa2f77fb0c3` |
+| `revision/_workspace/01_episode-architect_blueprint_EP001.md` | 13453 | `7c4a98d66d60da2f3d9bbef9d5979ed7fd4928ccc37228ce0bf253df20220d13` |
+| `revision/_workspace/01_episode-architect_blueprint_EP002.md` | 11258 | `253ea4ebaee256f810d3638d3115c29720e90497f58edfe6c2567299c65dfc1d` |
+| `revision/_workspace/01_episode-architect_blueprint_EP003.md` | 11055 | `685c130a6e71be6d44982540dfb08cd1f5287673ce5e3cd9897c4d1cb6f36779` |
+| `revision/_workspace/01_episode-architect_blueprint_EP004.md` | 10249 | `1a35338e6fbc54504ccd78908bdd79ecac268de0beb2af8ba7aa9248bcbc9923` |
+| `revision/_workspace/01_episode-architect_blueprint_EP005.md` | 8862 | `7cceff60ba147cc82cb9b16a2ca64eb9f1f1fa303baaf08607752efc8dcd291f` |
+| `revision/_workspace/02_continuity-bridge_report_EP001.md` | 5153 | `87971fdb02602f05ada6946f0684ce93ce4a17a1a56f817b255fbc009483edf7` |
+| `revision/_workspace/02_continuity-bridge_report_EP002.md` | 6928 | `3776b8c8af2be5d43d382f5501b29ebf005856a9cc27703518cadb7eb443528e` |
+| `revision/_workspace/02_continuity-bridge_report_EP003.md` | 7054 | `3c165f5605906de8229615488f8b05d6d7b4ec6635f9d52703a67cc4f6aee558` |
+| `revision/_workspace/02_continuity-bridge_report_EP004.md` | 6618 | `2689af99f66506e09dbe6ca30d44f84e4506212e5bd5ef47e8be6927f4740ee4` |
+| `revision/_workspace/02_continuity-bridge_report_EP005.md` | 6170 | `346373315d54b184e38c1dba71f1dba31689f6ca1771432fdef57787d00ac3ae` |
+| `revision/_workspace/04_quality-verifier_verdict_EP001.md` | 8360 | `eda1adbf0e2bb24c2fbaed99aee43287a448761ec82c2423cf86433950a4bdc3` |
+| `revision/_workspace/04_quality-verifier_verdict_EP002.md` | 6385 | `78e9fe6ab4771179790607b5ec742d22fd0411cc3c743fe2eb350bfdc043d23b` |
+| `revision/_workspace/04_quality-verifier_verdict_EP003.md` | 5199 | `7ebdc440f04acdf80a98f72a316188ebdb045be0b21e08272d9c01ac485a4759` |
+| `revision/_workspace/04_quality-verifier_verdict_EP004.md` | 5917 | `60307915aeaa9f21730d4b51e9155b4aed7d2d7bfead0340b0218925a7a283e0` |
+| `revision/_workspace/04_quality-verifier_verdict_EP005.md` | 6146 | `3564508857d2ed7fab47f29ba2fa8f92dcb0846e454eda0009cb8d08d8d7bde1` |
+| `revision/_workspace/07_alive-enhancer_report_ep001.md` | 5063 | `1a2992bcbaf37787ab7cf3450f05fa63c46343ee0ffc7e65f02dd7bc9e0f08ac` |
+| `revision/_workspace/07_alive-enhancer_report_ep002.md` | 5244 | `cf024266f731773aae4fa9f5fca703b96c8c6efffacb3c51038759342c3eab03` |
+| `revision/_workspace/07_alive-enhancer_report_ep003.md` | 5668 | `62db48b4e0c874f6459d0cb088d739e51e7fcdca60aa0c563ea9f91b7fce2ac1` |
+| `revision/_workspace/07_alive-enhancer_report_ep004.md` | 5372 | `006604be358bb690ad1104eb51d6cd82795e1834366497ff28fd8a18db09d8a0` |
+| `revision/_workspace/07_alive-enhancer_report_ep005.md` | 5693 | `15859280f0ac27100943741142173e859c34e537db30a35f42bf0cb3adddc7c8` |
+| `revision/_workspace/07_platform-optimizer_report_ep001.md` | 4973 | `5faaa7df736969ba4ce6ec575449de2eb8f1617eae3b536e0321a800601c083f` |
+| `revision/_workspace/07_platform-optimizer_report_ep002.md` | 4022 | `38a7eeaae3c4852b0fbc5cba3d6a50157ea489d3436d35d9b1cf5e1acc0a5f7a` |
+| `revision/_workspace/07_platform-optimizer_report_ep003.md` | 3930 | `f9505799fc263631e69157d0659ba5a7392d19363cac62a593475bb9bd0dd17e` |
+| `revision/_workspace/07_platform-optimizer_report_ep004.md` | 4290 | `942b222e89e42f3a20a73b4d0f12c3c2a36652386607fbf5f5a4f195acae52b5` |
+| `revision/_workspace/07_platform-optimizer_report_ep005.md` | 4748 | `27f5e9d24bfe53921983389cb595ce323f5321a87f0f76aa593aaad978761ee9` |
+| `revision/_workspace/07_rule-checker_report_ep001.md` | 4411 | `c1ec2830768b5365e6a8b2710d6beb6e73c9e65f34c0b8019956893407b3c82b` |
+| `revision/_workspace/07_rule-checker_report_ep002.md` | 4795 | `a32df840199e068b390584cf43eb3792b2f44dc9fa242a374df6b50d1ad96124` |
+| `revision/_workspace/07_rule-checker_report_ep003.md` | 4024 | `f0c25e9659416ef86b65a73560660434b259ee67848013737fda180bbf5344b1` |
+| `revision/_workspace/07_rule-checker_report_ep004.md` | 4644 | `c0d1cd2e316e14b1cea1419e6f8e71b3e40dc8e50c4d82855730e8107ceb16da` |
+| `revision/_workspace/07_rule-checker_report_ep005.md` | 3315 | `3219a52ed4e99bf3a12744cec6258d90537f715fc344df211f6729d9d261b67b` |
+| `revision/_workspace/07_story-analyst_report_ep001.md` | 7615 | `0885a08012d40fa099f2fa2057a86b8afd9b57d7d598bdbf6f867941a977ed06` |
+| `revision/_workspace/07_story-analyst_report_ep002.md` | 8326 | `35d65705fbe8c16bad27a4991eb0a4fc81863e8dfe2b15974b4b7875faa71f4e` |
+| `revision/_workspace/07_story-analyst_report_ep003.md` | 8402 | `f0ae74540b662d93c5bfae0afb843086cc1b2cb5bb67633205aa8bece8ce698c` |
+| `revision/_workspace/07_story-analyst_report_ep004.md` | 8276 | `f69e6d0988420ab999f7352100eb31057bfcbc01c07fc0c97c4eb78f3074d051` |
+| `revision/_workspace/07_story-analyst_report_ep005.md` | 8278 | `7843fcd38aa18dd1bf0a01705c997488dbeab8e5bcc5314e563a74fc22913ebc` |
+| `revision/_workspace/_replies/create-p2-ep001/episode-creator.md` | 819 | `36814677b0702b6eeb8078a4e87bd1c23b198b8579152e3c7c63c44a80c00713` |
+| `revision/_workspace/_replies/create-p2-ep002/episode-creator.md` | 1370 | `26fda4a3994738c7ec797f6c1202993d50456f080e3a9c9a2057d4ac5e8aae52` |
+| `revision/_workspace/_replies/create-p2-ep003/episode-creator.md` | 1041 | `1d179ae61eac11f6fc84661215359a4f4cf2658226bf1100fe6b913075d33088` |
+| `revision/_workspace/_replies/create-p2-ep003/rewrite-instructions-r1.md` | 5978 | `07b188749675d53576e301f6c9eb3e32377f929da6539135879cf378e7972c91` |
+| `revision/_workspace/_replies/create-p2-ep004/episode-creator.md` | 685 | `af6f52ef2e1f30e3bf07f4486051c90c98a938f04d7bcfe02d68082ae264b472` |
+| `revision/_workspace/_replies/create-p2-ep005/episode-creator.md` | 685 | `c89a9b258e3ae438edad991800e898d22d36d54ea2f5d288118c4d68bc59c7f3` |
+| `revision/_workspace/_replies/polish-p2-ep001/revision-executor.md` | 5748 | `57e2ba8ff7ebb0c3a658eaae546070b36fedb5e49ee06737c2875f1b622c4e01` |
+| `revision/_workspace/_replies/polish-p2-ep002/revision-executor.md` | 5625 | `5b4c295bd6ebcac04f45c139324c0d0bdb5fc0e1165881f0b51ba6345098cdc5` |
+| `revision/_workspace/_replies/polish-p2-ep003/revision-executor.md` | 4770 | `aaad97a1d8e552542fdf659e1aa3191528ad8e16163429dd956a563a149b24be` |
+| `revision/_workspace/_replies/polish-p2-ep004/revision-executor.md` | 5721 | `b23c239933b7ca2584345170d845df986c56acd494fc2b0dbe771940093a33fd` |
+| `revision/_workspace/_replies/polish-p2-ep005/revision-executor.md` | 1971 | `216e7ec5cf91215a2bd55c54cc0b097198cf8608a8c1100a5979a29e274fec3d` |
+| `revision/_workspace/_replies/polish-p3-ep001/revision-reviewer.md` | 4306 | `ae63ce4fc68b8816d85512196b77f44af9bf1c9199afe1124b5887d488be277e` |
+| `revision/_workspace/_replies/polish-p3-ep002/revision-reviewer.md` | 4125 | `e9a2f66228dd87c5e0bdbbed56d45be61676ed360f5a18ef577627ac1ee01bc3` |
+| `revision/_workspace/_replies/polish-p3-ep003/revision-reviewer.md` | 4209 | `06c9f256d2f3a453398d68f0de3ed6d4b47b70269016a77eade6738bb5874e27` |
+| `revision/_workspace/_replies/polish-p3-ep004/revision-reviewer.md` | 4270 | `4960cf2c16f592021561ddd30c442fea7eed257c0e902cb409543bc777012990` |
+| `revision/_workspace/_replies/polish-p3-ep005/revision-reviewer.md` | 3068 | `fa294a915a828f232ec082d6d08436b836d2cefa23ebb1ca48de8763061354f6` |
+| `revision/_workspace/_status/create-p1-ep001.md` | 146 | `9bd909971717bd8dd9c8ca5807477908e24ec3f8ad3de8cdcc412c68627793d9` |
+| `revision/_workspace/_status/create-p1-ep002.md` | 146 | `1e2ca40a465241ebd5e89f27b588eb94fbae4d8b26709500de4e63f03112c328` |
+| `revision/_workspace/_status/create-p1-ep003.md` | 146 | `fa9e50b2f18592ef95771da632c556aa837a25713e982eda2618a8c2e6bdb648` |
+| `revision/_workspace/_status/create-p1-ep004.md` | 146 | `87cc53214b816297d44fb03b2003c7c131629bfe6381197b3ed21d52862dda42` |
+| `revision/_workspace/_status/create-p1-ep005.md` | 146 | `62b927321d427f6209b2208ac9cbae42d866def5e6f26f87f10d169eb6a31cf3` |
+| `revision/_workspace/_status/create-p2-ep001.md` | 102 | `06c03e894ec04c1e4d4b539afe13bc0bf3e450db3666c30d98639f90b5a60265` |
+| `revision/_workspace/_status/create-p2-ep002.md` | 102 | `9c8a92559c5fed3efb27480c3390e0afd74f6ecac2fbee1df8cb9c9f64eaf00e` |
+| `revision/_workspace/_status/create-p2-ep003.md` | 111 | `2af16942ec9528427b45f22ebf5aa8c70d596472942a5a0800ba1055c48cda09` |
+| `revision/_workspace/_status/create-p2-ep004.md` | 107 | `3ccf0b0e1b9b06efe42e144b793dbf292de62d85da8dba949adcfd129b8bfd53` |
+| `revision/_workspace/_status/create-p2-ep005.md` | 107 | `367d7f4cabb9b555b0c29cc0a8513e259b0e0b27c42e95c67590bd72ec55e7b7` |
+| `revision/_workspace/_status/create-p3-ep001.md` | 128 | `ed843ab57c67d0e7e133f0876d48a1ba7395dc4ce380208571c768857865e651` |
+| `revision/_workspace/_status/create-p3-ep002.md` | 128 | `836ad238ecd2b94ebfa41d0a39c962d3c6c5df191b6bd66286d950cc05576d54` |
+| `revision/_workspace/_status/create-p3-ep003.md` | 124 | `497b3cb67fa6a40d115038c5e37359a0824ff1977e23f55de16b12ae7d8fe820` |
+| `revision/_workspace/_status/create-p3-ep004.md` | 128 | `fdd8e3e8bda6972219636bb9e9ba16f2038dafcb58af58f2d4b5e50b2b0e4f2e` |
+| `revision/_workspace/_status/create-p3-ep005.md` | 128 | `88d4dc887ba11813dc0748575d6dc24fbe153da76e1e19fafa960ff690fbdf11` |
+| `revision/_workspace/_status/polish-p1-ep001.md` | 215 | `66e9f9f0296ec9b756587ac1b93cdfb217c45ca1bec5f539b73f7903d36c71ae` |
+| `revision/_workspace/_status/polish-p1-ep002.md` | 215 | `73660c5b137a8afbd3b4f90279089f71a1c49d79f035ebe1c751cff25dbe616e` |
+| `revision/_workspace/_status/polish-p1-ep003.md` | 215 | `50430806273a6f99a94bce726db53c9717b0760ac757e1f7666f92432e20a01b` |
+| `revision/_workspace/_status/polish-p1-ep004.md` | 215 | `dce51506f6a88d91e63b31fe9ce373800ac1fe8450fa94944411abd51aa6105f` |
+| `revision/_workspace/_status/polish-p1-ep005.md` | 215 | `8a5f0ee2ba8970c5c9e624a0ab96b1fda37fa19ac70dce6d9f00ede68e22ded2` |
+| `revision/_workspace/_status/polish-p2-ep001.md` | 112 | `502b76d74b6dcc29f48565d956870b86c1c713226424c4bfc53c7b4d46c89a6b` |
+| `revision/_workspace/_status/polish-p2-ep002.md` | 112 | `06b9f95c70ede1fed0a32fcf788c711f11948345454331364e35171e35225253` |
+| `revision/_workspace/_status/polish-p2-ep003.md` | 112 | `f6076b6a1dba42332cc2235306b092e9c896e6e9980cc3a1756a453e248dedb3` |
+| `revision/_workspace/_status/polish-p2-ep004.md` | 112 | `550bf40dbfed33d6d5ff8f88c807fe280b0c6aff8b8b6b3250e7affc082db8c0` |
+| `revision/_workspace/_status/polish-p2-ep005.md` | 125 | `6755ce4041f958f20612e19ac5aae989be2f7131e744f34665be1db4e0b79225` |
+| `revision/_workspace/_status/polish-p3-ep001.md` | 107 | `55cfde8ec1caf22c5e2d6b52dbd1392d41a8852d59f62823c3cc22be7ff993d6` |
+| `revision/_workspace/_status/polish-p3-ep002.md` | 110 | `cf798cdc389bfe53a5a88af4df5a257191ea26f4b19ab3949cdd41a5183130ec` |
+| `revision/_workspace/_status/polish-p3-ep003.md` | 107 | `7611b2baa8319da989648cb273ddeee63cee56fdb0fd852799dc9c866ec8adce` |
+| `revision/_workspace/_status/polish-p3-ep004.md` | 107 | `ee5c75ad0210482eb92e480b3dede709f75cf3a7cf955b676cc4e05c2bfd20a0` |
+| `revision/_workspace/_status/polish-p3-ep005.md` | 136 | `3848aafb5a42af1bc70723341c4a9c8e5c9d39807f2227ce138c3124cd71bbe4` |
+| `revision/alive-tracker.md` | 5250 | `ce59a64aef955991f7685f50e5907b5e8f55e33408d1092f99f28122c065615e` |
+| `revision/create-plan.md` | 1458 | `f9da1dfb941aea0ceb6014fb3da599dcb643a7b288a01a17b002ef3fc0959702` |
+| `revision/fix_plan.md` | 973 | `f463093a8d16aec7816dd4f8057cc7b1aa5d1766918b98ed92330080175d2aa1` |
+| `revision/learnings.md` | 5027 | `02457dab1b7a443be9055c755ceefa477dfd228824fc4ec070efa1d36f843095` |
+| `회귀한 약사가 동네 약국을 살림_제안서.md` | 6830 | `c20a415f4cad55b56214ae024611dc84b9e50af423ee256d1c2e584fbc335d14` |

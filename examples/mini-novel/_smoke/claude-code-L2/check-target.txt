@@ -1,0 +1,11 @@
+[check] 설치 결과 /Users/siabard/novels/ns-sandbox/p4/claude-code-L2
+PASS I1 install-record 설치 기록
+PASS I2 files 기록된 파일
+PASS I7 context-blocks 컨텍스트 파일 블록
+PASS I3 exposure 노출 이름
+PASS I4 placeholders 설치 시점 자리표시자
+PASS I5 invoke-markers 호출 블록 표지
+PASS I6 forbidden-tokens 금지 토큰 (줄 출처)
+PASS I8 host-registration 호스트 에이전트 등록 없음
+합계: PASS 8, FAIL 0, WARN 0, SKIP 0
+exit=0

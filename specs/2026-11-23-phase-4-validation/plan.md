@@ -144,24 +144,25 @@
 
 ## 8. 중간 리뷰 2: 스모크 착수 승인
 
-- [ ] 8.1 사용자에게 보고: 체크리스트 4개, 기록 양식, 실행 순서와 예상 시간, 사용자 확인이 필요한 항목과 시점(U1 ~ U3, Antigravity IDE, Oh My Pi 자동완성), MCP 서버(`duckduckgo-mcp-server`)의 고정 버전과 도구 이름 확인 결과, 네트워크 사용 목록(requirements 5.2)
-- [ ] 8.2 리뷰 결과를 반영하고 착수 승인을 받는다
+- [x] 8.1 사용자에게 보고: 체크리스트 4개, 기록 양식, 실행 순서와 예상 시간, 사용자 확인이 필요한 항목과 시점(U1 ~ U3, Antigravity IDE, Oh My Pi 자동완성), MCP 서버(`duckduckgo-mcp-server`)의 고정 버전과 도구 이름 확인 결과, 네트워크 사용 목록(requirements 5.2)
+- [x] 8.2 리뷰 결과를 반영하고 착수 승인을 받는다 (2026-11-23 사용자: 리뷰 완료, 지적 사항 없음, 그룹 9 ~ 착수 승인)
 
 ## 9. Claude Code 스모크 (P4-T05)
 
-- [ ] 9.1 `~/novels/ns-sandbox/p4/claude-code-L2/`에 `ns install --host claude-code`, git 초기화, `ns check --target` PASS 확인
-- [ ] 9.2 체크리스트대로 5단계를 실행한다(Q1 방식). 단계마다 산출물과 `_logs/`를 확인하고 기록 양식을 채운다
-- [ ] 9.3 마무리: `ns check --target`, `verify-project`(자동 판별 `ported`) 실행과 기록
-- [ ] 9.4 기준선 비교(D22)와 관찰 항목(D23) 작성. render-equivalence 1 ~ 3번(`polish`)의 역할 파일 읽기와 판정을 기준선과 나란히 적는다. p3-exit #4·#5 반복 횟수
-- [ ] 9.5 `rewrite` 비교 (Q5, `examples/mini-novel/scenario.md` 6장): 기준선 사본 두 벌(`~/novels/ns-sandbox/p4/rewrite-upstream/`, `.../rewrite-ported/`, 포트 쪽에는 `ns install --host claude-code`)에 같은 설정 변경을 넣고, 원본 하네스(`--plugin-dir upstream/awesome-novel-studio`) `/rewrite EP001`과 포트 `/ns-rewrite EP001`을 실행한다. render-equivalence 4 ~ 6번 관찰과 판정 비교를 기록한다
-- [ ] 9.6 스텁 동작 판정(D25) 근거를 기록한다
+- [x] 9.1 `~/novels/ns-sandbox/p4/claude-code-L2/`에 `ns install --host claude-code`, git 초기화, `ns check --target` PASS 확인
+- [x] 9.2 체크리스트대로 5단계를 실행한다(Q1 방식). 단계마다 산출물과 `_logs/`를 확인하고 기록 양식을 채운다
+- [x] 9.3 마무리: `ns check --target`, `verify-project`(자동 판별 `ported`) 실행과 기록
+- [x] 9.4 기준선 비교(D22)와 관찰 항목(D23) 작성. render-equivalence 1 ~ 3번(`polish`)의 역할 파일 읽기와 판정을 기준선과 나란히 적는다. p3-exit #4·#5 반복 횟수
+- [x] 9.5 `rewrite` 비교 (Q5, `examples/mini-novel/scenario.md` 6장): 기준선 사본 두 벌(`~/novels/ns-sandbox/p4/rewrite-upstream/`, `.../rewrite-ported/`, 포트 쪽에는 `ns install --host claude-code`)에 같은 설정 변경을 넣고, 원본 하네스(`--plugin-dir upstream/awesome-novel-studio`) `/rewrite EP001`과 포트 `/ns-rewrite EP001`을 실행한다. render-equivalence 4 ~ 6번 관찰과 판정 비교를 기록한다
+- [x] 9.6 스텁 동작 판정(D25) 근거를 기록한다
 - [ ] 9.7 사용자 확인 U1 결과를 받는다(대화형 `/ns-` 자동완성)
+  - 구현 메모 (2026-11-23 ~ 24): (1) 실행 결과: 5단계 완주, `check --target` PASS, `verify-project` FAIL 18(원인은 `novel-config.md` `yaml` 펜스 누락 하나, 결함 CC-1). p3-exit #4 67/68 재발, #5 0회. 큰 설계 알림 누락(CC-2) (2) 9.5 `rewrite` 비교는 집필 단계와 같은 시간대에 병렬로 돌렸다(샌드박스가 달라 서로 영향 없음). 두 쪽 모두 기준선과 같게 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` (3) 그룹 10 Pi L0도 같은 시간대에 병렬로 돌렸고, 기록을 Claude Code와 한 커밋으로 묶는다(D36에서 벗어남, 같은 파일 `smoke-results.md`의 두 절) (4) 큰 설계 2턴 원자료 로그 손실과 재구성(smoke-results 1.2)
 - [ ] 9.8 검증 V9를 수행하고 커밋한다 (`docs(P4-T05): record Claude Code smoke run`). Q7 범위의 산출물 사본 포함
 
 ## 10. Pi 스모크 (P4-T06)
 
-- [ ] 10.1 L0: `~/novels/ns-sandbox/p4/pi-L0/`에 설치, git 초기화, `ns check --target`. 리서치 질문에는 Q4의 답. 수동 리서치면 해당 단계 전에 기준선 R 파일을 넣는다
-- [ ] 10.2 L0 5화 완주와 기록. L0 알림·리서치 고정 문구의 글자 그대로 출력 횟수(p3-exit #3), 역할 시작·종료 선언, 상태 파일
+- [x] 10.1 L0: `~/novels/ns-sandbox/p4/pi-L0/`에 설치, git 초기화, `ns check --target`. 리서치 질문에는 Q4의 답. 수동 리서치면 해당 단계 전에 기준선 R 파일을 넣는다
+- [x] 10.2 L0 5화 완주와 기록. L0 알림·리서치 고정 문구의 글자 그대로 출력 횟수(p3-exit #3), 역할 시작·종료 선언, 상태 파일
 - [ ] 10.3 L2 설치와 MCP 등록 (Q3, Q4, D37, requirements 5.1)
   - `~/novels/ns-sandbox/p4/pi-L2/`에 `--level L2 --model claude-opus-5-5 --thinking <medium 상당 값>` 설치, git 초기화, 프로젝트 신뢰, `ns check --target`
   - 패키지 문서로 버전·도구 이름·속도 제한을 확인하고 버전을 고정한다(네트워크 사용, 5.2 절차)

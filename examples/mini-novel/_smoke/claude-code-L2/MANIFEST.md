@@ -1,0 +1,135 @@
+# MANIFEST — claude-code-L2 산출물
+
+> 샌드박스: `~/novels/ns-sandbox/p4/claude-code-L2/` · 만든 시각: 2026-11-24 08:21 +0900
+> 대상: 설치 파일(`.novel-studio/`, 호스트 디렉토리, `AGENTS.md`·`CLAUDE.md`·`WRITING_RULES.md`), `.git/`, `_logs/`를 뺀 산출물 전체. 이 디렉토리에 사본이 있는 파일은 sha256이 같아야 한다.
+
+| 경로 | 바이트 | sha256 |
+|---|---|---|
+| `_workspace/00_concept_analysis.md` | 4039 | `cd31a26153185a92152f43fcdb5ef48c97d28552500ed694ed88ecb097f941ec` |
+| `_workspace/00_design-small_context_1~25화.md` | 211720 | `4dbd562b87985c53182c57e19b6120d27a93de2bf9bfec8641cdaf02d485b266` |
+| `_workspace/00_research/R1_장르DNA.md` | 18934 | `28f02a5020e48239f80d0dec7d65d7b110e5de8688a5654456e99a6bfbbb25c4` |
+| `_workspace/00_research/R2_플랫폼전략.md` | 10317 | `a5a6b6d26de5e4c1d8713de5a79fe8f4b8a3145bf0ed00ad6f36f63ca541e586` |
+| `_workspace/00_research/R3_업계구조.md` | 20995 | `349f5ee6fc5986ed7e02c8eac6edd2e121e68e1683b72e25985492d80f49b6ef` |
+| `_workspace/00_research/R4_사건연표.md` | 21971 | `66aa0610cc3595ca588d44fa937bc63a11c6e9d209b63c2a9cad0d7d3a53548d` |
+| `_workspace/00_research/R5_기존작분석.md` | 20906 | `0715a079ae456fd9e1686c62b3d97349e9deaa7c2bd80b9d3352826ecca10d4d` |
+| `_workspace/00_research/R6_갈등사례.md` | 18240 | `1df788411893f6c03d2396e39ea9e1935b40a06c8296d6591705466cfae8e417` |
+| `_workspace/00_research/R7_전문지식_1~25화.md` | 47203 | `0a9b8298e0d6a721adc21ff726d52c4ccf529fd076fefcd4b36b328db6ed2b0f` |
+| `_workspace/00_research/R8_사건상세_1~25화.md` | 26330 | `553fd3b6d8870b51e80134e8d14bd154ce97832cde97e685bd49bcc2ddfaa0fd` |
+| `_workspace/00_research/_status.md` | 216 | `05a13b0de7a6f276e10bf3c43cefb03a84fb0b39e0648ad11549359c07ef53e0` |
+| `_workspace/01_concept-builder_bootstrap.md` | 40062 | `8c0f8423a1faea312eb0da635ba5a9f85e71442ecd48d0286ea98897cc5f65b6` |
+| `_workspace/01_proposals.md` | 29313 | `76c1859237f724750a4bcd63561a9629aaebc586a77d152ce3773f5a22128b46` |
+| `_workspace/02_character-architect_sheet.md` | 64968 | `76c8582b751c9e250e8fa286e779317bcb5b6e34bd2d16b06f87e0fec114284e` |
+| `_workspace/03_plot-hook-engineer_guide.md` | 78911 | `244467ceef8c0ed84a8b24eea6ba9a719a345b2f54d0dc90b2dd76e70fdfd5a2` |
+| `_workspace/04_character-architect_detail.md` | 47789 | `0a8d818a940506d5eff00048cce391eb2516952e60340d19db5a995304b4d56b` |
+| `_workspace/05_plot-hook-engineer_detail.md` | 108864 | `65bfcd02fa418e8f136b5b8c2fa18d4241308d2b86981894d2e512d924bdba34` |
+| `_workspace/06_bootstrap_amendments.md` | 906 | `4d0e03e25e81eced3fea6c4cc96ad1fb61b0198aec6a3e2e5c3b3a21772f906f` |
+| `_workspace/_handoff/character-architect__plot-hook-engineer.md` | 9961 | `d8b9cd251246ab419f5276a1e5f9ac982e9c0e8acde64713f79c3e56d41abd6b` |
+| `_workspace/_handoff/concept-builder__character-architect.md` | 7911 | `1bfb4f15ca1d2efccf84f90563957b566f7b470ceba21545763ddc0cf6097d69` |
+| `_workspace/_handoff/concept-builder__plot-hook-engineer.md` | 8042 | `df8665aa063e57c9df976184e27e8a6bc53632a329c3a436e245d97aa6ba343e` |
+| `_workspace/_handoff/orchestrator__plot-hook-engineer.md` | 4242 | `245b359504b1cfb73352b933b5332eb63fbe43595ac2075b4a88fd64f770d4fa` |
+| `_workspace/_status/design-big-character.md` | 152 | `5c20f1b5366ea587c81edd2ea5cf2722d7c33333e21f65437729860becff10c4` |
+| `_workspace/_status/design-big-concept.md` | 146 | `80eae5c56e0ae020896ba3311fc7c094fd3f062bd3f169446cbb43e5fef90f6c` |
+| `_workspace/_status/design-big-plot.md` | 146 | `e2b1fd53468fd987190f79e8559636d0cb01b783d014c901abeabcbee0240ead` |
+| `_workspace/_status/design-big-research.md` | 149 | `a1c51588b35e39294f4dee17b8a544734ae024786259e8a0665b116ab23aaf09` |
+| `_workspace/_status/design-small-character-1-25.md` | 117 | `f9fe7c03fc955f9b1d61dad066bdbd003ac9b894205f26e5145fadc088c6c070` |
+| `_workspace/_status/design-small-plot-1-25.md` | 147 | `6b68a5113b1ba3239d95bc4f54756feb9438907ca601d068779c95d35754a12c` |
+| `_workspace/_status/design-small-research-1-25.md` | 114 | `4c25e26e045db615e6e5795f37d36d6c7d4957b1f91d9177f502aefcec0d73a0` |
+| `_workspace/_status/propose-proposals.md` | 102 | `475df9ef4eb118a9830c4976a931bc7fcf1697d3eb9ee33f9ff186eea3a9b6a2` |
+| `_workspace/_status/propose-research.md` | 97 | `19a71180da141e2603d84b34f0f367566c960ddb6c7c21538219222ef80c54fe` |
+| `design/회귀한 약사가 동네 약국을 살림_부트스트랩.md` | 40062 | `8c0f8423a1faea312eb0da635ba5a9f85e71442ecd48d0286ea98897cc5f65b6` |
+| `design/회귀한 약사가 동네 약국을 살림_세부캐릭터시트_1~25화.md` | 47789 | `0a8d818a940506d5eff00048cce391eb2516952e60340d19db5a995304b4d56b` |
+| `design/회귀한 약사가 동네 약국을 살림_세부플롯훅가이드_1~25화.md` | 108864 | `65bfcd02fa418e8f136b5b8c2fa18d4241308d2b86981894d2e512d924bdba34` |
+| `design/회귀한 약사가 동네 약국을 살림_캐릭터시트.md` | 64968 | `76c8582b751c9e250e8fa286e779317bcb5b6e34bd2d16b06f87e0fec114284e` |
+| `design/회귀한 약사가 동네 약국을 살림_플롯훅가이드.md` | 78911 | `244467ceef8c0ed84a8b24eea6ba9a719a345b2f54d0dc90b2dd76e70fdfd5a2` |
+| `episode/ep001.md` | 15526 | `cc53f6cd1d0c46d277d7a29648280408f8bfe74f7150c809fd254b2438287e10` |
+| `episode/ep002.md` | 17539 | `9cb5da71b4d8a7b08302b392bc4ed95c37e3576f4321bbf4c33f61829b4b2050` |
+| `episode/ep003.md` | 17701 | `51323536870bcbfaa93472c94d7e146fcdabc1c129992162fc63276b1d06d03b` |
+| `episode/ep004.md` | 18350 | `1f0615771260dae9c8693013cc02c398d2b1a172318e8c208c03b41a0c0f6b92` |
+| `episode/ep005.md` | 17594 | `e7bfee990de6cabdd0db5dbca289dcbef0bd1c393ee79d7ee930fbaf0116899c` |
+| `novel-config.md` | 9129 | `9e5aecd13c8b359d4110e7f80ab9bdd9216ace48f32e4a4f8bbb294c242aabc9` |
+| `revision/.design-hashes` | 834 | `891be3ce2d624de75a4bf24a8daeba798e1844af02c36c58cfa8adbea629fa27` |
+| `revision/_workspace/01_episode-architect_blueprint_EP001.md` | 28600 | `c30a8f4a99461eb75bddbb03b5e07ee1ee09a177ce58dde745e4162886bb0d3f` |
+| `revision/_workspace/01_episode-architect_blueprint_EP002.md` | 26554 | `ea080effe5de3cc47c36dc2bf647fa41c3b791d365c73af45ba9a3c27c4ec086` |
+| `revision/_workspace/01_episode-architect_blueprint_EP003.md` | 36776 | `b121349a6f78df5da9f5f9b3175a1ae939956020c3a97387917dddd867f7c58f` |
+| `revision/_workspace/01_episode-architect_blueprint_EP004.md` | 34998 | `4478ec0e93573056c1aee30a6930f3022503d081515fa7e27f6e587edb2824fa` |
+| `revision/_workspace/01_episode-architect_blueprint_EP005.md` | 34572 | `cfe59ccc898a1622425b9d4925ba40cfa7a295cea3e346daaeb15eee0d63ea48` |
+| `revision/_workspace/02_continuity-bridge_report_EP001.md` | 17970 | `78f89392e28c36ab589839a2c4895c3917441a81ca2a7542584dc31cb4a05ff7` |
+| `revision/_workspace/02_continuity-bridge_report_EP002.md` | 14128 | `649fe2a6b913e8b3c55bf471372157d99c271cc1d10886040a7d987aabfd84a4` |
+| `revision/_workspace/02_continuity-bridge_report_EP003.md` | 19893 | `95ad9c19cf32f97263ad20ffa00fab7b485777bf97f3c73a25920eecd2dd0c8f` |
+| `revision/_workspace/02_continuity-bridge_report_EP004.md` | 17465 | `4de40281947fe97c9d7ba9e507e15eeaf23d64197dafc55d3cdff4837f99d429` |
+| `revision/_workspace/02_continuity-bridge_report_EP005.md` | 20329 | `090c497886b7193a5e87d87130727057c561b4d8afe0fa4635a79e5ed6f66331` |
+| `revision/_workspace/04_quality-verifier_verdict_EP001.md` | 21952 | `6bb3b2a5df74d042053d5aae11cfd268d896a8ce09108dadc9a28755ab9f8f54` |
+| `revision/_workspace/04_quality-verifier_verdict_EP002.md` | 18293 | `580de8a8a111e6fc09ee87bb4215ed4f9dceeee7bc8bd0e840df18f3f4cd925e` |
+| `revision/_workspace/04_quality-verifier_verdict_EP003.md` | 25353 | `69273c3fb4855ab640f554a8570234d0286f073fdfbd52145efee344a5456da0` |
+| `revision/_workspace/04_quality-verifier_verdict_EP004.md` | 20961 | `c848de5d323a9e3779aed5aa333552e3a252e52b0d7a5cf94ea47e766a850a2d` |
+| `revision/_workspace/04_quality-verifier_verdict_EP005.md` | 20177 | `4f2338dae92f35cad6c540e009c2c499b811e8ca57ee2e89cb55cb4df1e0a209` |
+| `revision/_workspace/07_alive-enhancer_report_ep001.md` | 12866 | `ceaed0b67d443b2599938bc28a0da7587681dfc2a8e97327a8c636e88213116e` |
+| `revision/_workspace/07_alive-enhancer_report_ep002.md` | 26538 | `57f0035f0dd977dee0d457a9c0a07d0d0f7ed49c32a30d095af0c8fc04d64672` |
+| `revision/_workspace/07_alive-enhancer_report_ep003.md` | 40511 | `12168982fd7593b09df7af8f37ee0e97a423a9c901e6ed8301b97d8eca5baf2b` |
+| `revision/_workspace/07_alive-enhancer_report_ep004.md` | 60954 | `5f290fe8a7f13c330f03cc821c6bd0661dccc2b114a0d11e8ecc1772ab5434d3` |
+| `revision/_workspace/07_alive-enhancer_report_ep005.md` | 38880 | `28c5b22c216db7c9b9ef36dc81956370ae00485d4b6eb4df16c198ef8024728e` |
+| `revision/_workspace/07_platform-optimizer_report_ep001.md` | 15176 | `789096fe90292576dbe10f1b8380ac62482e07025373186f0a1e483a7e4ecae2` |
+| `revision/_workspace/07_platform-optimizer_report_ep002.md` | 19767 | `2cb11c608a2aca88c11e15af760ed20bb9eca4a6c93faa8bbe4e0e5a523e97d5` |
+| `revision/_workspace/07_platform-optimizer_report_ep003.md` | 24832 | `754b0d5c6f1b17be4a1b37636caced6c1b7417f660caa1d4f58825897d6d4271` |
+| `revision/_workspace/07_platform-optimizer_report_ep004.md` | 27597 | `f46acb21594d4ec78a48746992c98d92b21bca149965651244794e7c874ecb17` |
+| `revision/_workspace/07_platform-optimizer_report_ep005.md` | 35445 | `921504f1a3f6f0d4a8e9c38e869bf3c7718c3306828dde16b271d40e5ccccef6` |
+| `revision/_workspace/07_rule-checker_report_ep001.md` | 13198 | `256df16ea3428862a005fc13874e16e62f27d874c35f6372f228b72a4038210c` |
+| `revision/_workspace/07_rule-checker_report_ep002.md` | 28144 | `74bfd3e657803beb647a9641f42a75f3f593f76efadb50d3be8f6e8cec7978b0` |
+| `revision/_workspace/07_rule-checker_report_ep003.md` | 33051 | `e8a33d40a956f9452a6faa0de8bcb76b7642399872c106d39bed50ff95a9cad1` |
+| `revision/_workspace/07_rule-checker_report_ep004.md` | 15691 | `d814c632c3235a0fe87e62b3b569a4227b8f497e21f9caf4cd74526c5f71994d` |
+| `revision/_workspace/07_rule-checker_report_ep005.md` | 19105 | `0382b61ae4a54569ea137458464bc2b437469389286790fecad2b30fbd83ae11` |
+| `revision/_workspace/07_story-analyst_report_ep001.md` | 22166 | `b37124ee9a04244d796b7abfdb53b26e20605ac3334a2217cf5866d221062f2c` |
+| `revision/_workspace/07_story-analyst_report_ep002.md` | 24408 | `60bfd924bcabab5863d845284172dfd8ed55e62920db66fff687eeccaa713554` |
+| `revision/_workspace/07_story-analyst_report_ep003.md` | 28602 | `3edfa301bd4a3352b91695feb04d360319719f1c2606fe37a92019110375bae7` |
+| `revision/_workspace/07_story-analyst_report_ep004.md` | 30331 | `dc28d59f6e3fbd7620952ab09d5b88480b01544ce2a29f64350d5402d6fe5736` |
+| `revision/_workspace/07_story-analyst_report_ep005.md` | 30522 | `81aa440ba9940f7410982f1becaa33762c42dcdfca86d21e3fd5b1daa2558bda` |
+| `revision/_workspace/_replies/create-p2-ep001/episode-creator.md` | 2616 | `44909932198bb25c95b82e165ad9d27bcdf4c2ab9a56b62f0092b7423b9429be` |
+| `revision/_workspace/_replies/create-p2-ep002/episode-creator.md` | 3808 | `45a4a05cfb5ca4da0d90ed4c1b37d4b35e584ec786c9fcf59bdd13f1f12b381c` |
+| `revision/_workspace/_replies/create-p2-ep003/episode-creator.md` | 1603 | `88072968a396175502d935c36780ed78239bf0c2879811e6b0bb4b5e3341b7fb` |
+| `revision/_workspace/_replies/create-p2-ep004/episode-creator.md` | 2294 | `254217e1547cf3e4d652242a7054624296270807f207f0a1007daf7611a70505` |
+| `revision/_workspace/_replies/create-p2-ep005/episode-creator.md` | 3818 | `c688f9b3af0445d40b7691f508f1b20f400774c2eb5c841298d7505ee41216c5` |
+| `revision/_workspace/_replies/polish-p2-ep001/revision-executor.md` | 9482 | `0e52580823c325c41fb85caea239611167644a36072e3c3fb0569756f82c3bdb` |
+| `revision/_workspace/_replies/polish-p2-ep002/revision-executor.md` | 11480 | `5e8072e5d99dea50e8688c9611f08b19caa10934b1ca727685330a9b8badf0d5` |
+| `revision/_workspace/_replies/polish-p2-ep003/revision-executor.md` | 11549 | `1be50ba5e38df5d4204a78ecbbaf430accc1d2a33f771f1569556a87467696ba` |
+| `revision/_workspace/_replies/polish-p2-ep004/revision-executor.md` | 11825 | `46b1985922132735b050a59a2236f464a89d52614cbe3e854b64fcded0548bf4` |
+| `revision/_workspace/_replies/polish-p2-ep005/revision-executor.md` | 11342 | `74f503f19aeb16b72b8630cc95414ecd92f7e06af9781ad03cd13513e5472883` |
+| `revision/_workspace/_replies/polish-p3-ep001/revision-reviewer.md` | 10206 | `9dbea56c8a0491c9762277fdadf45c30a9b48f61ad42effed637995114d2ca1d` |
+| `revision/_workspace/_replies/polish-p3-ep002/revision-reviewer.md` | 10539 | `d78bcf9d67e9dfee5be9745e570239b263cf259edce9b9465d8b7fa648972576` |
+| `revision/_workspace/_replies/polish-p3-ep003/revision-reviewer.md` | 15255 | `5249ca72f4f7e0785727acd6890b0460b5beb49432fdfc317f78727f00f03344` |
+| `revision/_workspace/_replies/polish-p3-ep004/revision-reviewer.md` | 21668 | `e9412c96927f39718d72cb51365298f9a1f635c587c156f68208573fcffcc483` |
+| `revision/_workspace/_replies/polish-p3-ep005/revision-reviewer.md` | 16417 | `5255ffad6229482d3fdbbb09da61d25ecd9a0460a9e832b27429b25d8741d4c1` |
+| `revision/_workspace/_status/create-p1-ep001.md` | 127 | `6ad320b1cf89e1127d2011506f55571b195fab2af829d720ba7ecfa6f4843b00` |
+| `revision/_workspace/_status/create-p1-ep002.md` | 127 | `9be80dfb772b14f8302fac089c0e26f0982a5fc872d7638ef42eccd28ca9b512` |
+| `revision/_workspace/_status/create-p1-ep003.md` | 127 | `3c8b08e3e39319c67d532ef5bd19ab60e8952387da78c6d94445878b37a285a4` |
+| `revision/_workspace/_status/create-p1-ep004.md` | 127 | `5473f4d66cd390a3bd15cbbd5fa6f23b69674e176c77f3b7c3683c1ee7e0b948` |
+| `revision/_workspace/_status/create-p1-ep005.md` | 127 | `15b622ab863b9ab6a82e71e9f3acde77982ad88828f62f95c1a547c3157dc339` |
+| `revision/_workspace/_status/create-p2-ep001.md` | 134 | `c8f7189abd098011bde76717a9f31d7cdfd35ccbf6df45848cf077547233711c` |
+| `revision/_workspace/_status/create-p2-ep002.md` | 114 | `64a74012196219e1ccf51ff8c0012b08f87be89ebbc1d734042f80138ff97b4a` |
+| `revision/_workspace/_status/create-p2-ep003.md` | 104 | `91f7cf81b3deae2c5b76cd1d66338ac0f6a7a1d080645c956220a0663f26cdb2` |
+| `revision/_workspace/_status/create-p2-ep004.md` | 104 | `3b63eefc4b77aa10e41ffec04b788a280827b389a980283a76cc2b69ee0a461f` |
+| `revision/_workspace/_status/create-p2-ep005.md` | 125 | `66e23daa0a9bdcd767d2eb1b9e118ed691fd44f1aa5eb4b9b8b10936fc49ed6d` |
+| `revision/_workspace/_status/create-p3-ep001.md` | 138 | `b49d08fb5486d29f45c5aca52b0073cfe034ea4d1d195c08a0393216e63206bd` |
+| `revision/_workspace/_status/create-p3-ep002.md` | 138 | `cdccc24a76b11f1997debfdd776b104f78a4326b0033f2018c7b9a5e0766984f` |
+| `revision/_workspace/_status/create-p3-ep003.md` | 138 | `c1571ca5ba0408aa885d72823bf726fe7ae42cf6cb86fac13cefaec74ac49f7b` |
+| `revision/_workspace/_status/create-p3-ep004.md` | 138 | `94a178a6094effe000734c4b73e34dba72e074e42f5ebf45ee1fb96e1fbb3dbc` |
+| `revision/_workspace/_status/create-p3-ep005.md` | 136 | `b74d1e56987458b23933a295b547999610fca35b3481fe59a5dd0bd791741d05` |
+| `revision/_workspace/_status/polish-p1-ep001.md` | 199 | `694e214ddd5e71d1d9f803b0df58073bd5edea13d1586abce4f0c74551f86874` |
+| `revision/_workspace/_status/polish-p1-ep002.md` | 199 | `f49ab1463915b770447eddff3a26e4adcf993f9ebd70e604d8dabca11b3ffdf3` |
+| `revision/_workspace/_status/polish-p1-ep003.md` | 199 | `d12936d4df93912d0519a139605557783dd23d12b53370fe71bb60c72feffd44` |
+| `revision/_workspace/_status/polish-p1-ep004.md` | 199 | `5299095b5ebaa72f49305551c38c7824328f404a0389ab5253e8280417416175` |
+| `revision/_workspace/_status/polish-p1-ep005.md` | 199 | `1bfc3fc248d544d8a8902750cb66947d8452c8cb1aec3750effb64066d697a6e` |
+| `revision/_workspace/_status/polish-p2-ep001.md` | 96 | `ae39a7f6b8f40cd8d87f514d2959e57a11f022f7b15eb71e35ffd9625c157d4b` |
+| `revision/_workspace/_status/polish-p2-ep002.md` | 96 | `e30c7eaed1268ffa165b480887ccb3034f528b12552d30c17fde7a4e49a4bfd4` |
+| `revision/_workspace/_status/polish-p2-ep003.md` | 96 | `8d2c161ef5aa3d71875ad83d90307c4b2991d50540095cf94a807b52c1ba454c` |
+| `revision/_workspace/_status/polish-p2-ep004.md` | 96 | `34ff65f4f3a6be714d7791d3eb61c4d40c2f4b5d1a9bab8fa8f9709e8d337dc0` |
+| `revision/_workspace/_status/polish-p2-ep005.md` | 96 | `ab150f9f21844184549ac7be855d0eab727fb51e560b128c166f2e943fc0148a` |
+| `revision/_workspace/_status/polish-p3-ep001.md` | 96 | `de96fab9fc4d4ab8b17a526a5b638ae43aacfa4ccd39898298393eb8af55b781` |
+| `revision/_workspace/_status/polish-p3-ep002.md` | 99 | `813798ab96cbd9f22512c5878d7a706a1d1a9d89e83185c471828379d05b2326` |
+| `revision/_workspace/_status/polish-p3-ep003.md` | 96 | `216da2532fdbf09b8927fcff0faa0c02bf7fb016dae13ee8d4a1c9f6d74a2862` |
+| `revision/_workspace/_status/polish-p3-ep004.md` | 96 | `76dce2d82e710a058a7ba55bcc82f3c07eac42dff7a1ce460725f047dc97b113` |
+| `revision/_workspace/_status/polish-p3-ep005.md` | 94 | `42d72dec5ecc9e67d22a7cc4510174dd088281a0bb389e962b88a13cbee05970` |
+| `revision/alive-tracker.md` | 39037 | `9b99ca6a412c7b2e072aab60f242ae276a413c797883db935d20f8968cb14088` |
+| `revision/create-plan.md` | 1531 | `c7256417eefe84df83fc447a59f6d7d05cd452bca8774464069b3d929e98d271` |
+| `revision/fix_plan.md` | 4115 | `1fa6996b966c57ce3f5b17c206d6043e2d795ddaab778bfbb9bff56f37243c2e` |
+| `revision/learnings.md` | 6530 | `c166a64bfa2f71d51b7cd74fdcc2a93416271be4149c40853238d09b5164e9db` |
+| `회귀한 약사가 동네 약국을 살림_제안서.md` | 9324 | `c4a76bcd053746b9e408794e700bef93c17a7c00206d61b46028a56951bfe8d8` |
