@@ -123,28 +123,38 @@ export function runPipeline(input: PipelineInput): PipelineResult {
       ...(input.previousLabel ? { previousLabel: input.previousLabel } : {}),
     });
     const errors = [...loadErrors, ...applied.errors].sort(compareIssues);
-    if (errors.length === 0) {
-      files = applied.files;
-      overlays = applied.records;
-    }
+    // 실패한 오버레이만 빼고 적용한다 (Phase 4 P4-T08). 실패가 있으면 port 전체는 실패다
+    files = applied.files;
+    overlays = applied.records;
     stages.push({
       stage: '오버레이',
-      summary: errors.length === 0 ? `${Object.keys(applied.records).length}개 적용` : `실패 ${errors.length}건`,
+      summary: errors.length === 0 ? `${Object.keys(applied.records).length}개 적용` : `${Object.keys(applied.records).length}개 적용, 실패 ${errors.length}건`,
       errors,
       warnings: [],
     });
   }
 
   // [5] 사후 검사
+  // 앞 단계(규칙·구조 변환·오버레이)에서 실패한 파일은 변환이 덜 된 상태라 사후 검사 위반이 원인과 무관하게 쏟아진다.
+  // 그 파일의 위반은 개수만 경고로 남기고, 원인(앞 단계 오류)을 먼저 보이게 한다 (Phase 4 P4-T08)
+  const failedFiles = new Set(stages.flatMap((s) => s.errors.flatMap((e) => (e.file ? [e.file] : []))));
   const summaries: PipelineResult['summaries'] = {};
   for (const check of input.postchecks) {
     const r = check.run(files);
     if (r.summary) summaries[check.id] = r.summary;
+    const kept = r.errors.filter((e) => !e.file || !failedFiles.has(e.file));
+    const held = new Map<string, number>();
+    for (const e of r.errors) if (e.file && failedFiles.has(e.file)) held.set(e.file, (held.get(e.file) ?? 0) + 1);
+    const heldWarnings: Issue[] = [...held].map(([file, n]) => ({
+      file,
+      id: check.id,
+      message: `앞 단계 실패로 이 파일의 사후 검사 위반 ${n}건을 보고하지 않았다. 앞 단계 오류를 고친 뒤 다시 실행한다`,
+    }));
     stages.push({
       stage: `사후 검사 ${check.id}`,
-      summary: r.errors.length === 0 ? '통과' : `위반 ${r.errors.length}건`,
-      errors: [...r.errors].sort(compareIssues),
-      warnings: [...(r.warnings ?? [])].sort(compareIssues),
+      summary: kept.length === 0 ? (held.size === 0 ? '통과' : `통과 (앞 단계 실패 파일 ${held.size}개 생략)`) : `위반 ${kept.length}건`,
+      errors: [...kept].sort(compareIssues),
+      warnings: [...(r.warnings ?? []), ...heldWarnings].sort(compareIssues),
     });
   }
 

@@ -62,9 +62,9 @@ export function runPort(opts: PortOptions): PortOutcome {
     return { ok: false, errors: integrity.errors, warnings: [...warnings, ...integrity.warnings], diffs: [] };
   }
   // 원본 파일 목록 변화는 실패다 (Phase 4 Q9, G5). 변환 정의를 확인한 뒤 --accept-files로 받아들인다
+  // 파이프라인은 계속 돌려 다른 원인도 함께 보고한다
   const setErrors = fileSetIssues(opts, integrity.added, integrity.removed);
-  if (setErrors.length > 0) return { ok: false, errors: setErrors, warnings, diffs: [] };
-  warnings.push(...integrity.warnings);
+  if (setErrors.length === 0) warnings.push(...integrity.warnings);
 
   const info = readUpstreamInfo(opts.upstreamDir);
   let files;
@@ -124,8 +124,8 @@ export function runPort(opts: PortOptions): PortOutcome {
     },
   };
 
-  if (result.errors.length > 0) {
-    return { ok: false, errors: result.errors.map(formatIssue), warnings, result, lock, diffs: [] };
+  if (setErrors.length > 0 || result.errors.length > 0) {
+    return { ok: false, errors: [...setErrors, ...result.errors.map(formatIssue)], warnings, result, lock, diffs: [] };
   }
 
   warnings.push(...diffRuleCounts(prevLock, lock.rules));

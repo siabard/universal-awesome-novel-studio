@@ -226,6 +226,7 @@ export function applyOverlays(input: ApplyInput): ApplyResult {
 
   for (const ov of input.overlays) {
     const fail = (message: string) => errors.push({ file: ov.target, id: ov.id, message: `${message} (오버레이 ${ov.file})` });
+    // 실패한 오버레이는 건너뛰고 나머지는 적용한다. 앞 단계 실패가 다른 구간의 금지 토큰으로 번지지 않게 한다 (Phase 4 P4-T08)
     const original = input.originals.get(ov.target);
     const transformed = fileMap.get(ov.target);
     if (original === undefined || transformed === undefined) {
@@ -280,15 +281,20 @@ export function applyOverlays(input: ApplyInput): ApplyResult {
 
   for (const [target, list] of byTarget) {
     list.sort((a, b) => a.region.start - b.region.start);
+    const overlapping = new Set<Overlay>();
     for (let i = 1; i < list.length; i++) {
       const a = list[i - 1]!;
       const b = list[i]!;
       if (b.region.start < a.region.end) {
         errors.push({ file: target, id: b.ov.id, message: `${a.ov.id}와 구간이 겹친다` });
+        overlapping.add(a.ov).add(b.ov);
       }
     }
+    // 겹친 오버레이는 둘 다 적용하지 않는다
+    const kept = list.filter((x) => !overlapping.has(x.ov));
+    for (const x of list) if (overlapping.has(x.ov)) delete records[x.ov.id];
+    byTarget.set(target, kept);
   }
-  if (errors.length > 0) return { files: [...input.files], records: {}, errors: errors.sort(compareIssues) };
 
   const files = input.files.map((f) => {
     const list = byTarget.get(f.path);
@@ -301,7 +307,7 @@ export function applyOverlays(input: ApplyInput): ApplyResult {
     }
     return { path: f.path, content };
   });
-  return { files, records, errors };
+  return { files, records, errors: errors.sort(compareIssues) };
 }
 
 /** 오버레이 파일 내용에서 upstream_sha256 값만 바꾼다. 다른 바이트는 그대로 */
