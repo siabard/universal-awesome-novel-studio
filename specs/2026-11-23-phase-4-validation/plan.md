@@ -75,19 +75,20 @@
 - [x] 1.4 테스트 `tools/test/check-repo.test.ts` (D7)
   - 실제 저장소: 모든 항목 PASS
   - 위반 픽스처(임시 복사본): R1 서브모듈 파일 수정·커밋 불일치, R2 `core/` 파일 한 줄 수정·파일 추가·삭제, R3 lock 커밋 변조, R4 `core/`·`protocol/`·`templates/render/`에 금지 토큰, R5 `name` 불일치, R6 없는 `{{NS_ROOT}}` 링크, R7 깨진 `ns-invoke` 블록, R8 모르는 `{{X}}`, R9 유예 목록 파일 존재. 각각 그 항목만 FAIL
-  - 구현 메모 (2026-11-23): R6은 `core/`뿐 아니라 `protocol/`·`templates/`의 `{{NS_ROOT}}` 링크도 본다. R7은 `ns-invoke` 스키마만 본다(원본 호출과 호출 지점 표의 1:1 대조는 원본 재변환이 필요하므로 `port --dry-run`의 몫). R8은 정본 문서의 변수 집합 검사에 더해 5개 호스트 × 지원 수준 × stub/copy 22조합을 메모리에서 렌더링하고 `postcheckTree`를 돌린다(약 0.2초). Q8 (A): `protocol/capabilities.md` 머리말의 도구 이름 예시(`Read`, `Grep`)도 지웠다. 표의 주석 "tech_stack 4.4 표 기준"은 설치본에서 뜻이 없으므로 "실측 목록이 아니라 기존 문서 기준"으로 옮겼다
+  - 구현 메모 (2026-11-23): R6은 `core/`뿐 아니라 `protocol/`·`templates/`의 `{{NS_ROOT}}` 링크도 본다. R7은 `ns-invoke` 스키마만 본다(원본 호출과 호출 지점 표의 1:1 대조는 원본 재변환이 필요하므로 `port --dry-run`의 몫). R8은 정본 문서의 변수 집합 검사에 더해 5개 호스트 × 지원 수준 × stub/copy 26조합을 메모리에서 렌더링하고 `postcheckTree`를 돌린다(약 0.2초). Q8 (A): `protocol/capabilities.md` 머리말의 도구 이름 예시(`Read`, `Grep`)도 지웠다. 표의 주석 "tech_stack 4.4 표 기준"은 설치본에서 뜻이 없으므로 "실측 목록이 아니라 기존 문서 기준"으로 옮겼다
 - [x] 1.5 검증 V1을 수행하고 커밋한다 (`feat(P4-T01): add ns check repository mode`)
 
 ## 2. `ns check` 설치 모드와 `verify` 통합 (P4-T01)
 
-- [ ] 2.1 `tools/lib/check/target.ts`: 검사 목록 I1 ~ I8 (D3). `checkExposure`, `postcheckTree`, `findBlock`(컨텍스트 블록), `readRecord` 재사용
-- [ ] 2.2 `tools/lib/check/provenance.ts`: 줄 출처 허용 기준(D4). 호스트 조각 줄 -> 정규식 변환, `{{HOST}}` 값 예외. 버전이 다른 설치본은 SKIP(D5)
-- [ ] 2.3 `--strict`(I2의 사용자 수정을 실패로), 사용법 오류(대상 없음, `install.json` 없음 -> 종료 코드 2)
-- [ ] 2.4 테스트 `tools/test/check-target.test.ts` (D7)
+- [x] 2.1 `tools/lib/check/target.ts`: 검사 목록 I1 ~ I8 (D3). `checkExposure`, `postcheckTree`, `findBlock`(컨텍스트 블록), `readRecord` 재사용
+- [x] 2.2 `tools/lib/check/provenance.ts`: 줄 출처 허용 기준(D4). 호스트 조각 줄 -> 정규식 변환, `{{HOST}}` 값 예외. 버전이 다른 설치본은 SKIP(D5)
+- [x] 2.3 `--strict`(I2의 사용자 수정을 실패로), 사용법 오류(대상 없음, `install.json` 없음 -> 종료 코드 2)
+- [x] 2.4 테스트 `tools/test/check-target.test.ts` (D7)
   - 5개 호스트 × 지원 수준 × stub/copy `ns build` 출력: 모두 PASS
   - 위반: 기록 파일 삭제(FAIL), 사용자 수정(WARN, `--strict`면 FAIL), `{{X}}` 잔존, 렌더링 안 된 `ns-invoke` 펜스, 표지 주석 짝 깨짐, 역할 펜스 첫 문단 변조, `templates/render/` 유래 줄에 금지 토큰(FAIL)과 호스트 조각 줄의 같은 토큰(PASS), 마커 손상, 접두사 없는 스킬, `.claude/agents/` 파일 추가, `install.json`의 원본 커밋 변조(WARN + SKIP)
-- [ ] 2.5 `package.json`: `"check": "node tools/ns.ts check"`, `verify` = typecheck + test + `port:dry` + `check`
-- [ ] 2.6 검증 V2를 수행하고 커밋한다 (`feat(P4-T01): add ns check target mode and include check in verify`)
+- [x] 2.5 `package.json`: `"check": "node tools/ns.ts check"`, `verify` = typecheck + test + `port:dry` + `check`
+  - 구현 메모 (2026-11-23): 검사 대상은 `install.json`에 기록된 파일뿐이다(블록 파일은 블록 안, seed는 내용 제외). 사용자가 둔 다른 스킬·에이전트는 보지 않되, `ns-`로 시작하는 호스트 에이전트 등록 파일은 기록 밖이어도 I8로 알린다. 줄 출처(D4)는 조각 줄이 템플릿 줄 안에 끼워 들어가는 경우(`LEVEL_NOTE`)가 있어 "줄 전체 일치"가 아니라 "조각 줄 패턴을 포함하고, 토큰 수가 조각 줄의 글자 부분 이하"로 판정한다. 렌더링 조합은 5개 호스트 × 지원 수준 × stub/copy 26개다
+- [x] 2.6 검증 V2를 수행하고 커밋한다 (`feat(P4-T01): add ns check target mode and include check in verify`)
 
 ## 3. 골든 프로젝트 정의 (P4-T02)
 

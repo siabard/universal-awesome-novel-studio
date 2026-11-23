@@ -14,7 +14,8 @@
     "port": "node tools/ns.ts port",
     "build": "node tools/ns.ts build",
     "port:dry": "node tools/ns.ts port --dry-run",
-    "verify": "npm run typecheck && npm test && npm run port:dry"
+    "check": "node tools/ns.ts check",
+    "verify": "npm run typecheck && npm test && npm run port:dry && npm run check"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

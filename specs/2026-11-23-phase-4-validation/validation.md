@@ -31,15 +31,15 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V2.1 | 모든 빌드 통과 | `node --test tools/test/check-target.test.ts` (5개 호스트 × 지원 수준 × stub/copy) | 모두 PASS (I1 ~ I8) | |
-| V2.2 | 위반 픽스처 (roadmap DoD) | 같은 테스트 | plan 2.4의 위반마다 기대 결과(FAIL/WARN/SKIP)가 해당 항목에만 나옴 | |
-| V2.3 | 노출 이름 재사용 (roadmap DoD) | `tools/lib/check/target.ts` 열람 | I3·I8이 `checkExposure`·`postcheckTree`를 호출함 | |
-| V2.4 | 금지 토큰 허용 기준 (roadmap DoD, D4) | 같은 테스트 | 호스트 조각 줄의 호스트 도구 이름은 PASS, 같은 토큰이 `templates/render/`·정본 유래 줄에 있으면 FAIL. `{{HOST}}` 값은 허용 | |
-| V2.5 | 표지 주석 (roadmap DoD) | 같은 테스트 | 그룹을 표지 주석으로 찾음. 짝 깨짐과 역할 펜스 첫 문단 변조가 I5 FAIL | |
-| V2.6 | 사용자 수정 | 같은 테스트 | 해시 다른 `managed` 파일은 WARN과 종료 코드 `0`, `--strict`면 FAIL과 `1` | |
-| V2.7 | 버전 다른 설치본 (D5) | 같은 테스트 | 경고 + 정본 대조 항목 SKIP, 구조 항목은 검사 | |
-| V2.8 | 사용법 오류 | `node tools/ns.ts check --target /nonexistent; echo $?`, `install.json` 없는 디렉토리 | 종료 코드 `2`, 한국어 메시지 | |
-| V2.9 | `verify` 통합 | `package.json`, `npm run verify; echo $?` | `check` 스크립트가 있고 `verify`가 typecheck + test + `port:dry` + `check`를 실행, 종료 코드 `0` | |
+| V2.1 | 모든 빌드 통과 | `node --test tools/test/check-target.test.ts` (5개 호스트 × 지원 수준 × stub/copy) | 모두 PASS (I1 ~ I8) | PASS (2026-11-23). 26조합(Pi L1/L2는 모델 지정) 모두 I1 ~ I8 PASS |
+| V2.2 | 위반 픽스처 (roadmap DoD) | 같은 테스트 | plan 2.4의 위반마다 기대 결과(FAIL/WARN/SKIP)가 해당 항목에만 나옴 | PASS (2026-11-23). `check-target.test.ts` 9개. 삭제(I2·I3 FAIL), 수정(WARN), 자리표시자(I4), 미렌더링 펜스·짝·첫 문단·그룹 목록(I5), 줄 출처(I6), 마커(I7), 접두사 없는 스킬(I3), 등록 파일(I8), 버전 차이(SKIP) |
+| V2.3 | 노출 이름 재사용 (roadmap DoD) | `tools/lib/check/target.ts` 열람 | I3·I8이 `checkExposure`·`postcheckTree`를 호출함 | PASS (2026-11-23). I3은 `checkExposure`, I4·I5·I8은 `postcheckTree` 결과를 나눠 쓴다 |
+| V2.4 | 금지 토큰 허용 기준 (roadmap DoD, D4) | 같은 테스트 | 호스트 조각 줄의 호스트 도구 이름은 PASS, 같은 토큰이 `templates/render/`·정본 유래 줄에 있으면 FAIL. `{{HOST}}` 값은 허용 | PASS (2026-11-23). 정본 줄·`templates/render/output.md` 유래 줄의 토큰 FAIL, `run-L2.md` 유래 줄 PASS, `{{HOST}}` 값 허용 |
+| V2.5 | 표지 주석 (roadmap DoD) | 같은 테스트 | 그룹을 표지 주석으로 찾음. 짝 깨짐과 역할 펜스 첫 문단 변조가 I5 FAIL | PASS (2026-11-23) |
+| V2.6 | 사용자 수정 | 같은 테스트 | 해시 다른 `managed` 파일은 WARN과 종료 코드 `0`, `--strict`면 FAIL과 `1` | PASS (2026-11-23). WARN·종료 코드 0, `--strict` FAIL·종료 코드 1 |
+| V2.7 | 버전 다른 설치본 (D5) | 같은 테스트 | 경고 + 정본 대조 항목 SKIP, 구조 항목은 검사 | PASS (2026-11-23). I1 WARN, I5 WARN(그룹 대조 생략), I6 SKIP |
+| V2.8 | 사용법 오류 | `node tools/ns.ts check --target /nonexistent; echo $?`, `install.json` 없는 디렉토리 | 종료 코드 `2`, 한국어 메시지 | PASS (2026-11-23). 없는 디렉토리, `install.json` 없음, 빈 값 모두 종료 코드 2 |
+| V2.9 | `verify` 통합 | `package.json`, `npm run verify; echo $?` | `check` 스크립트가 있고 `verify`가 typecheck + test + `port:dry` + `check`를 실행, 종료 코드 `0` | PASS (2026-11-23). `check` 스크립트, `verify` = typecheck + test + `port:dry` + `check`, 종료 코드 0 (테스트 407개) |
 
 ## V3. 골든 프로젝트 정의 (P4-T02)
 
