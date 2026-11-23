@@ -92,12 +92,13 @@
 
 ## 3. 골든 프로젝트 정의 (P4-T02)
 
-- [ ] 3.1 `examples/mini-novel/README.md`: 골든 프로젝트의 목적(G2 판정 기준), 디렉토리 안내, 기준선·스모크 기록 위치, `verify-project` 사용법
-- [ ] 3.2 `examples/mini-novel/scenario.md`: 입력 3종, 경로 5단계와 명령(`/ns-propose`, `/ns-design-big`, `/ns-design-small EP001-EP025`, `/ns-create EP001-EP005`, `/ns-polish start`), 기획안 선택 규칙(1번), 질문 답변 원칙(D20), 리서치 답(Q4), `rewrite` 비교용 설정 변경 문구(Q5 (A)이면), mini-scale-analysis 5장의 `novel-config.md` 검토 포인트 3개
-- [ ] 3.3 `examples/mini-novel/novel-config.example.md` (D8): 기준선 `novel-config.md` 기반, `writing_rules` -> `WRITING_RULES.md`, 맨 앞 예시 주석
-- [ ] 3.4 `examples/mini-novel/expected.md` (D9 ~ D11): 부록 A의 검사 표(ID, 검사, 경로 패턴, 프로필), 판정 기록 형식(D15), 블랙보드 기대 그룹 목록(화마다 펼친 그룹 ID), "관찰된 추가 파일(필수 아님)" 절, 기준선 비교 항목(D22)
-- [ ] 3.5 대조: `expected.md`의 경로 패턴이 `core/` 스킬이 지정한 출력 경로에서 나왔는지 표에 근거(스킬 파일:줄)를 적는다. P0-T05 결정(S-1 작은 설계 포함, S-13 25화 단위, S-15 범위 지정)이 반영되었는지 확인한다
-- [ ] 3.6 검증 V3을 수행하고 커밋한다 (`docs(P4-T02): define mini-novel golden project`)
+- [x] 3.1 `examples/mini-novel/README.md`: 골든 프로젝트의 목적(G2 판정 기준), 디렉토리 안내, 기준선·스모크 기록 위치, `verify-project` 사용법
+- [x] 3.2 `examples/mini-novel/scenario.md`: 입력 3종, 경로 5단계와 명령(`/ns-propose`, `/ns-design-big`, `/ns-design-small EP001-EP025`, `/ns-create EP001-EP005`, `/ns-polish start`), 기획안 선택 규칙(1번), 질문 답변 원칙(D20), 리서치 답(Q4), `rewrite` 비교용 설정 변경 문구(Q5 (A)이면), mini-scale-analysis 5장의 `novel-config.md` 검토 포인트 3개
+- [x] 3.3 `examples/mini-novel/novel-config.example.md` (D8): 기준선 `novel-config.md` 기반, `writing_rules` -> `WRITING_RULES.md`, 맨 앞 예시 주석
+- [x] 3.4 `examples/mini-novel/expected.md` (D9 ~ D11): 부록 A의 검사 표(ID, 검사, 경로 패턴, 프로필), 판정 기록 형식(D15), 블랙보드 기대 그룹 목록(화마다 펼친 그룹 ID), "관찰된 추가 파일(필수 아님)" 절, 기준선 비교 항목(D22)
+- [x] 3.5 대조: `expected.md`의 경로 패턴이 `core/` 스킬이 지정한 출력 경로에서 나왔는지 표에 근거(스킬 파일:줄)를 적는다. P0-T05 결정(S-1 작은 설계 포함, S-13 25화 단위, S-15 범위 지정)이 반영되었는지 확인한다
+  - 구현 메모 (2026-11-23): (1) 판정 항목을 넷으로 나눴다(V-J1 create 진행, V-J2 create 판정 = verdict 파일, V-J3 polish 진행, V-J4 polish 판정). 원본은 `fix_plan.md`·`create-plan.md` 항목 줄에 판정 단어를 쓰라고 정하지 않았으므로 판정의 근거 파일은 verdict 파일과 응답 파일이다(upstream 프로필의 polish만 `fix_plan.md` 줄) (2) `rewrite` 비교(Q5)는 기준선 사본 두 벌에 원본 하네스와 이 하네스를 각각 두고 실행하도록 정했다(`scenario.md` 6장). 포트 실행 산출물을 쓰면 설계·원고가 달라 하네스 외의 변수가 생긴다. plan 9.5를 같이 고쳤다 (3) `_workspace/06_bootstrap_amendments.md`는 원본이 정한 파일이지만 조건부라 필수에서 뺐다
+- [x] 3.6 검증 V3을 수행하고 커밋한다 (`docs(P4-T02): define mini-novel golden project`)
 
 ## 4. `ns verify-project` (P4-T03)
 
@@ -147,7 +148,7 @@
 - [ ] 9.2 체크리스트대로 5단계를 실행한다(Q1 방식). 단계마다 산출물과 `_logs/`를 확인하고 기록 양식을 채운다
 - [ ] 9.3 마무리: `ns check --target`, `verify-project`(자동 판별 `ported`) 실행과 기록
 - [ ] 9.4 기준선 비교(D22)와 관찰 항목(D23) 작성. render-equivalence 1 ~ 3번(`polish`)의 역할 파일 읽기와 판정을 기준선과 나란히 적는다. p3-exit #4·#5 반복 횟수
-- [ ] 9.5 Q5 (A)이면 `rewrite` 비교: 기준선 사본(`~/novels/ns-sandbox/p4/rewrite-upstream/`)과 9.2 산출물 사본(`.../rewrite-ported/`)에 같은 설정 변경을 넣고, 원본 하네스(`--plugin-dir upstream/awesome-novel-studio`) `/rewrite EP001`과 포트 `/ns-rewrite EP001`을 실행한다. render-equivalence 4 ~ 6번 관찰과 판정 비교를 기록한다
+- [ ] 9.5 `rewrite` 비교 (Q5, `examples/mini-novel/scenario.md` 6장): 기준선 사본 두 벌(`~/novels/ns-sandbox/p4/rewrite-upstream/`, `.../rewrite-ported/`, 포트 쪽에는 `ns install --host claude-code`)에 같은 설정 변경을 넣고, 원본 하네스(`--plugin-dir upstream/awesome-novel-studio`) `/rewrite EP001`과 포트 `/ns-rewrite EP001`을 실행한다. render-equivalence 4 ~ 6번 관찰과 판정 비교를 기록한다
 - [ ] 9.6 스텁 동작 판정(D25) 근거를 기록한다
 - [ ] 9.7 사용자 확인 U1 결과를 받는다(대화형 `/ns-` 자동완성)
 - [ ] 9.8 검증 V9를 수행하고 커밋한다 (`docs(P4-T05): record Claude Code smoke run`). Q7 범위의 산출물 사본 포함

@@ -45,12 +45,12 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V3.1 | 산출물 (roadmap) | `ls examples/mini-novel/` | `README.md`, `scenario.md`, `novel-config.example.md`, `expected.md`, `_baseline/claude-code/` | |
-| V3.2 | 같은 입력 (roadmap DoD) | `scenario.md`와 기준선 RUNBOOK 1장·RUN_LOG 대조 | 장르·플랫폼·컨셉·경로·기획안 선택(1번)이 같음 | |
-| V3.3 | P0-T05 반영 (roadmap DoD) | `expected.md`, `scenario.md`와 mini-scale-analysis 대조 | S-1(작은 설계 EP001-EP025 포함), S-13, S-15, 5장 검토 포인트 3개가 반영됨 | |
-| V3.4 | 기대 경로의 근거 (D9) | `expected.md` 근거 열 | 필수 경로마다 `core/` 스킬 파일:줄 근거가 있음. 기준선에만 있는 파일은 "관찰된 추가 파일"에만 있음 | |
-| V3.5 | 예시 설정 | `novel-config.example.md` | 기준선과 구조가 같고 `writing_rules`만 `WRITING_RULES.md`. 예시 주석 있음 | |
-| V3.6 | 기준선 무변경 | `git diff master -- examples/mini-novel/_baseline` | 출력 없음 | |
+| V3.1 | 산출물 (roadmap) | `ls examples/mini-novel/` | `README.md`, `scenario.md`, `novel-config.example.md`, `expected.md`, `_baseline/claude-code/` | PASS (2026-11-23). README, scenario, novel-config.example, expected, `_baseline/claude-code/`. `_smoke/`는 스모크 때 생긴다 |
+| V3.2 | 같은 입력 (roadmap DoD) | `scenario.md`와 기준선 RUNBOOK 1장·RUN_LOG 대조 | 장르·플랫폼·컨셉·경로·기획안 선택(1번)이 같음 | PASS (2026-11-23). `scenario.md` 1 ~ 3장 == RUNBOOK 1·3장(명령만 `/ns-*`), 기획안 1번 |
+| V3.3 | P0-T05 반영 (roadmap DoD) | `expected.md`, `scenario.md`와 mini-scale-analysis 대조 | S-1(작은 설계 EP001-EP025 포함), S-13, S-15, 5장 검토 포인트 3개가 반영됨 | PASS (2026-11-23). S-1(2단계 4번), S-13(3장), S-15(2장), 검토 포인트(4장) |
+| V3.4 | 기대 경로의 근거 (D9) | `expected.md` 근거 열 | 필수 경로마다 `core/` 스킬 파일:줄 근거가 있음. 기준선에만 있는 파일은 "관찰된 추가 파일"에만 있음 | PASS (2026-11-23). `expected.md` 3장 근거 열, 7장 추가 파일 |
+| V3.5 | 예시 설정 | `novel-config.example.md` | 기준선과 구조가 같고 `writing_rules`만 `WRITING_RULES.md`. 예시 주석 있음 | PASS (2026-11-23). diff는 맨 앞 주석과 `writing_rules` 행(정본 `design-big/SKILL.md:324` 문구)뿐 |
+| V3.6 | 기준선 무변경 | `git diff master -- examples/mini-novel/_baseline` | 출력 없음 | PASS (2026-11-23) |
 
 ## V4. `ns verify-project` (P4-T03)
 
