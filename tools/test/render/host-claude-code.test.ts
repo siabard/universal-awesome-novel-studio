@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { checkExposure, postcheckTree } from '../../lib/render/exposure.ts';
 import { loadHost, type Level } from '../../lib/render/hosts.ts';
 import { renderTree, repoSources } from '../../lib/render/tree.ts';
-import { REPO_ROOT } from '../helpers.ts';
+import { N_SKILLS, REPO_ROOT } from '../helpers.ts';
 import { matchSnapshot } from './helpers.ts';
 
 const src = repoSources(REPO_ROOT);
@@ -25,9 +25,9 @@ test('Claude Code: 산출물 구조, 에이전트 등록 없음 (V4.1, V4.8)', (
     assert.deepEqual(postcheckTree(r.tree, host, r.installJson), [], level);
     assert.deepEqual(checkExposure(r.tree, host), [], level);
     const paths = [...r.tree.keys()];
-    assert.equal(paths.filter((p) => /^\.claude\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, 10);
+    assert.equal(paths.filter((p) => /^\.claude\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, N_SKILLS);
     assert.deepEqual(paths.filter((p) => p.startsWith('.claude/commands/')), ['.claude/commands/ns-lint.md', '.claude/commands/ns-revise.md']);
-    assert.equal(paths.filter((p) => p.startsWith('.claude/')).length, 12);
+    assert.equal(paths.filter((p) => p.startsWith('.claude/')).length, N_SKILLS + 2);
     assert.ok(!paths.some((p) => p.startsWith('.claude/agents/')));
     assert.deepEqual(paths.filter((p) => !p.startsWith('.')), ['AGENTS.md', 'CLAUDE.md', 'WRITING_RULES.md']);
   }

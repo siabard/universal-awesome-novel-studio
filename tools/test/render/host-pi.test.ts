@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { checkExposure, postcheckTree } from '../../lib/render/exposure.ts';
 import { loadHost, type Level } from '../../lib/render/hosts.ts';
 import { renderTree, repoSources, type RenderOptions } from '../../lib/render/tree.ts';
-import { REPO_ROOT } from '../helpers.ts';
+import { N_EXPOSED, N_SKILLS, REPO_ROOT } from '../helpers.ts';
 import { matchSnapshot } from './helpers.ts';
 
 const src = repoSources(REPO_ROOT);
@@ -43,9 +43,9 @@ test('Pi: 모든 수준·모델 조합에서 사후 검사 통과 (V3.7)', () =>
 test('Pi: 산출물 구조 (V3.1)', () => {
   const r = render('L0');
   const paths = [...r.tree.keys()];
-  assert.equal(paths.filter((p) => /^\.pi\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, 10);
-  assert.equal(paths.filter((p) => /^\.pi\/prompts\/ns-[a-z-]+\.md$/.test(p)).length, 12);
-  assert.equal(paths.filter((p) => p.startsWith('.pi/')).length, 22);
+  assert.equal(paths.filter((p) => /^\.pi\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, N_SKILLS);
+  assert.equal(paths.filter((p) => /^\.pi\/prompts\/ns-[a-z-]+\.md$/.test(p)).length, N_EXPOSED);
+  assert.equal(paths.filter((p) => p.startsWith('.pi/')).length, N_SKILLS + N_EXPOSED);
   assert.equal(paths.filter((p) => p.startsWith('.novel-studio/agents/')).length, 18);
   assert.equal(paths.filter((p) => p.startsWith('.novel-studio/protocol/')).length, 5);
   assert.deepEqual(paths.filter((p) => !p.startsWith('.')), ['AGENTS.md', 'WRITING_RULES.md']);

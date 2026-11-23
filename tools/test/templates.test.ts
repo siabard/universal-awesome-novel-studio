@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { ALIASES, COMMANDS, PREFIX } from '../../port/commands.ts';
 import { forbiddenTokens } from '../../port/forbidden-tokens.ts';
 import { scanTokens } from '../lib/port/postcheck.ts';
-import { REPO_ROOT } from './helpers.ts';
+import { N_EXPOSED, REPO_ROOT } from './helpers.ts';
 
 const TEMPLATES = path.join(REPO_ROOT, 'templates');
 const block = fs.readFileSync(path.join(TEMPLATES, 'AGENTS.block.md'), 'utf8');
@@ -80,7 +80,7 @@ test('AGENTS.md 블록의 명령 표 == 호스트별로 생성된 명령 (Phase 
   const { loadHosts } = await import('../lib/render/hosts.ts');
   const { renderTree, repoSources } = await import('../lib/render/tree.ts');
   const table = [...block.matchAll(/^\| `\/(ns-[a-z-]+)` \|/gm)].map((m) => m[1]!).sort();
-  assert.equal(table.length, 12);
+  assert.equal(table.length, N_EXPOSED);
   const repo = repoSources(REPO_ROOT);
   for (const h of loadHosts(repo.hostsDir)) {
     const tree = renderTree(repo, { host: h, level: h.defaultLevel, mode: 'stub' }).tree;

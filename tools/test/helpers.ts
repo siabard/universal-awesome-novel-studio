@@ -4,9 +4,14 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { ALIASES, COMMANDS } from '../../port/commands.ts';
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 export const FIXTURES = path.join(import.meta.dirname, 'fixtures');
+
+/** 노출 스킬 수와 노출 명령 수(스킬 + 별칭). 원본에 스킬이 늘면 port/commands.ts 등록만으로 따라간다 (P4-T08 리허설) */
+export const N_SKILLS = COMMANDS.length;
+export const N_EXPOSED = COMMANDS.length + ALIASES.length;
 
 const created: string[] = [];
 process.on('exit', () => {

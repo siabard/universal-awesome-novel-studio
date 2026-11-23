@@ -256,9 +256,13 @@ test('V6.2: 실제 원본의 모든 호출에서 원본 값 == 변환 블록을 
     const want = before.groups.map((g) => ({ mode: g.mode, roles: g.calls.map((c) => [c.role, c.value]) }));
     const got = after.map((b) => ({ mode: b.mode, roles: b.roles.map((r) => [r.role, r.prompt ?? r.brief]) }));
     assert.deepEqual(got, want, file);
+    const seen = new Map<string, number>();
     for (const b of after) {
       for (const r of b.roles) {
-        const s = callSites.find((x) => x.file === file && x.role === r.role)!;
+        // 같은 파일에서 같은 역할을 두 번 부르면 순번(n)으로 구분한다 (P4-T08 리허설)
+        const n = (seen.get(r.role) ?? 0) + 1;
+        seen.set(r.role, n);
+        const s = callSites.find((x) => x.file === file && x.role === r.role && x.n === n)!;
         assert.equal(b.group, s.group);
         assert.deepEqual(r.outputs, s.outputs);
         checked++;

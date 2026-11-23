@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { checkExposure, postcheckTree } from '../../lib/render/exposure.ts';
 import { loadHost, type Level } from '../../lib/render/hosts.ts';
 import { renderTree, repoSources } from '../../lib/render/tree.ts';
-import { REPO_ROOT } from '../helpers.ts';
+import { N_EXPOSED, N_SKILLS, REPO_ROOT } from '../helpers.ts';
 import { matchSnapshot } from './helpers.ts';
 
 const src = repoSources(REPO_ROOT);
@@ -25,8 +25,8 @@ test('Oh My Pi: 산출물 구조, .pi/ 없음 (V6.2, V6.4)', () => {
     assert.deepEqual(postcheckTree(r.tree, host, r.installJson), [], level);
     assert.deepEqual(checkExposure(r.tree, host), [], level);
     const paths = [...r.tree.keys()];
-    assert.equal(paths.filter((p) => /^\.omp\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, 10);
-    assert.equal(paths.filter((p) => /^\.omp\/prompts\/ns-[a-z-]+\.md$/.test(p)).length, 12);
+    assert.equal(paths.filter((p) => /^\.omp\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, N_SKILLS);
+    assert.equal(paths.filter((p) => /^\.omp\/prompts\/ns-[a-z-]+\.md$/.test(p)).length, N_EXPOSED);
     assert.ok(!paths.some((p) => p.startsWith('.pi/') || p.startsWith('.agents/') || p.startsWith('.claude/')));
     assert.deepEqual(paths.filter((p) => !p.startsWith('.')), ['AGENTS.md', 'WRITING_RULES.md']);
   }

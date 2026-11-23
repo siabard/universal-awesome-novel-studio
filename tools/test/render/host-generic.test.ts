@@ -7,7 +7,7 @@ import { checkExposure, postcheckTree } from '../../lib/render/exposure.ts';
 import { loadHost } from '../../lib/render/hosts.ts';
 import { renderTree, repoSources } from '../../lib/render/tree.ts';
 import { main } from '../../ns.ts';
-import { REPO_ROOT } from '../helpers.ts';
+import { N_SKILLS, REPO_ROOT } from '../helpers.ts';
 import { matchSnapshot } from './helpers.ts';
 
 const src = repoSources(REPO_ROOT);
@@ -18,8 +18,8 @@ test('Generic: 산출물 구조, 명령 파일 없음 (V8.1)', () => {
   assert.deepEqual(postcheckTree(r.tree, host, r.installJson), []);
   assert.deepEqual(checkExposure(r.tree, host), []);
   const paths = [...r.tree.keys()];
-  assert.equal(paths.filter((p) => /^\.agents\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, 10);
-  assert.equal(paths.filter((p) => p.startsWith('.') && !p.startsWith('.novel-studio/')).length, 10);
+  assert.equal(paths.filter((p) => /^\.agents\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, N_SKILLS);
+  assert.equal(paths.filter((p) => p.startsWith('.') && !p.startsWith('.novel-studio/')).length, N_SKILLS);
   assert.deepEqual(paths.filter((p) => !p.startsWith('.')), ['AGENTS.md', 'WRITING_RULES.md']);
   assert.ok(!r.tree.get('.agents/skills/ns-create/SKILL.md')!.content.includes('$ARGUMENTS'));
 });

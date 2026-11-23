@@ -61,7 +61,10 @@ export async function run({ args, io, root }: CommandContext): Promise<ExitCode>
     for (const s of r.stages) io.out(`[${s.stage}] ${s.summary}`);
   }
   for (const w of outcome.warnings) io.err(`경고: ${w}`);
-  if (r && r.errors.length > 0) io.err(`오류 ${r.errors.length}건 (파일 경로는 core/ 기준):`);
+  // dry-run의 재현성 불일치는 아래에 diff로 보인다
+  if (outcome.errors.length > 0 && outcome.diffs.length === 0) {
+    io.err(`오류 ${outcome.errors.length}건 (파일 경로는 core/ 기준, 원본 파일 목록 오류는 원본 경로):`);
+  }
   for (const e of outcome.errors) io.err(`오류: ${e}`);
   if (dryRun) {
     for (const d of outcome.diffs) io.err(`  ${formatDiff(d)}`);
