@@ -128,8 +128,9 @@
 - [x] 6.4 `docs/upstream-sync.md` 초안: tech_stack 8장 절차의 상세판. 실패 유형별 대응 4종(낡은 오버레이 / 남은 금지 토큰 / 변환 불가 패턴 / 새 스킬·에이전트), `ns port --accept`, 커밋 묶음 규칙, 커밋 전 `npm run verify` 규칙(ADR-0008 결과)
 - [x] 6.5 절차 리허설 (D33, D34): `/tmp/ns-p4-rehearsal/`에 저장소를 복제하고 서브모듈 URL을 로컬 서브모듈 경로로 바꿔 초기화한다(네트워크 없음), 서브모듈에 `combined` 변경 커밋, 초안 절차대로 처리해 `port`·`npm run verify` 성공까지. 단계 기록을 `specs/audit/upstream-rehearsal.md`에 쓴다. 절차 문서에 없는 행동이 필요했으면 초안을 고친다
   - 구현 메모 (2026-11-23): 리허설이 드러낸 결함 9건을 저장소에서 고쳤다(`specs/audit/upstream-rehearsal.md` 3장: 실패한 오버레이만 빼고 적용, 앞 단계 실패 파일의 사후 검사 위반은 개수만 경고, 파일 목록 오류와 다른 원인을 한 번에 보고, 노출 명령 수를 `port/commands.ts`에서 계산 등). 고치지 않은 2건(조건부 골든 그룹, 블록 경계 줄 제약)은 절차 문서에 알려진 제약으로 적었다. `combined` 시나리오는 디렉토리 없이 테스트가 네 시나리오를 합친다
-- [ ] 6.6 실제 원본 확인 (Q10, requirements 5.2): 실행 직전에 명령과 영향을 알리고 사용자 확인을 받는다. 승인되면 `git -C upstream/awesome-novel-studio fetch origin` 후 `origin/main`에 새 커밋이 있는지 본다. 에이전트 환경에서 네트워크가 막히면 사용자가 직접 실행한 출력을 받는다. 있으면 임시 복제본에서 그 커밋으로 리허설하고 같은 기록 문서에 절을 더한다. 없으면 "새 커밋 없음(날짜, 원격 HEAD)"만 적는다. 저장소의 서브모듈 체크아웃은 바꾸지 않는다
-- [ ] 6.7 검증 V6을 수행하고 커밋한다 (`test(P4-T08): add upstream update rehearsal fixtures and sync guide draft`)
+- [x] 6.6 실제 원본 확인 (Q10, requirements 5.2): 실행 직전에 명령과 영향을 알리고 사용자 확인을 받는다. 승인되면 `git -C upstream/awesome-novel-studio fetch origin` 후 `origin/main`에 새 커밋이 있는지 본다. 에이전트 환경에서 네트워크가 막히면 사용자가 직접 실행한 출력을 받는다. 있으면 임시 복제본에서 그 커밋으로 리허설하고 같은 기록 문서에 절을 더한다. 없으면 "새 커밋 없음(날짜, 원격 HEAD)"만 적는다. 저장소의 서브모듈 체크아웃은 바꾸지 않는다
+  - 결과 (2026-11-23): 사용자 승인 후 fetch. 원격 `origin/main`이 고정 커밋 `bb72065`와 같아 새 커밋 없음
+- [x] 6.7 검증 V6을 수행하고 커밋한다 (`test(P4-T08): add upstream update rehearsal fixtures and sync guide draft`)
 
 ## 7. 스모크 체크리스트 (P4-T04)
 

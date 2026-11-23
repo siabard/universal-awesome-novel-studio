@@ -80,8 +80,8 @@
 | V6.3 | 픽스처 크기 | `du -sh tools/test/fixtures/upstream-next` | 바뀐 파일만 있음(원본 전체 사본 없음) | PASS (2026-11-23). 64K, 바뀐 파일 4개와 README |
 | V6.4 | 절차로 성공 복귀 (roadmap DoD) | `specs/audit/upstream-rehearsal.md` | 임시 복제본(서브모듈은 로컬 경로, 네트워크 미사용)에서 초안 절차만으로 `port`와 `npm run verify`가 성공. 단계별 명령·출력 요지·고친 파일·소요 시간 기록. 절차 밖 행동이 있었으면 초안을 고친 기록 | PASS (2026-11-23). `/tmp/ns-p4-rehearsal/` 13단계, 약 262초. 절차 밖 행동 2건(블록 경계, 감시값 목록)을 초안에 반영 |
 | V6.5 | 절차 문서 초안 | `docs/upstream-sync.md` | 실패 유형 4종별 대응, `--accept`, 커밋 묶음 규칙, 커밋 전 `npm run verify` 규칙이 있음 | PASS (2026-11-23). 2장 실패 유형 표(9행), `--accept`, 5장 커밋, 4장 `npm run verify` |
-| V6.6 | 실제 원본 (Q10) | 같은 기록 문서, `git submodule status` | fetch 전 사용자 확인이 기록됨(requirements 5.2). 새 커밋이 있으면 그 리허설 절, 없으면 확인 날짜와 원격 HEAD. fetch 뒤에도 서브모듈 체크아웃 `bb72065`와 `git status` 무변경 | |
-| V6.7 | 저장소 무오염 (D34) | `git submodule status`, `git diff master -- upstream port/overlays port/transforms/call-sites.ts` | 서브모듈 `bb72065` 그대로. 리허설용 오버레이·호출 지점 변경 없음 | |
+| V6.6 | 실제 원본 (Q10) | 같은 기록 문서, `git submodule status` | fetch 전 사용자 확인이 기록됨(requirements 5.2). 새 커밋이 있으면 그 리허설 절, 없으면 확인 날짜와 원격 HEAD. fetch 뒤에도 서브모듈 체크아웃 `bb72065`와 `git status` 무변경 | PASS (2026-11-23). 사용자 확인 후 fetch, 원격 HEAD `bb72065` == 고정 커밋, 새 커밋 0개. 체크아웃·`git status` 무변경 |
+| V6.7 | 저장소 무오염 (D34) | `git submodule status`, `git diff master -- upstream port/overlays port/transforms/call-sites.ts` | 서브모듈 `bb72065` 그대로. 리허설용 오버레이·호출 지점 변경 없음 | PASS (2026-11-23). 서브모듈 `bb72065`, 리허설용 `port/` 변경은 복제본에만 있음 |
 
 ## V7. 스모크 체크리스트 (P4-T04)
 

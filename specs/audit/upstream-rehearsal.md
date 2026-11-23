@@ -52,4 +52,7 @@
 
 ## 4. 실제 원본 최신 커밋 (Q10, plan 6.6)
 
-(사용자 확인 뒤 실행하고 이 절을 채운다. `requirements.md` 5.2의 절차)
+- 2026-11-23 11:29 KST, 사용자 확인 뒤 `git -C upstream/awesome-novel-studio fetch origin` 실행(종료 코드 0, `requirements.md` 5.2 절차).
+- 원격 브랜치는 `origin/main` 하나, 태그 없음. `origin/main` = `bb720652a3ef0aadebe731309a4bc8d21a686aa4`(커밋 시각 2026-04-14T19:14:32+09:00)로 고정 커밋과 같다. `HEAD..origin/main` 0개.
+- **새 커밋이 없어 실제 원본 리허설은 하지 않았다.** 합성 시나리오(2장)가 이 작업의 근거다.
+- fetch 뒤에도 서브모듈 체크아웃(`bb72065`)과 `git submodule status`, 저장소 `git status`는 바뀌지 않았다.
