@@ -75,7 +75,7 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V6.1 | 새 원본 파일 감지 (Q9 (A)) | 단위 테스트 | 원본 파일 추가·삭제가 `port` 실패로 보고되고, 새 스킬이면 등록할 곳이 메시지에 있음 | |
+| V6.1 | 새 원본 파일 감지 (Q9 (A)) | 단위 테스트 | 원본 파일 추가·삭제가 `port` 실패로 보고되고, 새 스킬이면 등록할 곳이 메시지에 있음 | PASS (2026-11-23). `port-engine.test.ts` 2개 추가: 새 파일 실패·쓰기 없음·`--accept-files`, 출력 파일 삭제는 diff로만 보고, 스킬 등록 누락·초과 |
 | V6.2 | 시나리오별 실패 보고 (roadmap DoD) | `node --test tools/test/upstream-next.test.ts` | `overlay-drift` -> 낡은 오버레이(ID, 대상, 앵커, 기대·실제 해시, 구간 diff), `new-agent-call` -> 변환 불가 호출 또는 호출 지점 표 불일치(파일:줄), `new-plugin-root` -> 남은 금지 토큰 또는 링크 실패(파일:줄), `new-skill` -> 새 원본 파일(경로). `combined`는 네 원인을 모두 보고 | |
 | V6.3 | 픽스처 크기 | `du -sh tools/test/fixtures/upstream-next` | 바뀐 파일만 있음(원본 전체 사본 없음) | |
 | V6.4 | 절차로 성공 복귀 (roadmap DoD) | `specs/audit/upstream-rehearsal.md` | 임시 복제본(서브모듈은 로컬 경로, 네트워크 미사용)에서 초안 절차만으로 `port`와 `npm run verify`가 성공. 단계별 명령·출력 요지·고친 파일·소요 시간 기록. 절차 밖 행동이 있었으면 초안을 고친 기록 | |

@@ -32,6 +32,10 @@ export interface UpstreamInfo {
 export interface IntegrityReport {
   errors: string[];
   warnings: string[];
+  /** expected에 없던 원본 파일 (expected를 준 경우만) */
+  added: string[];
+  /** expected에 있었지만 원본에서 사라진 파일 */
+  removed: string[];
 }
 
 /** 결정적 정렬: UTF-16 코드 단위 사전순 (로캘 무관) */
@@ -133,11 +137,13 @@ export function isInitialized(dir: string): boolean {
 export function checkIntegrity(dir: string, expected?: readonly string[], displayPath = dir): IntegrityReport {
   const errors: string[] = [];
   const warnings: string[] = [];
+  const added: string[] = [];
+  const removed: string[] = [];
   if (!isInitialized(dir)) {
     errors.push(
       `원본이 초기화되지 않았다: ${displayPath}. 'git submodule update --init'을 실행한다`,
     );
-    return { errors, warnings };
+    return { errors, warnings, added, removed };
   }
   const status = git(dir, ['status', '--porcelain', '--untracked-files=all']);
   const changed = status.split('\n').filter((l) => l !== '');
@@ -154,10 +160,12 @@ export function checkIntegrity(dir: string, expected?: readonly string[], displa
   if (expected) {
     const exp = new Set(expected);
     const act = new Set(actual);
-    for (const f of actual) if (!exp.has(f)) warnings.push(`원본에 새 파일이 있다: ${f}`);
-    for (const f of expected) if (!act.has(f)) warnings.push(`원본에서 파일이 사라졌다: ${f}`);
+    for (const f of actual) if (!exp.has(f)) added.push(f);
+    for (const f of expected) if (!act.has(f)) removed.push(f);
+    for (const f of added) warnings.push(`원본에 새 파일이 있다: ${f}`);
+    for (const f of removed) warnings.push(`원본에서 파일이 사라졌다: ${f}`);
   }
-  return { errors, warnings };
+  return { errors, warnings, added, removed };
 }
 
 /** 원본의 특정 커밋에 있던 파일 내용. 커밋이나 파일을 얻을 수 없으면 undefined (Phase 2 D13) */

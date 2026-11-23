@@ -121,7 +121,8 @@
 
 ## 6. 원본 업데이트 리허설 (P4-T08)
 
-- [ ] 6.1 Q9 (A)이면 먼저 `port` 결함을 고친다: 원본 파일 목록과 `port/upstream.lock.json`의 파일 목록이 다르면 실패하고, 새 스킬이면 등록할 곳(`hosts/*/host.json` 명령 목록, `templates/AGENTS.block.md` 표, `port/commands.ts`, `port/transforms/call-sites.ts`)을 알린다. 테스트를 더하고 커밋한다 (`fix(P4-T08): fail port on upstream file set changes`)
+- [x] 6.1 Q9 (A)이면 먼저 `port` 결함을 고친다: 원본 파일 목록과 `port/upstream.lock.json`의 파일 목록이 다르면 실패하고, 새 스킬이면 등록할 곳(`hosts/*/host.json` 명령 목록, `templates/AGENTS.block.md` 표, `port/commands.ts`, `port/transforms/call-sites.ts`)을 알린다. 테스트를 더하고 커밋한다 (`fix(P4-T08): fail port on upstream file set changes`)
+  - 구현 메모 (2026-11-23): 직전 파일 목록의 기준은 `core/` 출력 목록이 아니라 `core/PORTED_FROM.md` 해시 표다(출력 파일을 지우면 원본 새 파일로 오인하던 문제를 피한다). 받아들이는 방법은 `ns port --accept-files`(쓰기 실행 전용, `--dry-run`·`--accept`와 함께 못 씀). 스킬 등록은 원본 스킬 디렉토리 == `port/commands.ts`의 `COMMANDS`(1:1)로 검사하고 `--accept-files`로 넘어가지 않는다. lock 형식은 바꾸지 않았다. tech_stack 4장 머리, 7장 `port`, 8장 2번에 반영
 - [ ] 6.2 픽스처 `tools/test/fixtures/upstream-next/` (D31): `overlay-drift`, `new-agent-call`, `new-plugin-root`, `new-skill`, `combined`. 각 시나리오의 `README.md`에 바꾼 내용과 기대 실패를 적는다
 - [ ] 6.3 테스트 `tools/test/upstream-next.test.ts` (D32): 임시 git 저장소 두 커밋 -> `runPort` -> 원인 유형과 파일:줄 확인. `overlay-drift`는 해시·diff 내용까지
 - [ ] 6.4 `docs/upstream-sync.md` 초안: tech_stack 8장 절차의 상세판. 실패 유형별 대응 4종(낡은 오버레이 / 남은 금지 토큰 / 변환 불가 패턴 / 새 스킬·에이전트), `ns port --accept`, 커밋 묶음 규칙, 커밋 전 `npm run verify` 규칙(ADR-0008 결과)

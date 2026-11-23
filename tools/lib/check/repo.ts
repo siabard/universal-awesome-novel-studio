@@ -20,7 +20,7 @@ import { parseCapabilityIds } from '../invoke.ts';
 import { DEFERRED_PATH } from '../port/config.ts';
 import { LOCK_PATH, readLock, type Lock } from '../port/lock.ts';
 import { listAllFiles } from '../port/output.ts';
-import { PORTED_FROM, sha256 } from '../port/ported-from.ts';
+import { parsePortedFromHashes, PORTED_FROM, sha256 } from '../port/ported-from.ts';
 import { frontmatterCheck, invokeCheck, nsRootLinkCheck, scanTokens } from '../port/postcheck.ts';
 import { formatIssue, type PortFile, type Postcheck } from '../port/types.ts';
 import { postcheckTree } from '../render/exposure.ts';
@@ -49,6 +49,8 @@ function filesUnder(dir: string, prefix: string, filter: (rel: string) => boolea
 }
 
 /** core/PORTED_FROM.md "원본" 표의 값 */
+export { parsePortedFromHashes };
+
 export function parsePortedFromHeader(content: string): Record<string, string> {
   const out: Record<string, string> = {};
   const start = content.indexOf('\n## 원본\n');
@@ -57,15 +59,6 @@ export function parsePortedFromHeader(content: string): Record<string, string> {
   for (const m of content.slice(start, end === -1 ? undefined : end).matchAll(/^\| ([^|]+) \| ([^|]+) \|$/gm)) {
     out[m[1]!.trim()] = m[2]!.trim().replace(/^`|`$/g, '');
   }
-  return out;
-}
-
-/** core/PORTED_FROM.md "파일 해시" 표: core/ 기준 경로 -> sha256 */
-export function parsePortedFromHashes(content: string): Map<string, string> | undefined {
-  const start = content.indexOf('\n## 파일 해시 (sha256)\n');
-  if (start === -1) return undefined;
-  const out = new Map<string, string>();
-  for (const m of content.slice(start).matchAll(/^\| `([^`]+)` \| `([0-9a-f]{64})` \|$/gm)) out.set(m[1]!, m[2]!);
   return out;
 }
 

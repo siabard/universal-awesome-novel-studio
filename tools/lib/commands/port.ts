@@ -14,11 +14,13 @@ import { UPSTREAM_PATH } from '../upstream.ts';
 export async function run({ args, io, root }: CommandContext): Promise<ExitCode> {
   const { values } = parseArgs({
     args,
-    options: { 'dry-run': { type: 'boolean', default: false }, accept: { type: 'string' } },
+    options: { 'dry-run': { type: 'boolean', default: false }, accept: { type: 'string' }, 'accept-files': { type: 'boolean', default: false } },
     strict: true,
     allowPositionals: false,
   });
   const dryRun = values['dry-run'] === true;
+  const acceptFiles = values['accept-files'] === true;
+  if (acceptFiles && (dryRun || values.accept !== undefined)) throw new UsageError('--accept-files는 --dry-run, --accept와 함께 쓸 수 없다');
   if (values.accept !== undefined) {
     if (dryRun) throw new UsageError('--accept와 --dry-run은 함께 쓸 수 없다');
     if (values.accept === '') throw new UsageError('--accept에 오버레이 ID가 필요하다 (예: OV-03)');
@@ -50,6 +52,8 @@ export async function run({ args, io, root }: CommandContext): Promise<ExitCode>
     overlayErrors: config.overlayErrors,
     portedFromTokens: forbiddenTokens,
     dryRun,
+    registeredSkills: config.registeredSkills,
+    acceptFileChanges: acceptFiles,
   });
 
   const r = outcome.result;

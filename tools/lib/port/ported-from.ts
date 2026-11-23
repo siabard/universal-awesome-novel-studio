@@ -113,3 +113,12 @@ export function renderPortedFrom({
   for (const f of files) lines.push(`| \`${f.path}\` | \`${sha256(f.content)}\` |`);
   return lines.join('\n') + '\n';
 }
+
+/** core/PORTED_FROM.md "파일 해시" 표: core/ 기준 경로 -> sha256 */
+export function parsePortedFromHashes(content: string): Map<string, string> | undefined {
+  const start = content.indexOf('\n## 파일 해시 (sha256)\n');
+  if (start === -1) return undefined;
+  const out = new Map<string, string>();
+  for (const m of content.slice(start).matchAll(/^\| `([^`]+)` \| `([0-9a-f]{64})` \|$/gm)) out.set(m[1]!, m[2]!);
+  return out;
+}

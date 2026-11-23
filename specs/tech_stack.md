@@ -105,6 +105,8 @@ upstream/awesome-novel-studio  (서브모듈 커밋 고정)
   호스트별 렌더링 (protocol/ + hosts/<h>/ + templates/)
 ```
 
+- **원본 파일 목록**(Phase 4 Q9, G5): 원본 대상 파일 목록이 직전 포팅(`core/PORTED_FROM.md` 해시 표)과 다르면 `port`는 실패한다. 유지보수자가 새 파일의 호출·호스트 표현을 확인해 변환 정의를 고친 뒤 `port --accept-files`로 받아들인다. 원본 스킬 디렉토리와 노출 명령 목록(`port/commands.ts`의 `COMMANDS`)은 1:1이어야 하며, 다르면 `--accept-files`로도 넘어가지 않는다(새 스킬은 등록해야 호스트에 노출된다).
+
 ### 4.1 1계층: 규칙 (Rules)
 
 | 규칙 | 내용 |
@@ -282,7 +284,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 | 명령 | 설명 |
 |---|---|
 | `upstream status` | 서브모듈 커밋·버전, 작업 트리 변경 여부, lock 파일과의 일치 여부 출력. 네트워크에 접근하지 않는다. 원본 최신 커밋과의 비교는 P6-T06에서 추가한다 |
-| `port [--dry-run] [--accept <overlay>]` | 원본을 `core/`로 변환. 실패 사유(낡은 오버레이, 남은 금지 토큰, 변환 불가 패턴)를 파일:줄로 보고 |
+| `port [--dry-run] [--accept <overlay>] [--accept-files]` | 원본을 `core/`로 변환. 실패 사유(낡은 오버레이, 남은 금지 토큰, 변환 불가 패턴, 원본 파일 목록 변화, 스킬 등록 불일치)를 파일:줄로 보고. `--accept-files`는 원본 파일 추가·삭제를 받아들인다 |
 | `build --host <h> [--level Lx] [--mode stub\|copy] [--model m] [--thinking t] [--out dist/<h>]` | 렌더링 결과를 디렉토리로 출력 (검토용, 빈 디렉토리 설치 결과와 같음). 출력이 `dist/` 아래면 비우고 쓰고, `dist/` 밖이면 없거나 빈 디렉토리에만 쓴다 |
 | `install --host <h> --target <dir> [--level Lx] [--mode stub\|copy] [--model m] [--thinking t] [--switch-host]` | 소설 디렉토리에 설치. 같은 호스트면 업데이트 규칙으로 다시 설치. 다른 호스트가 있으면 `--switch-host`가 있어야 한다. `--model`·`--thinking`은 Pi만. 대상이 이 저장소 안이면 거부 |
 | `update --target <dir>` | `install.json` 기준 재설치. 사용자 수정 보호 |
@@ -298,7 +300,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 상세 절차는 `docs/upstream-sync.md`에 쓴다(P5).
 
 1. `git -C upstream/awesome-novel-studio fetch` 후 대상 커밋이나 태그로 `checkout`
-2. `node tools/ns.ts port` 실행. 실패하면 보고된 오버레이·규칙·구조 변환을 고치고, 성공할 때까지 반복
+2. `node tools/ns.ts port` 실행. 실패하면 보고된 오버레이·규칙·구조 변환을 고치고, 성공할 때까지 반복. 원본 파일이 늘거나 줄었으면 확인 후 `port --accept-files`, 새 스킬은 `port/commands.ts`와 `templates/AGENTS.block.md`에 등록
 3. `core/`의 diff를 검토해 의도하지 않은 변화가 없는지 확인
 4. `npm run verify`를 실행하고 Tier 1 스모크를 수행
 5. 서브모듈 포인터, `port/`, `core/`, `port/upstream.lock.json`을 한 커밋으로 묶는다 (메시지 예: `chore(upstream): port v1.2.0 (<short-sha>)`)

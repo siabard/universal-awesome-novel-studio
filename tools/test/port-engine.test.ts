@@ -132,7 +132,12 @@ test('정리: 원본에서 지운 파일과 출력 디렉토리의 낯선 파일
   fs.writeFileSync(path.join(out, 'skills/beta/extra.md'), 'x\n');
   git(upstream, 'rm', '-q', '-r', 'skills/beta');
   git(upstream, 'commit', '-q', '-m', 'drop beta');
-  const r = runPort(opts);
+  // 원본 파일 목록 변화는 실패다 (Phase 4 Q9). --accept-files로 받아들이면 정리된다
+  const denied = runPort(opts);
+  assert.equal(denied.ok, false);
+  assert.ok(denied.errors.some((e) => e.endsWith('skills/beta/SKILL.md: 원본에서 파일이 사라졌다 (직전 core/에 있음)')), denied.errors.join('\n'));
+  assert.ok(fs.existsSync(path.join(out, 'skills/beta/SKILL.md')));
+  const r = runPort({ ...opts, acceptFileChanges: true });
   assert.equal(r.ok, true, r.errors.join('\n'));
   assert.ok(r.warnings.includes('원본에서 파일이 사라졌다: skills/beta/SKILL.md'));
   assert.equal(fs.existsSync(path.join(out, 'skills/beta')), false);
@@ -209,4 +214,37 @@ test('규칙 오류는 port를 실패시킨다', () => {
   assert.equal(r.ok, false);
   assert.deepEqual(r.errors, ['agents/writer.md:3 [bad] 변환 불가']);
   assert.equal(fs.existsSync(out), false);
+});
+
+test('원본 파일 목록 변화: 새 파일은 실패하고 아무것도 쓰지 않는다. --accept-files로 받아들인다 (Phase 4 Q9)', () => {
+  const { upstream, out, opts } = setup();
+  runPort(opts);
+  const before = readTree(out);
+  fs.writeFileSync(path.join(upstream, 'agents', 'newbie.md'), '---\nname: newbie\ndescription: "x"\n---\n본문\n');
+  git(upstream, 'add', '-A');
+  git(upstream, 'commit', '-q', '-m', 'add agent');
+  const r = runPort(opts);
+  assert.equal(r.ok, false);
+  assert.equal(r.errors[0], 'upstream/awesome-novel-studio/agents/newbie.md: 원본에 새 파일이 있다 (직전 core/에 없음)');
+  assert.match(r.errors.at(-1)!, /port --accept-files'로 받아들인다/);
+  assert.deepEqual(readTree(out), before);
+  // core/ 출력 파일을 지워도 파일 목록 기준(PORTED_FROM.md)은 흔들리지 않는다
+  const ok = runPort({ ...opts, acceptFileChanges: true });
+  assert.equal(ok.ok, true, ok.errors.join('\n'));
+  assert.ok(fs.existsSync(path.join(out, 'agents', 'newbie.md')));
+  fs.rmSync(path.join(out, 'agents', 'newbie.md'));
+  const dry = runPort({ ...opts, dryRun: true });
+  assert.deepEqual(dry.diffs, [{ path: 'core/agents/newbie.md', kind: 'missing' }]);
+});
+
+test('스킬 등록: 원본 스킬과 등록 목록이 1:1이 아니면 실패하고 등록할 곳을 알린다 (Phase 4 Q9)', () => {
+  const { opts } = setup();
+  const missing = runPort({ ...opts, registeredSkills: ['alpha'] });
+  assert.equal(missing.ok, false);
+  assert.match(missing.errors[0]!, /^upstream\/awesome-novel-studio\/skills\/beta\/SKILL\.md: 스킬 beta가 노출 명령으로 등록되어 있지 않다\. 등록할 곳: port\/commands\.ts의 COMMANDS, templates\/AGENTS\.block\.md의 명령 표\(\/ns-beta\)/);
+  // 첫 포팅이라 파일 목록 기준이 없어도 등록 검사는 한다. --accept-files로도 넘어가지 않는다
+  assert.equal(runPort({ ...opts, registeredSkills: ['alpha'], acceptFileChanges: true }).ok, false);
+  const extra = runPort({ ...opts, registeredSkills: ['alpha', 'beta', 'gamma'] });
+  assert.deepEqual(extra.errors, ['port/commands.ts: 등록된 스킬 gamma가 원본에 없다. COMMANDS와 templates/AGENTS.block.md 명령 표에서 지운다']);
+  assert.equal(runPort({ ...opts, registeredSkills: ['alpha', 'beta'] }).ok, true);
 });

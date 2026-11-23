@@ -358,6 +358,8 @@ test('V5.4: --accept 사용법 오류는 종료 코드 2', async () => {
   assert.match(io.stderr.join('\n'), /오버레이가 없다/);
   assert.equal(await main(['port', '--accept', 'OV-02', '--dry-run'], bufferOutput(), root), 2);
   assert.equal(await main(['port', '--accept'], bufferOutput(), root), 2);
+  assert.equal(await main(['port', '--accept-files', '--dry-run'], bufferOutput(), root), 2);
+  assert.equal(await main(['port', '--accept-files', '--accept', 'OV-02'], bufferOutput(), root), 2);
 });
 
 test('오버레이 파일 오류와 없는 대상은 port 실패로 보고한다', () => {

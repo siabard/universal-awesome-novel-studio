@@ -2,6 +2,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { COMMANDS } from '../../../port/commands.ts';
 import { forbiddenTokens } from '../../../port/forbidden-tokens.ts';
 import { rules } from '../../../port/rules/index.ts';
 import { transforms } from '../../../port/transforms/index.ts';
@@ -26,6 +27,8 @@ export interface RepoConfig {
   overlays: readonly Overlay[];
   overlayErrors: readonly Issue[];
   forkVersion: string;
+  /** 호스트에 노출하는 스킬 (Phase 4 Q9) */
+  registeredSkills: readonly string[];
 }
 
 /** 유예 목록을 읽는다. 파일이 없으면 빈 목록 (P2 Exit에서 삭제된 뒤) */
@@ -75,5 +78,6 @@ export function loadRepoConfig(root: string): RepoConfig {
     overlays,
     overlayErrors,
     forkVersion: pkg.version,
+    registeredSkills: COMMANDS,
   };
 }
