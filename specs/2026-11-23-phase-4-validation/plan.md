@@ -123,10 +123,11 @@
 
 - [x] 6.1 Q9 (A)이면 먼저 `port` 결함을 고친다: 원본 파일 목록과 `port/upstream.lock.json`의 파일 목록이 다르면 실패하고, 새 스킬이면 등록할 곳(`hosts/*/host.json` 명령 목록, `templates/AGENTS.block.md` 표, `port/commands.ts`, `port/transforms/call-sites.ts`)을 알린다. 테스트를 더하고 커밋한다 (`fix(P4-T08): fail port on upstream file set changes`)
   - 구현 메모 (2026-11-23): 직전 파일 목록의 기준은 `core/` 출력 목록이 아니라 `core/PORTED_FROM.md` 해시 표다(출력 파일을 지우면 원본 새 파일로 오인하던 문제를 피한다). 받아들이는 방법은 `ns port --accept-files`(쓰기 실행 전용, `--dry-run`·`--accept`와 함께 못 씀). 스킬 등록은 원본 스킬 디렉토리 == `port/commands.ts`의 `COMMANDS`(1:1)로 검사하고 `--accept-files`로 넘어가지 않는다. lock 형식은 바꾸지 않았다. tech_stack 4장 머리, 7장 `port`, 8장 2번에 반영
-- [ ] 6.2 픽스처 `tools/test/fixtures/upstream-next/` (D31): `overlay-drift`, `new-agent-call`, `new-plugin-root`, `new-skill`, `combined`. 각 시나리오의 `README.md`에 바꾼 내용과 기대 실패를 적는다
-- [ ] 6.3 테스트 `tools/test/upstream-next.test.ts` (D32): 임시 git 저장소 두 커밋 -> `runPort` -> 원인 유형과 파일:줄 확인. `overlay-drift`는 해시·diff 내용까지
-- [ ] 6.4 `docs/upstream-sync.md` 초안: tech_stack 8장 절차의 상세판. 실패 유형별 대응 4종(낡은 오버레이 / 남은 금지 토큰 / 변환 불가 패턴 / 새 스킬·에이전트), `ns port --accept`, 커밋 묶음 규칙, 커밋 전 `npm run verify` 규칙(ADR-0008 결과)
-- [ ] 6.5 절차 리허설 (D33, D34): `/tmp/ns-p4-rehearsal/`에 저장소를 복제하고 서브모듈 URL을 로컬 서브모듈 경로로 바꿔 초기화한다(네트워크 없음), 서브모듈에 `combined` 변경 커밋, 초안 절차대로 처리해 `port`·`npm run verify` 성공까지. 단계 기록을 `specs/audit/upstream-rehearsal.md`에 쓴다. 절차 문서에 없는 행동이 필요했으면 초안을 고친다
+- [x] 6.2 픽스처 `tools/test/fixtures/upstream-next/` (D31): `overlay-drift`, `new-agent-call`, `new-plugin-root`, `new-skill`, `combined`. 각 시나리오의 `README.md`에 바꾼 내용과 기대 실패를 적는다
+- [x] 6.3 테스트 `tools/test/upstream-next.test.ts` (D32): 임시 git 저장소 두 커밋 -> `runPort` -> 원인 유형과 파일:줄 확인. `overlay-drift`는 해시·diff 내용까지
+- [x] 6.4 `docs/upstream-sync.md` 초안: tech_stack 8장 절차의 상세판. 실패 유형별 대응 4종(낡은 오버레이 / 남은 금지 토큰 / 변환 불가 패턴 / 새 스킬·에이전트), `ns port --accept`, 커밋 묶음 규칙, 커밋 전 `npm run verify` 규칙(ADR-0008 결과)
+- [x] 6.5 절차 리허설 (D33, D34): `/tmp/ns-p4-rehearsal/`에 저장소를 복제하고 서브모듈 URL을 로컬 서브모듈 경로로 바꿔 초기화한다(네트워크 없음), 서브모듈에 `combined` 변경 커밋, 초안 절차대로 처리해 `port`·`npm run verify` 성공까지. 단계 기록을 `specs/audit/upstream-rehearsal.md`에 쓴다. 절차 문서에 없는 행동이 필요했으면 초안을 고친다
+  - 구현 메모 (2026-11-23): 리허설이 드러낸 결함 9건을 저장소에서 고쳤다(`specs/audit/upstream-rehearsal.md` 3장: 실패한 오버레이만 빼고 적용, 앞 단계 실패 파일의 사후 검사 위반은 개수만 경고, 파일 목록 오류와 다른 원인을 한 번에 보고, 노출 명령 수를 `port/commands.ts`에서 계산 등). 고치지 않은 2건(조건부 골든 그룹, 블록 경계 줄 제약)은 절차 문서에 알려진 제약으로 적었다. `combined` 시나리오는 디렉토리 없이 테스트가 네 시나리오를 합친다
 - [ ] 6.6 실제 원본 확인 (Q10, requirements 5.2): 실행 직전에 명령과 영향을 알리고 사용자 확인을 받는다. 승인되면 `git -C upstream/awesome-novel-studio fetch origin` 후 `origin/main`에 새 커밋이 있는지 본다. 에이전트 환경에서 네트워크가 막히면 사용자가 직접 실행한 출력을 받는다. 있으면 임시 복제본에서 그 커밋으로 리허설하고 같은 기록 문서에 절을 더한다. 없으면 "새 커밋 없음(날짜, 원격 HEAD)"만 적는다. 저장소의 서브모듈 체크아웃은 바꾸지 않는다
 - [ ] 6.7 검증 V6을 수행하고 커밋한다 (`test(P4-T08): add upstream update rehearsal fixtures and sync guide draft`)
 
