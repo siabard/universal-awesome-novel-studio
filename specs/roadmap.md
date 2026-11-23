@@ -308,3 +308,4 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 - [ ] **P6-T05** 원본(upstream)에 기여: 깨진 상대참조 수정 등 호스트와 무관한 결함
 - [ ] **P6-T06** 원본 업데이트 감지 보조: `ns upstream status`에 원본 최신 릴리스 비교와 변경 파일 요약 추가
 - [ ] **P6-T07** 한 소설 디렉토리에 여러 호스트 동시 설치 (Phase 3 Q2에서 한 디렉토리 한 호스트로 정함, [ADR-0013](decisions/0013-install-layout-single-host.md))
+- [ ] **P6-T08** 웹 검색 MCP 구현 조사와 대안 검토. P4 스모크는 Pi에 `duckduckgo-mcp-server`(검색 결과 페이지를 읽는 방식, API 키 없음)를 썼다([Phase 4 requirements](2026-11-23-phase-4-validation/requirements.md) Q4-1). 웹 검색 MCP 서버의 구현 방식(공식 검색 API 기반, 검색 결과 페이지 기반, 자체 호스팅 메타 검색 등)을 조사해 안정성, 비용, 키 관리, 설치 부담, 런타임 의존(mission 원칙 5)을 비교한다. MCP가 아닌 다른 방법(호스트 확장, 하네스가 제공하는 검색 도구 등)도 검토한다. 입력: P4 Pi L2 스모크의 차단·속도 제한·결과 품질 관찰(`specs/audit/smoke-results.md`, P4-T04에서 작성). 결론이 리서치 폴백 절차를 바꾸면 ADR-0006을 대체하는 새 ADR을 쓴다
