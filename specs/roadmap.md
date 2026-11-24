@@ -229,37 +229,37 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 목표: 결과 동등성을 로컬에서 반복 검증할 수 있게 만들고, 원본 업데이트를 반영하는 절차가 실제로 작동함을 입증한다.
 
-- [ ] **P4-T01** `ns check` (저장소 모드와 설치 모드)
+- [x] **P4-T01** `ns check` (저장소 모드와 설치 모드)
   - DoD: tech_stack.md 9장의 정적 검사 항목(서브모듈 무변경, `core/` 직접 수정 감지 포함)을 모두 구현한다. 일부러 위반을 넣은 픽스처로 각 검사가 실패하는지 테스트한다.
   - DoD (Phase 3에서 넘어옴): `--target` 설치 모드는 노출 이름 검사(`tools/lib/render/exposure.ts`의 `checkExposure`, `postcheckTree`)를 다시 쓴다. 설치본의 금지 토큰 허용 기준을 정한다(`hosts/*/` 조각에서 온 호스트 도구 이름은 허용, `templates/render/`·정본에서 온 문장은 금지). `ns-invoke` 표지 주석(`<!-- ns-invoke group=... -->`)으로 그룹을 찾아 설치본을 검사한다.
   - 의존: P3-T01
-- [ ] **P4-T02** 골든 프로젝트 정의
+- [x] **P4-T02** 골든 프로젝트 정의
   - 산출물: `examples/mini-novel/` (입력 시나리오: 장르, 플랫폼, 컨셉 키워드; 5화용 `novel-config.md` 예시; 기대 산출물 명세 `expected.md`)
   - DoD: P0-T05 결정이 반영되어 있고, P0-T06 기준선과 같은 입력을 쓴다.
   - 의존: P0-T05, P0-T06
-- [ ] **P4-T03** `ns verify-project`
+- [x] **P4-T03** `ns verify-project`
   - DoD: 산출물 파일 존재와 명명 규칙, `novel-config.md` 필수 필드, 에피소드 수, `fix_plan.md` 판정 기록, 블랙보드 상태 파일 완료 여부를 검사한다. P0-T06 기준선에 대해 통과한다.
   - 의존: P4-T02
-- [ ] **P4-T04** 호스트별 스모크 체크리스트
+- [x] **P4-T04** 호스트별 스모크 체크리스트
   - 산출물: `docs/smoke/{claude-code,pi,oh-my-pi,antigravity}.md`
   - DoD: 설치부터 5화 완주까지 단계별 확인 항목과 기대 관찰 결과(저하 알림 문구 포함)가 있다.
   - 의존: P4-T03
-- [ ] **P4-T05** Tier 1 스모크 실행: Claude Code (회귀)
+- [x] **P4-T05** Tier 1 스모크 실행: Claude Code (회귀)
   - DoD: 변환된 하네스로 5화를 완주하고 `verify-project`를 통과한다. 기준선과의 차이를 `specs/audit/smoke-results.md`에 기록한다.
   - DoD (Phase 3에서 넘어옴): `polish`·`rewrite`의 역할 정의 전달 차이(원본은 등록 서브에이전트, 포트는 범용 서브에이전트 + 역할 파일 읽기, ADR-0014)를 기준선과 판정·산출물로 비교한다([render-equivalence-claude-code.md](audit/render-equivalence-claude-code.md) 1 ~ 6번). 스텁/복사 모드 기본값을 정한다(ADR-0005). [p3-exit-run.md](audit/p3-exit-run.md) 3장 #4, #5(작업 지시에 줄 추가, 서브에이전트의 세션 기록 읽기)가 반복되는지 본다.
   - 의존: P4-T04, P3-T03
-- [ ] **P4-T06** Tier 1 스모크 실행: Pi
+- [x] **P4-T06** Tier 1 스모크 실행: Pi
   - DoD: L0(그리고 P0-T03에서 채택했다면 L1/L2)로 5화를 완주하고 `verify-project`를 통과한다. 리서치 폴백과 MCP 질문 흐름을 확인한다.
   - DoD (Phase 3에서 넘어옴): Pi의 기본 능력 수준과 스텁/복사 모드 기본값을 다시 정한다(ADR-0012, ADR-0005). L0 오케스트레이터가 고정 문구(L0 알림, 리서치 경고)를 글자 그대로 출력하는 횟수를 센다([p3-exit-run.md](audit/p3-exit-run.md) 3장 #3).
   - 의존: P4-T04, P3-T02
-- [ ] **P4-T07** Tier 2 스모크 실행: Oh My Pi, Antigravity
+- [x] **P4-T07** Tier 2 스모크 실행: Oh My Pi, Antigravity
   - DoD (Phase 3에서 넘어옴): Oh My Pi L2 `task` 형식의 기능 실측(P3에서는 공급자 429로 못 함)과 대화형 `/` 자동완성의 같은 이름 중복 표시, Antigravity IDE 체크리스트([p3-host-load.md](audit/p3-host-load.md) 3.3, 4.3).
   - 의존: P4-T04, P3-T04, P3-T05
-- [ ] **P4-T08** 원본 업데이트 리허설
+- [x] **P4-T08** 원본 업데이트 리허설
   - 산출물: `tools/test/fixtures/upstream-next/` (원본에 변경을 가한 합성 픽스처: 오버레이 대상 구간 수정, 새 `Agent(` 호출 추가, 새 `${CLAUDE_PLUGIN_ROOT}` 참조, 새 스킬 추가). 가능하면 실제 원본의 최신 커밋으로도 수행한다.
   - DoD: `ns port`가 각 변경을 정확한 파일:줄과 원인으로 보고하며 실패한다. `docs/upstream-sync.md` 초안 절차대로 처리하면 성공으로 돌아온다. 소요 단계를 기록한다.
   - 의존: P2-T04, P2-T05, P1-T04
-- [ ] **P4-T09** 발견 결함 수정 루프
+- [x] **P4-T09** 발견 결함 수정 루프
   - DoD: 스모크와 리허설에서 나온 결함을 모두 수정하거나 알려진 제약으로 문서화한다. Tier 1 재검증을 통과한다.
   - 입력 (Phase 3에서 넘어옴): [p3-exit-run.md](audit/p3-exit-run.md) 3장의 P4-T09 분류 항목 3건.
   - 의존: P4-T05, P4-T06, P4-T08
@@ -274,13 +274,16 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
   - 산출물: `docs/tutorial/mini-novel-5ep.md` (한국어)
   - 내용: 사전 준비(Node, git, 호스트 설치) -> `git clone --recurse-submodules` -> `ns install --host pi --target <소설 디렉토리>` -> 프로젝트 신뢰 승인 -> `/ns-propose` -> 기획안 선택 -> `/ns-design-big` -> `novel-config.md` 검토 포인트 -> (선택) `/ns-design-small` -> `/ns-create EP001-EP005` -> `/ns-polish` -> 결과 확인 -> 자주 막히는 지점(FAQ)
   - DoD: 하네스를 처음 쓰는 상태에서 문서만 보고 Pi로 끝까지 따라 해 5화를 완성할 수 있다(직접 따라 해서 확인). 각 단계의 기대 화면이나 산출물 예시가 `examples/mini-novel/`과 연결되어 있다.
+  - DoD (Phase 4에서 넘어옴): Pi L0 실측(`specs/audit/smoke-results.md` 2장)의 기대 화면과 고정 문구를 넣는다: 리서치 질문(`[질문] ...`), 수동 리서치 안내(`[안내] ...`), 역할 시작·종료 선언. 수동 리서치 자료는 그 작품용으로 준비해야 한다는 점(다른 작품 자료를 넣으면 모델이 불일치를 지적한다, 2.6 #3). 설계 직후 `WRITING_RULES.md`를 채우라는 안내(1.6 #5). 산출물 예시는 `examples/mini-novel/_smoke/pi-L0/` 사본과 연결한다.
   - 의존: P4-T06
 - [ ] **P5-T02** 호스트별 가이드
   - 산출물: `docs/hosts/<host>.md` (설치, 능력 수준, 저하 동작, MCP 검색 서버 설치 안내, 알려진 제약)
+  - DoD (Phase 4에서 넘어옴): `specs/audit/smoke-results.md` 결함 목록의 "P5-T02로" 항목을 호스트별 알려진 제약으로 옮긴다(P3-3, CC-2, PL0-2, PL2-1 ~ PL2-4, AG-1, Claude Code 2.1.330의 병렬 Agent 자동 백그라운드 1.6 #7). Pi L2 전제(영구 신뢰, `--model <provider>/<id>`, 웹 검색 MCP와 차단 제약), Pi 실행 중단 방법(`docs/smoke/pi.md` 4장 주의)을 넣는다(ADR-0015).
   - 의존: P4-T09
 - [ ] **P5-T03** 원본 업데이트 가이드 확정
   - 산출물: `docs/upstream-sync.md` (tech_stack.md 8장 절차의 상세판, 실패 유형별 대응: 낡은 오버레이 / 남은 금지 토큰 / 변환 불가 패턴 / 새 스킬·에이전트 추가)
   - DoD: P4-T08 리허설 기록이 반영되어 있다.
+  - DoD (Phase 4에서 넘어옴): `specs/audit/upstream-rehearsal.md`의 13단계 기록, 알려진 제약 2건(R-10, R-11), 실제 원본 확인(2026-11-23 새 커밋 없음)을 반영한다. 깨끗한 clone에서 로컬 경로 서브모듈을 초기화할 때 `git -c protocol.file.allow=always submodule update --init`가 필요하다는 점을 적는다.
   - 의존: P4-T08
 - [ ] **P5-T04** README 새로 작성 (`README.md`, `README_KO.md`)
   - DoD: 이 프로젝트를 변환기로 소개한다. 저장소 구조(서브모듈, `port/`, `core/`), 설치 방법(`git clone --recurse-submodules` + `ns install`), 지원 호스트 표, 원본 명령과 `ns-` 명령 대응표, 튜토리얼 링크, 원본 출처와 라이선스(`NOTICE`)를 담는다.

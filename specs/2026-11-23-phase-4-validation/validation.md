@@ -157,11 +157,11 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V14.1 | `npm run verify` (Exit) | `npm run verify; echo $?` | 종료 코드 `0` (check 포함) | |
-| V14.2 | Tier 1 스모크 PASS (Exit) | `smoke-results.md` | Claude Code, Pi(L0, Q2 범위의 L2) 판정 PASS(V9.3, V10.1, V10.2, 재검증 포함) | |
-| V14.3 | 리허설 성공 (Exit) | V6.2, V6.4 | PASS | |
-| V14.4 | 재현성 (깨끗한 clone) | `git clone <저장소> /tmp/ns-p4-clone`, 서브모듈은 로컬 경로로 초기화, `npm ci --prefer-offline && npm run verify`, 5개 호스트 `build` + `check --target dist/<h>` | 종료 코드 `0`, `git status --short` 출력 없음 | |
-| V14.5 | 서브모듈 불변 | `git diff master -- upstream`, `git submodule status` | 출력 없음, `bb72065` | |
+| V14.1 | `npm run verify` (Exit) | `npm run verify; echo $?` | 종료 코드 `0` (check 포함) | PASS (2026-11-24). 종료 코드 0, 테스트 431, check R1 ~ R9 PASS |
+| V14.2 | Tier 1 스모크 PASS (Exit) | `smoke-results.md` | Claude Code, Pi(L0, Q2 범위의 L2) 판정 PASS(V9.3, V10.1, V10.2, 재검증 포함) | PASS (2026-11-24). Claude Code PASS 22(CC-1 수정 뒤), Pi L0·L2 PASS 22, 재검증 Claude Code FAIL 0(WARN 2)·Pi L0 PASS 22. 기록 사항: Pi L0 EP004 글자수 하한 미달은 원본 방법론(PL0-1)으로 실패로 보지 않음(사용자 결정) |
+| V14.3 | 리허설 성공 (Exit) | V6.2, V6.4 | PASS | PASS (2026-11-23). V6.2, V6.4 |
+| V14.4 | 재현성 (깨끗한 clone) | `git clone <저장소> /tmp/ns-p4-clone`, 서브모듈은 로컬 경로로 초기화, `npm ci --prefer-offline && npm run verify`, 5개 호스트 `build` + `check --target dist/<h>` | 종료 코드 `0`, `git status --short` 출력 없음 | PASS (2026-11-24). `/tmp/ns-p4-clone`, 서브모듈은 `git -c protocol.file.allow=always submodule update --init`(로컬 경로 복제에 필요), `npm ci --prefer-offline --offline`(네트워크 없음), verify 0, 5개 호스트 build 0·check PASS 8, `git status --short` 없음 |
+| V14.5 | 서브모듈 불변 | `git diff master -- upstream`, `git submodule status` | 출력 없음, `bb72065` | PASS (2026-11-24). diff 없음, `bb72065` |
 
 ## 공통 검증 (모든 커밋 전)
 

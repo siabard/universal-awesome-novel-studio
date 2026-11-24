@@ -202,10 +202,10 @@
 
 ## 14. 마무리
 
-- [ ] 14.1 `npm run verify`(check 포함)가 통과하는지 확인한다
-- [ ] 14.2 깨끗한 clone(서브모듈은 로컬 경로)에서 `npm ci --prefer-offline && npm run verify`와 5개 호스트 `build` + `check --target`를 확인한다. npm 캐시가 없어 네트워크가 필요하면 requirements 5.2 절차를 따른다
-- [ ] 14.3 roadmap.md에서 P4-T01 ~ P4-T09를 `- [x]`로 바꾼다. P5 작업의 DoD에 이번 결과에서 넘어온 사항을 적는다: P5-T01 튜토리얼에 Pi 실행 결과의 기대 화면·문구, P5-T02 호스트 가이드에 알려진 제약 목록, P5-T03에 리허설 기록
-- [ ] 14.4 tech_stack.md에 0.4의 변경과 구현 중 바뀐 점이 반영되었는지, ADR-0015가 구현과 맞는지 확인한다
+- [x] 14.1 `npm run verify`(check 포함)가 통과하는지 확인한다
+- [x] 14.2 깨끗한 clone(서브모듈은 로컬 경로)에서 `npm ci --prefer-offline && npm run verify`와 5개 호스트 `build` + `check --target`를 확인한다. npm 캐시가 없어 네트워크가 필요하면 requirements 5.2 절차를 따른다
+- [x] 14.3 roadmap.md에서 P4-T01 ~ P4-T09를 `- [x]`로 바꾼다. P5 작업의 DoD에 이번 결과에서 넘어온 사항을 적는다: P5-T01 튜토리얼에 Pi 실행 결과의 기대 화면·문구, P5-T02 호스트 가이드에 알려진 제약 목록, P5-T03에 리허설 기록
+- [x] 14.4 tech_stack.md에 0.4의 변경과 구현 중 바뀐 점이 반영되었는지, ADR-0015가 구현과 맞는지 확인한다
 - [ ] 14.5 이 디렉토리의 `plan.md` 체크박스를 실제 상태와 맞춘다
 - [ ] 14.6 validation.md의 머지 판정 체크리스트를 수행하고 결과를 기록한다
 - [ ] 14.7 사용자 승인 후 `master`에 병합한다
