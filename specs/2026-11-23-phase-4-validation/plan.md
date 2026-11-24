@@ -173,7 +173,7 @@
 - [x] 10.5 두 실행의 `check --target`, `verify-project`, 기준선 비교, 관찰 항목. L0·L2 비교 표(Q12 기준 항목)
 - [x] 10.6 사용자 확인 U2·U3 결과를 받는다(trust 화면, 승인 전 안내)
   - 구현 메모 (2026-11-24): (1) L2 유효 실행은 세 번째 시도다. 1차는 `--model claude-opus-5-5`가 provider 여럿에 걸쳐 모호해 역할 프로세스가 실패했고, 2차는 1차 오케스트레이터가 남아 파일을 써서 무효로 했다(smoke-results 3.2). 설치 명령을 `--model anthropic/claude-opus-5-5`로 바꾸고 `docs/smoke/pi.md`에 주의를 적었다 (2) MCP는 기본 설치가 봇 차단으로 검색을 못 해 패키지 안내대로 `[browser]` 추가 의존으로 등록했다. 그래도 검색은 대부분 차단됐고 리서치는 `fetch_content`로 진행됐다 (3) U3는 기대와 달랐다(PL2-2) (4) Q12 기준으로는 L0 유지가 결론(smoke-results 3.7), 확정은 그룹 13
-- [ ] 10.7 검증 V10을 수행하고 커밋한다 (`docs(P4-T06): record Pi L0 and L2 smoke runs`)
+- [x] 10.7 검증 V10을 수행하고 커밋한다 (`docs(P4-T06): record Pi L0 and L2 smoke runs`)
 
 ## 11. Tier 2 스모크 (P4-T07)
 
@@ -181,7 +181,7 @@
 - [x] 11.2 Antigravity CLI: `~/novels/ns-sandbox/p4/antigravity-L2/`에서 Q6 범위 실행. `invoke_subagent` 병렬, 별칭 스킬의 자동 선택 간섭 여부
 - [x] 11.3 사용자 확인: Antigravity IDE 체크리스트(p3-host-load 4.3), Oh My Pi 대화형 `/` 자동완성 중복 표시
 - [x] 11.4 `verify-project --episodes 1`과 `check --target` 기록, 이상 사항 분류
-- [ ] 11.5 검증 V11을 수행하고 커밋한다 (`docs(P4-T07): record Tier 2 smoke runs`)
+- [x] 11.5 검증 V11을 수행하고 커밋한다 (`docs(P4-T07): record Tier 2 smoke runs`)
 
 ## 12. 결함 수정 루프와 Tier 1 재검증 (P4-T09)
 
