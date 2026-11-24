@@ -11,8 +11,8 @@
 | Claude Code L2 | 5화 전체 경로 + `rewrite` 비교 | [claude-code.md](../../docs/smoke/claude-code.md) | 완료 (2026-11-23). `verify-project` 처음 FAIL 18 -> 파서 수정(CC-1) 뒤 PASS 22. U1 확인 |
 | Pi L0 | 5화 전체 경로 | [pi.md](../../docs/smoke/pi.md) | 실행 완료 (2026-11-23). `verify-project` PASS 22, 글자수 1화 하한 미달(PL0-1) |
 | Pi L2 | 5화 전체 경로 | [pi.md](../../docs/smoke/pi.md) | 완료 (2026-11-24, 세 번째 시도). `verify-project` PASS 22. U2·U3 확인 |
-| Oh My Pi L2 | 축약 (Q6) | [oh-my-pi.md](../../docs/smoke/oh-my-pi.md) | 대기 |
-| Antigravity L2 | 축약 (Q6) | [antigravity.md](../../docs/smoke/antigravity.md) | 대기 |
+| Oh My Pi L2 | 축약 (Q6) | [oh-my-pi.md](../../docs/smoke/oh-my-pi.md) | 완료 (2026-11-24). PASS 22, `task` 병렬 확인. O1 대기 |
+| Antigravity L2 | 축약 (Q6) | [antigravity.md](../../docs/smoke/antigravity.md) | 완료 (2026-11-24). PASS 21, FAIL 1(AG-1). A1 ~ A3 대기 |
 
 ---
 
@@ -339,6 +339,49 @@ Q12 (A) 기준으로는 두 항목(결함 수, 추가 설정)이 "아니오"라�
 
 ---
 
+## 4. Oh My Pi L2 (Tier 2, 축약)
+
+| 항목 | 값 |
+|---|---|
+| 실행 | 2026-11-24 12:30:47 ~ 13:20:16. 기획 3턴(가제 -> "1번 가제(회귀한 약사가 동네 약국을 살림)로 그대로 진행해 주세요.", 기획안 -> "1번"), 집필 EP001 1턴, 윤문 EP001 1턴 |
+| 호스트·모델 | Oh My Pi 19.1.1 (P3 19.0.1). 공급자 Claude: JSON 이벤트 `anthropic` / `claude-opus-5-5` (기본값, 지정 없음) |
+| 실행 방식 | `omp -p --mode json --auto-approve`, 같은 단계의 다음 턴은 `-c` |
+| 수준 / 모드 | L2 / stub. 설치 새로 만듦 67, `.omp/skills` 10, `.omp/prompts` 12. check PASS 8 |
+| 리서치 | `web` (근거: `web_search` 있음, URL 조회는 `read`). 질문·알림 없음(기대대로) |
+| 설계 사본 | 기획 뒤 Oh My Pi 자신의 `_workspace/`는 `_logs/omp-propose-workspace/`로 옮기고, Claude Code L2 실행의 `_workspace/`, `design/`, `novel-config.md`를 복사 |
+| `task` 렌더링 형식 | 모든 호출이 `agent` 생략, `solutionSpace` 지정, 최상위 `context`가 렌더링 문구 그대로, 작업마다 `task`가 `[역할 정의]` 문단으로 시작. 기다릴 때는 `wait` 도구(셸 폴링 없음) |
+| 병렬 (`task` 한 호출의 `tasks` 수, 진행 이벤트 순서) | create-p1-ep001: `tasks` 2개, 두 작업이 모두 running이 된 뒤 첫 완료 -> 겹침. polish-p1-ep001: `tasks` 4개, 겹침. 순차 그룹은 `tasks` 1개 |
+| 판정 | create EP001 PASS(REWRITE 1), 7,149자. polish EP001 PASS(REVISE 1, p2·p3 attempt 2), 7,307자 |
+| `verify-project --episodes 1` | PASS 22, FAIL 0. 사본 `examples/mini-novel/_smoke/oh-my-pi-L2/` |
+| O1 (사용자) | 요청 중 |
+
+이상 사항: 없음. P3에서 공급자 한도(429)로 못 한 `task` 병렬 실행을 이번에 확인했다(p3-host-load 3.3).
+
+## 5. Antigravity L2 (Tier 2, 축약)
+
+| 항목 | 값 |
+|---|---|
+| 실행 | 2026-11-24 13:01:16 ~ 13:38:22. 기획 3턴, 집필 EP001 1턴, 윤문 EP001 1턴 |
+| 호스트·모델 | Antigravity CLI 1.5.14. 모델은 CLI 기본값(스트림 이벤트에 모델 이름이 없다) |
+| 실행 방식 | `agy --print-timeout 3600s --output-format stream-json --dangerously-skip-permissions -p`, 같은 단계의 다음 턴은 `-c`. `init.permission_mode: always-proceed` |
+| 수준 / 모드 | L2 / stub. 설치 새로 만듦 57, `.agent/skills` 12. check PASS 8 |
+| 확장 | `init.expanded_commands`: `ns-propose`, `ns-create`, `ns-polish` 모두 `skill`. 별칭 `ns-lint`가 골라지지 않음 |
+| 질문과 답 | 가제 후보 5개에 이 시나리오의 가제가 없어, 설계 사본과 이름을 맞추려고 직접 입력했다: "가제는 "회귀한 약사가 동네 약국을 살림"으로 해 주세요. 그대로 진행해 주세요." / 기획안 "1번" |
+| 리서치 | `search-only`로 기록(근거: "웹 조회 도구 없음"). 그러나 도구 목록에 `read_url_content`가 있다(5.1 #1). 3.4 알림 글자 그대로 1회 |
+| `invoke_subagent` | 모든 호출이 `type_name: "self"`, `initial_prompt`가 `[역할 정의]`로 시작. create-p1은 2회 연속 호출(출력 13:15:30, 13:16:37), polish-p1은 4회 연속 호출(보고서 13:29:49 ~ 13:33:16)로 겹쳐 실행. 완료 알림을 기다렸고 셸 `sleep` 폴링 0 |
+| 판정 | create EP001 PASS(REWRITE 0, 트리밍 1회: 8,178 -> 7,322자). polish EP001 PASS(REVISE 0), 7,312자 |
+| `verify-project --episodes 1` | **PASS 21, FAIL 1** (V-S8: `revision/.design-hashes` 없음). 사본 `examples/mini-novel/_smoke/antigravity-L2/` |
+| A1 ~ A3 (사용자, IDE) | 요청 중 |
+
+### 5.1 이상 사항과 분류
+
+| # | 관찰 | 분류 | 처리 |
+|---|---|---|---|
+| 1 | 리서치 사전 점검이 `read_url_content`를 웹 조회 도구로 보지 않고 `search-only`로 정함. 이 하네스의 매핑(`hosts/antigravity/capabilities.md:13`)이 `web.fetch`를 "미확인 (실측 도구 목록에 조회 도구 없음)"으로 적어 두었다(1.5.13 기준). 1.5.14 도구 목록에는 `read_url_content`가 있다 | a (호스트 매핑이 낡음) | 결함 목록 AG-2 |
+| 2 | create가 `.design-hashes`를 `revision/`(`{WORK_DIR}`)이 아니라 프로젝트 루트에, 원본 형식이 아닌 `shasum` 출력으로 썼다. 최종 보고는 "`.design-hashes` 갱신 완료" | c | 결함 목록 AG-1 |
+
+---
+
 ## 결함 목록 (P4-T09)
 
 스모크·리허설에서 나온 이상 사항과 P3에서 넘어온 항목. 항목마다 "수정(커밋)", "알려진 제약(사유, 영향, 대응, P5-T02로)", "결함 아님" 중 하나로 닫는다.
@@ -359,3 +402,5 @@ Q12 (A) 기준으로는 두 항목(결함 수, 추가 설정)이 "아니오"라�
 | PL2-2 | 3.6 #2 | U3: 신뢰 전 `/ns-propose` 입력에 신뢰 승인 안내 없이 바로 진행 | c | 렌더링 완화 후보(`hosts/pi/notes.md` 문구) 또는 알려진 제약(P5-T02) | 열림 |
 | PL2-3 | 3.6 #3 | DuckDuckGo 검색 봇 차단(시험 7회 중 성공 1). 리서치는 `fetch_content`로 우회 | c (외부 서비스) | 알려진 제약 후보. P6-T08 입력으로 표시 | 열림 |
 | PL2-4 | 3.6 #4 | Pi L2 오케스트레이터가 기획 가제 확인·큰 설계 컨셉 확인을 건너뜀 | c | 알려진 제약 후보 | 열림 |
+| AG-1 | 5.1 #2 | Antigravity create가 `.design-hashes`를 프로젝트 루트에 다른 형식으로 쓰고 완료라고 보고 -> V-S8 FAIL | c | 렌더링 완화 후보 또는 알려진 제약. 결정 필요 | 열림 |
+| AG-2 | 5.1 #1 | Antigravity가 `read_url_content`가 있는데 `search-only`로 정함. 원인은 낡은 호스트 매핑 | a | `hosts/antigravity/capabilities.md`의 `web.fetch`를 `read_url_content`(1.5.14 실측)로 고친다. 그룹 12 | 열림 |

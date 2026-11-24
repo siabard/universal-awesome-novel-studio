@@ -177,10 +177,10 @@
 
 ## 11. Tier 2 스모크 (P4-T07)
 
-- [ ] 11.1 Oh My Pi: Claude 공급자 연결(Q6)과 사용 모델을 기록하고(가능하면 `claude-opus-5-5`) `~/novels/ns-sandbox/p4/oh-my-pi-L2/`에 설치. Q6 범위 실행. `task`의 렌더링 형식(`agent` 생략, `solutionSpace`, `context`)으로 병렬 실행되는지 확인. 실행할 수 없으면 사유를 기록하고 N/A
-- [ ] 11.2 Antigravity CLI: `~/novels/ns-sandbox/p4/antigravity-L2/`에서 Q6 범위 실행. `invoke_subagent` 병렬, 별칭 스킬의 자동 선택 간섭 여부
+- [x] 11.1 Oh My Pi: Claude 공급자 연결(Q6)과 사용 모델을 기록하고(가능하면 `claude-opus-5-5`) `~/novels/ns-sandbox/p4/oh-my-pi-L2/`에 설치. Q6 범위 실행. `task`의 렌더링 형식(`agent` 생략, `solutionSpace`, `context`)으로 병렬 실행되는지 확인. 실행할 수 없으면 사유를 기록하고 N/A
+- [x] 11.2 Antigravity CLI: `~/novels/ns-sandbox/p4/antigravity-L2/`에서 Q6 범위 실행. `invoke_subagent` 병렬, 별칭 스킬의 자동 선택 간섭 여부
 - [ ] 11.3 사용자 확인: Antigravity IDE 체크리스트(p3-host-load 4.3), Oh My Pi 대화형 `/` 자동완성 중복 표시
-- [ ] 11.4 `verify-project --episodes 1`과 `check --target` 기록, 이상 사항 분류
+- [x] 11.4 `verify-project --episodes 1`과 `check --target` 기록, 이상 사항 분류
 - [ ] 11.5 검증 V11을 수행하고 커밋한다 (`docs(P4-T07): record Tier 2 smoke runs`)
 
 ## 12. 결함 수정 루프와 Tier 1 재검증 (P4-T09)
