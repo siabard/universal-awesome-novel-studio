@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "ddg-search": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "duckduckgo-mcp-server[browser]==0.7.0",
+        "duckduckgo-mcp-server"
+      ],
+      "description": "web search (DuckDuckGo)"
+    }
+  }
+}

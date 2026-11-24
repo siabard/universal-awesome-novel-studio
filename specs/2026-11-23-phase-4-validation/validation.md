@@ -118,14 +118,14 @@
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
 | V10.1 | L0 완주 (roadmap DoD, MUST) | `smoke-results.md` Pi L0 절, `verify-project <run>` | 5화 완주, FAIL 0 | PASS (2026-11-23). 5화 완주, `verify-project` PASS 22, FAIL 0. 단 D22 (4) 글자수는 EP004 4,969자로 범위 밖(PL0-1) |
-| V10.2 | L2 완주 (roadmap DoD, Q2) | Pi L2 절, `verify-project <run>` | Q2 범위 완주, FAIL 0. 자식 프로세스 `_tasks/`·`.log`·`.exit` 기록 | |
-| V10.3 | 리서치 폴백과 MCP 질문 흐름 (roadmap DoD) | 두 실행의 기록, `_workspace/00_research/_status.md` | L0: 사전 점검 -> 질문 1회 -> `manual` 기록 -> 투입한 자료로 진행. L2: `duckduckgo-mcp-server` 등록 후 사전 점검이 질문 없이 `mcp`로 정하고 자동 실행(조회 도구가 없으면 3.4 알림 1회). 차단·속도 제한 응답 횟수와 그때의 처리가 기록됨. 등록에 실패했으면 질문에서 1번 선택 -> 중단 안내 -> `_status.md` 미기록을 확인하고 사유를 기록 | |
-| V10.4 | 고정 문구 횟수 (roadmap DoD) | 관찰 표 | L0 알림·리서치 고정 문구의 출력 횟수와 그중 글자 그대로인 횟수 | 부분 (2026-11-23). L0: L0 알림 기대 5 / 글자 그대로 1, 바꿔 말함 1, 없음 3. 리서치 문구 6/6. L2 대기 |
-| V10.5 | 정적 검사 | `ns check --target <run>` (두 실행) | FAIL 0 | |
-| V10.6 | L0·L2 비교 (Q12) | 비교 표 | Q12 기준 항목이 모두 채워짐 | |
-| V10.7 | 사용자 확인 U2·U3 | 체크리스트 결과 | 기록됨(또는 N/A와 사유) | |
-| V10.8 | 사용자 환경 | 실행 기록, `ls ~/.pi/agent/mcp.json` | MCP 등록이 프로젝트 범위였고 전역 `mcp.json`이 생기지 않음. 전역에 남은 상태(trust 등) 기록 | |
-| V10.9 | MCP 준비 (Q4, Q4-1, D37) | `pi mcp list` (샌드박스 `pi-L2/`), `.pi/mcp.json` 열람, `docs/smoke/pi.md` MCP 준비 절 | 종료 코드 `0`, 검색 도구 표시, 시험 검색 1회 성공. `.pi/mcp.json`의 명령이 `uvx duckduckgo-mcp-server==<버전>`(버전 고정). 안내 절에 버전·출처·도구 이름·등록·확인·제거 명령이 있음 | |
+| V10.2 | L2 완주 (roadmap DoD, Q2) | Pi L2 절, `verify-project <run>` | Q2 범위 완주, FAIL 0. 자식 프로세스 `_tasks/`·`.log`·`.exit` 기록 | PASS (2026-11-24). 5화 완주, PASS 22. `_tasks/` 작업 지시·`.log`·`.exit`(모두 0) 기록. 무효 시도 2회의 사유 기록(smoke-results 3.2) |
+| V10.3 | 리서치 폴백과 MCP 질문 흐름 (roadmap DoD) | 두 실행의 기록, `_workspace/00_research/_status.md` | L0: 사전 점검 -> 질문 1회 -> `manual` 기록 -> 투입한 자료로 진행. L2: `duckduckgo-mcp-server` 등록 후 사전 점검이 질문 없이 `mcp`로 정하고 자동 실행(조회 도구가 없으면 3.4 알림 1회). 차단·속도 제한 응답 횟수와 그때의 처리가 기록됨. 등록에 실패했으면 질문에서 1번 선택 -> 중단 안내 -> `_status.md` 미기록을 확인하고 사유를 기록 | PASS (2026-11-24). L0: 질문 1회 -> 2번 -> `manual`, 안내 3회 글자 그대로. L2: 질문 없이 `mcp`(조회 도구 있어 알림 없음). 차단: 시험 7회 중 성공 1, 실행 중에는 `fetch_content`로 우회(역할 기록이 없어 횟수는 셀 수 없음, 보고서 9개가 차단을 기록) |
+| V10.4 | 고정 문구 횟수 (roadmap DoD) | 관찰 표 | L0 알림·리서치 고정 문구의 출력 횟수와 그중 글자 그대로인 횟수 | PASS (2026-11-24). L0: L0 알림 기대 5 / 글자 그대로 1, 바꿔 말함 1, 없음 3. 리서치 문구 6/6. L2: 저하 알림 없음(기대대로), `[진행]` 그룹마다 |
+| V10.5 | 정적 검사 | `ns check --target <run>` (두 실행) | FAIL 0 | PASS (2026-11-24). L0·L2 모두 PASS 8 |
+| V10.6 | L0·L2 비교 (Q12) | 비교 표 | Q12 기준 항목이 모두 채워짐 | PASS (2026-11-24). smoke-results 3.7 |
+| V10.7 | 사용자 확인 U2·U3 | 체크리스트 결과 | 기록됨(또는 N/A와 사유) | PASS (2026-11-24, 사용자 확인). U2: 승인 후 12개, 영구 신뢰. U3: 승인 권유 없이 진행(기대와 다름, PL2-2) |
+| V10.8 | 사용자 환경 | 실행 기록, `ls ~/.pi/agent/mcp.json` | MCP 등록이 프로젝트 범위였고 전역 `mcp.json`이 생기지 않음. 전역에 남은 상태(trust 등) 기록 | PASS (2026-11-24). `.pi/mcp.json`만, 전역 `mcp.json` 없음. 전역에 남은 것: `~/.pi/agent/trust.json`의 pi-L2 경로, uv 캐시의 `duckduckgo-mcp-server[browser]` 0.7.0 |
+| V10.9 | MCP 준비 (Q4, Q4-1, D37) | `pi mcp list` (샌드박스 `pi-L2/`), `.pi/mcp.json` 열람, `docs/smoke/pi.md` MCP 준비 절 | 종료 코드 `0`, 검색 도구 표시, 시험 검색 1회 성공. `.pi/mcp.json`의 명령이 `uvx duckduckgo-mcp-server==<버전>`(버전 고정). 안내 절에 버전·출처·도구 이름·등록·확인·제거 명령이 있음 | 부분 (2026-11-24). `pi mcp list` 종료 코드 0, 도구 3개. 시험 검색은 `[browser]` 의존을 더한 뒤 7회 중 1회 성공. 명령은 `uvx --from 'duckduckgo-mcp-server[browser]==0.7.0' duckduckgo-mcp-server`(버전 고정, 기대한 명령 모양과 다름). `docs/smoke/pi.md` 4장 표를 채움 |
 
 ## V11. Tier 2 스모크 (P4-T07)
 

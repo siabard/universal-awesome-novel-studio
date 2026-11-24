@@ -10,7 +10,7 @@
 |---|---|---|
 | 호스트 | Pi (실행 전 `pi --version` 기록. P3 실측 1.5.2) | 같음 |
 | 오케스트레이터 모델 | Pi 기본값 (P3에서 `claude-opus-5-5`로 관찰. 첫 턴의 JSON 이벤트에서 확인해 기록) | 같음 |
-| 역할 프로세스 모델 | - (역할을 오케스트레이터가 연기) | `--model claude-opus-5-5 --thinking medium` (Q3. 설치 전 `pi --list-models opus`로 이름 확인) |
+| 역할 프로세스 모델 | - (역할을 오케스트레이터가 연기) | `--model anthropic/claude-opus-5-5 --thinking medium` (Q3. 설치 전 `pi --list-models claude-opus-5-5`로 확인. provider가 여럿이면 `<provider>/<id>` 형식이 필요하다, 4장 주의) |
 | 능력 수준 / 모드 | L0 (기본) / stub | L2 / stub |
 | 샌드박스 | `~/novels/ns-sandbox/p4/pi-L0/` | `~/novels/ns-sandbox/p4/pi-L2/` |
 | 리서치 | `manual` (수동, 기준선 자료) | `mcp` (`duckduckgo-mcp-server`, 4장) |
@@ -26,7 +26,7 @@ node "$R/tools/ns.ts" install --host pi --target .
 # L2
 S=~/novels/ns-sandbox/p4/pi-L2
 mkdir -p "$S" && cd "$S" && ls -A
-node "$R/tools/ns.ts" install --host pi --target . --level L2 --model claude-opus-5-5 --thinking medium
+node "$R/tools/ns.ts" install --host pi --target . --level L2 --model anthropic/claude-opus-5-5 --thinking medium
 # 공통
 git init -q && git add -A && git commit -qm "ns install"
 node "$R/tools/ns.ts" check --target .
@@ -37,7 +37,7 @@ mkdir -p _logs
 |---|---|
 | 설치 파일 | `.pi/skills/ns-*` 10개, `.pi/prompts/ns-*.md` 12개, `AGENTS.md`(trust 안내 포함), `WRITING_RULES.md`, `.novel-studio/` |
 | `install.json` | L0: `level: L0`. L2: `level: L2`, `model`, `thinking` |
-| L2 렌더링 | `.novel-studio/skills/polish/SKILL.md`의 `polish-p1` 블록에 `pi -p --no-session --model claude-opus-5-5 --thinking medium @"..."` 명령 4줄과 `wait` |
+| L2 렌더링 | `.novel-studio/skills/polish/SKILL.md`의 `polish-p1` 블록에 `pi -p --no-session --model anthropic/claude-opus-5-5 --thinking medium @"..."` 명령 4줄과 `wait` |
 
 ## 3. 프로젝트 신뢰와 실행 방법
 
@@ -71,12 +71,18 @@ pi -p -a --mode json --session-id <id> "<답>"   > _logs/<단계>-turn2.jsonl   
 4. 시험 검색 한 번: `pi -p -a "ddg-search의 검색 도구로 '문피아 회귀물' 을 한 번만 검색하고 결과 제목 3개만 답한다"`
 5. 제거(스모크가 끝난 뒤 필요할 때): `pi mcp remove ddg-search -l`, `uv cache clean duckduckgo-mcp-server`
 
-| 항목 | 값 (실행 때 채운다) |
+| 항목 | 값 (2026-11-24 실측) |
 |---|---|
-| 패키지·버전 | `duckduckgo-mcp-server==` |
-| 도구 이름 | |
-| 속도 제한 (문서) | |
-| 시험 검색 | |
+| 패키지·버전 | `duckduckgo-mcp-server==0.7.0` (PyPI, 2026-09-04 게시, MIT, Python >= 3.10, 저장소 `github.com/nickclyde/duckduckgo-mcp-server`) |
+| 도구 이름 | `search(query, max_results, region)`, `fetch_content(url, start_index, max_length, ...)`, `expand_link`. Pi는 MCP 도구를 `codemode` 도구 안에서 `tools.mcp__ddg_search__search(...)`처럼 부른다 |
+| 속도 제한 (문서) | 검색 30회/분, 조회 20회/분 (서버 안에서 제한) |
+| 시험 검색 | 기본 설치: 2회 모두 "No results ... bot detection ... TLS fingerprint" 응답. 패키지 안내대로 `[browser]` 추가 의존으로 다시 등록: 7회 중 1회 성공(영어). 한국어 검색은 모두 차단. 실행 중 리서치는 `fetch_content`로 검색 결과 페이지를 직접 읽어 진행했다(`specs/audit/smoke-results.md` 3.6 #3) |
+| 실제 등록 명령 | `pi mcp add -l ddg-search --description "web search (DuckDuckGo)" -- uvx --from 'duckduckgo-mcp-server[browser]==0.7.0' duckduckgo-mcp-server` |
+
+주의 (2026-11-24 실측):
+
+- **모델 이름**: `pi --list-models <id>`의 provider 열에 같은 id가 둘 이상 있으면(인증된 provider가 여럿), `--model <id>`만으로는 역할 프로세스가 "ambiguous across providers"로 실패한다. 이 오류는 `.log`에 남지 않는다. `--model <provider>/<id>`로 설치한다(예: `--model anthropic/claude-opus-5-5`). 오케스트레이터 JSON 이벤트의 `provider` 값을 쓰면 오케스트레이터와 같은 provider가 된다.
+- **실행 중단**: Pi는 프로세스 제목을 `pi`로 바꾼다. `pkill -f <명령줄>`로는 잡히지 않는다. 중단할 때는 `lsof -d cwd | grep <샌드박스>`로 찾은 pid를 종료하고, 남은 프로세스가 없는지 확인한 뒤 다시 시작한다. 남은 오케스트레이터가 새 실행의 파일을 쓸 수 있다.
 
 ## 5. 단계별 확인
 

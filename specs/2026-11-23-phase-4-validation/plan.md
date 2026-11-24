@@ -157,21 +157,22 @@
 - [x] 9.6 스텁 동작 판정(D25) 근거를 기록한다
 - [x] 9.7 사용자 확인 U1 결과를 받는다(대화형 `/ns-` 자동완성)
   - 구현 메모 (2026-11-23 ~ 24): (1) 실행 결과: 5단계 완주, `check --target` PASS, `verify-project` FAIL 18(원인은 `novel-config.md` `yaml` 펜스 누락 하나, 결함 CC-1). p3-exit #4 67/68 재발, #5 0회. 큰 설계 알림 누락(CC-2) (2) 9.5 `rewrite` 비교는 집필 단계와 같은 시간대에 병렬로 돌렸다(샌드박스가 달라 서로 영향 없음). 두 쪽 모두 기준선과 같게 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` (3) 그룹 10 Pi L0도 같은 시간대에 병렬로 돌렸고, 기록을 Claude Code와 한 커밋으로 묶는다(D36에서 벗어남, 같은 파일 `smoke-results.md`의 두 절) (4) 큰 설계 2턴 원자료 로그 손실과 재구성(smoke-results 1.2)
-- [ ] 9.8 검증 V9를 수행하고 커밋한다 (`docs(P4-T05): record Claude Code smoke run`). Q7 범위의 산출물 사본 포함
+- [x] 9.8 검증 V9를 수행하고 커밋한다 (`docs(P4-T05): record Claude Code smoke run`). Q7 범위의 산출물 사본 포함
 
 ## 10. Pi 스모크 (P4-T06)
 
 - [x] 10.1 L0: `~/novels/ns-sandbox/p4/pi-L0/`에 설치, git 초기화, `ns check --target`. 리서치 질문에는 Q4의 답. 수동 리서치면 해당 단계 전에 기준선 R 파일을 넣는다
 - [x] 10.2 L0 5화 완주와 기록. L0 알림·리서치 고정 문구의 글자 그대로 출력 횟수(p3-exit #3), 역할 시작·종료 선언, 상태 파일
-- [ ] 10.3 L2 설치와 MCP 등록 (Q3, Q4, D37, requirements 5.1)
+- [x] 10.3 L2 설치와 MCP 등록 (Q3, Q4, D37, requirements 5.1)
   - `~/novels/ns-sandbox/p4/pi-L2/`에 `--level L2 --model claude-opus-5-5 --thinking <medium 상당 값>` 설치, git 초기화, 프로젝트 신뢰, `ns check --target`
   - 패키지 문서로 버전·도구 이름·속도 제한을 확인하고 버전을 고정한다(네트워크 사용, 5.2 절차)
   - `pi mcp add -l ddg-search -- uvx duckduckgo-mcp-server==<버전>`으로 등록한다(첫 실행에 PyPI 다운로드, 5.2 절차)
   - `pi mcp list` 종료 코드 `0`, 검색 도구 표시, `~/.pi/agent/mcp.json` 미생성, 시험 검색 1회 성공을 확인한다
   - 등록이 실패하면 L2도 수동 리서치로 하고, MCP 경로는 질문 흐름(1번 선택 -> 중단 안내)만 확인해 사유를 기록한다. 실행 중 차단·속도 제한이 나오면 횟수를 기록하고 그 단계는 수동 리서치로 이어 간다
-- [ ] 10.4 L2 완주(Q2 범위)와 기록. 자식 프로세스의 역할 파일 읽기(`.log` 또는 재현), `.exit` 값, 병렬 구간
-- [ ] 10.5 두 실행의 `check --target`, `verify-project`, 기준선 비교, 관찰 항목. L0·L2 비교 표(Q12 기준 항목)
-- [ ] 10.6 사용자 확인 U2·U3 결과를 받는다(trust 화면, 승인 전 안내)
+- [x] 10.4 L2 완주(Q2 범위)와 기록. 자식 프로세스의 역할 파일 읽기(`.log` 또는 재현), `.exit` 값, 병렬 구간
+- [x] 10.5 두 실행의 `check --target`, `verify-project`, 기준선 비교, 관찰 항목. L0·L2 비교 표(Q12 기준 항목)
+- [x] 10.6 사용자 확인 U2·U3 결과를 받는다(trust 화면, 승인 전 안내)
+  - 구현 메모 (2026-11-24): (1) L2 유효 실행은 세 번째 시도다. 1차는 `--model claude-opus-5-5`가 provider 여럿에 걸쳐 모호해 역할 프로세스가 실패했고, 2차는 1차 오케스트레이터가 남아 파일을 써서 무효로 했다(smoke-results 3.2). 설치 명령을 `--model anthropic/claude-opus-5-5`로 바꾸고 `docs/smoke/pi.md`에 주의를 적었다 (2) MCP는 기본 설치가 봇 차단으로 검색을 못 해 패키지 안내대로 `[browser]` 추가 의존으로 등록했다. 그래도 검색은 대부분 차단됐고 리서치는 `fetch_content`로 진행됐다 (3) U3는 기대와 달랐다(PL2-2) (4) Q12 기준으로는 L0 유지가 결론(smoke-results 3.7), 확정은 그룹 13
 - [ ] 10.7 검증 V10을 수행하고 커밋한다 (`docs(P4-T06): record Pi L0 and L2 smoke runs`)
 
 ## 11. Tier 2 스모크 (P4-T07)
