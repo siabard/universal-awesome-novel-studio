@@ -10,4 +10,4 @@
 | `search.count` | 셸 단일 `grep -c` via `run_command` (실측) |
 | `shell` | `run_command` (실측) |
 | `web.search` | `search_web` (실측) |
-| `web.fetch` | 미확인 (실측 도구 목록에 조회 도구 없음) |
+| `web.fetch` | `read_url_content` (실측: agy 1.5.14 `init.tools`, 2026-11-24 P4 스모크. 1.5.13 기준 기록은 "조회 도구 없음"이었다) |
