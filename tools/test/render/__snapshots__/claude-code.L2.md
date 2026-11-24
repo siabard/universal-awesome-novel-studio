@@ -7,7 +7,7 @@
 
 1. **변수 채우기.** 이 그룹의 실행 시점 변수(`{NNN}`, `{WORK_DIR}`처럼 중괄호 하나로 감싼 이름)를 스킬 앞 단계에서 정한 값으로 채운다. 아래의 경로와 펜스 안에도 같은 값을 쓴다(`.novel-studio/protocol/invocation.md` 5장). 펜스 안의 `attempt <N>`은 이번 실행 횟수로 채운다.
 2. **상태 기록.** 상태 파일 `{WORK_DIR}/_workspace/_status/polish-p1-ep{NNN}.md`이 있으면 `.novel-studio/protocol/blackboard.md` 5장의 재개 규칙을 따른다. 실행할 역할마다 `pending (attempt N)`을 쓴다(형식은 같은 문서 3장).
-3. **역할 실행.** Agent 도구로 아래 4개 서브에이전트를 **한 응답에서 동시에** 호출하고, 모두 끝날 때까지 기다린다. 호출마다 `subagent_type`은 `"general-purpose"`, `description`은 역할 이름, `prompt`는 그 역할의 작업 지시 전체(1단계에서 변수를 채운 값)다. `run_in_background`는 쓰지 않는다. 기다리는 동안 셸로 잠자며 파일을 반복 확인하지 않는다.
+3. **역할 실행.** Agent 도구로 아래 4개 서브에이전트를 **한 응답에서 동시에** 호출하고, 모두 끝날 때까지 기다린다. 호출마다 `subagent_type`은 `"general-purpose"`, `description`은 역할 이름, `prompt`는 그 역할의 작업 지시 전체(1단계에서 변수를 채운 값)다. `run_in_background`는 쓰지 않는다. 작업 디렉토리 안내 같은 줄을 `prompt`에 더하지 않는다(서브에이전트는 같은 작업 디렉토리에서 시작한다). 기다리는 동안 셸로 잠자며 파일을 반복 확인하지 않는다.
 4. **완료 확인.** 모든 호출이 끝나면 역할마다 출력 파일을 `.novel-studio/protocol/blackboard.md` 4장 기준으로 확인하고 상태를 `done` 또는 `failed`로 고친다. 서브에이전트가 오류로 끝났으면 `failed`다. 호출 결과로 돌아온 메시지는 진행 확인용이고, 다음 단계의 판단 근거는 출력 파일이다.
 5. **그룹 마감.** 모든 역할이 `done`이면 상태 파일의 `updated:` 줄에 완료를 적고 다음 단계로 간다. `failed`가 있으면 이 스킬의 에러 처리를 따른다(`.novel-studio/protocol/blackboard.md` 4.2).
 
@@ -142,7 +142,7 @@ Alive Enhancement Report 형식으로 출력.
 
 1. **변수 채우기.** 이 그룹의 실행 시점 변수(`{NNN}`, `{WORK_DIR}`처럼 중괄호 하나로 감싼 이름)를 스킬 앞 단계에서 정한 값으로 채운다. 아래의 경로와 펜스 안에도 같은 값을 쓴다(`.novel-studio/protocol/invocation.md` 5장). 펜스 안의 `attempt <N>`은 이번 실행 횟수로 채운다.
 2. **상태 기록.** 상태 파일 `{WORK_DIR}/_workspace/_status/create-p1-ep{NNN}.md`이 있으면 `.novel-studio/protocol/blackboard.md` 5장의 재개 규칙을 따른다. 실행할 역할마다 `pending (attempt N)`을 쓴다(형식은 같은 문서 3장).
-3. **역할 실행.** Agent 도구로 아래 2개 서브에이전트를 **한 응답에서 동시에** 호출하고, 모두 끝날 때까지 기다린다. 호출마다 `subagent_type`은 `"general-purpose"`, `description`은 역할 이름, `prompt`는 그 역할의 작업 지시 전체(1단계에서 변수를 채운 값)다. `run_in_background`는 쓰지 않는다. 기다리는 동안 셸로 잠자며 파일을 반복 확인하지 않는다.
+3. **역할 실행.** Agent 도구로 아래 2개 서브에이전트를 **한 응답에서 동시에** 호출하고, 모두 끝날 때까지 기다린다. 호출마다 `subagent_type`은 `"general-purpose"`, `description`은 역할 이름, `prompt`는 그 역할의 작업 지시 전체(1단계에서 변수를 채운 값)다. `run_in_background`는 쓰지 않는다. 작업 디렉토리 안내 같은 줄을 `prompt`에 더하지 않는다(서브에이전트는 같은 작업 디렉토리에서 시작한다). 기다리는 동안 셸로 잠자며 파일을 반복 확인하지 않는다.
 4. **완료 확인.** 모든 호출이 끝나면 역할마다 출력 파일을 `.novel-studio/protocol/blackboard.md` 4장 기준으로 확인하고 상태를 `done` 또는 `failed`로 고친다. 서브에이전트가 오류로 끝났으면 `failed`다. 호출 결과로 돌아온 메시지는 진행 확인용이고, 다음 단계의 판단 근거는 출력 파일이다.
 5. **그룹 마감.** 모든 역할이 `done`이면 상태 파일의 `updated:` 줄에 완료를 적고 다음 단계로 간다. `failed`가 있으면 이 스킬의 에러 처리를 따른다(`.novel-studio/protocol/blackboard.md` 4.2).
 
@@ -242,7 +242,7 @@ Alive Enhancement Report 형식으로 출력.
 
 1. **변수 채우기.** 이 그룹의 실행 시점 변수(`{NNN}`, `{WORK_DIR}`처럼 중괄호 하나로 감싼 이름)를 스킬 앞 단계에서 정한 값으로 채운다. 아래의 경로와 펜스 안에도 같은 값을 쓴다(`.novel-studio/protocol/invocation.md` 5장). 펜스 안의 `attempt <N>`은 이번 실행 횟수로 채운다.
 2. **상태 기록.** 상태 파일 `_workspace/_status/propose-research.md`이 있으면 `.novel-studio/protocol/blackboard.md` 5장의 재개 규칙을 따른다. 실행할 역할마다 `pending (attempt N)`을 쓴다(형식은 같은 문서 3장).
-3. **역할 실행.** Agent 도구로 아래 역할을 선언 순서대로 하나씩 호출한다. 호출마다 `subagent_type`은 `"general-purpose"`, `description`은 역할 이름, `prompt`는 그 역할의 작업 지시 전체(1단계에서 변수를 채운 값)다. `run_in_background`는 쓰지 않는다.
+3. **역할 실행.** Agent 도구로 아래 역할을 선언 순서대로 하나씩 호출한다. 호출마다 `subagent_type`은 `"general-purpose"`, `description`은 역할 이름, `prompt`는 그 역할의 작업 지시 전체(1단계에서 변수를 채운 값)다. `run_in_background`는 쓰지 않는다. 작업 디렉토리 안내 같은 줄을 `prompt`에 더하지 않는다(서브에이전트는 같은 작업 디렉토리에서 시작한다).
 4. **완료 확인.** 호출이 끝날 때마다 그 역할의 출력 파일을 `.novel-studio/protocol/blackboard.md` 4장 기준으로 확인하고 상태를 `done` 또는 `failed`로 고친 뒤 다음 역할을 호출한다. 서브에이전트가 오류로 끝났으면 `failed`다. 호출 결과로 돌아온 메시지는 진행 확인용이고, 다음 단계의 판단 근거는 출력 파일이다.
 5. **그룹 마감.** 모든 역할이 `done`이면 상태 파일의 `updated:` 줄에 완료를 적고 다음 단계로 간다. `failed`가 있으면 이 스킬의 에러 처리를 따른다(`.novel-studio/protocol/blackboard.md` 4.2).
 
