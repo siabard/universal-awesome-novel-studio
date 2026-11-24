@@ -8,7 +8,7 @@
 
 | 실행 | 범위 | 체크리스트 | 상태 |
 |---|---|---|---|
-| Claude Code L2 | 5화 전체 경로 + `rewrite` 비교 | [claude-code.md](../../docs/smoke/claude-code.md) | 실행 완료 (2026-11-23). `verify-project` FAIL 18(원인 1개, CC-1), U1 대기 |
+| Claude Code L2 | 5화 전체 경로 + `rewrite` 비교 | [claude-code.md](../../docs/smoke/claude-code.md) | 완료 (2026-11-23). `verify-project` 처음 FAIL 18 -> 파서 수정(CC-1) 뒤 PASS 22. U1 확인 |
 | Pi L0 | 5화 전체 경로 | [pi.md](../../docs/smoke/pi.md) | 실행 완료 (2026-11-23). `verify-project` PASS 22, 글자수 1화 하한 미달(PL0-1) |
 | Pi L2 | 5화 전체 경로 | [pi.md](../../docs/smoke/pi.md) | 대기 |
 | Oh My Pi L2 | 축약 (Q6) | [oh-my-pi.md](../../docs/smoke/oh-my-pi.md) | 대기 |
@@ -110,13 +110,14 @@
 - `ns check --target`: PASS 8, FAIL 0, WARN 0, SKIP 0 (설치 직후와 마무리 모두).
 - `ns verify-project` (자동 판별 `ported`): **PASS 4, FAIL 18**, 종료 코드 `1`. 원인은 하나다: `novel-config.md`의 "## 프로젝트 기본 정보" 절에 `yaml` 펜스가 없다(V-C1). 원본 템플릿(`skills/polish/references/project-config-template.md` 1장)과 기준선, Pi L0는 펜스 안에 `project:`를 둔다. 큰 설계 Phase 5의 오케스트레이터가 펜스 없이 썼고, 이후 단계(작은 설계, 집필, 윤문)는 그대로 읽어 진행했다. 파서가 `project.*`를 못 읽어 경로가 필요한 V-S·V-E·V-J·V-B 항목이 연쇄로 FAIL이다.
 - 진단(기록용, 판정에 쓰지 않는다): 샌드박스 사본(`/tmp`)에 펜스만 더해 돌리면 PASS 22, FAIL 0이다. 펜스 외의 구조·판정 기록은 모두 기대와 같다.
+- **원인 재분류 (2026-11-24)**: 원본 design-big Phase 5 템플릿(`core/skills/design-big/SKILL.md:304-313`) 자체가 `project:`를 펜스 없이 둔다. 펜스를 요구한 것은 `verify-project` 파서였다(polish 참고 템플릿만 보고 정함). Pi L2의 큰 설계도 펜스 없이 썼다. 파서가 두 모양을 모두 읽게 고친 뒤 같은 샌드박스를 다시 검사하면 **PASS 22, FAIL 0** (`_smoke/claude-code-L2/verify-project-after-CC-1-fix.txt`). 처음 출력(`verify-project.txt`)은 그대로 둔다.
 - 저장소 사본(Q7): `examples/mini-novel/_smoke/claude-code-L2/` (두 명령 출력, `novel-config.md`, `create-plan.md`, `fix_plan.md`, 상태 파일 39개, MANIFEST).
 
 ### 1.4 기준선 비교 (expected.md 5장)
 
 | # | 항목 | 기준선 | 이 실행 | 판정 |
 |---|---|---|---|---|
-| 1 | `verify-project` FAIL 0 | PASS 17, N/A 5 | PASS 4, FAIL 18 (V-C1 원인 하나의 연쇄) | **FAIL** (결함 목록 CC-1) |
+| 1 | `verify-project` FAIL 0 | PASS 17, N/A 5 | 처음 PASS 4, FAIL 18 (V-C1 원인 하나의 연쇄). 파서 수정(CC-1) 뒤 PASS 22, FAIL 0 | 일치 (CC-1 수정 뒤) |
 | 2 | 필수 경로 집합 | 3장 필수 경로 모두 있음 | 같음 (펜스를 더한 진단 사본에서 V-S1 ~ V-S8 PASS, 샌드박스 파일 목록으로도 확인) | 일치 |
 | 3 | create 판정·REWRITE 횟수 | EP001 REWRITE 1, 나머지 PASS | EP002·EP003·EP004 REWRITE 1, EP001·EP005 PASS (합계 3) | 기록 |
 | 3 | polish 판정·REVISE 횟수 | 5화 PASS, REVISE 0 | 5화 PASS, REVISE 0 | 기록 (같음) |
@@ -144,7 +145,7 @@
 | 1 | 기획 1턴: 리서치 사전 점검 전(Phase 1 가제 질문)에 `search-only` 내용을 자기 말로 먼저 안내. 2턴에 고정 문구 1회는 글자 그대로 | c | 기록만 (고정 문구는 지켜짐) |
 | 2 | 큰 설계·작은 설계: `_status.md`의 기록 모드를 재사용할 때 3.4 알림을 출력하지 않음(기대 각 1회). `research-fallback.md` 3.1의 0번(기록 확인)이 "그대로 쓰고 질문하지 않는다"에서 끝나고 5번(저하 알림)으로 이어진다는 말이 없다. 스킬 블록은 "모드를 정한 뒤 ... 한 번 출력한다"라서 두 문서가 엇갈린다 | a | 결함 목록 CC-2 |
 | 3 | 오케스트레이터가 역할 작업 지시에 샌드박스 절대 경로 줄을 넣음, 67/68 (p3-exit #4 재발) | c (렌더링 완화 후보) | 결함 목록 P3-4 |
-| 4 | 큰 설계 Phase 5 `novel-config.md`의 `project:` 블록에 `yaml` 펜스 없음 -> `verify-project` FAIL 18 | c (렌더링 완화 후보) | 결함 목록 CC-1 |
+| 4 | 큰 설계 Phase 5 `novel-config.md`의 `project:` 블록에 `yaml` 펜스 없음 -> `verify-project` FAIL 18. 원본 템플릿이 펜스 없는 모양이라 파서 결함 | a | 결함 목록 CC-1 (수정) |
 | 5 | 설정 검토 3번(공통 문서 파일 존재)이 "예": 설치가 만든 `WRITING_RULES.md`. 다만 내용은 빈 템플릿이라 집필·윤문 역할이 "집필 규칙이 비어 있다"고 반복 보고 | 결함 아님 (ADR-0007 설계대로) | P5-T01 튜토리얼에 "집필 전에 `WRITING_RULES.md`를 채운다" 안내 |
 | 6 | 집필 중 오케스트레이터 진행 문구가 EP001 Phase 2 뒤부터 영어로 바뀜("The draft is 6,475 characters ...") | c | 기록만 |
 | 7 | Claude Code 2.1.330: 한 응답의 Agent 호출 여러 개에 `run_in_background`를 지정하지 않으면 호스트가 백그라운드로 돌리고(`task_started is_backgrounded: true`, 도구 결과 "Async agent launched successfully"), 끝나면 알림으로 이어진다. 원본(rewrite-upstream)도 같다. 결과 파일과 대기 동작에는 차이가 없었다 | 결함 아님 (호스트 동작, 기록) | P5-T02 호스트 가이드 참고 |
@@ -172,7 +173,7 @@
 
 | # | 확인 | 결과 |
 |---|---|---|
-| U1 | `/ns-` 자동완성 12개 | 요청 중 |
+| U1 | `/ns-` 자동완성 12개 | 확인 (2026-11-24 사용자): 12개가 보인다 |
 
 ---
 
@@ -259,7 +260,7 @@
 | P3-5 | p3-exit-run.md 3장 #5 | 서브에이전트가 부모 세션 기록 파일을 읽음 (1차만). P4 Claude Code: 0회(`~/.claude/projects` 접근 32회는 모두 자기 도구 출력 저장 파일 `tool-results/`) | c | 재발 없음 -> 결함 아님으로 닫기 제안 | 열림 |
 | R-10 | [upstream-rehearsal.md](upstream-rehearsal.md) 3장 #10 | `verify-project` 골든 그룹 표가 조건부 그룹을 표현하지 못함 | a | 알려진 제약 (`docs/upstream-sync.md` 3장) | 닫힘 |
 | R-11 | upstream-rehearsal.md 3장 #11 | 블록 오버레이 경계 줄은 규칙이 바꾸는 줄이면 안 됨 | a | 알려진 제약 (`docs/upstream-sync.md` 2장) | 닫힘 |
-| CC-1 | 1.6 #4 | Claude Code 큰 설계가 `novel-config.md`의 `project:` 블록을 `yaml` 펜스 없이 씀 -> `verify-project` FAIL 18 | c | 렌더링 완화 후보(design-big Phase 5에 템플릿의 펜스 유지 명시) 또는 `verify-project` 파서 완화. 결정 필요 | 열림 |
+| CC-1 | 1.6 #4 | Claude Code 큰 설계가 `novel-config.md`의 `project:` 블록을 `yaml` 펜스 없이 씀 -> `verify-project` FAIL 18. 원본 design-big Phase 5 템플릿(`core/skills/design-big/SKILL.md:304-313`)이 펜스 없는 모양이고 Pi L2도 같게 씀 | a (도구) | 수정: `tools/lib/verify/novel-config.ts`가 펜스 안·절 본문 두 모양을 읽음, 테스트 추가, `expected.md` 4.1 갱신. 같은 샌드박스 재검사 PASS 22 | 닫힘 (커밋 fix(P4-T09)) |
 | CC-2 | 1.6 #2 | 기록된 `search-only` 재사용 때 3.4 알림 미출력(큰 설계·작은 설계). `research-fallback.md` 3.1 0번이 5번(저하 알림)으로 이어지지 않음 | a | `protocol/research-fallback.md` 3.1 0번에 "`search-only`·조회 도구 없는 `mcp`이면 5번의 알림을 한 번 낸다" 추가. 사용자 확인 후 수정 | 열림 |
 | PL0-1 | 2.6 #5 | Pi L0 윤문 후 EP004 4,969자 (D22 (4) 범위 밖) | d | 확인: 윤문의 분량 기준은 상대 변화 ±15%뿐이다(`core/skills/polish/SKILL.md:429`, `core/agents/revision-executor.md:89`, `revision-reviewer.md:84`). EP004는 5,061 -> 4,969(-1.8%)로 그 기준 안이고, create의 하한(5,000)은 윤문에서 다시 보지 않는다. 원본 방법론이라 고치지 않고 P6-T05 후보로 넘기자고 제안(D28 (d)). D22 (4)를 이 경우 어떻게 판정할지는 사용자 결정 | 열림 |
 | PL0-2 | 2.6 #2 | Pi L0 집필·윤문에서 역할 파일 재읽기 생략(4/30, 8/32), 시작 선언 누락 | c | 렌더링 완화 후보(L0 절차 3-2에 "이 대화에서 이미 읽었어도 다시 읽는다") 또는 알려진 제약. Q12 판단 입력 | 열림 |

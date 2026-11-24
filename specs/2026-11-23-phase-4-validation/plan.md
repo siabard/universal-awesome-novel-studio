@@ -155,7 +155,7 @@
 - [x] 9.4 기준선 비교(D22)와 관찰 항목(D23) 작성. render-equivalence 1 ~ 3번(`polish`)의 역할 파일 읽기와 판정을 기준선과 나란히 적는다. p3-exit #4·#5 반복 횟수
 - [x] 9.5 `rewrite` 비교 (Q5, `examples/mini-novel/scenario.md` 6장): 기준선 사본 두 벌(`~/novels/ns-sandbox/p4/rewrite-upstream/`, `.../rewrite-ported/`, 포트 쪽에는 `ns install --host claude-code`)에 같은 설정 변경을 넣고, 원본 하네스(`--plugin-dir upstream/awesome-novel-studio`) `/rewrite EP001`과 포트 `/ns-rewrite EP001`을 실행한다. render-equivalence 4 ~ 6번 관찰과 판정 비교를 기록한다
 - [x] 9.6 스텁 동작 판정(D25) 근거를 기록한다
-- [ ] 9.7 사용자 확인 U1 결과를 받는다(대화형 `/ns-` 자동완성)
+- [x] 9.7 사용자 확인 U1 결과를 받는다(대화형 `/ns-` 자동완성)
   - 구현 메모 (2026-11-23 ~ 24): (1) 실행 결과: 5단계 완주, `check --target` PASS, `verify-project` FAIL 18(원인은 `novel-config.md` `yaml` 펜스 누락 하나, 결함 CC-1). p3-exit #4 67/68 재발, #5 0회. 큰 설계 알림 누락(CC-2) (2) 9.5 `rewrite` 비교는 집필 단계와 같은 시간대에 병렬로 돌렸다(샌드박스가 달라 서로 영향 없음). 두 쪽 모두 기준선과 같게 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` (3) 그룹 10 Pi L0도 같은 시간대에 병렬로 돌렸고, 기록을 Claude Code와 한 커밋으로 묶는다(D36에서 벗어남, 같은 파일 `smoke-results.md`의 두 절) (4) 큰 설계 2턴 원자료 로그 손실과 재구성(smoke-results 1.2)
 - [ ] 9.8 검증 V9를 수행하고 커밋한다 (`docs(P4-T05): record Claude Code smoke run`). Q7 범위의 산출물 사본 포함
 

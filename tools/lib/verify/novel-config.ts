@@ -1,7 +1,7 @@
 // novel-config.md 최소 파서 (P4-T03, Phase 4 D14, examples/mini-novel/expected.md 4.1)
 //
 // design-big Phase 5가 만드는 형식의 세 부분만 읽는다. YAML 라이브러리는 쓰지 않는다(tech_stack 2장).
-//   1. "## 프로젝트 기본 정보" 아래 첫 yaml 펜스의 project: 하위 key: value
+//   1. "## 프로젝트 기본 정보" 아래 project: 하위 key: value (첫 yaml 펜스 안, 펜스가 없으면 절 본문)
 //   2. "### 공통 문서" 아래 표
 //   3. "### EP 범위별 설정문서" 아래 표
 
@@ -81,23 +81,29 @@ export function parseNovelConfig(content: string): NovelConfig {
   const basic = section(lines, /^## 프로젝트 기본 정보$/);
   if (!basic) errors.push('"## 프로젝트 기본 정보" 절이 없다');
   else {
+    // project: 블록은 두 모양을 받는다. design-big Phase 5 템플릿(core/skills/design-big/SKILL.md 304-313)은
+    // 펜스 없이 절 바로 아래에 쓰고, polish 참고 템플릿(project-config-template.md 1장)은 yaml 펜스 안에 쓴다.
     const open = lines.slice(basic.start, basic.end).findIndex((l) => /^```ya?ml\s*$/.test(l.trim()));
-    if (open === -1) errors.push('"## 프로젝트 기본 정보" 절에 yaml 펜스가 없다');
-    else {
-      let inProject = false;
-      for (let i = basic.start + open + 1; i < basic.end; i++) {
-        const l = lines[i]!;
-        if (l.trim().startsWith('```')) break;
-        if (/^project:\s*$/.test(l)) {
-          inProject = true;
-          continue;
-        }
-        if (/^\S/.test(l)) inProject = false;
-        const m = /^\s+([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$/.exec(l);
-        if (inProject && m) project[m[1]!] = unquote(m[2]!);
+    const from = open === -1 ? basic.start : basic.start + open + 1;
+    let inProject = false;
+    let sawProject = false;
+    for (let i = from; i < basic.end; i++) {
+      const l = lines[i]!;
+      if (l.trim().startsWith('```')) {
+        if (open === -1) continue;
+        break;
       }
-      if (Object.keys(project).length === 0) errors.push('yaml 펜스에 project: 항목이 없다');
+      if (/^project:\s*$/.test(l)) {
+        inProject = true;
+        sawProject = true;
+        continue;
+      }
+      if (/^\S/.test(l)) inProject = false;
+      const m = /^\s+([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$/.exec(l);
+      if (inProject && m) project[m[1]!] = unquote(m[2]!);
     }
+    if (!sawProject) errors.push('"## 프로젝트 기본 정보" 절에 project: 블록이 없다 (yaml 펜스 안 또는 절 바로 아래)');
+    else if (Object.keys(project).length === 0) errors.push('project: 블록에 항목이 없다');
   }
 
   const common = new Map<string, string>();

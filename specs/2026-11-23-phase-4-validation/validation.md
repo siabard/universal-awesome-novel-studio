@@ -105,12 +105,12 @@
 |---|---|---|---|---|
 | V9.1 | 설치와 정적 검사 | `ns install`, `ns check --target <run>` | 종료 코드 `0`, FAIL 0 | PASS (2026-11-23). install 종료 코드 0(새로 만듦 58), check PASS 8 (설치 직후·마무리) |
 | V9.2 | 5화 완주 (roadmap DoD) | `smoke-results.md` Claude Code 절 | 5단계 모두 완료, EP001 ~ EP005 존재 | PASS (2026-11-23). 5단계 완료, 4시간 46분. 큰 설계 2턴 원자료 로그는 실행 스크립트 실수로 잃어 세션 기록에서 재구성(smoke-results 1.2) |
-| V9.3 | 구조 검사 (roadmap DoD) | `node tools/ns.ts verify-project <run>` | 프로필 `ported`, FAIL 0 | **FAIL** (2026-11-23). `ported` 자동 판별, PASS 4, FAIL 18. 원인 하나: `novel-config.md` `project:` 블록에 `yaml` 펜스 없음(V-C1 연쇄). 펜스만 더한 진단 사본은 PASS 22. 결함 CC-1, 그룹 12에서 처리 |
-| V9.4 | 기준선 비교 (roadmap DoD, D22) | 비교 표 | (1)(2)(4) 일치. (3)(5)의 차이는 기록됨 | FAIL (2026-11-23). (1) FAIL(CC-1), (2) 일치, (4) 6,736 ~ 8,000자 범위 안. (3) REWRITE 3회(기준선 1), REVISE 0 같음. (5) 있음 |
+| V9.3 | 구조 검사 (roadmap DoD) | `node tools/ns.ts verify-project <run>` | 프로필 `ported`, FAIL 0 | PASS (2026-11-24, 재검사). 처음(11-23) PASS 4, FAIL 18: 원본 design-big 템플릿의 펜스 없는 `project:` 블록을 파서가 못 읽음(CC-1, 도구 결함). 파서 수정 뒤 같은 샌드박스 PASS 22, FAIL 0 |
+| V9.4 | 기준선 비교 (roadmap DoD, D22) | 비교 표 | (1)(2)(4) 일치. (3)(5)의 차이는 기록됨 | PASS (2026-11-24). (1) CC-1 수정 뒤 FAIL 0, (2) 일치, (4) 6,736 ~ 8,000자 범위 안. (3) REWRITE 3회(기준선 1), REVISE 0 같음. (5) 있음 |
 | V9.5 | 역할 정의 전달 비교 (roadmap DoD) | 관찰 표 | render-equivalence 1 ~ 3번(Q5 (A)이면 4 ~ 6번도)의 역할 파일 읽기 횟수와 판정이 기준선과 나란히 기록됨. 기준선보다 나쁜 근거가 있으면 ADR-0014 재검토 항목으로 결함 목록에 있음 | PASS (2026-11-23). polish 30/30 역할 파일 읽기, 판정 기준선과 같음. rewrite 비교(smoke-results 1.7): 포트 6/6 읽기, 원본 PASS·포트 REWRITE 1 뒤 PASS, 두 쪽 모두 변경 반영. 기준선보다 나쁜 근거 없음 -> ADR-0014 재검토 불필요 |
 | V9.6 | p3-exit #4·#5 (roadmap DoD) | 관찰 표 | 작업 지시에 줄을 더한 횟수, 세션 기록을 읽은 횟수가 숫자로 있음 | PASS (2026-11-23). #4: 67/68 호출(재발), #5: 0회(`tool-results` 접근 32회는 자기 출력) |
 | V9.7 | 스텁 판정 근거 (D25) | 관찰 표 | 단계마다 첫 동작이 본문 읽기였는지 기록 | PASS (2026-11-23). 6/6 단계(rewrite 포함) 첫 도구가 본문 읽기 -> D25 기준 `stub` 유지 근거 |
-| V9.8 | 사용자 확인 U1 | 체크리스트 결과 | 자동완성 12개 확인 결과 기록(또는 N/A와 사유) | 대기 (사용자 확인 요청 중) |
+| V9.8 | 사용자 확인 U1 | 체크리스트 결과 | 자동완성 12개 확인 결과 기록(또는 N/A와 사유) | PASS (2026-11-24). 사용자 확인: 12개 |
 | V9.9 | 산출물 보존 (Q7) | `examples/mini-novel/_smoke/claude-code-L2/` | Q7 범위의 파일만 있고 MANIFEST 해시가 샌드박스와 같음 | PASS (2026-11-23). 사본 42개(설정, 기록 2, 상태 39) 해시 일치, 두 명령 출력 |
 
 ## V10. Pi 스모크 (P4-T06)

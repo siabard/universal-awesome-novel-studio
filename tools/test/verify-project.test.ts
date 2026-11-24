@@ -113,6 +113,19 @@ test('novel-config.md 위반: 필수 필드 누락, 허용 밖 플랫폼, 골든
   assert.ok(detailsOf(re, 'V-C1').includes('novel-config.md: "## 프로젝트 기본 정보" 절이 없다'));
 });
 
+test('novel-config: project 블록은 yaml 펜스가 없어도 읽는다 (design-big Phase 5 템플릿 모양)', () => {
+  const a = makeProject('ported');
+  edit(a, 'novel-config.md', (s) => s.replace('## 프로젝트 기본 정보\n```yaml\n', '## 프로젝트 기본 정보\n').replace('  design_dir: "design/"\n```\n', '  design_dir: "design/"\n'));
+  assert.ok(!fs.readFileSync(path.join(a, 'novel-config.md'), 'utf8').includes('```yaml'));
+  assert.deepEqual(statuses(verify(a)), allPass('ported'));
+
+  const b = makeProject('ported');
+  edit(b, 'novel-config.md', (s) => s.replace(/\nproject:\n(  .*\n)+/, '\n'));
+  const rb = verify(b);
+  assert.equal(statuses(rb)['V-C1'], 'FAIL');
+  assert.ok(detailsOf(rb, 'V-C1').some((d) => d.includes('project: 블록이 없다')));
+});
+
 test('판정 위반: [ ] 남음, [△]는 WARN, verdict 판정 없음, REWRITE는 WARN, polish 응답 없음', () => {
   const a = makeProject('ported');
   edit(a, 'revision/fix_plan.md', (s) => s.replace('- [x] EP004', '- [ ] EP004'));
