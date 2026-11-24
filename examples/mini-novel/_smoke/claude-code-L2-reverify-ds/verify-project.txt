@@ -1,0 +1,53 @@
+[verify-project] /Users/siabard/novels/ns-sandbox/p4/claude-code-L2-reverify-ds
+프로필: ported (자동 판별), 화수: EP001 ~ EP001
+PASS V-S1 제안서
+PASS V-S2 큰 설계 3종
+PASS V-S3 작은 설계 (EP001 ~ EP025)
+PASS V-S4 리서치 R1 ~ R8
+FAIL V-S5 에피소드 원고
+  episode/ep001.md: 없거나 비어 있다
+FAIL V-S6 create 작업 파일
+  revision/_workspace/01_episode-architect_blueprint_EP001.md: 없거나 비어 있다
+  revision/_workspace/02_continuity-bridge_report_EP001.md: 없거나 비어 있다
+  revision/_workspace/04_quality-verifier_verdict_EP001.md: 없거나 비어 있다
+FAIL V-S7 polish 진단 보고서
+  revision/_workspace/07_rule-checker_report_ep001.md: 없거나 비어 있다
+  revision/_workspace/07_story-analyst_report_ep001.md: 없거나 비어 있다
+  revision/_workspace/07_platform-optimizer_report_ep001.md: 없거나 비어 있다
+  revision/_workspace/07_alive-enhancer_report_ep001.md: 없거나 비어 있다
+FAIL V-S8 작업 기록 파일
+  revision/create-plan.md: 없거나 비어 있다
+  revision/fix_plan.md: 없거나 비어 있다
+  revision/learnings.md: 없거나 비어 있다
+  revision/alive-tracker.md: 없거나 비어 있다
+  revision/.design-hashes: 없거나 비어 있다
+PASS V-C1 novel-config.md 형식
+PASS V-C2 필수 필드
+PASS V-C3 플랫폼
+PASS V-C4 EP 범위
+PASS V-C5 집필 규칙 파일
+FAIL V-E1 화수
+  EP001가 없다: episode/ep001.md
+FAIL V-J1 create 진행 기록
+  revision/create-plan.md가 없다
+FAIL V-J2 create 판정
+  revision/_workspace/04_quality-verifier_verdict_EP001.md가 없다
+FAIL V-J3 polish 진행 기록
+  revision/fix_plan.md가 없다
+FAIL V-J4 polish 판정
+  revision/_workspace/_replies/polish-p3-ep001/revision-reviewer.md가 없다
+PASS V-B1 상태 파일 형식
+FAIL V-B2 그룹 완료
+  revision/_workspace/_status/create-p1-ep001.md가 없다
+  revision/_workspace/_status/create-p2-ep001.md가 없다
+  revision/_workspace/_status/create-p3-ep001.md가 없다
+  revision/_workspace/_status/polish-p1-ep001.md가 없다
+  revision/_workspace/_status/polish-p2-ep001.md가 없다
+  revision/_workspace/_status/polish-p3-ep001.md가 없다
+FAIL V-B3 응답 파일
+  revision/_workspace/_replies/create-p2-ep001/episode-creator.md가 없다
+  revision/_workspace/_replies/polish-p2-ep001/revision-executor.md가 없다
+  revision/_workspace/_replies/polish-p3-ep001/revision-reviewer.md가 없다
+PASS V-B4 리서치 모드 기록
+합계: PASS 11, FAIL 11, WARN 0, N/A 0
+exit=1

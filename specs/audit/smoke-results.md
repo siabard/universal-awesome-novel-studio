@@ -382,25 +382,60 @@ Q12 (A) 기준으로는 두 항목(결함 수, 추가 설정)이 "아니오"라�
 
 ---
 
+## 6. Tier 1 재검증 (P4-T09, Q11 (A))
+
+하네스 `e428e84`(수정 6건 반영). 공통 조각(`templates/render/`)을 고쳤으므로 Claude Code·Pi 각각 `propose`와 `create EP001` -> `polish EP001` 축약 재실행 + `verify-project --episodes 1`. 앞 단계 산출물은 첫 실행의 사본을 쓴다. 영향 범위가 연구 사전 점검 재사용(CC-2)인 Claude Code는 작은 설계만 따로 한 번 더 돌렸다. Pi는 기본 수준 L0로 했다(PL0-2·P3-3이 L0 조각).
+
+| 실행 | 샌드박스 | 절차 | 시각 |
+|---|---|---|---|
+| Claude Code L2 재검증 | `claude-code-L2-reverify/` | 새 설치 -> 기획(3턴, 답은 1.2와 같음) -> 1.x 실행의 `_workspace/`·`design/`·`novel-config.md` 복사(자기 기획 결과는 `_logs/own-propose-workspace/`) -> `/ns-create EP001` -> `/ns-polish EP001` | 16:14:31 ~ 17:22:10 |
+| Claude Code 작은 설계 재검증 | `claude-code-L2-reverify-ds/` | 새 설치 -> 1.x 실행의 큰 설계 상태 복사(작은 설계 산출물·상태 파일·R7·R8 제거, `novel-config.md` 세부 칸과 R7·R8 참조 제거) -> `/ns-design-small 1~25화...` | 16:14:31 ~ 16:50:36 |
+| Pi L0 재검증 | `pi-L0-reverify/` | 새 설치 -> 기획(4턴, 수동 리서치 자료는 2.2와 같음) -> 2.x 실행의 설계 사본 -> `/ns-create EP001` -> `/ns-polish EP001` | 16:14:31 ~ 16:41:27 |
+
+### 6.1 검사 출력
+
+| 실행 | `check --target` | `verify-project --episodes 1` |
+|---|---|---|
+| Claude Code L2 재검증 | PASS 8 | PASS 20, **FAIL 0**, WARN 2 (V-J1·V-J2: EP001이 REWRITE 2회 뒤 부분통과 `[△]`, 원본 규칙대로) |
+| Claude Code 작은 설계 재검증 | PASS 8 | 해당 없음(집필 단계를 돌리지 않아 원고·작업 파일 항목이 FAIL로 나온다. 사본에 출력은 둔다). 작은 설계 산출물 2종, 3그룹 `done`, `novel-config.md` 세부 경로 기입 확인 |
+| Pi L0 재검증 | PASS 8 | PASS 22, FAIL 0 |
+
+판정: create EP001 Claude Code `[△]`(REWRITE 2, 대화 비율 33.3% 등 남음), Pi PASS(REWRITE 0). polish EP001 두 실행 모두 PASS(REVISE 0). 글자수 7,866자 / 5,198자. 사본: `examples/mini-novel/_smoke/claude-code-L2-reverify/`, `claude-code-L2-reverify-ds/`, `pi-L0-reverify/`.
+
+### 6.2 수정 효과
+
+| 결함 | 첫 실행 | 재검증 | 판단 |
+|---|---|---|---|
+| P3-4 (작업 지시에 절대 경로 줄) | 67/68 | **0/18** (기획 2, 작은 설계 3, 집필 7, 윤문 6) | 효과 있음 |
+| CC-2 (기록 재사용 때 3.4 알림) | 큰 설계·작은 설계 0/2 | 작은 설계 0/1. 오케스트레이터는 "리서치 모드(search-only)를 확인했습니다"라고만 썼다. 같은 재검증의 기획(처음 판정)에서도 알림 0/1(첫 실행은 1/1) | 효과 없음. Claude Code의 고정 문구 출력이 4회 중 1회뿐이다. 알려진 제약으로 넘긴다 |
+| P3-3 (L0 알림 글자 그대로) | 1/5 (바꿔 말함 1) | 0/3 (기획·집필·윤문 모두 출력 없음) | 효과 없음. 알려진 제약으로 넘긴다 |
+| PL0-2 (L0 역할 파일 재읽기, 시작 선언) | 집필 4/30 읽기, 시작 선언 누락 14 | 역할 파일 읽기 10/10(1화라 같은 역할이 한 번씩만 나와 "다시 읽기"는 시험되지 않음). 시작 선언: 집필 0/4, 윤문 6/6 | 부분. 시작 선언은 여전히 흔들린다. 5화 연속 실행의 재읽기는 확인하지 못했다(Q11 범위 밖) |
+| CC-1 (도구) | - | 재검증 세 실행 모두 파서가 읽음 | 효과 있음 |
+| AG-2 (Antigravity 매핑) | - | Tier 2는 Q11 재검증 범위 밖 | 확인 안 함 |
+
+그 밖의 관찰: Claude Code 기획 진행 문구가 영어였다(1.6 #6과 같음). Claude Code create가 REWRITE 절차 충돌(PL0-3)을 다시 보고하고 판정 파일 사본을 두었다.
+
+---
+
 ## 결함 목록 (P4-T09)
 
 스모크·리허설에서 나온 이상 사항과 P3에서 넘어온 항목. 항목마다 "수정(커밋)", "알려진 제약(사유, 영향, 대응, P5-T02로)", "결함 아님" 중 하나로 닫는다.
 
 | # | 출처 | 내용 | 분류 | 처리 | 상태 |
 |---|---|---|---|---|---|
-| P3-3 | [p3-exit-run.md](p3-exit-run.md) 3장 #3 | Pi L0가 고정 문구(L0 알림, 3.6 경고)를 바꿔 출력. P4 Pi L0: L0 알림 5회 중 글자 그대로 1, 바꿔 말함 1, 없음 3. 리서치 문구는 6/6 글자 그대로 | c (렌더링으로 완화) | 수정: `templates/render/header-notice.md`에 "글자 그대로, 바꿔 말하거나 줄이지 않는다"(사용자 확인 2026-11-24, `d8c3d2f`). 재검증 6장 | 수정 |
-| P3-4 | p3-exit-run.md 3장 #4 | Claude Code 오케스트레이터가 작업 지시에 "작업 디렉토리" 줄을 더함. P4 Claude Code: 67/68 호출(rewrite 비교 포트 쪽 0/6) | c (렌더링으로 완화) | 수정: `hosts/claude-code/render/run-L1.md`, `run-L2.md`, `run-L2-sequential.md` 단계 3에 문장 추가, 스냅샷 갱신(사용자 확인 2026-11-24, `eab71b1`). 재검증 6장 | 수정 |
+| P3-3 | [p3-exit-run.md](p3-exit-run.md) 3장 #3 | Pi L0가 고정 문구(L0 알림, 3.6 경고)를 바꿔 출력. P4 Pi L0: L0 알림 5회 중 글자 그대로 1, 바꿔 말함 1, 없음 3. 리서치 문구는 6/6 글자 그대로 | c | 문구 수정(`d8c3d2f`, 사용자 확인 2026-11-24)했지만 재검증에서 효과 없음(0/3, 6.2). 알려진 제약. 사유: Pi L0 오케스트레이터가 스킬 머리의 알림을 자주 건너뛴다. 영향: L0 저하(한 대화에 역할이 쌓임)를 사용자가 모를 수 있다. 대응: 호스트 가이드에 L0의 동작과 회차 단위 세션 분리를 미리 안내한다. **P5-T02로** | 닫힘 (수정 시도 + 알려진 제약) |
+| P3-4 | p3-exit-run.md 3장 #4 | Claude Code 오케스트레이터가 작업 지시에 "작업 디렉토리" 줄을 더함. P4 Claude Code: 67/68 호출(rewrite 비교 포트 쪽 0/6) | c (렌더링으로 완화) | 수정: `hosts/claude-code/render/run-L1.md`, `run-L2.md`, `run-L2-sequential.md`(`eab71b1`, 사용자 확인 2026-11-24). 재검증 0/18(6.2) | 닫힘 (수정) |
 | P3-5 | p3-exit-run.md 3장 #5 | 서브에이전트가 부모 세션 기록 파일을 읽음 (1차만). P4 Claude Code: 0회(`~/.claude/projects` 접근 32회는 모두 자기 도구 출력 저장 파일 `tool-results/`) | 결함 아님 | 재발 없음(68회 중 0). D30 불필요(사용자 확인 2026-11-24) | 닫힘 |
 | R-10 | [upstream-rehearsal.md](upstream-rehearsal.md) 3장 #10 | `verify-project` 골든 그룹 표가 조건부 그룹을 표현하지 못함 | a | 알려진 제약 (`docs/upstream-sync.md` 3장) | 닫힘 |
 | R-11 | upstream-rehearsal.md 3장 #11 | 블록 오버레이 경계 줄은 규칙이 바꾸는 줄이면 안 됨 | a | 알려진 제약 (`docs/upstream-sync.md` 2장) | 닫힘 |
-| CC-1 | 1.6 #4 | Claude Code 큰 설계가 `novel-config.md`의 `project:` 블록을 `yaml` 펜스 없이 씀 -> `verify-project` FAIL 18. 원본 design-big Phase 5 템플릿(`core/skills/design-big/SKILL.md:304-313`)이 펜스 없는 모양이고 Pi L2도 같게 씀 | a (도구) | 수정: `tools/lib/verify/novel-config.ts`가 펜스 안·절 본문 두 모양을 읽음, 테스트 추가, `expected.md` 4.1 갱신. 같은 샌드박스 재검사 PASS 22 | 닫힘 (커밋 fix(P4-T09)) |
-| CC-2 | 1.6 #2 | 기록된 `search-only` 재사용 때 3.4 알림 미출력(큰 설계·작은 설계). `research-fallback.md` 3.1 0번이 5번(저하 알림)으로 이어지지 않음 | a | 수정: `protocol/research-fallback.md` 3.1 0번에 "기록된 모드가 `search-only`·조회 도구 없는 `mcp`이면 5번의 알림을 한 번 낸다" 추가(`7a56728`). 재검증 6장 | 수정 |
+| CC-1 | 1.6 #4 | Claude Code 큰 설계가 `novel-config.md`의 `project:` 블록을 `yaml` 펜스 없이 씀 -> `verify-project` FAIL 18. 원본 design-big Phase 5 템플릿(`core/skills/design-big/SKILL.md:304-313`)이 펜스 없는 모양이고 Pi L2도 같게 씀 | a (도구) | 수정: `tools/lib/verify/novel-config.ts`가 펜스 안·절 본문 두 모양을 읽음, 테스트 추가, `expected.md` 4.1 갱신(`dcdec06`). 같은 샌드박스 재검사 PASS 22, 재검증 세 실행도 읽음 | 닫힘 (수정) |
+| CC-2 | 1.6 #2 | 기록된 `search-only` 재사용 때 3.4 알림 미출력(큰 설계·작은 설계). `research-fallback.md` 3.1 0번이 5번(저하 알림)으로 이어지지 않음 | a + c | 프로토콜 수정(`7a56728`)했지만 재검증에서 효과 없음(6.2). 알려진 제약. 사유: Claude Code 오케스트레이터가 리서치 고정 문구를 자기 말로 바꾸거나 건너뛴다(4회 중 1회 출력). 영향: 스니펫만으로 리서치한다는 사실이 사용자에게 안 보일 수 있다(산출물 보고서의 "리서치 모드" 표기로는 남는다). 대응: 호스트 가이드에 리서치 모드 확인 방법(`_workspace/00_research/_status.md`)을 적는다. **P5-T02로** | 닫힘 (수정 시도 + 알려진 제약) |
 | PL0-1 | 2.6 #5 | Pi L0 윤문 후 EP004 4,969자 (D22 (4) 범위 밖) | d | 원본 방법론: 윤문의 분량 기준은 상대 변화 ±15%뿐이다(`core/skills/polish/SKILL.md:429`, `core/agents/revision-executor.md:89`). 고치지 않는다. **P6-T05 후보**. D22 (4)는 이 경우 기록만 하고 실패로 보지 않는다(사용자 결정 2026-11-24) | 닫힘 (P6-T05) |
-| PL0-2 | 2.6 #2 | Pi L0 집필·윤문에서 역할 파일 재읽기 생략(4/30, 8/32), 시작 선언 누락 | c (렌더링으로 완화) | 수정: `templates/render/run-L0.md` 1·2단계에 "재실행 포함 매번 시작 선언", "앞서 읽었어도 다시 읽는다" 추가, 스냅샷 갱신(사용자 확인 2026-11-24, `c5fed97`). 재검증 6장 | 수정 |
+| PL0-2 | 2.6 #2 | Pi L0 집필·윤문에서 역할 파일 재읽기 생략(4/30, 8/32), 시작 선언 누락 | c (렌더링으로 일부 완화) | 수정: `templates/render/run-L0.md`(`c5fed97`, 사용자 확인 2026-11-24). 재검증: 역할 파일 10/10, 시작 선언 집필 0/4·윤문 6/6(6.2). 남은 부분은 알려진 제약. 사유: 한 대화에서 역할을 연기하는 L0의 구조. 영향: 역할 격리가 L2보다 약하다(Q12 비교 항목). 대응: 긴 작업은 회차 단위로 세션을 나눈다(L0 알림 문구). **P5-T02로** | 닫힘 (수정 + 알려진 제약) |
 | PL0-3 | 2.6 #4, 3.6 (Pi L2도 같은 지적) | create REWRITE 절차(판정 파일 삭제)와 재작성 모드(판정 파일 읽기) 순서 충돌 | d | 원본 `skills/create/SKILL.md:372`(REWRITE 2번 verdict 삭제)와 `:239`(재작성 모드에서 verdict 읽기)가 충돌한다. 고치지 않는다. **P6-T05 후보**. 영향: 모델이 삭제 전에 사본을 두는 식으로 스스로 피했다(Pi L0·L2) | 닫힘 (P6-T05) |
 | PL2-1 | 3.6 #1 | Pi L2: provider가 여럿 인증된 환경에서 `--model claude-opus-5-5`가 모호해 역할 프로세스가 실패. 오류가 `.log`에 안 남음 | a (안내) | 수정: `docs/smoke/pi.md` 1·2·4장(`--model <provider>/<id>`, 43cef70). 재현해 보니 오류 문구는 `.log`에 남는다(`2>&1`). 1차 시도의 빈 `.log`는 오케스트레이터가 같은 경로로 다시 실행하며 덮어쓴 것으로 보인다(확정 못 함). 남은 대응: 설치 안내(P5-T02 호스트 가이드)에 같은 주의. **P5-T02로** | 닫힘 (안내 수정, P5-T02) |
 | PL2-2 | 3.6 #2 | U3: 신뢰 전 `/ns-propose` 입력에 신뢰 승인 안내 없이 바로 진행 | c | 알려진 제약. 사유: 신뢰 전에는 Pi가 `/ns-*` 프롬프트를 불러오지 않아 입력이 평문으로 전달되고, 모델이 `AGENTS.md` 안내보다 요청 수행을 택했다. 영향: 신뢰 전 사용자는 명령이 안 된다는 사실을 모를 수 있다(산출물은 하네스 절차 밖에서 만들어짐). 대응: 처음 쓸 때 `pi`를 대화형으로 열어 신뢰를 승인하고 `/ns-`가 보이는지 확인한다. **P5-T02로** | 닫힘 (알려진 제약) |
 | PL2-3 | 3.6 #3 | DuckDuckGo 검색 봇 차단(시험 7회 중 성공 1). 리서치는 `fetch_content`로 우회 | c (외부 서비스) | 알려진 제약. 사유: DuckDuckGo가 이 서버의 요청을 봇으로 막는다(`[browser]` 의존을 더해도 대부분 차단). 영향: 검색 결과 대신 조회 도구로 검색 결과 페이지를 읽어 리서치하므로 출처가 좁아진다. 대응: 다른 검색 MCP 검토. **P6-T08 입력**, **P5-T02로** | 닫힘 (알려진 제약, P6-T08) |
 | PL2-4 | 3.6 #4 | Pi L2 오케스트레이터가 기획 가제 확인·큰 설계 컨셉 확인을 건너뜀 | c | 알려진 제약. 사유: Pi L2 오케스트레이터가 제안서에 정보가 다 있다고 보고 확인을 건너뜀(1회 실행 관찰). 영향: 가제·컨셉을 바꿀 기회가 뒤로 밀린다(기획안 선택 때 함께 물었다). 대응: 결과를 보고 바꿀 것이 있으면 다음 단계 전에 말한다. **P5-T02로** | 닫힘 (알려진 제약) |
 | AG-1 | 5.1 #2 | Antigravity create가 `.design-hashes`를 프로젝트 루트에 다른 형식으로 쓰고 완료라고 보고 -> V-S8 FAIL | c | 알려진 제약. 사유: Antigravity 오케스트레이터가 `.design-hashes`를 `{WORK_DIR}`가 아닌 루트에 `shasum` 형식으로 쓰고 완료로 보고(1회 실행 관찰, 렌더링 문구는 원본 그대로). 영향: `rewrite`의 설정 변경 감지가 기준선을 못 찾는다. 대응: `/ns-create` 뒤 `revision/.design-hashes`가 있는지 확인하고, 없으면 다시 요청한다. **P5-T02로** | 닫힘 (알려진 제약) |
-| AG-2 | 5.1 #1 | Antigravity가 `read_url_content`가 있는데 `search-only`로 정함. 원인은 낡은 호스트 매핑 | a | 수정: `hosts/antigravity/capabilities.md` `web.fetch` = `read_url_content`(`c666a5c`). Tier 2는 재검증 범위 밖(Q11) | 수정 |
+| AG-2 | 5.1 #1 | Antigravity가 `read_url_content`가 있는데 `search-only`로 정함. 원인은 낡은 호스트 매핑 | a | 수정: `hosts/antigravity/capabilities.md` `web.fetch` = `read_url_content`(`c666a5c`). Tier 2는 재검증 범위 밖(Q11) | 닫힘 (수정) |
