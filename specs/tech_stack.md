@@ -18,6 +18,7 @@
 | 명령·노출 이름 | 모든 슬래시 커맨드와 호스트 스킬 이름에 `ns-` 접두사 | [0011](decisions/0011-slash-command-ns-prefix.md) |
 | 설치 레이아웃 | 호스트 전용 위치(`.agents/skills/`는 Generic만), 한 소설 디렉토리에 한 호스트, 기존 `CLAUDE.md` 규칙이 있으면 `WRITING_RULES.md`를 만들지 않음 | [0013](decisions/0013-install-layout-single-host.md) |
 | 역할 정의 전달 | 모든 호스트·수준에서 작업 지시 첫 단계에 `.novel-studio/agents/<role>.md`를 읽게 한다. 호스트 에이전트 등록·시스템 프롬프트 주입은 쓰지 않음 | [0014](decisions/0014-role-definition-delivery.md) |
+| 호스트 기본값 | 설치 모드는 모든 호스트 `stub`, Pi 기본 능력 수준은 L0 (L2는 선택). P4 스모크 결과로 확정 | [0015](decisions/0015-host-defaults-from-p4-smoke.md) |
 
 ## 2. 런타임과 언어
 
@@ -241,7 +242,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 - `.agents/skills/`는 Claude Code를 제외한 모든 실측 호스트가 읽는다(host-capabilities H-03). 설치는 호스트 전용 위치(`.pi/skills/`, `.omp/skills/`, `.agent/skills/`)를 쓰고, `.agents/skills/`는 Generic만 쓴다([ADR-0013](decisions/0013-install-layout-single-host.md)).
 - 명령 생성 방식([ADR-0013](decisions/0013-install-layout-single-host.md)): Claude Code는 스킬 이름이 명령이고 별칭 2개만 `.claude/commands/`. Pi와 Oh My Pi는 `prompts/` 명령 파일(Oh My Pi는 스킬 이름 명령과 중복 표시되면 별칭만). Antigravity는 별칭도 스킬. Generic은 명령 없음.
 - 능력 수준은 `host.json`의 기본값을 쓰고, 설치 시 `--level`로 낮출 수 있다(MAY). 호스트 능력보다 높게 설정하면 안 된다(MUST NOT).
-- Pi의 L1/L2는 bash로 `pi -p` 서브프로세스를 띄우는 방식으로 렌더링한다([ADR-0012](decisions/0012-pi-subagent-path.md), 평가: [audit/pi-subagent-options.md](audit/pi-subagent-options.md)). 이 경로는 **선택 사항**이며, 기본값 L0로도 완주해야 한다(MUST). 기본값은 P4-T06 스모크 결과로 다시 결정한다. 자식 명령은 `--append-system-prompt`를 쓰지 않고, 작업 지시 파일이 역할 정의 문단으로 시작한다([ADR-0014](decisions/0014-role-definition-delivery.md)).
+- Pi의 L1/L2는 bash로 `pi -p` 서브프로세스를 띄우는 방식으로 렌더링한다([ADR-0012](decisions/0012-pi-subagent-path.md), 평가: [audit/pi-subagent-options.md](audit/pi-subagent-options.md)). 이 경로는 **선택 사항**이며, 기본값 L0로도 완주해야 한다(MUST). P4 스모크 결과로 기본값 L0를 유지한다([ADR-0015](decisions/0015-host-defaults-from-p4-smoke.md)). L2를 쓸 때는 `--model <provider>/<id>` 형식(인증된 provider가 여럿이면 필수)과 프로젝트 영구 신뢰가 필요하다. 자식 명령은 `--append-system-prompt`를 쓰지 않고, 작업 지시 파일이 역할 정의 문단으로 시작한다([ADR-0014](decisions/0014-role-definition-delivery.md)).
 - 설치 옵션 `--model`, `--thinking`은 자식 프로세스 모델을 지정하는 호스트(Pi)에서만 받는다. 다른 호스트에 주면 사용법 오류다.
 
 ## 6. 설치 산출물 레이아웃 (소설 디렉토리)
@@ -274,7 +275,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 - 컨텍스트 파일(`AGENTS.md`, `CLAUDE.md`)의 마커 블록은 설치·업데이트 때 항상 덮어쓰고 블록 밖은 바이트 그대로 둔다. 마커가 손상되어 있으면 쓰지 않고 실패한다.
 - `ns build` 출력은 빈 디렉토리에 새로 설치한 결과와 같다(`install.json` 포함).
 
-- 호스트 스킬 디렉토리에는 **스텁(stub) SKILL.md**를 둔다. `name: ns-<name>`, 원본 description, "`.novel-studio/skills/<name>/SKILL.md`를 읽고 따르라"는 지시만 담는다(SHOULD). `--mode copy`를 주면 본문 전체를 복사한다(MAY).
+- 호스트 스킬 디렉토리에는 **스텁(stub) SKILL.md**를 둔다. `name: ns-<name>`, 원본 description, "`.novel-studio/skills/<name>/SKILL.md`를 읽고 따르라"는 지시만 담는다(SHOULD). `--mode copy`를 주면 본문 전체를 복사한다(MAY). P4 스모크에서 5개 호스트 모두 단계 첫 동작으로 스텁이 가리키는 본문을 읽어 기본값 `stub`을 유지한다([ADR-0015](decisions/0015-host-defaults-from-p4-smoke.md)).
 - `update`는 `install.json`의 해시와 비교해 사용자가 고친 파일을 덮어쓰지 않는다(MUST). 충돌이 나면 `.new` 파일로 남기고 알린다. `install`도 같은 규칙을 쓴다. 기록에 없는 경로에 이미 다른 내용의 파일이 있으면(호스트 전환 뒤 남은 수정 파일 등) 덮어쓰지 않고 `.new`를 쓴다.
 - 같은 인자로 `install`을 두 번 실행하면 두 번째 실행은 파일을 하나도 바꾸지 않는다(멱등).
 - `uninstall`은 `install.json`에 기록되고 해시가 같은 파일만 지운다. 고친 파일은 남기고 알린다. `WRITING_RULES.md`(seed)와 기록에 없는 경로는 건드리지 않는다.

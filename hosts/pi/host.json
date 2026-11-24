@@ -4,7 +4,7 @@
   "tier": 1,
   "defaultLevel": "L0",
   "maxLevel": "L2",
-  "levelReason": "L1/L2는 pi -p 자식 프로세스 경로로 선택 사항이다. 기본값은 P4-T06 스모크 결과로 다시 정한다 (ADR-0012)",
+  "levelReason": "L1/L2는 pi -p 자식 프로세스 경로로 선택 사항이다. P4 스모크 결과로 기본값 L0를 유지한다 (ADR-0012, ADR-0015)",
   "skillsDir": ".pi/skills",
   "commands": { "skillNames": false, "filesDir": ".pi/prompts", "files": "all", "aliasSkills": false },
   "argsToken": "$ARGUMENTS",

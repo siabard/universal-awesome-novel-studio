@@ -26,3 +26,4 @@
 | [0012](0012-pi-subagent-path.md) | Pi의 L1/L2 경로: `pi -p` 서브프로세스 | 채택 (일부 0014로 대체) |
 | [0013](0013-install-layout-single-host.md) | 설치 레이아웃: 호스트 전용 위치, 한 디렉토리 한 호스트, 집필 규칙 파일 생성 조건 | 채택 |
 | [0014](0014-role-definition-delivery.md) | 역할 정의 전달: 호스트 등록 없이 작업 지시 첫 단계에서 읽기 | 채택 |
+| [0015](0015-host-defaults-from-p4-smoke.md) | P4 스모크 결과에 따른 호스트 기본값 (스텁 유지, Pi L0 유지) | 채택 |
