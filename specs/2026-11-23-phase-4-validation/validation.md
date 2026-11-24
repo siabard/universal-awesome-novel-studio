@@ -68,8 +68,8 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V5.1 | 보고 | plan 5.1 | 사용자에게 전달됨 | |
-| V5.2 | 반영 | 지적 사항 목록 | 모두 반영되었거나 보류 사유와 사용자 동의가 기록됨. 기준이 바뀌었으면 V1 ~ V4 재수행 | |
+| V5.1 | 보고 | plan 5.1 | 사용자에게 전달됨 | PASS (2026-11-24). 사용자: 리뷰 모두 완료 |
+| V5.2 | 반영 | 지적 사항 목록 | 모두 반영되었거나 보류 사유와 사용자 동의가 기록됨. 기준이 바뀌었으면 V1 ~ V4 재수행 | PASS (2026-11-24). 지적 사항 없음. 검사 기준 변경은 CC-1(파서, 결함 수정)뿐이며 V4 테스트로 재확인 |
 
 ## V6. 원본 업데이트 리허설 (P4-T08)
 
@@ -125,14 +125,14 @@
 | V10.6 | L0·L2 비교 (Q12) | 비교 표 | Q12 기준 항목이 모두 채워짐 | PASS (2026-11-24). smoke-results 3.7 |
 | V10.7 | 사용자 확인 U2·U3 | 체크리스트 결과 | 기록됨(또는 N/A와 사유) | PASS (2026-11-24, 사용자 확인). U2: 승인 후 12개, 영구 신뢰. U3: 승인 권유 없이 진행(기대와 다름, PL2-2) |
 | V10.8 | 사용자 환경 | 실행 기록, `ls ~/.pi/agent/mcp.json` | MCP 등록이 프로젝트 범위였고 전역 `mcp.json`이 생기지 않음. 전역에 남은 상태(trust 등) 기록 | PASS (2026-11-24). `.pi/mcp.json`만, 전역 `mcp.json` 없음. 전역에 남은 것: `~/.pi/agent/trust.json`의 pi-L2 경로, uv 캐시의 `duckduckgo-mcp-server[browser]` 0.7.0 |
-| V10.9 | MCP 준비 (Q4, Q4-1, D37) | `pi mcp list` (샌드박스 `pi-L2/`), `.pi/mcp.json` 열람, `docs/smoke/pi.md` MCP 준비 절 | 종료 코드 `0`, 검색 도구 표시, 시험 검색 1회 성공. `.pi/mcp.json`의 명령이 `uvx duckduckgo-mcp-server==<버전>`(버전 고정). 안내 절에 버전·출처·도구 이름·등록·확인·제거 명령이 있음 | 부분 (2026-11-24). `pi mcp list` 종료 코드 0, 도구 3개. 시험 검색은 `[browser]` 의존을 더한 뒤 7회 중 1회 성공. 명령은 `uvx --from 'duckduckgo-mcp-server[browser]==0.7.0' duckduckgo-mcp-server`(버전 고정, 기대한 명령 모양과 다름). `docs/smoke/pi.md` 4장 표를 채움 |
+| V10.9 | MCP 준비 (Q4, Q4-1, D37) | `pi mcp list` (샌드박스 `pi-L2/`), `.pi/mcp.json` 열람, `docs/smoke/pi.md` MCP 준비 절 | 종료 코드 `0`, 검색 도구 표시, 시험 검색 1회 성공. `.pi/mcp.json`의 명령이 `uvx duckduckgo-mcp-server==<버전>`(버전 고정). 안내 절에 버전·출처·도구 이름·등록·확인·제거 명령이 있음 | 부분 (2026-11-24). `pi mcp list` 종료 코드 0, 도구 3개. 시험 검색은 `[browser]` 의존을 더한 뒤 7회 중 1회 성공. 명령은 `uvx --from 'duckduckgo-mcp-server[browser]==0.7.0' duckduckgo-mcp-server`(버전 고정, 기대한 명령 모양과 다름). `docs/smoke/pi.md` 4장 표를 채움. 사용자 수용(2026-11-24) |
 
 ## V11. Tier 2 스모크 (P4-T07)
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
 | V11.1 | Oh My Pi L2 기능 실측 (roadmap DoD) | Oh My Pi 절 | 공급자(Claude)와 모델 기록. `parallel` 그룹이 `task`로 병렬 실행됨(구간 겹침), `verify-project --episodes 1` FAIL 0. 실행 불가면 N/A와 사유 | PASS (2026-11-24). anthropic/claude-opus-5-5, create-p1 tasks 2·polish-p1 tasks 4 겹침, PASS 22 |
-| V11.2 | Antigravity | Antigravity 절 | CLI Q6 범위 실행, `invoke_subagent` 병렬, `verify-project --episodes 1` FAIL 0 | FAIL (2026-11-24). Q6 범위 실행, `invoke_subagent` 병렬 확인. `verify-project --episodes 1` PASS 21, FAIL 1(V-S8, `.design-hashes` 위치·형식, AG-1) |
+| V11.2 | Antigravity | Antigravity 절 | CLI Q6 범위 실행, `invoke_subagent` 병렬, `verify-project --episodes 1` FAIL 0 | FAIL (2026-11-24). Q6 범위 실행, `invoke_subagent` 병렬 확인. `verify-project --episodes 1` PASS 21, FAIL 1(V-S8, `.design-hashes` 위치·형식, AG-1). 알려진 제약으로 사용자 수용(2026-11-24) |
 | V11.3 | 대화형 항목 (roadmap DoD) | 사용자 확인 결과 | Oh My Pi `/` 자동완성 중복 표시, Antigravity IDE 체크리스트 결과 기록(또는 N/A와 사유) | PASS (2026-11-24, 사용자 확인). O1: 12개, 중복 없음. A1: 12개. A2: 윤문 4역할 실행(별칭과 본문이 같아 선택된 이름은 가릴 수 없음, 방해 없음으로 판단). A3: 4역할 동시 진행 |
 
 ## V12. 결함 수정 루프 (P4-T09)
@@ -179,7 +179,7 @@
 
 다음을 **모두** 만족하면 병합할 수 있다.
 
-- [ ] M1. V0 ~ V14의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다 (Tier 2 실행 불가, 사용자 체크리스트 미수행 포함)
+- [x] M1. V0 ~ V14의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다 (Tier 2 실행 불가, 사용자 체크리스트 미수행 포함)
 - [x] M2. 공통 검증 C1 ~ C7을 통과했다 (2026-11-24: 서브모듈 `bb72065` 무변경, 링크·문자 규칙, `histories.md`는 사용자 편집분만 미커밋, verify 0, 샌드박스·원자료 로그·호스트 디렉토리 미추적)
 - [x] M3. roadmap.md P4 Exit Criteria를 충족한다 (V14.1 ~ V14.3)
   - `npm run verify`가 통과한다 (V14.1)
@@ -187,10 +187,10 @@
   - 원본 업데이트 리허설이 성공했다 (V14.3)
 - [x] M4. 방법론 보존 (`core/`·`port/` 무변경, 원본 방법론 결함 2건은 P6-T05 후보로 기록): 결함 수정이 원본 프롬프트·판정 게이트·재시도 산문을 바꾸지 않았다(Phase 3 불변식 테스트 통과). 원본 방법론 결함은 고치지 않고 P6-T05 후보로 기록했다
 - [x] M5. 결과 동등성 근거 (smoke-results 1.4·1.7·2.4·3.4, ADR-0014 재검토 불필요 판단은 1.7): 기준선과 Tier 1 실행의 비교 표(D22)와 역할 정의 전달 관찰(V9.5)이 기록되어 있고, ADR-0014 재검토가 필요한지 판단이 적혀 있다
-- [ ] M6. 헌장(mission, tech_stack, roadmap)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다 (plan 0.4, 13.2, 14.3, 14.4)
+- [x] M6. 헌장(mission, tech_stack, roadmap)이나 ADR이 바뀌었다면 사용자 리뷰를 받았다 (plan 0.4, 13.2, 14.3, 14.4)
 - [x] M7. requirements.md 5장의 미결 사항(Q1 ~ Q12, Q4-1)이 모두 답변되어 반영되었다
-- [ ] M8. 중간 리뷰 두 번(V5, V8)이 끝났다
-- [ ] M9. roadmap.md의 P4-T01 ~ P4-T09가 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
+- [x] M8. 중간 리뷰 두 번(V5, V8)이 끝났다
+- [x] M9. roadmap.md의 P4-T01 ~ P4-T09가 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
 - [ ] M10. 사용자의 최종 승인을 받았다
 
 병합 방식: `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 후 `git submodule status`와 `npm run verify`를 다시 실행한다.
@@ -200,3 +200,4 @@
 | 날짜 | 판정 | 메모 |
 |---|---|---|
 | 2026-11-24 | 보류 (사용자 확인 대기) | M2 ~ M5, M7 충족. M1: V5(중간 리뷰 1) 결과 칸이 비어 있고, V10.9(부분)·V11.2(FAIL, 알려진 제약 AG-1)의 수용 여부가 사용자 승인 대상. M6: 헌장(tech_stack, roadmap)과 ADR-0015 변경 리뷰. M8: V5. M9: plan 5.x. M10: 최종 승인 |
+| 2026-11-24 | M1 ~ M9 충족 | 사용자: 중간 리뷰 1·2 완료, V10.9(부분)·V11.2(FAIL, AG-1) 수용, 헌장(tech_stack, roadmap)과 ADR-0015 승인. M10(병합 승인) 대기 |
