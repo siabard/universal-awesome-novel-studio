@@ -133,7 +133,7 @@
 |---|---|---|---|---|
 | V11.1 | Oh My Pi L2 기능 실측 (roadmap DoD) | Oh My Pi 절 | 공급자(Claude)와 모델 기록. `parallel` 그룹이 `task`로 병렬 실행됨(구간 겹침), `verify-project --episodes 1` FAIL 0. 실행 불가면 N/A와 사유 | PASS (2026-11-24). anthropic/claude-opus-5-5, create-p1 tasks 2·polish-p1 tasks 4 겹침, PASS 22 |
 | V11.2 | Antigravity | Antigravity 절 | CLI Q6 범위 실행, `invoke_subagent` 병렬, `verify-project --episodes 1` FAIL 0 | FAIL (2026-11-24). Q6 범위 실행, `invoke_subagent` 병렬 확인. `verify-project --episodes 1` PASS 21, FAIL 1(V-S8, `.design-hashes` 위치·형식, AG-1) |
-| V11.3 | 대화형 항목 (roadmap DoD) | 사용자 확인 결과 | Oh My Pi `/` 자동완성 중복 표시, Antigravity IDE 체크리스트 결과 기록(또는 N/A와 사유) | |
+| V11.3 | 대화형 항목 (roadmap DoD) | 사용자 확인 결과 | Oh My Pi `/` 자동완성 중복 표시, Antigravity IDE 체크리스트 결과 기록(또는 N/A와 사유) | PASS (2026-11-24, 사용자 확인). O1: 12개, 중복 없음. A1: 12개. A2: 윤문 4역할 실행(별칭과 본문이 같아 선택된 이름은 가릴 수 없음, 방해 없음으로 판단). A3: 4역할 동시 진행 |
 
 ## V12. 결함 수정 루프 (P4-T09)
 
