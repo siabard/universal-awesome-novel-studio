@@ -191,7 +191,7 @@
 - [x] M7. requirements.md 5장의 미결 사항(Q1 ~ Q12, Q4-1)이 모두 답변되어 반영되었다
 - [x] M8. 중간 리뷰 두 번(V5, V8)이 끝났다
 - [x] M9. roadmap.md의 P4-T01 ~ P4-T09가 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
-- [ ] M10. 사용자의 최종 승인을 받았다
+- [x] M10. 사용자의 최종 승인을 받았다 (2026-11-24 "master 병합하라")
 
 병합 방식: `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 후 `git submodule status`와 `npm run verify`를 다시 실행한다.
 
@@ -201,3 +201,4 @@
 |---|---|---|
 | 2026-11-24 | 보류 (사용자 확인 대기) | M2 ~ M5, M7 충족. M1: V5(중간 리뷰 1) 결과 칸이 비어 있고, V10.9(부분)·V11.2(FAIL, 알려진 제약 AG-1)의 수용 여부가 사용자 승인 대상. M6: 헌장(tech_stack, roadmap)과 ADR-0015 변경 리뷰. M8: V5. M9: plan 5.x. M10: 최종 승인 |
 | 2026-11-24 | M1 ~ M9 충족 | 사용자: 중간 리뷰 1·2 완료, V10.9(부분)·V11.2(FAIL, AG-1) 수용, 헌장(tech_stack, roadmap)과 ADR-0015 승인. M10(병합 승인) 대기 |
+| 2026-11-24 | 병합 | 사용자 승인 후 `master`에 fast-forward 병합(`e17eb6b`). 병합 후 `git submodule status` `bb72065`, `npm run verify` 종료 코드 0(테스트 431, check PASS 9) |
