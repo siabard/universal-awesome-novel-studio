@@ -148,7 +148,7 @@
 - [x] 9.1 `index.html`을 D23·D24로 쓴다: 소개(비공식 포팅), 원본 방법론 보존 요약, 지원 호스트, 설치 3단계(D30 방식), 명령 대응 일부, 문서 링크, 원본 출처와 라이선스. 한국어·영어 전환은 인라인 스크립트로 최소한만 쓴다
 - [x] 9.2 원본 디자인 참고 범위 확인(D24): 강조색·제목 표기 변경, 원본 문구·성과 주장·OG 메타 미포함. 원본 CSS를 옮겨 썼으면 파일 머리 주석과 `NOTICE`에 변경 고지를 더한다
 - [x] 9.3 외부 자원 검사(D23): `index.html`의 `src`·`href`·`@import`·`url(` 중 외부 주소는 원본 저장소 링크 같은 `<a href>`뿐이다. 테스트로 고정한다(D3 테스트에 더한다)
-- [ ] 9.4 로컬 확인: 브라우저로 파일을 직접 열어 보는 확인은 사용자에게 요청한다(레이아웃, 언어 전환, 좁은 화면). 에이전트는 링크·앵커·외부 자원 검사만 자동으로 한다
+- [x] 9.4 로컬 확인: 브라우저로 파일을 직접 열어 보는 확인은 사용자에게 요청한다(레이아웃, 언어 전환, 좁은 화면). 에이전트는 링크·앵커·외부 자원 검사만 자동으로 한다
 - [x] 9.5 검증 V9를 수행하고 커밋한다 (`docs(P5-T05): add landing page`)
   - 구현 메모 (2026-11-26): (1) CSS는 새로 썼다(원본 CSS를 옮기지 않음). 원본 랜딩의 구성(어두운 바탕, 섹션 태그, 카드)을 참고했다는 사실은 파일 머리 주석에 적었고, CSS를 옮기지 않았으므로 `NOTICE`는 바꾸지 않았다(D24) (2) 강조색은 청록(`#2dd4bf`, 원본은 호박색), 제목에 "비공식 포팅", 첫 화면에 원본 저자의 프로젝트가 아니라는 안내 (3) 언어 전환은 `data-lang` 속성과 인라인 스크립트(브라우저 언어 기본, 선택은 localStorage). 스크립트 없이도 한국어로 보인다 (4) 외부 자원 검사와 원본 주장·OG 메타 부재를 `docs-links.test.ts`에 고정 (5) 9.4 브라우저 확인은 중간 리뷰 2에서 요청
 
@@ -164,15 +164,16 @@
 
 ## 11. 중간 리뷰 2: README, 랜딩 페이지, 튜토리얼 최종
 
-- [ ] 11.1 사용자에게 보고: README 두 벌, `index.html`(로컬에서 여는 방법), `NOTICE` 변경 여부, 따라 하기 결과 반영 내용
-- [ ] 11.2 리뷰 결과를 반영한다
+- [x] 11.1 사용자에게 보고: README 두 벌, `index.html`(로컬에서 여는 방법), `NOTICE` 변경 여부, 따라 하기 결과 반영 내용
+- [x] 11.2 리뷰 결과를 반영한다 (2026-11-26 사용자 "확인완료했다": README 두 벌, 랜딩 페이지 브라우저 확인(9.4), 튜토리얼 보정. 지적 사항 없음)
 
 ## 12. 릴리스 준비 (P5-T06)
 
-- [ ] 12.1 `CHANGELOG.md` (D28): `[Unreleased]`, `[0.1.0] - <날짜>`. 원본 기준, 추가됨, 지원 호스트와 검증 범위, 알려진 제약(호스트 가이드 링크), 원본 방법론 결함 후보(PL0-1, PL0-3 -> P6-T05)
-- [ ] 12.2 버전 올림 (D27): `npm version 0.1.0 --no-git-tag-version` -> `node tools/ns.ts port` -> `git diff`가 `package.json`, `package-lock.json`, `port/upstream.lock.json`, `core/PORTED_FROM.md`의 버전 줄뿐인지 확인 -> `npm run verify`
-- [ ] 12.3 Tier 1 스모크 판정 근거 (Q10): 이 Phase에서 렌더링이 바뀌었는지(`git diff master -- hosts templates protocol tools/lib/render`와 5개 호스트 `build` 결과 비교) 확인한다. 바뀌지 않았으면 5개 호스트 `build` + `check --target`, P4 Tier 1 결과, 따라 하기 결과(Pi)를 근거로 적는다. 바뀌었으면 Phase 4 Q11 (A) 재검증 결과를 적는다
-- [ ] 12.4 검증 V12를 수행하고 커밋한다 (`chore(P5-T06): release 0.1.0`)
+- [x] 12.1 `CHANGELOG.md` (D28): `[Unreleased]`, `[0.1.0] - <날짜>`. 원본 기준, 추가됨, 지원 호스트와 검증 범위, 알려진 제약(호스트 가이드 링크), 원본 방법론 결함 후보(PL0-1, PL0-3 -> P6-T05)
+- [x] 12.2 버전 올림 (D27): `npm version 0.1.0 --no-git-tag-version` -> `node tools/ns.ts port` -> `git diff`가 `package.json`, `package-lock.json`, `port/upstream.lock.json`, `core/PORTED_FROM.md`의 버전 줄뿐인지 확인 -> `npm run verify`
+- [x] 12.3 Tier 1 스모크 판정 근거 (Q10): 이 Phase에서 렌더링이 바뀌었는지(`git diff master -- hosts templates protocol tools/lib/render`와 5개 호스트 `build` 결과 비교) 확인한다. 바뀌지 않았으면 5개 호스트 `build` + `check --target`, P4 Tier 1 결과, 따라 하기 결과(Pi)를 근거로 적는다. 바뀌었으면 Phase 4 Q11 (A) 재검증 결과를 적는다
+- [x] 12.4 검증 V12를 수행하고 커밋한다 (`chore(P5-T06): release 0.1.0`)
+  - 구현 메모 (2026-11-26): (1) `CHANGELOG.md`는 따로 커밋(`5cb6ce5`)하고 두 README 문서 표에 행을 더했다 (2) 버전 올림의 diff는 네 파일의 버전 줄 5줄뿐 (3) 12.3: 이 Phase의 `hosts/`·`templates/`·`protocol/`·`tools/lib/` 변경은 `mcp-install.md` 주석 3줄뿐이다. `master`(임시 worktree)와 이 브랜치로 5개 호스트를 빌드해 비교하니 차이는 `install.json`의 포크 버전 값뿐이었다 -> 렌더링 무변경. 5개 빌드 `check --target` PASS 8. Tier 1 근거는 P4 결과(Claude Code L2, Pi L0·L2, 재검증)와 사용자 따라 하기(Pi 1.6.1 L0, PASS 22)
 
 ## 13. 마무리
 

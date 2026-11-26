@@ -104,7 +104,7 @@
 | V9.3 | 외부 자원 (D23) | 테스트(plan 9.3) | 외부 글꼴·스크립트·이미지 요청 0. 외부 주소는 `<a href>` 링크뿐 || PASS (2026-11-26). `<link>`·외부 `src`·`@import`·외부 `url(` 0, 외부 주소는 원본 저장소 `<a href>`뿐(테스트) |
 | V9.4 | 링크·앵커 | `npm test` | 상대 링크와 페이지 내 앵커가 모두 실존 || PASS (2026-11-26). 링크 검사 대상에 `index.html` 포함, 상대 링크·`#start` 등 앵커 실존 |
 | V9.5 | 공개 설정 없음 (D23) | `ls -a` 루트 | `.nojekyll` 등 공개용 파일을 만들지 않음 || PASS (2026-11-26). `.nojekyll` 없음 |
-| V9.6 | 사용자 확인 | plan 9.4 | 브라우저 표시, 언어 전환, 좁은 화면 확인 결과가 기록됨(또는 N/A와 사유) | |
+| V9.6 | 사용자 확인 | plan 9.4 | 브라우저 표시, 언어 전환, 좁은 화면 확인 결과가 기록됨(또는 N/A와 사유) || PASS (2026-11-26). 사용자 확인 완료(중간 리뷰 2) |
 
 ## V10. 따라 하기 결과 반영 (P5-T01 DoD)
 
@@ -121,18 +121,18 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V11.1 | 보고와 반영 | plan 11 | 사용자 리뷰 완료, 지적 사항 반영 또는 보류 동의 | |
+| V11.1 | 보고와 반영 | plan 11 | 사용자 리뷰 완료, 지적 사항 반영 또는 보류 동의 || PASS (2026-11-26). 사용자 "확인완료했다", 지적 사항 없음 |
 
 ## V12. 릴리스 준비 (P5-T06)
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V12.1 | `CHANGELOG.md` (D28) | 열람 | `[Unreleased]`, `[0.1.0] - <날짜>`, 원본 기준(v1.1.0, `bb72065`), 추가됨, 지원 호스트·검증 범위, 알려진 제약 링크, P6-T05 후보. 원격 비교 링크 없음 | |
-| V12.2 | 버전 (D27) | `node -p "require('./package.json').version"`, 버전 올림 커밋의 `git show --stat` | `0.1.0`. 변경 파일이 `package.json`, `package-lock.json`, `port/upstream.lock.json`, `core/PORTED_FROM.md`뿐이고 `core/`의 변경은 포크 버전 행뿐 | |
-| V12.3 | 버전 일치 | `node tools/ns.ts check` | R3 PASS (`package.json` == lock == `PORTED_FROM.md`) | |
-| V12.4 | `verify` (roadmap DoD) | `npm run verify; echo $?` | 종료 코드 `0` | |
-| V12.5 | Tier 1 스모크 근거 (roadmap DoD, Q10) | plan 12.3 기록 | 렌더링 무변경이면: 5개 호스트 `build` + `check --target` PASS, P4 Tier 1 PASS와 따라 하기 PASS(V10.3) 인용. 렌더링 변경이면: Phase 4 Q11 (A) 재검증 PASS | |
-| V12.6 | 문서 링크 (roadmap DoD) | `npm test`의 링크 검사 | 깨진 링크 0 | |
+| V12.1 | `CHANGELOG.md` (D28) | 열람 | `[Unreleased]`, `[0.1.0] - <날짜>`, 원본 기준(v1.1.0, `bb72065`), 추가됨, 지원 호스트·검증 범위, 알려진 제약 링크, P6-T05 후보. 원격 비교 링크 없음 || PASS (2026-11-26). `[Unreleased]`, `[0.1.0] - 2026-11-26`, 원본 기준, 추가됨, 검증 범위 표, 알려진 제약 링크, P6-T05 후보. 원격 비교 링크 없음(문서 내 앵커만) |
+| V12.2 | 버전 (D27) | `node -p "require('./package.json').version"`, 버전 올림 커밋의 `git show --stat` | `0.1.0`. 변경 파일이 `package.json`, `package-lock.json`, `port/upstream.lock.json`, `core/PORTED_FROM.md`뿐이고 `core/`의 변경은 포크 버전 행뿐 || PASS (2026-11-26). `0.1.0`. 변경은 `package.json`, `package-lock.json`(2줄), `port/upstream.lock.json`, `core/PORTED_FROM.md`(포크 버전 행)뿐 |
+| V12.3 | 버전 일치 | `node tools/ns.ts check` | R3 PASS (`package.json` == lock == `PORTED_FROM.md`) || PASS (2026-11-26). R3 PASS |
+| V12.4 | `verify` (roadmap DoD) | `npm run verify; echo $?` | 종료 코드 `0` || PASS (2026-11-26). 종료 코드 0, 테스트 443 |
+| V12.5 | Tier 1 스모크 근거 (roadmap DoD, Q10) | plan 12.3 기록 | 렌더링 무변경이면: 5개 호스트 `build` + `check --target` PASS, P4 Tier 1 PASS와 따라 하기 PASS(V10.3) 인용. 렌더링 변경이면: Phase 4 Q11 (A) 재검증 PASS || PASS (2026-11-26). 렌더링 무변경(master와 5개 호스트 빌드 비교, 차이는 포크 버전 값뿐), 5개 `check --target` PASS 8. P4 Tier 1 PASS(smoke-results 1 ~ 3, 6장)와 따라 하기 PASS 22(V10.3) 인용 |
+| V12.6 | 문서 링크 (roadmap DoD) | `npm test`의 링크 검사 | 깨진 링크 0 || PASS (2026-11-26). 링크 검사 깨진 링크 0 (`CHANGELOG.md` 포함) |
 
 ## V13. Phase 종료 검사 (roadmap P5 Exit Criteria)
 
