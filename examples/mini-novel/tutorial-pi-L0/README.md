@@ -1,6 +1,6 @@
 # 튜토리얼 예시: Pi L0로 만든 5화 미니 소설
 
-5화 미니 소설 튜토리얼(`docs/tutorial/mini-novel-5ep.md`, Phase 5 plan 5에서 작성)의 각 단계에서 생기는 파일의 예시다. 이 하네스를 Pi(능력 수준 L0, 기본 설치)에 설치하고 골든 시나리오([scenario.md](../scenario.md))대로 한 번 실행한 결과를 그대로 복사했다.
+[5화 미니 소설 튜토리얼](../../../docs/tutorial/mini-novel-5ep.md)의 각 단계에서 생기는 파일의 예시다. 이 하네스를 Pi(능력 수준 L0, 기본 설치)에 설치하고 골든 시나리오([scenario.md](../scenario.md))대로 한 번 실행한 결과를 그대로 복사했다.
 
 | 항목 | 값 |
 |---|---|

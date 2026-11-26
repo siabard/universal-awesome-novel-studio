@@ -100,26 +100,28 @@
 
 ## 4. 호스트 가이드 (P5-T02)
 
-- [ ] 4.1 `docs/hosts/pi.md` (D16, D18, D32): 요약 표, 설치(L0 기본, L2 선택), 처음 실행(신뢰 화면, `pi -a`, PL2-2), 능력 수준과 저하 동작(L0 알림 원문, 역할 선언, P3-3·PL0-2, 회차 단위 세션), L2 절(전제, PL2-1, PL2-4, `/tmp` 스크립트, 중단 방법), 웹 리서치(질문 원문과 세 선택지, 수동 리서치 자료 넣는 법, MCP 등록 CLI, 시험 기록과 PL2-3), 업데이트·제거·전환, 알려진 제약 표, 문제 해결
-- [ ] 4.2 `docs/hosts/claude-code.md`: 설치(`CLAUDE.md` 블록과 `@AGENTS.md`, 기존 `CLAUDE.md` 규칙이 있으면 `WRITING_RULES.md`를 만들지 않음 ADR-0013), 명령(스킬 이름 + 별칭 명령 파일), L2 실행 방식(범용 서브에이전트 + 역할 파일, ADR-0014)과 1.6 #7 자동 백그라운드, 웹 리서치(`search-only`, CC-2, 모드 확인 `_status.md`), MCP 등록(`claude mcp add`), 알려진 제약(1.6 #6 포함)
-- [ ] 4.3 `docs/hosts/oh-my-pi.md` (D16): 검증 범위(축약 스모크: 기획 + 1화 집필·윤문, smoke-results 4장)를 맨 앞에. `.omp/`(`.pi/`를 읽지 않음), 명령 파일 `.omp/prompts/`, `task` 병렬(기본 에이전트, `agent` 생략), 내장 `web_search`(MCP 불필요), O1(`/ns-` 12개, 중복 없음), 실행 방식(P4: Claude 공급자, `--auto-approve`)
-- [ ] 4.4 `docs/hosts/README.md` (D15): 호스트 선택 안내(처음이면 Pi L0 또는 Claude Code), 비교 표(D6 대조, "가이드" 열), 가이드 링크 3개. Antigravity 행: 가이드 없음, `ns install --host antigravity`로 설치 가능, 실측 기록(smoke-results 5장, `docs/smoke/antigravity.md`), AG-1 링크. Generic 행: 가이드 없음, Tier 3 동작 보장 없음, `.agents/skills/`, 자연어 요청
-- [ ] 4.5 `hosts/pi/mcp-install.md` 머리 주석을 고친다(D32). `ns build --host pi`로 주석이 설치본에 들어가는지 확인하고, 들어가면 D25 절차(사용자 확인, 재검증 판단)를 따른다. 렌더링 스냅샷이 바뀌면 같은 커밋에서 갱신한다
-- [ ] 4.6 부록 A의 모든 ID가 배정된 문서에 있는지 확인한다(테스트로 고정: ID 목록과 문서 본문 대조)
-- [ ] 4.7 문서 검사 대상(D4 ~ D6)에 넣는다
-- [ ] 4.8 검증 V4를 수행하고 커밋한다 (`docs(P5-T02): add host guides`)
+- [x] 4.1 `docs/hosts/pi.md` (D16, D18, D32): 요약 표, 설치(L0 기본, L2 선택), 처음 실행(신뢰 화면, `pi -a`, PL2-2), 능력 수준과 저하 동작(L0 알림 원문, 역할 선언, P3-3·PL0-2, 회차 단위 세션), L2 절(전제, PL2-1, PL2-4, `/tmp` 스크립트, 중단 방법), 웹 리서치(질문 원문과 세 선택지, 수동 리서치 자료 넣는 법, MCP 등록 CLI, 시험 기록과 PL2-3), 업데이트·제거·전환, 알려진 제약 표, 문제 해결
+- [x] 4.2 `docs/hosts/claude-code.md`: 설치(`CLAUDE.md` 블록과 `@AGENTS.md`, 기존 `CLAUDE.md` 규칙이 있으면 `WRITING_RULES.md`를 만들지 않음 ADR-0013), 명령(스킬 이름 + 별칭 명령 파일), L2 실행 방식(범용 서브에이전트 + 역할 파일, ADR-0014)과 1.6 #7 자동 백그라운드, 웹 리서치(`search-only`, CC-2, 모드 확인 `_status.md`), MCP 등록(`claude mcp add`), 알려진 제약(1.6 #6 포함)
+- [x] 4.3 `docs/hosts/oh-my-pi.md` (D16): 검증 범위(축약 스모크: 기획 + 1화 집필·윤문, smoke-results 4장)를 맨 앞에. `.omp/`(`.pi/`를 읽지 않음), 명령 파일 `.omp/prompts/`, `task` 병렬(기본 에이전트, `agent` 생략), 내장 `web_search`(MCP 불필요), O1(`/ns-` 12개, 중복 없음), 실행 방식(P4: Claude 공급자, `--auto-approve`)
+- [x] 4.4 `docs/hosts/README.md` (D15): 호스트 선택 안내(처음이면 Pi L0 또는 Claude Code), 비교 표(D6 대조, "가이드" 열), 가이드 링크 3개. Antigravity 행: 가이드 없음, `ns install --host antigravity`로 설치 가능, 실측 기록(smoke-results 5장, `docs/smoke/antigravity.md`), AG-1 링크. Generic 행: 가이드 없음, Tier 3 동작 보장 없음, `.agents/skills/`, 자연어 요청
+- [x] 4.5 `hosts/pi/mcp-install.md` 머리 주석을 고친다(D32). `ns build --host pi`로 주석이 설치본에 들어가는지 확인하고, 들어가면 D25 절차(사용자 확인, 재검증 판단)를 따른다. 렌더링 스냅샷이 바뀌면 같은 커밋에서 갱신한다
+- [x] 4.6 부록 A의 모든 ID가 배정된 문서에 있는지 확인한다(테스트로 고정: ID 목록과 문서 본문 대조)
+- [x] 4.7 문서 검사 대상(D4 ~ D6)에 넣는다
+- [x] 4.8 검증 V4를 수행하고 커밋한다 (`docs(P5-T02): add host guides`)
+  - 구현 메모 (2026-11-26): (1) 4.5: `mcp-install.md` 머리 주석은 렌더링에서 지워져 설치본에 들어가지 않는다(`ns build --host pi`로 확인). 같은 낡은 문장이 있던 Claude Code·Oh My Pi 조각의 주석도 함께 고쳤다. 설치본 무변경이라 D25 확인 대상 아님 (2) Claude Code `uninstall`이 `CLAUDE.md`에서 블록만 지우고 블록뿐인 파일은 지우는 것을 임시 디렉토리에서 확인해 가이드에 적었다 (3) Oh My Pi의 MCP CLI 등록은 19.1.1에서도 미확인(`omp --help`에 `mcp` 없음). 가이드에 미확인으로 적었다 (4) 4.6 ID 대조는 `user-docs.test.ts`의 `KNOWN_LIMITATIONS` (5) 그룹 4와 5는 서로 링크하므로 두 그룹을 다 쓴 상태에서 `npm run verify`를 돌리고 연달아 커밋했다
 
 ## 5. 튜토리얼 (P5-T01)
 
-- [ ] 5.1 `docs/tutorial/mini-novel-5ep.md`를 부록 B 목차와 D8 단계 형식으로 쓴다. 하네스 위치는 `NS` 변수(D30), 입력은 골든 시나리오(D9), 리서치는 2번(D10), 모델·비용 안내(D11), 작은 설계는 필수 단계(Q3)
-- [ ] 5.2 리서치 자료 준비 절: 안내 문구의 카테고리별 파일 이름, 단계별로 필요한 카테고리(기획 R1·R2·R5, 큰 설계 R3·R4·R5·R6, 작은 설계 R7·R8, scenario.md 5장), 카테고리마다 적을 내용은 `.novel-studio/agents/domain-researcher.md`의 정의를 보라고 안내. 다른 작품 자료를 쓰지 말라는 주의(smoke-results 2.6 #3). 형식 예시로 기준선 `_baseline/claude-code/_workspace/00_research/`(원본 하네스가 웹 리서치로 만든 자료. P4 Pi L0 실행과 예시 사본의 리서치 파일도 이 자료다)를 링크하되 "다른 작품용 자료이므로 그대로 쓰지 말고 형식만 참고"라고 적는다
-- [ ] 5.3 `WRITING_RULES.md` 절: 템플릿(`templates/WRITING_RULES.md`)의 항목별로 무엇을 적는지, 비워 두면 집필·윤문 역할이 반복해 알린다는 점(smoke-results 1.6 #5)
-- [ ] 5.4 FAQ(D12)와 부록(실측 시간·비용 표, 고정 문구 모음)
-- [ ] 5.5 산출물 예시 링크(Q2): 단계마다 생기는 파일을 `examples/mini-novel/tutorial-pi-L0/`의 같은 경로에 연결한다
-- [ ] 5.6 문서 검사 대상(D4 ~ D6)과 고정 문구 대조(D5)에 넣는다
-- [ ] 5.7 명령 사전 확인 (D13 (1)): 튜토리얼 2 ~ 4장과 12장의 LLM을 쓰지 않는 명령(`--help`, `install`, `check --target`, `verify-project`)을 임시 디렉토리(`/tmp/ns-p5-tutorial-precheck/`)에서 문서에 적힌 그대로 실행해 종료 코드와 출력이 문서의 기대와 같은지 확인한다. `verify-project`는 예시 사본으로 확인한다. 결과를 기록 양식의 "사전 확인" 절에 적는다
-- [ ] 5.8 따라 하기 기록 양식 `specs/audit/tutorial-run.md` (D13 (2), D14): 권장 환경, 환경 기록 칸(호스트·모델·하네스 커밋·문서 커밋), 단계별 표(문서대로 했나 / 문서와 다른 화면 / 막힌 곳 / 걸린 시간), 검사 출력 붙일 자리, 메모. 사용자가 양식 없이 메모와 소설 디렉토리 경로만 전해도 된다고 적는다
-- [ ] 5.9 검증 V5를 수행하고 커밋한다 (`docs(P5-T01): add 5-episode tutorial`)
+- [x] 5.1 `docs/tutorial/mini-novel-5ep.md`를 부록 B 목차와 D8 단계 형식으로 쓴다. 하네스 위치는 `NS` 변수(D30), 입력은 골든 시나리오(D9), 리서치는 2번(D10), 모델·비용 안내(D11), 작은 설계는 필수 단계(Q3)
+- [x] 5.2 리서치 자료 준비 절: 안내 문구의 카테고리별 파일 이름, 단계별로 필요한 카테고리(기획 R1·R2·R5, 큰 설계 R3·R4·R5·R6, 작은 설계 R7·R8, scenario.md 5장), 카테고리마다 적을 내용은 `.novel-studio/agents/domain-researcher.md`의 정의를 보라고 안내. 다른 작품 자료를 쓰지 말라는 주의(smoke-results 2.6 #3). 형식 예시로 기준선 `_baseline/claude-code/_workspace/00_research/`(원본 하네스가 웹 리서치로 만든 자료. P4 Pi L0 실행과 예시 사본의 리서치 파일도 이 자료다)를 링크하되 "다른 작품용 자료이므로 그대로 쓰지 말고 형식만 참고"라고 적는다
+- [x] 5.3 `WRITING_RULES.md` 절: 템플릿(`templates/WRITING_RULES.md`)의 항목별로 무엇을 적는지, 비워 두면 집필·윤문 역할이 반복해 알린다는 점(smoke-results 1.6 #5)
+- [x] 5.4 FAQ(D12)와 부록(실측 시간·비용 표, 고정 문구 모음)
+- [x] 5.5 산출물 예시 링크(Q2): 단계마다 생기는 파일을 `examples/mini-novel/tutorial-pi-L0/`의 같은 경로에 연결한다
+- [x] 5.6 문서 검사 대상(D4 ~ D6)과 고정 문구 대조(D5)에 넣는다
+- [x] 5.7 명령 사전 확인 (D13 (1)): 튜토리얼 2 ~ 4장과 12장의 LLM을 쓰지 않는 명령(`--help`, `install`, `check --target`, `verify-project`)을 임시 디렉토리(`/tmp/ns-p5-tutorial-precheck/`)에서 문서에 적힌 그대로 실행해 종료 코드와 출력이 문서의 기대와 같은지 확인한다. `verify-project`는 예시 사본으로 확인한다. 결과를 기록 양식의 "사전 확인" 절에 적는다
+- [x] 5.8 따라 하기 기록 양식 `specs/audit/tutorial-run.md` (D13 (2), D14): 권장 환경, 환경 기록 칸(호스트·모델·하네스 커밋·문서 커밋), 단계별 표(문서대로 했나 / 문서와 다른 화면 / 막힌 곳 / 걸린 시간), 검사 출력 붙일 자리, 메모. 사용자가 양식 없이 메모와 소설 디렉토리 경로만 전해도 된다고 적는다
+- [x] 5.9 검증 V5를 수행하고 커밋한다 (`docs(P5-T01): add 5-episode tutorial`)
+  - 구현 메모 (2026-11-26): (1) 5.7 사전 확인에서 도구 결함 T-1(하네스 경로가 심볼릭 링크를 지나면 `ns`가 아무것도 하지 않고 0으로 끝남)을 찾아 `tools/ns.ts`를 고쳤다(`fix(P5-T01)`, 테스트 포함, 렌더링 무변경). 기록: `specs/audit/tutorial-run.md` 1.1 (2) FAQ 3(대화형 중단 방법)은 따라 하기 결과로 채울 자리로 두었다 (3) 튜토리얼 예시 README의 튜토리얼 링크를 이때 걸었다
 
 ## 6. 중간 리뷰 1: 문서 확정
 
