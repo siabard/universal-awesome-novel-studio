@@ -25,13 +25,22 @@ export const USER_DOCS = [
   'docs/hosts/pi.md',
   'docs/hosts/oh-my-pi.md',
   'docs/tutorial/mini-novel-5ep.md',
+  'README.md',
+  'README_KO.md',
 ];
 
 /** 명령 대응표(원본 명령 -> ns- 명령)를 가진 문서와 표 제목 (D6) */
-export const COMMAND_TABLE_DOCS: { file: string; heading: RegExp }[] = [];
+export const COMMAND_TABLE_DOCS: { file: string; heading: RegExp }[] = [
+  { file: 'README.md', heading: /Original commands/ },
+  { file: 'README_KO.md', heading: /원본 명령과/ },
+];
 
 /** 호스트 표를 가진 문서와 표 제목 (D6) */
-export const HOST_TABLE_DOCS: { file: string; heading: RegExp }[] = [{ file: 'docs/hosts/README.md', heading: /호스트 비교/ }];
+export const HOST_TABLE_DOCS: { file: string; heading: RegExp }[] = [
+  { file: 'docs/hosts/README.md', heading: /호스트 비교/ },
+  { file: 'README.md', heading: /Supported hosts/ },
+  { file: 'README_KO.md', heading: /지원 호스트/ },
+];
 
 async function cliSpec(): Promise<CliSpec> {
   let help = '';

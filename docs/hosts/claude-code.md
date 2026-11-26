@@ -94,7 +94,7 @@ node "$NS/tools/ns.ts" install --host pi --target "$D" --switch-host
 | 원본 | 이 하네스 |
 |---|---|
 | 플러그인으로 설치 | 소설 디렉토리마다 `ns install --host claude-code` (하네스 버전이 소설 디렉토리에 고정된다, [ADR-0005](../../specs/decisions/0005-install-model.md)) |
-| `/propose`, `/create` 등 (플러그인 형식 `/novel-studio:propose`) | `/ns-propose`, `/ns-create` 등 ([ADR-0011](../../specs/decisions/0011-slash-command-ns-prefix.md)). 대응표는 저장소 README |
+| `/propose`, `/create` 등 (플러그인 형식 `/novel-studio:propose`) | `/ns-propose`, `/ns-create` 등 ([ADR-0011](../../specs/decisions/0011-slash-command-ns-prefix.md)). 대응표는 [README_KO.md](../../README_KO.md#원본-명령과-ns--명령) |
 | 집필 규칙 `CLAUDE.md` | 그대로 읽힌다(2장). 새 작품은 `WRITING_RULES.md` |
 | 산출물(`design/`, `episode/`, `revision/`, `_workspace/`, `novel-config.md`) | 같은 경로·형식. 이어서 쓸 수 있다. 이 하네스는 `_workspace/_status/`, `_replies/` 같은 기록 파일을 더 만든다 |
 
