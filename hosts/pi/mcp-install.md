@@ -1,4 +1,4 @@
-<!-- protocol/research-fallback.md 3.2의 {{MCP_INSTALL_GUIDE}} 자리에 설치 시 들어가는 호스트별 안내다 (P3 렌더러가 채운다, Phase 2 Q10). 특정 검색 서버는 쓰지 않는다 (Q9). 검증된 서버 목록은 호스트 가이드(P5-T02)에서 정한다. -->
+<!-- protocol/research-fallback.md 3.2의 {{MCP_INSTALL_GUIDE}} 자리에 설치 시 들어가는 호스트별 안내다 (P3 렌더러가 채운다, Phase 2 Q10). 특정 검색 서버는 쓰지 않는다 (Q9). 추천 서버는 없다. P4에서 시험한 서버와 결과는 호스트 가이드 docs/hosts/pi.md 5.2에 기록으로만 둔다 (Phase 5 D32). -->
 
 **웹 검색 MCP 서버 등록 (Pi)**
 

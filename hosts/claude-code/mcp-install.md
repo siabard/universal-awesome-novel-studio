@@ -1,4 +1,4 @@
-<!-- protocol/research-fallback.md 3.2의 {{MCP_INSTALL_GUIDE}} 자리에 설치 시 들어가는 호스트별 안내다 (P3 렌더러가 채운다, Phase 2 Q10). 특정 검색 서버는 쓰지 않는다 (Q9). 검증된 서버 목록은 호스트 가이드(P5-T02)에서 정한다. -->
+<!-- protocol/research-fallback.md 3.2의 {{MCP_INSTALL_GUIDE}} 자리에 설치 시 들어가는 호스트별 안내다 (P3 렌더러가 채운다, Phase 2 Q10). 특정 검색 서버는 쓰지 않는다 (Q9). 추천 서버는 없다. 호스트 가이드는 docs/hosts/claude-code.md 5장 (Phase 5 D32). -->
 
 **웹 검색 MCP 서버 등록 (Claude Code)**
 

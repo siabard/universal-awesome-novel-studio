@@ -20,13 +20,18 @@ export const USER_DOCS = [
   'docs/smoke/pi.md',
   'docs/smoke/oh-my-pi.md',
   'docs/smoke/antigravity.md',
+  'docs/hosts/README.md',
+  'docs/hosts/claude-code.md',
+  'docs/hosts/pi.md',
+  'docs/hosts/oh-my-pi.md',
+  'docs/tutorial/mini-novel-5ep.md',
 ];
 
 /** 명령 대응표(원본 명령 -> ns- 명령)를 가진 문서와 표 제목 (D6) */
 export const COMMAND_TABLE_DOCS: { file: string; heading: RegExp }[] = [];
 
 /** 호스트 표를 가진 문서와 표 제목 (D6) */
-export const HOST_TABLE_DOCS: { file: string; heading: RegExp }[] = [];
+export const HOST_TABLE_DOCS: { file: string; heading: RegExp }[] = [{ file: 'docs/hosts/README.md', heading: /호스트 비교/ }];
 
 async function cliSpec(): Promise<CliSpec> {
   let help = '';
@@ -179,4 +184,36 @@ test('위반 픽스처: 모르는 명령·옵션, 접두사 없는 이름, 표 �
   const bad = table.map((r) => (r[0]!.includes('`pi`') ? [r[0]!, r[1]!, 'L2', r[3]!] : r));
   assert.deepEqual(hostTableProblems(bad, hosts), [`pi: 기본 수준 L2 != ${pi.defaultLevel}`]);
   assert.deepEqual(hostTableProblems(table.filter((r) => !r[0]!.includes('`generic`')), hosts), ['generic 행이 없다']);
+});
+
+// ---------------------------------------------------------------- 알려진 제약 이관 (Phase 5 D17, 부록 A, plan 4.6)
+
+/** P4 결함 목록에서 사용자 문서로 옮긴 항목: ID -> 그 ID가 나와야 하는 문서 */
+export const KNOWN_LIMITATIONS: Record<string, string[]> = {
+  'P3-3': ['docs/hosts/pi.md'],
+  'PL0-2': ['docs/hosts/pi.md'],
+  'PL2-1': ['docs/hosts/pi.md'],
+  'PL2-2': ['docs/hosts/pi.md'],
+  'PL2-3': ['docs/hosts/pi.md'],
+  'PL2-4': ['docs/hosts/pi.md'],
+  'smoke 3.6 #5': ['docs/hosts/pi.md'],
+  'smoke 3.6 #6': ['docs/hosts/pi.md'],
+  'PL0-1': ['docs/hosts/pi.md'],
+  'CC-2': ['docs/hosts/claude-code.md'],
+  '1.6 #7': ['docs/hosts/claude-code.md'],
+  '1.6 #6': ['docs/hosts/claude-code.md'],
+  O1: ['docs/hosts/oh-my-pi.md'],
+  'AG-1': ['docs/hosts/README.md'],
+  'AG-2': ['docs/hosts/README.md'],
+  A2: ['docs/hosts/README.md'],
+  'R-10': ['docs/upstream-sync.md'],
+  'R-11': ['docs/upstream-sync.md'],
+};
+
+test('P4 알려진 제약이 배정된 문서에 모두 있다 (D17, V4.3)', () => {
+  const bad: string[] = [];
+  for (const [id, files] of Object.entries(KNOWN_LIMITATIONS)) {
+    for (const f of files) if (!read(f).includes(id)) bad.push(`${f}: ${id}`);
+  }
+  assert.deepEqual(bad, []);
 });
