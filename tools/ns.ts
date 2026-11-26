@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // ns CLI 진입점 (tech_stack 7장). 사용법: node tools/ns.ts <command> [options]
 
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -180,8 +181,17 @@ function isParseArgsError(error: unknown): boolean {
   return typeof code === 'string' && code.startsWith('ERR_PARSE_ARGS_');
 }
 
-// import.meta.main은 Node 24부터라 22.18 호환을 위해 직접 비교한다
-const isEntry = process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+// import.meta.main은 Node 24부터라 22.18 호환을 위해 직접 비교한다.
+// 실행 경로가 심볼릭 링크를 지나면(macOS의 /tmp -> /private/tmp, 링크한 하네스 디렉토리 등) import.meta.url은 실제 경로라
+// 그대로 비교하면 아무것도 하지 않고 0으로 끝난다. 양쪽 모두 실제 경로로 바꿔 비교한다 (Phase 5 튜토리얼 사전 확인에서 발견).
+function realPath(p: string): string {
+  try {
+    return fs.realpathSync(p);
+  } catch {
+    return path.resolve(p);
+  }
+}
+const isEntry = process.argv[1] !== undefined && realPath(process.argv[1]) === realPath(fileURLToPath(import.meta.url));
 if (isEntry) {
   process.exitCode = await main(process.argv.slice(2));
 }
