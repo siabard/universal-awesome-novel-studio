@@ -75,13 +75,15 @@ TypeScript 제약 (MUST):
 │   └── test/                   #   node:test 단위 테스트 + 픽스처
 ├── examples/mini-novel/        # 5화 골든 프로젝트: README, scenario.md(입력·답변 원칙), novel-config.example.md, expected.md(기대 산출물 명세),
 │                               #   _baseline/claude-code/(P0-T06 기준선), _smoke/<host>-<level>/(스모크 판정 기록 사본)
-├── docs/                       # smoke/<host>.md(스모크 체크리스트), upstream-sync.md(원본 업데이트 절차), 튜토리얼, 호스트별 가이드
+│                               #   tutorial-pi-L0/(튜토리얼 예시: P4 Pi L0 산출물 전체 사본, 설치 파일 제외)
+├── docs/                       # smoke/<host>.md(스모크 체크리스트), upstream-sync.md(원본 업데이트 절차), tutorial/(튜토리얼), hosts/(호스트 가이드: README, claude-code, pi, oh-my-pi)
 ├── specs/                      # 헌장 + decisions/ (ADR) + audit/
 ├── dist/                       # 빌드 산출물 (gitignore)
 ├── index.html                  # 이 프로젝트의 랜딩 페이지 (새로 작성)
 ├── package.json  tsconfig.json  .gitmodules
 ├── LICENSE  NOTICE             # Apache-2.0, 원본 출처 표기
-└── README.md  README_KO.md     # 이 프로젝트의 문서 (새로 작성)
+├── CHANGELOG.md                # 릴리스 기록 (0.1.0부터)
+└── README.md  README_KO.md     # 이 프로젝트의 문서 (README.md 영어, README_KO.md 한국어)
 ```
 
 - `upstream/awesome-novel-studio/` 안에서는 파일을 고치거나 커밋하면 안 된다(MUST NOT). `ns check`는 서브모듈 작업 트리에 변경이 있으면 실패한다.
@@ -319,6 +321,8 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 | 스모크 | 수동 체크리스트 `docs/smoke/<host>.md` | 호스트별 5화 완주. 결과는 `specs/audit/smoke-results.md`에 기록 |
 
 npm scripts (`package.json`): `port`, `typecheck`, `test`, `check`, `verify` (= typecheck + test + `port --dry-run` + check).
+
+- 사용자 문서(README, `docs/`, `examples/mini-novel/`, `specs/`)의 상대 링크·앵커, 문서 속 `ns` 명령·옵션과 `/ns-*` 이름, 인용한 고정 문구, 명령 대응표·호스트 표는 `npm test`의 문서 검사 테스트가 코드와 대조한다(Phase 5 D3 ~ D6).
 
 - `check`는 P4-T01에서 추가해 `verify`에 넣었다(Phase 1 requirements D19). `port --dry-run`은 재생성 비교, `check`는 재생성 없는 정적 검사로 역할이 나뉜다.
 
