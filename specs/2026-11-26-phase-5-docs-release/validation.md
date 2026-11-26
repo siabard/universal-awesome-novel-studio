@@ -50,27 +50,27 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V4.1 | 산출물 (roadmap, Q7) | `ls docs/hosts/` | `README.md`, `claude-code.md`, `pi.md`, `oh-my-pi.md`만 있음 | |
-| V4.2 | 공통 목차 (D16) | 열람 | 세 가이드에 설치, 능력 수준, 저하 동작, MCP 검색 서버 안내, 알려진 제약 절이 있음. 실측 버전과 날짜가 있음 | |
-| V4.3 | 알려진 제약 이관 (roadmap DoD) | 부록 A ID 대조 테스트(plan 4.6) | P3-3, CC-2, PL0-2, PL2-1 ~ PL2-4, 1.6 #7이 배정 문서에 있고 출처가 링크됨. AG-1은 `docs/hosts/README.md`의 Antigravity 행에서 링크됨. 그 밖의 부록 A 항목도 배정대로 있음 | |
-| V4.4 | Pi L2 전제 (roadmap DoD, ADR-0015) | `pi.md` L2 절 | 영구 신뢰, `--model <provider>/<id>`, 웹 검색 MCP와 차단 제약, 실행 중단 방법(pid·`lsof -d cwd`)이 있음 | |
-| V4.5 | MCP 안내 (D32) | `pi.md` 웹 리서치 절, `hosts/pi/mcp-install.md` | 등록 CLI가 로컬 `--help`와 같음. 시험 기록은 추천 없이 사실로만 있고 P6-T08 링크. 주석이 고쳐졌고, 설치본이 바뀌었다면 D25 절차 기록 | |
-| V4.6 | Oh My Pi 검증 범위 (D16) | `oh-my-pi.md` 머리 | 축약 스모크 범위가 맨 앞에 있고 5화 완주 보장 문구가 없음 | |
-| V4.7 | 가이드 없는 호스트 안내 (D15) | `docs/hosts/README.md` | Antigravity·Generic 행에 "가이드 없음", 설치 명령, 실측 기록 링크(Antigravity), Tier 3 동작 보장 없음(Generic)이 있음 | |
-| V4.8 | 표·명령·문구 대조 | `npm test` | D4 ~ D6 대상에 가이드가 들어가 통과 | |
+| V4.1 | 산출물 (roadmap, Q7) | `ls docs/hosts/` | `README.md`, `claude-code.md`, `pi.md`, `oh-my-pi.md`만 있음 || PASS (2026-11-26). `README.md`, `claude-code.md`, `pi.md`, `oh-my-pi.md` 4개만 |
+| V4.2 | 공통 목차 (D16) | 열람 | 세 가이드에 설치, 능력 수준, 저하 동작, MCP 검색 서버 안내, 알려진 제약 절이 있음. 실측 버전과 날짜가 있음 || PASS (2026-11-26). 세 가이드 모두 설치·처음 실행·능력 수준과 저하 동작·웹 리서치(MCP)·업데이트·알려진 제약·문제 해결 절, 실측 버전·날짜 |
+| V4.3 | 알려진 제약 이관 (roadmap DoD) | 부록 A ID 대조 테스트(plan 4.6) | P3-3, CC-2, PL0-2, PL2-1 ~ PL2-4, 1.6 #7이 배정 문서에 있고 출처가 링크됨. AG-1은 `docs/hosts/README.md`의 Antigravity 행에서 링크됨. 그 밖의 부록 A 항목도 배정대로 있음 || PASS (2026-11-26). `user-docs.test.ts` `KNOWN_LIMITATIONS` 18개 ID 대조 통과. AG-1은 `docs/hosts/README.md` |
+| V4.4 | Pi L2 전제 (roadmap DoD, ADR-0015) | `pi.md` L2 절 | 영구 신뢰, `--model <provider>/<id>`, 웹 검색 MCP와 차단 제약, 실행 중단 방법(pid·`lsof -d cwd`)이 있음 || PASS (2026-11-26). `pi.md` 4.2(전제 표: PATH, 영구 신뢰, `<provider>/<id>`, `--thinking` 값), 5.2(MCP·PL2-3), 8장(pid·`lsof -d cwd`) |
+| V4.5 | MCP 안내 (D32) | `pi.md` 웹 리서치 절, `hosts/pi/mcp-install.md` | 등록 CLI가 로컬 `--help`와 같음. 시험 기록은 추천 없이 사실로만 있고 P6-T08 링크. 주석이 고쳐졌고, 설치본이 바뀌었다면 D25 절차 기록 || PASS (2026-11-26). CLI는 `pi mcp --help`(1.5.2) 그대로. 시험 기록은 "추천 아님"으로만, P6-T08 링크. 주석 3개 수정, 설치본 무변경(주석은 렌더링에서 지워짐) |
+| V4.6 | Oh My Pi 검증 범위 (D16) | `oh-my-pi.md` 머리 | 축약 스모크 범위가 맨 앞에 있고 5화 완주 보장 문구가 없음 || PASS (2026-11-26). 머리 줄에 축약 범위, 7장에 미실행 범위 |
+| V4.7 | 가이드 없는 호스트 안내 (D15) | `docs/hosts/README.md` | Antigravity·Generic 행에 "가이드 없음", 설치 명령, 실측 기록 링크(Antigravity), Tier 3 동작 보장 없음(Generic)이 있음 || PASS (2026-11-26). Antigravity 행·절(설치 명령, smoke-results 5장, AG-1·AG-2·A2), Generic 절(Tier 3, 동작 보장 없음) |
+| V4.8 | 표·명령·문구 대조 | `npm test` | D4 ~ D6 대상에 가이드가 들어가 통과 || PASS (2026-11-26). USER_DOCS·HOST_TABLE_DOCS·PHRASE_DOC_DIRS에 들어가 통과 |
 
 ## V5. 튜토리얼 (P5-T01)
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V5.1 | 산출물과 내용 순서 (roadmap) | `docs/tutorial/mini-novel-5ep.md` 목차 | 사전 준비 -> 하네스 위치 확인(D30) -> `ns install --host pi --target` -> 신뢰 승인 -> `/ns-propose` -> 기획안 선택 -> `/ns-design-big` -> `novel-config.md` 검토 -> `WRITING_RULES.md` -> `/ns-design-small`(필수, Q3) -> `/ns-create EP001-EP005` -> `/ns-polish` -> 결과 확인 -> FAQ 순서 | |
-| V5.2 | 주소·clone 없음 (D30) | `grep -n "git clone\|github.com" docs/tutorial/*.md` | 이 저장소의 주소와 clone 명령이 없음(원본 저장소 출처 링크는 허용) | |
-| V5.3 | Phase 4에서 넘어온 내용 (roadmap DoD) | 열람 | 리서치 질문(`[질문] ...`), 수동 리서치 안내(`[안내] ...`), 역할 시작·종료 선언이 글자 그대로 있음. 수동 리서치 자료는 그 작품용으로 준비하라는 주의, 설계 직후 `WRITING_RULES.md` 채우기 안내가 있음 | |
-| V5.4 | 예시 연결 (roadmap DoD) | 단계별 링크 | 단계마다 생기는 파일이 `examples/mini-novel/tutorial-pi-L0/`에 연결됨. 링크 검사 통과 | |
-| V5.5 | 고정 문구 대조 (D5) | `npm test` | 튜토리얼의 고정 문구가 `templates/render/`·`protocol/`과 같음 | |
-| V5.6 | FAQ (D12) | 열람 | D12의 항목이 모두 있음(대화형 중단 키는 따라 하기 결과로 채울 자리 표시 허용) | |
-| V5.7 | 명령 사전 확인 (D13 (1)) | `tutorial-run.md` 사전 확인 절 | 튜토리얼의 LLM 없는 명령이 문서대로 실행되어 종료 코드와 출력이 기대와 같음. 다르면 문서를 고친 기록 | |
-| V5.8 | 기록 양식 (D13 (2), D14) | `specs/audit/tutorial-run.md` | 권장 환경, 환경 칸, 단계별 표, 검사 출력 자리, "메모와 경로만 전해도 된다"는 안내가 있음 | |
+| V5.1 | 산출물과 내용 순서 (roadmap) | `docs/tutorial/mini-novel-5ep.md` 목차 | 사전 준비 -> 하네스 위치 확인(D30) -> `ns install --host pi --target` -> 신뢰 승인 -> `/ns-propose` -> 기획안 선택 -> `/ns-design-big` -> `novel-config.md` 검토 -> `WRITING_RULES.md` -> `/ns-design-small`(필수, Q3) -> `/ns-create EP001-EP005` -> `/ns-polish` -> 결과 확인 -> FAQ 순서 || PASS (2026-11-26). 0 ~ 14장 순서가 기대와 같음(작은 설계는 9장 필수 단계) |
+| V5.2 | 주소·clone 없음 (D30) | `grep -n "git clone\|github.com" docs/tutorial/*.md` | 이 저장소의 주소와 clone 명령이 없음(원본 저장소 출처 링크는 허용) || PASS (2026-11-26). `git clone`·이 저장소 주소 없음. github.com 없음 |
+| V5.3 | Phase 4에서 넘어온 내용 (roadmap DoD) | 열람 | 리서치 질문(`[질문] ...`), 수동 리서치 안내(`[안내] ...`), 역할 시작·종료 선언이 글자 그대로 있음. 수동 리서치 자료는 그 작품용으로 준비하라는 주의, 설계 직후 `WRITING_RULES.md` 채우기 안내가 있음 || PASS (2026-11-26). `[질문]` 4줄, `[안내]`, `[역할 시작]`·`[역할 종료]` 형식, 5.2 작품용 자료 주의, 8장 `WRITING_RULES.md` |
+| V5.4 | 예시 연결 (roadmap DoD) | 단계별 링크 | 단계마다 생기는 파일이 `examples/mini-novel/tutorial-pi-L0/`에 연결됨. 링크 검사 통과 || PASS (2026-11-26). 단계마다 `tutorial-pi-L0/`의 같은 경로 링크(제안서·설계·config·에피소드·판정·fix_plan), 링크 검사 통과 |
+| V5.5 | 고정 문구 대조 (D5) | `npm test` | 튜토리얼의 고정 문구가 `templates/render/`·`protocol/`과 같음 || PASS (2026-11-26). `smoke-docs.test.ts`가 `docs/tutorial/` 대조 통과 |
+| V5.6 | FAQ (D12) | 열람 | D12의 항목이 모두 있음(대화형 중단 키는 따라 하기 결과로 채울 자리 표시 허용) || PASS (2026-11-26). FAQ 11개(D12 항목 모두). FAQ 3 중단 방법은 따라 하기 결과로 채울 자리 |
+| V5.7 | 명령 사전 확인 (D13 (1)) | `tutorial-run.md` 사전 확인 절 | 튜토리얼의 LLM 없는 명령이 문서대로 실행되어 종료 코드와 출력이 기대와 같음. 다르면 문서를 고친 기록 || PASS (2026-11-26). `tutorial-run.md` 1장. 결함 T-1(심볼릭 링크 경로에서 ns가 조용히 아무것도 안 함) 발견·수정 후 모든 명령이 문서의 기대와 같음 |
+| V5.8 | 기록 양식 (D13 (2), D14) | `specs/audit/tutorial-run.md` | 권장 환경, 환경 칸, 단계별 표, 검사 출력 자리, "메모와 경로만 전해도 된다"는 안내가 있음 || PASS (2026-11-26). `tutorial-run.md` 2 ~ 6장 |
 
 ## V6. 중간 리뷰 1
 
