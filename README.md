@@ -116,6 +116,7 @@ node tools/ns.ts --help
 | [Tutorial](docs/tutorial/mini-novel-5ep.md) | Write a 5-episode mini novel with Pi |
 | [Host guides](docs/hosts/README.md) | Installation, capability levels, web research, known limitations per host |
 | [Upstream update procedure](docs/upstream-sync.md) | For maintainers |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [specs/mission.md](specs/mission.md), [tech_stack.md](specs/tech_stack.md), [roadmap.md](specs/roadmap.md), [decisions/](specs/decisions/README.md) | Goals, technical decisions, roadmap, decision records |
 
 ## Attribution and license

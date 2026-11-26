@@ -112,6 +112,7 @@ node tools/ns.ts --help
 | [튜토리얼](docs/tutorial/mini-novel-5ep.md) | Pi로 5화 미니 소설 만들기 |
 | [호스트 가이드](docs/hosts/README.md) | 호스트별 설치, 능력 수준, 웹 리서치, 알려진 제약 |
 | [원본 업데이트 절차](docs/upstream-sync.md) | 유지보수자용 |
+| [CHANGELOG.md](CHANGELOG.md) | 릴리스 기록 |
 | [specs/mission.md](specs/mission.md), [tech_stack.md](specs/tech_stack.md), [roadmap.md](specs/roadmap.md), [decisions/](specs/decisions/README.md) | 목적, 기술 결정, 단계별 계획, 결정 근거(ADR) |
 
 ## 출처와 라이선스
