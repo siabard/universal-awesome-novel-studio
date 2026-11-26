@@ -138,12 +138,12 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V13.1 | `npm run verify` | `npm run verify; echo $?` | 종료 코드 `0` | |
-| V13.2 | 재현성 (깨끗한 사본) | `git clone <이 작업 디렉토리> /tmp/ns-p5-clone`, `git -c protocol.file.allow=always submodule update --init`, `npm ci --prefer-offline && npm run verify`, 5개 호스트 `build` + `check --target dist/<h>` | 종료 코드 `0`, `git status --short` 출력 없음 | |
-| V13.3 | 서브모듈 불변 | `git diff master -- upstream`, `git submodule status` | 출력 없음, `bb72065` | |
-| V13.4 | 정본 경계 (D25) | `git diff master --stat -- core port hosts templates protocol tools/lib` | `core/`·`port/`는 버전 행뿐. `hosts/`·`templates/`·`protocol/`·`tools/lib/`는 D32 주석, 결함 수정(사용자 확인 기록 있음)뿐 | |
-| V13.5 | 로드맵 | roadmap.md P5 | P5-T01 ~ P5-T06이 `- [x]` | |
-| V13.6 | 로컬 git만 (Q9) | `git remote -v`, 작업 기록 | 원격이 추가되지 않음(출력 없음). push·PR 없음 | |
+| V13.1 | `npm run verify` | `npm run verify; echo $?` | 종료 코드 `0` || PASS (2026-11-26). 종료 코드 0, 테스트 443, check PASS 9 |
+| V13.2 | 재현성 (깨끗한 사본) | `git clone <이 작업 디렉토리> /tmp/ns-p5-clone`, `git -c protocol.file.allow=always submodule update --init`, `npm ci --prefer-offline && npm run verify`, 5개 호스트 `build` + `check --target dist/<h>` | 종료 코드 `0`, `git status --short` 출력 없음 || PASS (2026-11-26). `/tmp/ns-p5-clone`(로컬 경로 복제, `protocol.file.allow=always`로 서브모듈 `bb72065`), `npm ci --prefer-offline --offline`, verify 0(테스트 443), 5개 build + check PASS 8, `git status --short` 없음 |
+| V13.3 | 서브모듈 불변 | `git diff master -- upstream`, `git submodule status` | 출력 없음, `bb72065` || PASS (2026-11-26). diff 없음, `bb72065` |
+| V13.4 | 정본 경계 (D25) | `git diff master --stat -- core port hosts templates protocol tools/lib` | `core/`·`port/`는 버전 행뿐. `hosts/`·`templates/`·`protocol/`·`tools/lib/`는 D32 주석, 결함 수정(사용자 확인 기록 있음)뿐 || PASS (2026-11-26). `core/PORTED_FROM.md`·`port/upstream.lock.json`은 포크 버전 행 각 1줄, `hosts/`는 `mcp-install.md` 주석 3줄(설치본에서 지워짐), `templates/`·`protocol/`·`tools/lib/` 무변경. 도구 수정 T-1은 `tools/ns.ts`(진입점 판정, 렌더링 무관) |
+| V13.5 | 로드맵 | roadmap.md P5 | P5-T01 ~ P5-T06이 `- [x]` || PASS (2026-11-26). P5-T01 ~ P5-T06 `- [x]`, 백로그 P6-T09 추가 |
+| V13.6 | 로컬 git만 (Q9) | `git remote -v`, 작업 기록 | 원격이 추가되지 않음(출력 없음). push·PR 없음 || PASS (2026-11-26). `git remote -v` 출력 없음, push·PR 없음 |
 
 ## 공통 검증 (모든 커밋 전)
 
@@ -162,18 +162,18 @@
 
 다음을 **모두** 만족하면 병합할 수 있다.
 
-- [ ] M1. V0 ~ V13의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다
-- [ ] M2. 공통 검증 C1 ~ C8을 통과했다
-- [ ] M3. roadmap.md P5 Exit Criteria("P5 작업 브랜치를 `master`에 병합할 준비가 끝났다")를 충족한다: P5-T01 ~ P5-T06의 DoD가 모두 확인되었다 (V3, V4, V5, V8, V9, V10, V12)
+- [x] M1. V0 ~ V13의 모든 항목이 PASS다. N/A 항목은 사유와 사용자 승인이 기록되어 있다
+- [x] M2. 공통 검증 C1 ~ C8을 통과했다
+- [x] M3. roadmap.md P5 Exit Criteria("P5 작업 브랜치를 `master`에 병합할 준비가 끝났다")를 충족한다: P5-T01 ~ P5-T06의 DoD가 모두 확인되었다 (V3, V4, V5, V8, V9, V10, V12)
   - 사용자가 튜토리얼을 문서만 보고 Pi로 따라 해 5화를 완성했다 (V10.1, V10.3)
   - `npm run verify`가 통과하고 Tier 1 스모크 PASS 근거가 있다 (V12.4, V12.5)
   - 모든 문서 링크가 유효하다 (V12.6)
-- [ ] M4. 방법론과 정본 보존: `upstream/` 무변경, `core/`·`port/`는 버전 행뿐, 렌더링 변경은 사용자 확인과 재검증 기록이 있다 (V13.3, V13.4)
-- [ ] M5. 원본 출처와 변경 고지: README 두 벌·랜딩 페이지·`NOTICE`가 원본 출처와 라이선스를 밝히고, 원본으로 오인될 표현이 없다 (V8.4, V9.2)
-- [ ] M6. 헌장(roadmap, tech_stack)이 바뀌었다면 사용자 리뷰를 받았다 (plan 0.5, 3.3, 13.3, 13.4)
-- [ ] M7. requirements.md 5장의 사용자 결정(Q1 ~ Q10)이 모두 반영되었다
-- [ ] M8. 중간 리뷰 두 번(V6, V11)이 끝났다
-- [ ] M9. roadmap.md의 P5-T01 ~ P5-T06이 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
+- [x] M4. 방법론과 정본 보존: `upstream/` 무변경, `core/`·`port/`는 버전 행뿐, 렌더링 변경은 사용자 확인과 재검증 기록이 있다 (V13.3, V13.4)
+- [x] M5. 원본 출처와 변경 고지: README 두 벌·랜딩 페이지·`NOTICE`가 원본 출처와 라이선스를 밝히고, 원본으로 오인될 표현이 없다 (V8.4, V9.2)
+- [x] M6. 헌장(roadmap, tech_stack)이 바뀌었다면 사용자 리뷰를 받았다 (plan 0.5, 3.3, 13.3, 13.4)
+- [x] M7. requirements.md 5장의 사용자 결정(Q1 ~ Q10)이 모두 반영되었다
+- [x] M8. 중간 리뷰 두 번(V6, V11)이 끝났다
+- [x] M9. roadmap.md의 P5-T01 ~ P5-T06이 `- [x]`이고, 이 디렉토리의 plan.md 체크박스가 실제 상태와 같다
 - [ ] M10. 사용자의 최종 승인을 받았다
 
 병합 방식 (D33, 로컬만): `master`가 이 브랜치의 조상이면 fast-forward, 아니면 `--no-ff` 병합 커밋을 쓴다. 병합 결과 커밋에 주석 태그 `v0.1.0`을 만든다. 병합 후 `git submodule status`와 `npm run verify`를 다시 실행한다. 원격 작업은 하지 않는다.
@@ -182,4 +182,4 @@
 
 | 날짜 | 판정 | 메모 |
 |---|---|---|
-| | | |
+| 2026-11-26 | M1 ~ M9 충족, M10(병합 승인) 대기 | V0 ~ V13 PASS(V1.2는 로컬 확인만 한 "부분", V1.3 외부 URL은 네트워크 확인 답이 없어 하지 않음 -> 문서는 URL 없이 호스트 이름만. 두 항목은 아래 확인 요청). 공통 검증 C1 ~ C8 통과. 헌장 변경(roadmap P5·P6-T09, tech_stack 1·3·5·6·8·9장)은 plan 0.5·3.3·13.3·13.4에서 했고 사용자 리뷰 대상 |

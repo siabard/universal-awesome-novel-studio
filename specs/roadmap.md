@@ -270,28 +270,28 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 
 ## P5. 문서, 튜토리얼, 릴리스 (Docs & Release)
 
-- [ ] **P5-T01** 5화 미니 소설 튜토리얼
+- [x] **P5-T01** 5화 미니 소설 튜토리얼
   - 산출물: `docs/tutorial/mini-novel-5ep.md` (한국어)
   - 내용: 사전 준비(Node, 호스트 설치, 하네스 저장소 사본) -> 하네스 위치 확인(저장소 주소·clone 명령은 쓰지 않는다, [Phase 5 D30](2026-11-26-phase-5-docs-release/requirements.md)) -> `ns install --host pi --target <소설 디렉토리>` -> 프로젝트 신뢰 승인 -> `/ns-propose` -> 기획안 선택 -> `/ns-design-big` -> `novel-config.md` 검토 포인트 -> `WRITING_RULES.md` 채우기 -> `/ns-design-small EP001-EP025`(원본 권장, 건너뛰면 품질 저하 경고, Phase 5 Q3) -> `/ns-create EP001-EP005` -> `/ns-polish` -> 결과 확인 -> 자주 막히는 지점(FAQ)
   - DoD: 하네스를 처음 쓰는 상태에서 문서만 보고 Pi로 끝까지 따라 해 5화를 완성할 수 있다(사용자가 별도 세션에서 직접 따라 해서 확인, Phase 5 Q1). 각 단계의 기대 화면이나 산출물 예시가 `examples/mini-novel/`과 연결되어 있다.
   - DoD (Phase 4에서 넘어옴): Pi L0 실측(`specs/audit/smoke-results.md` 2장)의 기대 화면과 고정 문구를 넣는다: 리서치 질문(`[질문] ...`), 수동 리서치 안내(`[안내] ...`), 역할 시작·종료 선언. 수동 리서치 자료는 그 작품용으로 준비해야 한다는 점(다른 작품 자료를 넣으면 모델이 불일치를 지적한다, 2.6 #3). 설계 직후 `WRITING_RULES.md`를 채우라는 안내(1.6 #5). 산출물 예시는 `examples/mini-novel/_smoke/pi-L0/` 사본과 연결한다.
   - 의존: P4-T06
-- [ ] **P5-T02** 호스트별 가이드
+- [x] **P5-T02** 호스트별 가이드
   - 산출물: `docs/hosts/README.md`(호스트 비교 표), `docs/hosts/{claude-code,pi,oh-my-pi}.md` (설치, 능력 수준, 저하 동작, MCP 검색 서버 설치 안내, 알려진 제약). Antigravity·Generic은 가이드를 만들지 않고 비교 표에서 "가이드 없음"과 실측 기록 링크만 안내한다(Phase 5 Q7)
   - DoD (Phase 4에서 넘어옴): `specs/audit/smoke-results.md` 결함 목록의 "P5-T02로" 항목을 호스트별 알려진 제약으로 옮긴다(P3-3, CC-2, PL0-2, PL2-1 ~ PL2-4, AG-1(비교 표의 Antigravity 행에서 링크), Claude Code 2.1.330의 병렬 Agent 자동 백그라운드 1.6 #7). Pi L2 전제(영구 신뢰, `--model <provider>/<id>`, 웹 검색 MCP와 차단 제약), Pi 실행 중단 방법(`docs/smoke/pi.md` 4장 주의)을 넣는다(ADR-0015).
   - 의존: P4-T09
-- [ ] **P5-T03** 원본 업데이트 가이드 확정
+- [x] **P5-T03** 원본 업데이트 가이드 확정
   - 산출물: `docs/upstream-sync.md` (tech_stack.md 8장 절차의 상세판, 실패 유형별 대응: 낡은 오버레이 / 남은 금지 토큰 / 변환 불가 패턴 / 새 스킬·에이전트 추가)
   - DoD: P4-T08 리허설 기록이 반영되어 있다.
   - DoD (Phase 4에서 넘어옴): `specs/audit/upstream-rehearsal.md`의 13단계 기록, 알려진 제약 2건(R-10, R-11), 실제 원본 확인(2026-11-23 새 커밋 없음)을 반영한다. 깨끗한 clone에서 로컬 경로 서브모듈을 초기화할 때 `git -c protocol.file.allow=always submodule update --init`가 필요하다는 점을 적는다.
   - 의존: P4-T08
-- [ ] **P5-T04** README 새로 작성 (`README.md`, `README_KO.md`)
+- [x] **P5-T04** README 새로 작성 (`README.md`, `README_KO.md`)
   - DoD: 이 프로젝트를 변환기로 소개한다. 저장소 구조(서브모듈, `port/`, `core/`), 설치 방법(하네스 저장소 사본 + `ns install`. 서브모듈은 개발·원본 갱신에만 필요, Phase 5 D30), 지원 호스트 표, 원본 명령과 `ns-` 명령 대응표, 튜토리얼 링크, 원본 출처와 라이선스(`NOTICE`)를 담는다. `README.md`는 영어, `README_KO.md`는 한국어다(Phase 5 Q4).
   - 의존: P5-T01, P5-T02, P5-T03
-- [ ] **P5-T05** `index.html` 랜딩 페이지 새로 작성
+- [x] **P5-T05** `index.html` 랜딩 페이지 새로 작성
   - DoD: 호스트 중립 메시지, 지원 호스트, 설치 방법, 원본 출처를 반영한다. 원본 랜딩 페이지의 디자인 체계(Apache-2.0)를 참고하되 원본 프로젝트로 오인되지 않게 한다. 한국어·영어 전환, 외부 자원(글꼴·스크립트) 없음. 공개(GitHub Pages 등)는 범위 밖이다(Phase 5 Q6).
   - 의존: P5-T04
-- [ ] **P5-T06** 릴리스 준비
+- [x] **P5-T06** 릴리스 준비
   - 산출물: `CHANGELOG.md`, `package.json` 버전 `0.1.0`, 로컬 `master` 병합과 주석 태그 `v0.1.0` (git 원격은 범위 밖, Phase 5 Q9)
   - DoD: `npm run verify`가 통과하고 Tier 1 스모크가 PASS다. 모든 문서 링크가 유효하다.
   - 의존: P5-T01 ~ P5-T05
@@ -312,3 +312,4 @@ P0 저장소 재구성·감사 -> P1 포팅 기반 -> P2 오케스트레이션 �
 - [ ] **P6-T06** 원본 업데이트 감지 보조: `ns upstream status`에 원본 최신 릴리스 비교와 변경 파일 요약 추가
 - [ ] **P6-T07** 한 소설 디렉토리에 여러 호스트 동시 설치 (Phase 3 Q2에서 한 디렉토리 한 호스트로 정함, [ADR-0013](decisions/0013-install-layout-single-host.md))
 - [ ] **P6-T08** 웹 검색 MCP 구현 조사와 대안 검토. P4 스모크는 Pi에 `duckduckgo-mcp-server`(검색 결과 페이지를 읽는 방식, API 키 없음)를 썼다([Phase 4 requirements](2026-11-23-phase-4-validation/requirements.md) Q4-1). 웹 검색 MCP 서버의 구현 방식(공식 검색 API 기반, 검색 결과 페이지 기반, 자체 호스팅 메타 검색 등)을 조사해 안정성, 비용, 키 관리, 설치 부담, 런타임 의존(mission 원칙 5)을 비교한다. MCP가 아닌 다른 방법(호스트 확장, 하네스가 제공하는 검색 도구 등)도 검토한다. 입력: P4 Pi L2 스모크의 차단·속도 제한·결과 품질 관찰([smoke-results.md](audit/smoke-results.md)). 결론이 리서치 폴백 절차를 바꾸면 ADR-0006을 대체하는 새 ADR을 쓴다
+- [ ] **P6-T09** 호스트 가이드 보강. P5에서 시간 관계로 가이드를 쓰지 않은 Antigravity(Tier 2)와 Generic(Tier 3)의 `docs/hosts/<host>.md`([Phase 5 Q7](2026-11-26-phase-5-docs-release/requirements.md)). Pi가 1.6.1로 스스로 업데이트되었으므로(P5 따라 하기 T-6, [tutorial-run.md](audit/tutorial-run.md)) Pi L2·웹 검색 MCP를 새 버전에서 다시 실측하고 가이드의 실측 버전을 갱신한다

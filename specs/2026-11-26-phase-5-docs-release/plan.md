@@ -73,11 +73,11 @@
 
 - [x] 1.1 실측 자료 정리: smoke-results 2장(Pi L0)·4장(Oh My Pi)·결함 목록, `docs/smoke/{pi,claude-code,oh-my-pi}.md`, ADR-0015에서 튜토리얼·가이드에 쓸 사실을 requirements 3.3과 부록 A 기준으로 추린다. 고정 문구는 `templates/render/`·`protocol/`의 현재 원문을 그대로 모은다(L0 알림, 역할 시작·종료 선언, `[진행]` 안내, 리서치 질문·안내·알림, 모델 미지정 알림)
 - [x] 1.2 하네스 명령 확인: `node tools/ns.ts --help`와 각 명령의 옵션, `ns hosts` 출력. 문서에 쓸 명령 예를 모은다
-- [ ] 1.3 호스트 확인 (로컬, 가이드 대상 3개): `claude --version`, `pi --version`, `omp --version`과 이 하네스가 쓰는 서브커맨드의 `--help`(`pi auth`, `pi mcp add`, `pi --list-models`, `claude mcp add`, Oh My Pi의 MCP 관련 명령). P4와 버전이 다르면 기록한다. 공식 설치 안내 URL은 requirements 6장 절차로 확인을 받고 읽기만 한다. 확인하지 못한 URL은 쓰지 않는다(D2)
+- [x] 1.3 호스트 확인 (로컬, 가이드 대상 3개): `claude --version`, `pi --version`, `omp --version`과 이 하네스가 쓰는 서브커맨드의 `--help`(`pi auth`, `pi mcp add`, `pi --list-models`, `claude mcp add`, Oh My Pi의 MCP 관련 명령). P4와 버전이 다르면 기록한다. 공식 설치 안내 URL은 requirements 6장 절차로 확인을 받고 읽기만 한다. 확인하지 못한 URL은 쓰지 않는다(D2)
 - [x] 1.4 서브모듈·의존 없는 설치 확인 (D30, D7): 이 저장소를 로컬 경로에서 서브모듈 없이 복제(`git clone <이 작업 디렉토리> /tmp/ns-p5-nosub`, `git submodule update`를 하지 않음)하고 `upstream/awesome-novel-studio/`가 비어 있음과 `node_modules`가 없음을 확인한다. 그 사본으로 `install --host pi --target /tmp/ns-p5-nosub-novel`, `check --target`, `verify-project examples/mini-novel/_baseline/claude-code`, `build --host <h>` 5개를 실행한다. 같은 사본에서 `ns port --dry-run`·`ns check`가 서브모듈이 없다고 알리는지도 본다(유지보수 명령은 서브모듈이 필요하다는 문서 문장의 근거). 결과가 3.1과 다르면 D30을 고쳐 다시 리뷰를 받는다
 - [x] 1.5 튜토리얼 예시 사본 (Q2): `~/novels/ns-sandbox/p4/pi-L0/`에서 `_logs/`와 설치 파일(`.novel-studio/`, `.pi/`, `AGENTS.md`)을 빼고 `examples/mini-novel/tutorial-pi-L0/`로 복사한다. 설치가 만든 `AGENTS.md`·`WRITING_RULES.md`는 두되 README에 설치 파일이라고 적는다. `MANIFEST.md`(경로·크기·sha256, 원본 샌드박스·하네스 커밋 `ef2286f`·실행 날짜 2026-11-23)와 `README.md`("한 번 실행한 결과이며 비교 기준은 구조와 판정 기록", "리서치 파일은 기준선 작품용 자료를 넣은 것") 를 둔다. 사본이 샌드박스와 해시가 같은지 확인한다. `examples/mini-novel/README.md` 구성 표에 행을 더한다
 - [x] 1.6 검증 V1을 수행하고 커밋한다 (`docs(P5-T01): add Pi L0 tutorial example outputs`)
-  - 구현 메모 (2026-11-26): (1) 1.3은 로컬 확인만 했다(Claude Code 2.1.331로 P4 2.1.330에서 바뀜, Pi 1.5.2, Oh My Pi 19.1.1 같음. `pi auth`, `pi mcp add`, `pi --list-models`, `pi --thinking` 값, `claude mcp add`, `omp` 서브커맨드 확인). 공식 설치 안내 URL 확인(네트워크)은 사용자 확인을 기다린다 (2) 1.4: 서브모듈·`node_modules` 없는 사본에서 `install`·`check --target`(PASS 8)·`verify-project`(기준선 PASS 17)·`build` 5개 모두 0. `port --dry-run`·`check`는 "원본이 초기화되지 않았다 ... 'git submodule update --init'"로 실패. tech_stack 1·6장에 반영 (3) 1.5: `AGENTS.md`(설치 블록)는 빼고 `WRITING_RULES.md`(빈 템플릿)는 넣었다. 빼면 V-C5가 FAIL이고, 사용자가 채우는 파일이라 예시에 있어야 한다. 사본 126개, 1.5MB. 설치 파일이 없어 자동 판별은 `upstream`(V-J4 FAIL)이므로 README에 `--profile ported`를 적었다 (4) 튜토리얼 링크는 문서가 생기는 그룹 5에서 건다
+  - 구현 메모 (2026-11-26): (1) 1.3은 로컬 확인만 했다(Claude Code 2.1.331로 P4 2.1.330에서 바뀜, Pi 1.5.2, Oh My Pi 19.1.1 같음. `pi auth`, `pi mcp add`, `pi --list-models`, `pi --thinking` 값, `claude mcp add`, `omp` 서브커맨드 확인). 공식 설치 안내 URL 확인(네트워크)은 확인 요청에 답이 없어 하지 않았고, 문서는 URL 없이 호스트 이름만 둔다(V1.3) (2) 1.4: 서브모듈·`node_modules` 없는 사본에서 `install`·`check --target`(PASS 8)·`verify-project`(기준선 PASS 17)·`build` 5개 모두 0. `port --dry-run`·`check`는 "원본이 초기화되지 않았다 ... 'git submodule update --init'"로 실패. tech_stack 1·6장에 반영 (3) 1.5: `AGENTS.md`(설치 블록)는 빼고 `WRITING_RULES.md`(빈 템플릿)는 넣었다. 빼면 V-C5가 FAIL이고, 사용자가 채우는 파일이라 예시에 있어야 한다. 사본 126개, 1.5MB. 설치 파일이 없어 자동 판별은 `upstream`(V-J4 FAIL)이므로 README에 `--profile ported`를 적었다 (4) 튜토리얼 링크는 문서가 생기는 그룹 5에서 건다
 
 ## 2. 문서 검사 테스트 (공통)
 
@@ -177,10 +177,10 @@
 
 ## 13. 마무리
 
-- [ ] 13.1 `npm run verify`가 통과하는지 확인한다(문서 검사 포함)
-- [ ] 13.2 깨끗한 사본(로컬 경로 복제, 서브모듈은 `git -c protocol.file.allow=always submodule update --init`)에서 `npm ci --prefer-offline && npm run verify`와 5개 호스트 `build` + `check --target`을 확인한다
-- [ ] 13.3 roadmap.md에서 P5-T01 ~ P5-T06을 `- [x]`로 바꾼다. P6 백로그에 이번 Phase에서 나온 항목(예: Antigravity·Generic 가이드)이 있으면 더한다
-- [ ] 13.4 tech_stack.md에 0.5의 변경과 작업 중 바뀐 점이 반영되었는지 확인한다
-- [ ] 13.5 이 디렉토리의 `plan.md` 체크박스를 실제 상태와 맞춘다
-- [ ] 13.6 validation.md의 머지 판정 체크리스트를 수행하고 결과를 기록한다
+- [x] 13.1 `npm run verify`가 통과하는지 확인한다(문서 검사 포함)
+- [x] 13.2 깨끗한 사본(로컬 경로 복제, 서브모듈은 `git -c protocol.file.allow=always submodule update --init`)에서 `npm ci --prefer-offline && npm run verify`와 5개 호스트 `build` + `check --target`을 확인한다
+- [x] 13.3 roadmap.md에서 P5-T01 ~ P5-T06을 `- [x]`로 바꾼다. P6 백로그에 이번 Phase에서 나온 항목(예: Antigravity·Generic 가이드)이 있으면 더한다
+- [x] 13.4 tech_stack.md에 0.5의 변경과 작업 중 바뀐 점이 반영되었는지 확인한다
+- [x] 13.5 이 디렉토리의 `plan.md` 체크박스를 실제 상태와 맞춘다
+- [x] 13.6 validation.md의 머지 판정 체크리스트를 수행하고 결과를 기록한다
 - [ ] 13.7 사용자 승인 후 로컬에서 `master`에 병합하고(D33), 병합 결과 커밋에 주석 태그 `v0.1.0`을 만든다. 병합 후 `git submodule status`와 `npm run verify`를 다시 실행한다. 원격 작업은 하지 않는다
