@@ -74,3 +74,20 @@ test('위반 픽스처: 깨진 파일·앵커는 실패하고 펜스·인라인 
   ]);
   assert.equal(markdownLinks('`[x](y)` [a](<b c.md>)')[0]!.target, 'b c.md');
 });
+
+test('랜딩 페이지는 외부 자원을 불러오지 않는다 (Phase 5 D23, plan 9.3, V9.3)', () => {
+  const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+  const bad: string[] = [];
+  html.split('\n').forEach((l, i) => {
+    for (const m of l.matchAll(/<(\w+)\b[^>]*\b(src|href)\s*=\s*"([^"]*)"/g)) {
+      const [, tag, attr, url] = m;
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(url!) && !(tag === 'a' && attr === 'href')) bad.push(`${i + 1}: <${tag} ${attr}="${url}">`);
+    }
+    if (/@import|url\(\s*['"]?(?:https?:)?\/\//i.test(l)) bad.push(`${i + 1}: ${l.trim()}`);
+  });
+  assert.deepEqual(bad, []);
+  assert.ok(!/<link\b/i.test(html), '<link> 요소가 없어야 한다');
+  assert.ok(!/<script\b[^>]*\bsrc=/i.test(html), '외부 스크립트가 없어야 한다');
+  // 원본 랜딩의 성과 주장·OG 메타를 옮기지 않았다 (D24)
+  for (const s of ['og:url', 'MJbae.github.io', 'publishing deal', '연재 계약', 'fonts.googleapis']) assert.ok(!html.includes(s), s);
+});
