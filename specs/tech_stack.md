@@ -11,7 +11,7 @@
 | 정본 형식 | Agent Skills 규격(`SKILL.md`) + `AGENTS.md` 진입점 | [0002](decisions/0002-agent-skills-canonical.md) |
 | 오케스트레이션 | 능력 수준 L0/L1/L2 + 파일 블랙보드. 팀 기능은 모든 호스트에서 블랙보드로 대체 | [0003](decisions/0003-capability-levels-blackboard.md) |
 | 빌드 | TypeScript 생성기가 포팅과 렌더링을 맡는다. 런타임 의존성 0 | [0004](decisions/0004-build-time-rendering-typescript.md) |
-| 설치·배포 | `git clone --recurse-submodules` + `node tools/ns.ts install`로 소설 디렉토리의 `.novel-studio/`에 설치 | [0005](decisions/0005-install-model.md) |
+| 설치·배포 | 이 저장소의 사본 + `node tools/ns.ts install`로 소설 디렉토리의 `.novel-studio/`에 설치. 설치에는 서브모듈이 필요 없다(원본 갱신·검사에만 필요) | [0005](decisions/0005-install-model.md) |
 | 웹 리서치 | 호스트 웹 검색 -> MCP -> MCP 설치 제안 -> 수동 리서치 순서로 폴백 | [0006](decisions/0006-research-fallback-mcp.md) |
 | 집필 규칙 파일 | `CLAUDE.md` 대신 `WRITING_RULES.md`. `CLAUDE.md`는 읽기 전용 폴백 | [0007](decisions/0007-writing-rules-file.md) |
 | 검증 | 로컬 전용: 정적 검사 + 단위 테스트 + 골든 프로젝트 스모크. CI 없음 | [0008](decisions/0008-local-only-validation.md) |
@@ -277,6 +277,7 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 - 한 소설 디렉토리에는 한 호스트만 설치한다. 다른 호스트로 바꾸려면 `install --switch-host`를 쓴다. 소설 산출물과 `_workspace/`는 그대로다([ADR-0013](decisions/0013-install-layout-single-host.md)).
 - 컨텍스트 파일(`AGENTS.md`, `CLAUDE.md`)의 마커 블록은 설치·업데이트 때 항상 덮어쓰고 블록 밖은 바이트 그대로 둔다. 마커가 손상되어 있으면 쓰지 않고 실패한다.
 - `ns build` 출력은 빈 디렉토리에 새로 설치한 결과와 같다(`install.json` 포함).
+- `install`·`build`·`check --target`·`verify-project`는 서브모듈과 `node_modules` 없이 동작한다. 렌더링 입력은 `core/`, `protocol/`, `templates/`, `hosts/`, `port/upstream.lock.json`, `package.json`뿐이다. 서브모듈은 `port`, `upstream status`, `check`(저장소 모드 R1), `npm run verify`에만 필요하고, 없으면 이 명령들이 `git submodule update --init`을 안내하며 실패한다(Phase 5 plan 1.4 실측).
 
 - 호스트 스킬 디렉토리에는 **스텁(stub) SKILL.md**를 둔다. `name: ns-<name>`, 원본 description, "`.novel-studio/skills/<name>/SKILL.md`를 읽고 따르라"는 지시만 담는다(SHOULD). `--mode copy`를 주면 본문 전체를 복사한다(MAY). P4 스모크에서 5개 호스트 모두 단계 첫 동작으로 스텁이 가리키는 본문을 읽어 기본값 `stub`을 유지한다([ADR-0015](decisions/0015-host-defaults-from-p4-smoke.md)).
 - `update`는 `install.json`의 해시와 비교해 사용자가 고친 파일을 덮어쓰지 않는다(MUST). 충돌이 나면 `.new` 파일로 남기고 알린다. `install`도 같은 규칙을 쓴다. 기록에 없는 경로에 이미 다른 내용의 파일이 있으면(호스트 전환 뒤 남은 수정 파일 등) 덮어쓰지 않고 `.new`를 쓴다.

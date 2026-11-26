@@ -18,12 +18,12 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V1.1 | 고정 문구 원문 | plan 1.1 메모와 `templates/render/`·`protocol/` 대조 | 튜토리얼·가이드에 쓸 문구가 현재 원문과 글자 단위로 같음 | |
-| V1.2 | 호스트 버전·명령 | plan 1.3 기록 | Claude Code, Pi, Oh My Pi의 버전과 문서에 쓸 서브커맨드 `--help` 확인 결과가 기록됨. P4와 다른 버전은 표시됨 | |
-| V1.3 | 외부 URL | plan 1.3 기록 | 문서에 쓸 공식 안내 URL은 사용자 확인 후 접속해 확인한 것만 있음. 확인하지 못한 것은 목록에 사유와 함께 남음 | |
-| V1.4 | 서브모듈·의존 없는 설치 (D30, D7) | plan 1.4: `/tmp/ns-p5-nosub/`에서 `ls upstream/awesome-novel-studio`(비어 있음), `ls node_modules`(없음) 후 `install --host pi`, `check --target`, `verify-project`(기준선), `build --host <h>` 5개 | 모두 종료 코드 `0`. `port --dry-run`·`check`(저장소 모드)는 서브모듈이 없다는 이유로 실패하고 메시지가 그 사실을 알림. 결과가 다르면 D30 재리뷰 기록 | |
-| V1.5 | 튜토리얼 예시 사본 (Q2) | `examples/mini-novel/tutorial-pi-L0/MANIFEST.md`와 샌드박스 해시 대조, `du -sh` | 해시 일치, `_logs/`·`.novel-studio/`·`.pi/` 없음, 크기 약 1.5MB, README에 출처(샌드박스, 하네스 `ef2286f`, 2026-11-23), "한 번 실행한 결과", 리서치 자료 출처, 설치 파일(`AGENTS.md`, `WRITING_RULES.md`) 안내가 있음 | |
-| V1.6 | 사본의 판정 기록 | `node tools/ns.ts verify-project examples/mini-novel/tutorial-pi-L0 --profile ported` | FAIL 0 (P4 샌드박스 결과와 같은 PASS 22). 설치 파일을 뺐으므로 자동 판별은 `upstream`이 되어 프로필을 강제한다 | |
+| V1.1 | 고정 문구 원문 | plan 1.1 메모와 `templates/render/`·`protocol/` 대조 | 튜토리얼·가이드에 쓸 문구가 현재 원문과 글자 단위로 같음 || PASS (2026-11-26). L0·L1 알림(`notice-L*.md`), 역할 선언(`run-L0.md`), `[진행]`(`hosts/pi/render/run-L*.md`), 모델 미지정 알림, 리서치 질문·안내·알림·경고(`research-fallback.md` 3장)를 원문으로 모았다. 문서 대조는 D5 테스트가 한다 |
+| V1.2 | 호스트 버전·명령 | plan 1.3 기록 | Claude Code, Pi, Oh My Pi의 버전과 문서에 쓸 서브커맨드 `--help` 확인 결과가 기록됨. P4와 다른 버전은 표시됨 || 부분 (2026-11-26). Claude Code 2.1.331(P4 2.1.330), Pi 1.5.2, Oh My Pi 19.1.1. `pi auth`, `pi mcp add`, `pi --list-models`, `--thinking` 값, `claude mcp add`, `omp` 명령 목록 확인. Oh My Pi MCP 등록 명령은 그룹 4에서 확인 |
+| V1.3 | 외부 URL | plan 1.3 기록 | 문서에 쓸 공식 안내 URL은 사용자 확인 후 접속해 확인한 것만 있음. 확인하지 못한 것은 목록에 사유와 함께 남음 || 대기 (네트워크 사용 확인 요청 중). 확인 전에는 URL 없이 호스트 이름만 쓴다 |
+| V1.4 | 서브모듈·의존 없는 설치 (D30, D7) | plan 1.4: `/tmp/ns-p5-nosub/`에서 `ls upstream/awesome-novel-studio`(비어 있음), `ls node_modules`(없음) 후 `install --host pi`, `check --target`, `verify-project`(기준선), `build --host <h>` 5개 | 모두 종료 코드 `0`. `port --dry-run`·`check`(저장소 모드)는 서브모듈이 없다는 이유로 실패하고 메시지가 그 사실을 알림. 결과가 다르면 D30 재리뷰 기록 || PASS (2026-11-26). `/tmp/ns-p5-nosub/`(서브모듈 빈 디렉토리, `node_modules` 없음): install 0(새로 만듦 67), check --target PASS 8, verify-project 기준선 PASS 17·N/A 5, build 5개 0. `port --dry-run`·`check`는 종료 코드 1, "원본이 초기화되지 않았다 ... 'git submodule update --init'을 실행한다" |
+| V1.5 | 튜토리얼 예시 사본 (Q2) | `examples/mini-novel/tutorial-pi-L0/MANIFEST.md`와 샌드박스 해시 대조, `du -sh` | 해시 일치, `_logs/`·`.novel-studio/`·`.pi/`·`AGENTS.md` 없음, 크기 약 1.5MB, README에 출처(샌드박스, 하네스 `ef2286f`, 2026-11-23), "한 번 실행한 결과", 리서치 자료 출처, 빈 `WRITING_RULES.md` 안내가 있음 || PASS (2026-11-26). 126개(P4 MANIFEST 125행 해시 일치 + `WRITING_RULES.md`), 1.5MB, 설치 파일·`_logs/` 없음. README에 출처·주의 사항. `AGENTS.md`는 뺐다(구현 메모) |
+| V1.6 | 사본의 판정 기록 | `node tools/ns.ts verify-project examples/mini-novel/tutorial-pi-L0 --profile ported` | FAIL 0 (P4 샌드박스 결과와 같은 PASS 22). 설치 파일을 뺐으므로 자동 판별은 `upstream`이 되어 프로필을 강제한다 || PASS (2026-11-26). `--profile ported`: PASS 22, FAIL 0. 자동 판별(upstream)은 V-J4 FAIL이라 README에 프로필을 적었다 |
 
 ## V2. 문서 검사 테스트 (plan 2)
 

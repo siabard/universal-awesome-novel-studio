@@ -12,6 +12,7 @@
 | [novel-config.example.md](novel-config.example.md) | 5화 골든 경로의 `novel-config.md` 예시 (기준선에서 `writing_rules`만 바꿈). 값이 아니라 구조를 본다 |
 | [expected.md](expected.md) | 기대 산출물 명세. `ns verify-project`의 검사 항목과 같다 |
 | [_baseline/claude-code/](_baseline/claude-code/) | P0-T06 회귀 기준선: 원본 하네스(v1.1.0)를 Claude Code에서 실행한 산출물 91개 ([MANIFEST](_baseline/claude-code/MANIFEST.md), [RUN_LOG](_baseline/claude-code/RUN_LOG.md)). 고치지 않는다 |
+| [tutorial-pi-L0/](tutorial-pi-L0/README.md) | 튜토리얼 예시: P4 Pi L0 스모크 산출물 전체(설치 파일·원자료 로그 제외, 126개, [MANIFEST](tutorial-pi-L0/MANIFEST.md)). 튜토리얼 각 단계가 여기에 연결된다. 한 번 실행한 결과이며 리서치 파일은 기준선 작품용이다 (Phase 5 Q2) |
 | `_smoke/<host>-<level>/` | P4 스모크 실행의 판정 기록 사본(MANIFEST, `verify-project`·`check --target` 출력, `novel-config.md`, `create-plan.md`, `fix_plan.md`, 상태 파일). 원고·설계 전체는 저장소 밖 샌드박스에 둔다 (Phase 4 Q7) |
 
 ## 검사
