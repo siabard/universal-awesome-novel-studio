@@ -40,11 +40,11 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V3.1 | 산출물과 실패 유형 (roadmap) | `docs/upstream-sync.md` 열람 | 상태 "확정". 낡은 오버레이 / 남은 금지 토큰 / 변환 불가 패턴 / 새 스킬·에이전트 절이 각각 있고, 절마다 보고 예·원인·처리 순서·명령이 있음 | |
-| V3.2 | 리허설 기록 반영 (roadmap DoD) | 같은 문서와 upstream-rehearsal 대조 | 13단계 기록 링크(또는 요약), R-10·R-11 알려진 제약 절, 실제 원본 확인(2026-11-23, 새 커밋 없음), 로컬 경로 서브모듈의 `git -c protocol.file.allow=always submodule update --init`가 있음 | |
-| V3.3 | 보고 예 일치 | `upstream-next.test.ts`의 기대 메시지와 대조 | 문서의 보고 예가 현재 `ns port` 출력 형식과 같음 | |
-| V3.4 | 요약 일치 (D20) | tech_stack 8장과 대조 | 단계 순서·명령이 어긋나지 않음. 고쳤다면 M6 기록 | |
-| V3.5 | 절차 내용 보존 | `git diff master -- docs/upstream-sync.md` | 구조 변경과 추가뿐이며 리허설로 검증된 처리 방법(명령, 순서)이 바뀌지 않음 | |
+| V3.1 | 산출물과 실패 유형 (roadmap) | `docs/upstream-sync.md` 열람 | 상태 "확정". 낡은 오버레이 / 남은 금지 토큰 / 변환 불가 패턴 / 새 스킬·에이전트 절이 각각 있고, 절마다 보고 예·원인·처리 순서·명령이 있음 || PASS (2026-11-26). 상태 "확정", 2.1 ~ 2.4 유형 절마다 보고 예·원인·처리·명령·리허설 단계 |
+| V3.2 | 리허설 기록 반영 (roadmap DoD) | 같은 문서와 upstream-rehearsal 대조 | 13단계 기록 링크(또는 요약), R-10·R-11 알려진 제약 절, 실제 원본 확인(2026-11-23, 새 커밋 없음), 로컬 경로 서브모듈의 `git -c protocol.file.allow=always submodule update --init`가 있음 || PASS (2026-11-26). 부록 A(13단계 링크, 실제 원본 확인), 4장 R-10·R-11, 0.1·0.2의 `protocol.file.allow` |
+| V3.3 | 보고 예 일치 | `upstream-next.test.ts`의 기대 메시지와 대조 | 문서의 보고 예가 현재 `ns port` 출력 형식과 같음 || PASS (2026-11-26). 보고 예가 `upstream-next.test.ts` 기대 메시지, `run.ts`·`postcheck.ts` 형식과 같다 |
+| V3.4 | 요약 일치 (D20) | tech_stack 8장과 대조 | 단계 순서·명령이 어긋나지 않음. 고쳤다면 M6 기록 || PASS (2026-11-26). 단계 순서 같음. 8장 머리·2·5번 보강(M6 대상) |
+| V3.5 | 절차 내용 보존 | `git diff master -- docs/upstream-sync.md` | 구조 변경과 추가뿐이며 리허설로 검증된 처리 방법(명령, 순서)이 바뀌지 않음 || PASS (2026-11-26). 명령·처리 순서는 초안 그대로. 구조 재배치와 추가뿐 |
 
 ## V4. 호스트 가이드 (P5-T02)
 

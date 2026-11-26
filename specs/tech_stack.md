@@ -302,13 +302,13 @@ done_when: all_outputs_exist  # 블랙보드 완료 조건 (기본값)
 
 ## 8. 원본 업데이트 절차 (요약)
 
-상세 절차는 `docs/upstream-sync.md`에 쓴다(P5).
+상세 절차는 [`docs/upstream-sync.md`](../docs/upstream-sync.md)에 있다(P5-T03 확정). 0단계로 서브모듈을 채우고(`git submodule update --init`) 시작 상태가 `npm run verify`를 통과하는지 확인한다.
 
 1. `git -C upstream/awesome-novel-studio fetch` 후 대상 커밋이나 태그로 `checkout`
-2. `node tools/ns.ts port` 실행. 실패하면 보고된 오버레이·규칙·구조 변환을 고치고, 성공할 때까지 반복. 원본 파일이 늘거나 줄었으면 확인 후 `port --accept-files`, 새 스킬은 `port/commands.ts`와 `templates/AGENTS.block.md`에 등록
+2. `node tools/ns.ts port` 실행. 실패하면 보고된 오버레이·규칙·구조 변환을 고치고, 성공할 때까지 반복. 원본 파일이 늘거나 줄었으면 확인 후 `port --accept-files`, 새 스킬은 `port/commands.ts`와 `templates/AGENTS.block.md`(그리고 README 명령 대응표)에 등록
 3. `core/`의 diff를 검토해 의도하지 않은 변화가 없는지 확인
 4. `npm run verify`를 실행하고 Tier 1 스모크를 수행
-5. 서브모듈 포인터, `port/`, `core/`, `port/upstream.lock.json`을 한 커밋으로 묶는다 (메시지 예: `chore(upstream): port v1.2.0 (<short-sha>)`)
+5. 서브모듈 포인터, `port/`, `core/`, `port/upstream.lock.json`(과 관련 템플릿·문서·테스트)을 한 커밋으로 묶는다 (메시지 예: `chore(upstream): port v1.2.0 (<short-sha>)`)
 
 ## 9. 검증 스택
 

@@ -91,11 +91,12 @@
 
 ## 3. 원본 업데이트 가이드 확정 (P5-T03)
 
-- [ ] 3.1 `docs/upstream-sync.md`를 D19 구성으로 고친다: 상태 줄 "확정", 0장에 서브모듈 초기화 절(사본에 서브모듈이 비어 있으면 `git submodule update --init`, 로컬 경로 원본이면 `git -c protocol.file.allow=always submodule update --init`, `npm ci`), 2장을 실패 유형 4종 절 + "그 밖의 보고" 절로 재구성(보고 예, 원인, 처리 순서, 명령, 리허설 단계 링크), "알려진 제약" 절(R-10, R-11), 부록(리허설 13단계 요약 링크, 실제 원본 확인 2026-11-23 새 커밋 없음). 1장의 원본 `fetch`는 서브모듈(원본 저장소)의 원격이므로 그대로 둔다
-- [ ] 3.2 보고 예 문구가 현재 `ns port` 출력과 같은지 확인한다: 리허설 픽스처 테스트(`upstream-next.test.ts`)의 기대 메시지와 대조한다
-- [ ] 3.3 tech_stack 8장 요약과 단계가 어긋나지 않는지 대조한다(D20). 어긋나면 8장을 고치고 M6에 기록한다
-- [ ] 3.4 문서 검사 대상에 넣는다(D4)
-- [ ] 3.5 검증 V3을 수행하고 커밋한다 (`docs(P5-T03): finalize upstream sync guide`)
+- [x] 3.1 `docs/upstream-sync.md`를 D19 구성으로 고친다: 상태 줄 "확정", 0장에 서브모듈 초기화 절(사본에 서브모듈이 비어 있으면 `git submodule update --init`, 로컬 경로 원본이면 `git -c protocol.file.allow=always submodule update --init`, `npm ci`), 2장을 실패 유형 4종 절 + "그 밖의 보고" 절로 재구성(보고 예, 원인, 처리 순서, 명령, 리허설 단계 링크), "알려진 제약" 절(R-10, R-11), 부록(리허설 13단계 요약 링크, 실제 원본 확인 2026-11-23 새 커밋 없음). 1장의 원본 `fetch`는 서브모듈(원본 저장소)의 원격이므로 그대로 둔다
+- [x] 3.2 보고 예 문구가 현재 `ns port` 출력과 같은지 확인한다: 리허설 픽스처 테스트(`upstream-next.test.ts`)의 기대 메시지와 대조한다
+- [x] 3.3 tech_stack 8장 요약과 단계가 어긋나지 않는지 대조한다(D20). 어긋나면 8장을 고치고 M6에 기록한다
+- [x] 3.4 문서 검사 대상에 넣는다(D4)
+- [x] 3.5 검증 V3을 수행하고 커밋한다 (`docs(P5-T03): finalize upstream sync guide`)
+  - 구현 메모 (2026-11-26): (1) 2장을 네 유형 절(2.1 새 스킬·에이전트, 2.2 변환 불가 패턴, 2.3 낡은 오버레이, 2.4 남은 금지 토큰)과 2.5 그 밖의 보고로 나누고, 리허설에서 편했던 처리 순서를 머리에 적었다 (2) 보고 예는 `upstream-next.test.ts`의 기대 메시지(`OVERLAY_DRIFT`, `NEW_CALL`, `NEW_ROOT`, `NEW_FILE`, `UNREGISTERED`)와 `postcheck.ts`의 금지 토큰 형식에서 옮겼다 (3) 새로 더한 것: 0.1 서브모듈·개발 의존 절(plan 1.4 실측 문구), 4장 알려진 제약(R-10, R-11), 부록 A, 감시값 표의 `user-docs.test.ts` 행, 6장의 README·`npm version`·CHANGELOG (4) tech_stack 8장 머리와 2·5번에 0단계, README 대응표, 함께 묶을 파일을 더했다 (M6)
 
 ## 4. 호스트 가이드 (P5-T02)
 
