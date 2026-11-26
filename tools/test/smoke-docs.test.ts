@@ -45,14 +45,33 @@ function toRegex(src: string): RegExp {
 
 const patterns = SOURCES.flatMap((f) => phrases(fs.readFileSync(f, 'utf8')).map((p) => ({ re: toRegex(p), file: path.relative(REPO_ROOT, f) })));
 
-test('스모크 체크리스트의 고정 문구는 모두 렌더 조각·프로토콜 문구와 같다 (V7.3)', () => {
-  const dir = path.join(REPO_ROOT, 'docs', 'smoke');
+/**
+ * 고정 문구를 인용하는 사용자 문서 (Phase 5 D5). 디렉토리는 있으면 그 안의 .md 전부, 파일은 반드시 있어야 한다.
+ * 튜토리얼·호스트 가이드를 만드는 그룹에서 더한다.
+ */
+export const PHRASE_DOC_DIRS = ['docs/smoke', 'docs/tutorial', 'docs/hosts'];
+export const PHRASE_DOC_FILES: string[] = [];
+
+function phraseDocs(): string[] {
+  const out = PHRASE_DOC_DIRS.flatMap((d) => {
+    const dir = path.join(REPO_ROOT, d);
+    return fs.existsSync(dir) ? mdFiles(dir) : [];
+  });
+  for (const f of PHRASE_DOC_FILES) {
+    const p = path.join(REPO_ROOT, f);
+    assert.ok(fs.existsSync(p), `고정 문구 대조 대상이 없다: ${f}`);
+    out.push(p);
+  }
+  return out;
+}
+
+test('스모크 체크리스트·사용자 문서의 고정 문구는 모두 렌더 조각·프로토콜 문구와 같다 (V7.3, Phase 5 D5)', () => {
   let checked = 0;
   const bad: string[] = [];
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.md'))) {
-    for (const p of phrases(fs.readFileSync(path.join(dir, f), 'utf8'))) {
+  for (const f of phraseDocs()) {
+    for (const p of phrases(fs.readFileSync(f, 'utf8'))) {
       checked++;
-      if (!patterns.some((x) => x.re.test(p))) bad.push(`${f}: ${p}`);
+      if (!patterns.some((x) => x.re.test(p))) bad.push(`${path.relative(REPO_ROOT, f)}: ${p}`);
     }
   }
   assert.deepEqual(bad, []);
