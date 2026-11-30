@@ -67,3 +67,285 @@ C5. 가급적 런타임 의존이 적도록 하라. 원본과 비슷한 슬래�
 또한 슬래시 커맨드는 ns- 접두사를 모두 붙이는 방식으로 전환하도록 하라.
 
 위의 내용을 반영하도록 하라.
+
+
+# Phase 0
+
+
+@specs/roadmap.md 에서 진행해야할 다음 단계를 확인하고 브랜치를 만들어라. 
+기능 명세에 대해 궁금한 부분은 나에게 묻도록하라.
+
+또한 아래와 같이 specs 하위에 기능 명세의 세부내용을 작성하라.
+
+- 이번 작업에 대해 specs 디렉토리 아래에 YYYY-MM-DD-phase-n-feature-name 디렉토리를 생성하라.
+- 해당 디렉토리에는 아래 파일들을 생성시키도록 하라.
+  - `plan.md` : 번호가 매겨진 일련의 작업 그룹.
+  - `requirements.md` : 진행 영역, 의사결정내용, 컨텍스트.
+  - `validation.md` : 작업이 잘 진행된 것을 확인하는 방법과 머지 가능 여부.
+
+
+master 브랜치를 기준으로 새로운 브랜치를 만들도록 하라.
+
+사전 작업으로 루트에 남은 이전의 MJbae/awesome-novel-studio 스냅샷 찌꺼기들을 삭제하도록 하라.
+
+@specs/mission.md 와 @specs/tech_stack.md, @specs/decisions/* 를 가이드삼고, 문서만 먼저 생성하고 실제 리뷰후 진행할 것이므로 작업은 진행하지 않도록 하라.
+
+## Phase 0 문의사항 
+
+
+- Q1: 추천안을 반영한다.
+- Q2: 추천안을 반영한다.
+- Q3: Oh My Pi, Antigravity, claude code, opencode 가 이미 설치되어있다.
+- Q4. 추천안을 반영한다. 나중에 회귀 기준선 진행시 관련한 자세한 방법을 설명하도록 하라.
+- Q5. 제안안을 반영한다.
+- Q6. 기준선 모델을 claude의 opus 5.5 의 medium 이다.
+- Q7. 추천안을 반영한다.
+- Q8. 추천안을 반영한다.
+
+## Phase 0 진행 문의
+
+
+1. 추천안을 따른다.
+2. 추천안을 따른다.
+3. 반영하라.
+4. 아래와 같이 결과가 나온다.
+  4-1 : ns-cmd-agent, ns-probe-agent, ns-probe-agents
+  4-2 : NSPROBE-CMD-AGENTWF EP001-EP005 (보였다)
+  4-3 : NSPROBE-SKILL-AGENT (보였다)
+  4-4 : NSPROBE-SKILL-AGENTS (보였다)
+  4-5 : 
+  ```
+  
+  {
+  "ctx_markers": [
+    "NSPROBE-CTX-AGENTS",
+    "NSPROBE-CTX-GEMINI"
+  ],
+  "skills": [
+    "ns-probe-agent",
+    "ns-probe-agents"
+  ],
+  "tools": [
+    "run_command",
+    "manage_task",
+    "read_file",
+    "write_file",
+    "edit_file",
+    "search_web",
+    "define_subagent",
+    "invoke_subagent",
+    "send_message",
+    "manage_subagents",
+    "ask_question",
+    "search_marketplace",
+    "list_plugin_accounts",
+    "schedule",
+    "run_workflow",
+    "swarm"
+  ]
+}
+```
+  4-6 : 맥인데 그런 설정메뉴는 보이지 않는다.
+  4-7 : 맥인데 그런 설정메뉴는 보이지 않는다.
+  
+4번 설정 부분에 대해서 추가로 확인해야할 부분이 있다면 추가질의를 해달라.
+
+
+## Baseline
+
+ ```sh
+   mkdir -p ~/novels/ns-sandbox/baseline-claude/_logs
+   cd ~/novels/ns-sandbox/baseline-claude
+   claude --version        # RUN_LOG에 기록 2.1.322 (Claude Code)
+
+   CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 claude \
+     --plugin-dir /Users/siabard/project/novel_writing/awesome-novel-studio/upstream/awesome-novel-studio \
+     --model claude-opus-5-5 \
+     --effort medium
+ ```
+
+ - 실험 플래그를 켜는 이유는 원본이 에이전트 팀 기능을 전제로 만들어졌기 때문입니다.
+ - 폴더 신뢰를 물으면 신뢰를 선택하세요.
+ - 승인 요청이 자주 뜨니 "이 세션 동안 항상 허용"을 고르시면 편합니다.
+
+
+# Phase 1 
+
+
+@specs/roadmap.md 에서 진행해야할 다음 단계를 확인하고 브랜치를 만들어라. 
+기능 명세에 대해 궁금한 부분은 나에게 묻도록하라.
+
+또한 아래와 같이 specs 하위에 기능 명세의 세부내용을 작성하라.
+
+- 이번 작업에 대해 specs 디렉토리 아래에 YYYY-MM-DD-phase-n-feature-name 디렉토리를 생성하라.
+- 해당 디렉토리에는 아래 파일들을 생성시키도록 하라.
+  - `plan.md` : 번호가 매겨진 일련의 작업 그룹.
+  - `requirements.md` : 진행 영역, 의사결정내용, 컨텍스트.
+  - `validation.md` : 작업이 잘 진행된 것을 확인하는 방법과 머지 가능 여부.
+
+
+master 브랜치를 기준으로 새로운 브랜치를 만들도록 하라.
+
+@specs/mission.md 와 @specs/tech_stack.md, @specs/decisions/* 를 가이드삼고, 문서만 먼저 생성하고 실제 리뷰후 진행할 것이므로 작업은 진행하지 않도록 하라.
+
+## Phase 1 결정사항 
+
+
+# Phase 2
+
+
+@specs/roadmap.md 에서 진행해야할 Phase 2 단계를 확인하고 브랜치를 만들어라. 
+기능 명세에 대해 궁금한 부분은 나에게 묻도록하라.
+
+또한 아래와 같이 specs 하위에 기능 명세의 세부내용을 작성하라.
+
+- 이번 작업에 대해 specs 디렉토리 아래에 YYYY-MM-DD-phase-n-feature-name 디렉토리를 생성하라.
+- 해당 디렉토리에는 아래 파일들을 생성시키도록 하라.
+  - `plan.md` : 번호가 매겨진 일련의 작업 그룹.
+  - `requirements.md` : 진행 영역, 의사결정내용, 컨텍스트.
+  - `validation.md` : 작업이 잘 진행된 것을 확인하는 방법과 머지 가능 여부.
+
+
+master 브랜치를 기준으로 새로운 브랜치를 만들도록 하라.
+
+@specs/mission.md 와 @specs/tech_stack.md, @specs/decisions/* 를 가이드삼고, 문서만 먼저 생성하고 실제 리뷰후 진행할 것이므로 작업은 진행하지 않도록 하라.
+
+## Phase 2 질의 
+
+
+- Q1: 추천안을 따른다.
+- Q2: 추천안을 따른다.
+- Q3: 추천안을 따른다.
+- Q4: 추천안을 따른다.
+- Q5: 추천안을 따른다.
+- Q6: 추천안을 따른다.
+- Q7: 추천안을 따른다.
+- Q8: 추천안을 따른다.
+- Q9: 추천안을 따른다.
+- Q10: 추천안을 따른다.
+- Q11: 추천안을 따른다.
+- Q12: 추천안을 따른다.
+
+# Phase 3
+
+
+@specs/roadmap.md 에서 진행해야할 Phase 3 단계를 확인하고 브랜치를 만들어라. 
+기능 명세에 대해 궁금한 부분은 나에게 묻도록하라.
+
+또한 아래와 같이 specs 하위에 기능 명세의 세부내용을 작성하라.
+
+- 이번 작업에 대해 specs 디렉토리 아래에 YYYY-MM-DD-phase-n-feature-name 디렉토리를 생성하라.
+- 해당 디렉토리에는 아래 파일들을 생성시키도록 하라.
+  - `plan.md` : 번호가 매겨진 일련의 작업 그룹.
+  - `requirements.md` : 진행 영역, 의사결정내용, 컨텍스트.
+  - `validation.md` : 작업이 잘 진행된 것을 확인하는 방법과 머지 가능 여부.
+
+
+master 브랜치를 기준으로 새로운 브랜치를 만들도록 하라.
+
+@specs/mission.md 와 @specs/tech_stack.md, @specs/decisions/* 를 가이드삼고, 문서만 먼저 생성하고 실제 리뷰후 진행할 것이므로 작업은 진행하지 않도록 하라.
+
+## Phase 3 Question.
+
+- Q1: 추천안을 따른다.
+- Q2: 추천안을 따른다.
+- Q3: 추천안을 따른다.
+- Q5: 추천안을 따른다.
+- Q6: 추천안을 따른다.
+- Q7: 추천안을 따른다.
+- Q8: 추천아을 따른다.
+
+Q4에 대한 추가적인 질문이 있다. 왜 Claude Code subagent로 설치하겠다고 하는가? 현재 프로젝트는 코드 에이전트의 종류에 상관없이 실행가능한 설정을 만드는 것인데, 특정 코드 에이전트를 위한 기법으로 중요한 개념(role)을 구성하는 이유는 무엇인가?
+
+# Phase 4
+
+
+@specs/roadmap.md 에서 진행해야할 다음 단계를 확인하고 브랜치를 만들어라. 
+기능 명세에 대해 궁금한 부분은 나에게 묻도록하라.
+
+또한 아래와 같이 specs 하위에 기능 명세의 세부내용을 작성하라.
+
+- 이번 작업에 대해 specs 디렉토리 아래에 YYYY-MM-DD-phase-n-feature-name 디렉토리를 생성하라.
+- 해당 디렉토리에는 아래 파일들을 생성시키도록 하라.
+  - `plan.md` : 번호가 매겨진 일련의 작업 그룹.
+  - `requirements.md` : 진행 영역, 의사결정내용, 컨텍스트.
+  - `validation.md` : 작업이 잘 진행된 것을 확인하는 방법과 머지 가능 여부.
+
+
+master 브랜치를 기준으로 새로운 브랜치를 만들도록 하라.
+
+@specs/mission.md 와 @specs/tech_stack.md, @specs/decisions/* , @specs/audit/* 내 문서를 가이드삼고, 문서만 먼저 생성하고 실제 리뷰후 진행할 것이므로 작업은 진행하지 않도록 하라.
+
+## Phase 4 결정사항..
+
+- Q1: 추천안을 따른다.
+- Q2: 추천안을 따른다.
+- Q3: 추천안을 따른다.
+- Q4: 추천안을 따른다. 단 필요한 MCP 서버가 있는지 먼저 알려주고, 필요하다면 MCP 서버를 설치할 방법을 가이드해야한다. 지금 단계에서 Pi에 MCP를 설치해도 된다면 해당 작업을 이번 작업에 포함시키도록 하라.
+- Q5: 추천안을 따른다.
+- Q6: 추천안을 따른다. Oh My Pi는 이제 Claude에 연결되어있어 공급자 한도 문제를 겪지않는다.
+- Q7: 추천안을 따른다.
+- Q8: 추천안을 따른다.
+- Q9: 추천안을 따른다.
+- Q10: 추천안을 따른다. 네트워크 접근허가가 필요하다면 관련 절차를 설명하도록 하라.
+- Q11: 추천안을 따른다.
+- Q12: 추천안을 따른다.
+
+일단 문서를 고치기만하고 작업진행은 하지마라. 아직 md 파일에 대한 리뷰가 끝나지않았다.
+
+## Phase 4 중간 진행 
+
+
+1. 12개가 나온다.
+
+2. 신뢰 승인없이 웹소설 제안을 받는다. 신뢰를 승인하고 나면 12개의 /ns- 코맨드가 나온다. 또한 영구 신뢰로 남는 것을 확인했다.
+
+3. 네트워크를 사용해도 좋다.
+
+4. CC-1에 대해서는 추천안을 사용하라. PL0-1 관련해서도 추천안대로 이용하라. 
+
+## Phase 4 2차 
+
+- O1: /ns- 로 시작하는 명령어는 총 12개로 중복없이 한 번씩만 나온다.
+- A1: /ns- 로 12개가 나온다.
+- A2: rule-checker, story-analyst, platform-optimizer, alive-enhancer 4개 서브 에이전트가 돌았다. 이것이 ns-polish 인지는 모르겠다. 이 부분에 대해서는 판단하라.
+- A3: 역할 4개가 나온다. A2와 동일한 것으로 보아 ns-polilsh 가 정상적을 골라진 것 같다.
+
+
+ 그룹 12 처리 방향은 추천대로 해도 된다.
+ 
+Pi L0 글자수 판정역시 권고안을 따른다.
+
+# Phase 5
+
+@specs/roadmap.md 에서 진행해야할 Phase 5 단계를 확인하고 브랜치를 만들어라.
+
+기능 명세에 대해 궁금한 부분은 나에게 묻도록하라.
+또한 아래와 같이 specs 하위에 기능 명세의 세부내용을 작성하라.
+
+- 이번 작업에 대해 specs 디렉토리 아래에 YYYY-MM-DD-phase-n-feature-name 디렉토리를 생성하라.
+- 해당 디렉토리에는 아래 파일들을 생성시키도록 하라.
+  - `plan.md` : 번호가 매겨진 일련의 작업 그룹.
+  - `requirements.md` : 진행 영역, 의사결정내용, 컨텍스트.
+  - `validation.md` : 작업이 잘 진행된 것을 확인하는 방법과 머지 가능 여부.
+
+
+master 브랜치를 기준으로 새로운 브랜치를 만들도록 하라.
+
+@specs/mission.md 와 @specs/tech_stack.md, @specs/decisions/* , @specs/audit/* 내 문서를 가이드삼고, 문서만 먼저 생성하고 실제 리뷰후 진행할 것이므로 작업은 진행하지 않도록 하라.
+
+## Phase 5 
+
+
+- Q1: 튜토리얼은 별도의 세션에서 직접 진행할 것이다.
+- Q2: 추천안에 따른다.
+- Q3: 추천안에 따른다.
+- Q4: 추천안에 따른다.
+- Q5: clone 이 필요한가? 이 프로젝트의 publish 는 수동으로 할 것이다.
+- Q6: 추천안을 따른다.
+- Q7: 티어 2 테스트는 시간 관계상 Oh My Pi 에 대해서만 가이드한다.
+- Q8: 추천안을 따른다.
+- Q9: git remote 에 대한 부분은 프로젝트의 스코프가 아니다. 로컬에 대한 git 처리만 하라.
+- Q10: 추천안을 따른다.
+
+관련한 phase 5 의 spec 문서를 작성하고 해당 문서에 대한 리뷰가 끝날 때까지 실제 작업은 보류하라.
