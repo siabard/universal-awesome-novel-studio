@@ -43,11 +43,11 @@ flowchart LR
 
 ## 2. 교정 지침 (S2-T02)
 
-- [ ] 2.1 `extensions/skills/smell/references/rewrite-guide.md`를 쓴다
+- [x] 2.1 `extensions/skills/smell/references/rewrite-guide.md`를 쓴다
   - 원칙: 바꿔치기 금지(다른 상투구로 갈아 끼우지 않는다), 자르기 우선, 사람 흉내 금지(일부러 비문·오타를 넣지 않는다), 보존 대상(사건, 설정, 수치, 호칭, 대사의 화자, 보존 가드레일, 보이스표)
   - 범주 A ~ D마다 교정 전후 예시 하나 이상
   - MOBILE 상한(문장 40자, 문단 3줄, 대화 비율) 안에서 고치는 방법, SILENCE 키워드를 늘리지 않는 방법, HOOK 구간(화 마지막 500자) 처리
-- [ ] 2.2 테스트: 모든 범주에 예시가 있음, 예시의 "후" 문장과 카탈로그 "예"의 교정 후 문장이 `count` 패턴 7개에 걸리지 않음 (Q6)
+- [x] 2.2 테스트: 모든 범주에 예시가 있음, 예시의 "후" 문장과 카탈로그 "예"의 교정 후 문장이 `count` 패턴 7개에 걸리지 않음 (Q6)
 - [ ] 2.3 커밋: `feat(S2-T02): add smell rewrite guide`
 
 ## 3. 역할 정의 (S2-T03)
