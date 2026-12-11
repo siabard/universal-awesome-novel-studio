@@ -4,7 +4,7 @@
 > 작업 브랜치: `feature/smell-phase-0-audit` (기준: `feature/add-ai-smell-detector` @ `7d1130a`, Q1)
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) · [decisions/](../decisions/README.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **완료, 병합 승인 대기** (2026-12-11). Q1 ~ Q13, Q-F1 ~ Q-F3 모두 추천안으로 확정. 사용자 대조문 문단은 S2-T06 전으로 이월. 머지 판정: [validation.md](validation.md) V7.
+> 상태: **완료, 병합함** (2026-12-11, 사용자 승인 후 `feature/add-ai-smell-detector`로 fast-forward). Q1 ~ Q13, Q-F1 ~ Q-F3 모두 추천안으로 확정. 사용자 대조문 문단은 S2-T06 전으로 이월. 머지 판정: [validation.md](validation.md) V7.
 
 ## 1. 목적
 

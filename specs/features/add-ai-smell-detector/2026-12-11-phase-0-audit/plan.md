@@ -131,4 +131,4 @@ flowchart LR
 - [x] 7.3 roadmap.md S0의 S0-T01 ~ S0-T05를 `- [x]`로 바꾸고 requirements.md 상태를 갱신한다
 - [x] 7.4 validation.md의 결과 칸을 채우고 머지 판정(V7)을 기록한다
 - [x] 7.5 커밋: `docs(S0): mark S0 done and record exit checks`
-- [ ] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 병합한다. 이전 Phase처럼 fast-forward(`git merge --ff-only`)로 이력을 직선으로 유지한다
+- [x] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 병합한다. 이전 Phase처럼 fast-forward(`git merge --ff-only`)로 이력을 직선으로 유지한다

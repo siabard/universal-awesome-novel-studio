@@ -132,3 +132,5 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 결정(2026-12-11): 사용자 대조문 문단은 S2-T06(패턴 픽스처 작성) 착수 전까지 받는다. roadmap의 S0-T05를 완료로 표시하고 S2-T06 의존에 "사용자 대조문 문단"을 더했다. validation V5.2·V5.3·V7.3은 부분 PASS로 기록했다.
 - 결정(2026-12-11): validation V0.3(에이전트가 histories.md를 바꾸지 않음)은 사용자 지시로 기록을 덧붙였으므로 N/A로 처리했다.
 - 결과(2026-12-11): `npm run verify` 통과(test 443/443, port --dry-run 재현성, check R1 ~ R9 PASS). 금지 영역(`core`, `port`, `protocol`, `hosts`, `templates`, `extensions`, `upstream`) 변경 0건. 머지 판정은 "머지 가능, 사용자 승인 대기"다. 병합(plan 7.6)은 사용자 승인 뒤 fast-forward로 한다.
+- 지시(2026-12-11): 병합을 승인한다. `feature/add-ai-smell-detector`로 병합한다.
+- 결정(2026-12-11): `feature/smell-phase-0-audit`를 `feature/add-ai-smell-detector`로 fast-forward 병합한다(plan 7.6). 병합 전 마지막 커밋에 승인과 병합 기록을 넣었다. 다음 단계는 S1(`feature/smell-phase-1-extension-foundation`)이다.
