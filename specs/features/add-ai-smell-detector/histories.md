@@ -49,3 +49,40 @@
 - C4. 단위 테스트 + 픽스처 + 스모크(Claude Code, Pi L0, Oh My Pi).
 - C5. 0.2.0 (minor): CHANGELOG, README 명령 표, 튜토리얼 smell 단계, 주석 태그 `v0.2.0`.
 - C6. 아카이브 이동분은 헌장 작성 전에 첫 커밋으로 묶는다.
+
+# S0 작업 진행
+
+@specs/features/add-ai-smell-detector/roadmap.md 에서 진행해야할 다음 단계를 확인하고 브랜치를 만들어라. 
+기능 명세에 대해 궁금한 부분은 나에게 묻도록하라.
+
+또한 아래와 같이 specs 하위에 기능 명세의 세부내용을 작성하라.
+
+- 이번 작업에 대해 specs 디렉토리 아래에 YYYY-MM-DD-phase-n-feature-name 디렉토리를 생성하라.
+- 해당 디렉토리에는 아래 파일들을 생성시키도록 하라.
+  - `plan.md` : 번호가 매겨진 일련의 작업 그룹.
+  - `requirements.md` : 진행 영역, 의사결정내용, 컨텍스트.
+  - `validation.md` : 작업이 잘 진행된 것을 확인하는 방법과 머지 가능 여부.
+
+
+master 브랜치를 기준으로 새로운 브랜치를 만들도록 하라.
+
+@specs/features/add-ai-smell-detector/mission.md 와 @pecs/features/add-ai-smell-detector/tech_stack.md, @specs/features/add-ai-smell-detector/decisions/* 를 가이드삼고, 문서만 먼저 생성하고 실제 리뷰후 진행할 것이므로 작업은 진행하지 않도록 하라.
+
+
+## S0 결정사항
+
+S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`requirements.md`, `plan.md`, `validation.md`). 브랜치 `feature/smell-phase-0-audit`는 `feature/add-ai-smell-detector` @ `7d1130a`에서 땄다.
+
+- Q1: 추천안을 따른다. 브랜치는 `master`가 아니라 기준 브랜치 `feature/add-ai-smell-detector`에서 딴 현재 상태를 유지한다.
+- Q2: 추천안을 따른다. README·README_KO·index.html의 헌장 링크는 아카이브 경로로만 바꾸고, 새 헌장 소개는 S5-T03에서 한다.
+- Q3: 추천안을 따른다. 링크가 아닌 경로 언급 9곳(`port/`, `protocol/`, `hosts/`)은 그대로 두고 `specs/README.md`에 옛 경로 -> 새 경로 대응을 적는다.
+- Q4: 추천안을 따른다. `docs-links.test.ts` 필수 대상은 `specs/README.md`, `specs/archive/2026-11-20-universal/roadmap.md`, `specs/features/add-ai-smell-detector/roadmap.md`로 바꾼다.
+- Q5: 추천안을 따른다. 대응표는 `SKILL.md` 항목을 기본 행으로 두고, 디렉토리 행은 겹치면 통합, 겹치지 않으면 자기 행으로 둔다.
+- Q6: 추천안을 따른다. 표본은 저장소 10화 + `~/novels/ns-sandbox/p4/*/episode/`(읽기만, sha256으로 중복 제거).
+- Q7: 추천안을 따른다. 모델 편향은 기록만 하고 다른 모델 표본은 S6-T06에서 다룬다.
+- Q8: 추천안을 따른다. polish 전 원고가 없으므로 `07_rule-checker_report_*` 인용으로 polish가 이미 잡는 항목을 표시한다.
+- Q9: 추천안을 따른다. `count` 기준값은 화당 일치 줄 수(절대값)이고 화당 분량을 함께 기록한다.
+- Q10: 추천안을 따른다. `CLEAN` 판정의 MINOR 화당 상한은 잠정 3건, S0-T04에서 표본으로 확정하고 S4 뒤 조정할 수 있다.
+- Q11: 추천안을 따른다. 냄새 주입 원고는 항목별 합성 문단(양성 줄 + 근접 음성 줄)으로 새로 쓴다.
+- Q12: 추천안을 따른다. 대조문은 사용자 문단을 주로 쓰고, 1962년까지 사망한 작가의 근대 소설 원문 표기본 발췌로 보조한다.
+- Q13: 추천안을 따른다. S0 결과로 헌장 결정이 바뀌면 ADR-0021부터 쓰고 같은 커밋에서 헌장을 고친다.
