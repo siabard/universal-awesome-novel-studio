@@ -70,26 +70,26 @@ flowchart LR
 
 목표: core와 별개인 확장 정본을 렌더링·설치·검사 파이프라인 전체에 태운다. 이 Phase에서는 최소한의 smell 골격(빈 본문에 가까운 `SKILL.md`, 역할 정의 2개)으로 경로를 검증하고, 본문은 S2에서 쓴다.
 
-- [ ] **S1-T01** `extensions/` 레이아웃과 레지스트리 (ADR-0016)
+- [x] **S1-T01** `extensions/` 레이아웃과 레지스트리 (ADR-0016)
   - 산출물: `extensions/registry.ts`(`EXTENSION_SKILLS`, `EXTENSION_AGENTS`), `extensions/skills/smell/SKILL.md` 골격, `extensions/agents/smell-detector.md`·`smell-rewriter.md` 골격
   - DoD: 골격이 tech_stack 3장 규약(frontmatter, 금지 토큰, 링크)을 지킨다. `npm run port:dry`의 결과가 바뀌지 않는다.
   - 의존: S0 종료
-- [ ] **S1-T02** 정본 로더 확장
+- [x] **S1-T02** 정본 로더 확장
   - 산출물: 렌더러 입력(`Sources`)이 `core/`와 `extensions/`를 함께 읽는다. 이름이 겹치면 렌더링 오류
   - DoD: 확장 스킬·역할이 `.novel-studio/skills/`, `.novel-studio/agents/`에 렌더링된다. `{{NS_ROOT}}` 치환, `ns-invoke` 렌더링, 역할 정의 문단이 core와 같은 방식으로 적용된다(스냅샷 테스트).
   - 의존: S1-T01
-- [ ] **S1-T03** 노출 이름과 명령 파일
+- [x] **S1-T03** 노출 이름과 명령 파일
   - 산출물: `tools/lib/render/tree.ts`의 명령 목록과 `exposure.ts`의 기대 집합에 `EXTENSION_SKILLS` 추가. `templates/AGENTS.block.md` 명령 표 `/ns-smell` 행과 권장 순서
   - DoD: 5개 호스트의 노출 파일이 tech_stack 4장 표와 같다. 표와 레지스트리가 다르면 렌더링이 실패한다(위반 픽스처 테스트).
   - 의존: S1-T02
-- [ ] **S1-T04** 설치 수명주기
+- [x] **S1-T04** 설치 수명주기
   - DoD: 새 설치, `0.1.0` 설치본의 `update`(확장 파일 추가, 사용자 수정 보호), `uninstall`(확장 파일 제거, 소설 산출물과 `_workspace/smell/` 보존), 멱등성을 테스트로 확인한다.
   - 의존: S1-T03
-- [ ] **S1-T05** `ns check` 확장
+- [x] **S1-T05** `ns check` 확장
   - 산출물: R4 ~ R8 대상 확장, R10 `extensions-registry`. R11 `smell-catalog`은 카탈로그 파일이 생기는 S2-T01에서 켠다
   - DoD: 위반 픽스처(레지스트리 누락, core 이름 충돌, 금지 토큰, 깨진 링크, 잘못된 `ns-invoke`)마다 해당 검사가 실패한다.
   - 의존: S1-T02
-- [ ] **S1-T06** 출처와 라이선스 (ADR-0017)
+- [x] **S1-T06** 출처와 라이선스 (ADR-0017)
   - 산출물: `extensions/PROVENANCE.md`(저장소, 커밋, 라이선스, 대응표 요약과 `audit/llm-smells-mapping.md` 링크), `NOTICE`의 llm-smells MIT 저작권·허가 문구
   - DoD: `NOTICE`에 MIT 저작권 표기(Copyright (c) 2026 shitijkarsolia)와 허가 문구가 있다.
   - 의존: S0-T02

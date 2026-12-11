@@ -16,9 +16,9 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V1.1 | 레이아웃 | `find extensions -type f \| sort` | `extensions/registry.ts`, `extensions/skills/smell/SKILL.md`, `extensions/agents/smell-detector.md`, `extensions/agents/smell-rewriter.md` (그룹 6 뒤 `PROVENANCE.md` 추가) | |
+| V1.1 | 레이아웃 | `find extensions -type f \| sort` | `extensions/registry.ts`, `extensions/skills/smell/SKILL.md`, `extensions/agents/smell-detector.md`, `extensions/agents/smell-rewriter.md` (그룹 6 뒤 `PROVENANCE.md` 추가) | PASS 2026-12-11 |
 | V1.2 | 타입 검사 대상 | `npm run typecheck`, `tsconfig.json` 열람 | `extensions/**/*.ts`가 `include`에 있고 통과 | PASS 2026-12-11 |
-| V1.3 | 골격 규약 | 그룹 5 뒤 `node tools/ns.ts check`의 R4 ~ R7 | 확장 파일에서 실패 0건 | |
+| V1.3 | 골격 규약 | 그룹 5 뒤 `node tools/ns.ts check`의 R4 ~ R7 | 확장 파일에서 실패 0건 | PASS 2026-12-11: R4 ~ R7 PASS |
 | V1.4 | 골격 표시 | `extensions/skills/smell/SKILL.md` 열람 | 첫 단락에 "S2 전 골격, 실행하지 않는다"가 있고, 호출 블록 2개의 그룹·역할·출력 경로가 tech_stack 5.3과 같음 | PASS 2026-12-11 |
 | V1.5 | port 재현성 | `npm run port:dry` | "재현성 확인: 생성 결과가 커밋된 core/와 lock에 일치한다" | PASS 2026-12-11 (그룹 1 뒤) |
 
@@ -75,14 +75,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V7.1 | 전체 검증 | `npm run verify` | 통과 | |
-| V7.2 | 5개 호스트 빌드와 설치 검사 | 호스트마다 빈 디렉토리에 `install --host <h> --target /tmp/ns-s1-<h>` 후 `check --target` | 5개 모두 PASS, 노출 파일이 V3.1과 같음 | |
-| V7.3 | 금지 영역 | `git diff --stat BASE -- core port upstream protocol hosts` | 출력 없음 | |
-| V7.4 | 로드맵 | roadmap.md S1 | S1-T01 ~ S1-T06 `- [x]` | |
-| V7.5 | 커밋 메시지 | `git log --oneline BASE..HEAD` | 작업 커밋마다 `S1` 또는 `S1-Tnn` | |
+| V7.1 | 전체 검증 | `npm run verify` | 통과 | PASS 2026-12-11: typecheck, test 458/458, port --dry-run 재현성, check R1 ~ R10 PASS 10 |
+| V7.2 | 5개 호스트 빌드와 설치 검사 | 호스트마다 빈 디렉토리에 `install --host <h> --target /tmp/ns-s1-<h>` 후 `check --target` | 5개 모두 PASS, 노출 파일이 V3.1과 같음 | PASS 2026-12-11: 5개 호스트 모두 I1 ~ I8 PASS 8. 노출 파일 claude-code `.claude/skills/ns-smell/SKILL.md`, pi `.pi/skills/…`+`.pi/prompts/ns-smell.md`, oh-my-pi `.omp/skills/…`+`.omp/prompts/ns-smell.md`, antigravity `.agent/skills/…`, generic `.agents/skills/…` |
+| V7.3 | 금지 영역 | `git diff --stat BASE -- core port upstream protocol hosts` | 출력 없음 | PASS 2026-12-11 |
+| V7.4 | 로드맵 | roadmap.md S1 | S1-T01 ~ S1-T06 `- [x]` | PASS 2026-12-11 |
+| V7.5 | 커밋 메시지 | `git log --oneline BASE..HEAD` | 작업 커밋마다 `S1` 또는 `S1-Tnn` | PASS 2026-12-11: 7개 커밋 모두 표기. T02·T03은 한 커밋(histories 기록) |
 
 **머지 가능 조건**: V0 ~ V7이 모두 PASS 또는 사유가 적힌 N/A이고, 사용자가 승인했다. 조건을 만족하면 `feature/smell-phase-1-extension-foundation`을 `feature/add-ai-smell-detector`로 fast-forward 병합한다(plan 7.6).
 
 | 판정 | 날짜 | 메모 |
 |---|---|---|
-| | | |
+| 머지 가능, 사용자 승인 대기 | 2026-12-11 | V0 ~ V7 PASS. 정정 1건(tech_stack 5.3·ADR-0018의 L0 알림 문구), T02·T03 커밋 통합, 설치기 수정 0 |

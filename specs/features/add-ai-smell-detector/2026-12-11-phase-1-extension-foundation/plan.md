@@ -107,20 +107,20 @@ flowchart LR
   - I5: 정본 그룹 대조에 확장 스킬을 더한다
   - I6: 접두사 없는 확장 명령도 줄 출처 판정에 넣는다
 - [x] 5.5 위반 픽스처 테스트(`check-repo.test.ts`, `check-target.test.ts`): 레지스트리 누락, core 이름 충돌, 확장 문서의 금지 토큰, 깨진 `{{NS_ROOT}}` 링크, 잘못된 `ns-invoke`, 접두사 없는 `/smell`, 확장 없는 `0.1.0` 설치본(경고만)
-- [ ] 5.6 커밋: `feat(S1-T05): extend ns check to extensions`
+- [x] 5.6 커밋: `feat(S1-T05): extend ns check to extensions`
 
 ## 6. 출처와 라이선스 (S1-T06)
 
 - [x] 6.1 `extensions/PROVENANCE.md`를 쓴다: 저장소 URL, 기준 커밋 `a3c4da34f1f22f954d08317662a9df178d30c50a`, 원천 파일 sha256(대응표 머리와 같은 값), 라이선스(MIT), 이 저장소의 수용 방식(ADR-0017), 대응표 요약(범주별 처리 건수)과 [`audit/llm-smells-mapping.md`](../audit/llm-smells-mapping.md) 링크. 저장소 상대 링크로 쓴다(설치하지 않는 파일)
 - [x] 6.2 `NOTICE`에 llm-smells 절을 더한다 (Q10): 원본 출처 절과 같은 형식, `Copyright (c) 2026 shitijkarsolia`, MIT 허가 문구 전문
 - [x] 6.3 R4(금지 토큰)와 문서 링크 테스트가 `PROVENANCE.md`를 통과하는지 본다
-- [ ] 6.4 커밋: `docs(S1-T06): add llm-smells provenance and NOTICE`
+- [x] 6.4 커밋: `docs(S1-T06): add llm-smells provenance and NOTICE`
 
 ## 7. 마무리
 
-- [ ] 7.1 `npm run verify` 통과
-- [ ] 7.2 5개 호스트 `ns build` 결과에 `ns-smell` 노출 파일이 requirements 3.3 표대로 있고, 각 결과에 `ns check --target`이 통과한다 (S1 Exit)
-- [ ] 7.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
-- [ ] 7.4 roadmap.md S1의 S1-T01 ~ S1-T06을 `- [x]`로 바꾸고, requirements.md 상태, validation.md 결과·머지 판정, `histories.md`를 갱신한다
-- [ ] 7.5 커밋: `docs(S1): mark S1 done and record exit checks`
+- [x] 7.1 `npm run verify` 통과
+- [x] 7.2 5개 호스트 `ns build` 결과에 `ns-smell` 노출 파일이 requirements 3.3 표대로 있고, 각 결과에 `ns check --target`이 통과한다 (S1 Exit)
+- [x] 7.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
+- [x] 7.4 roadmap.md S1의 S1-T01 ~ S1-T06을 `- [x]`로 바꾸고, requirements.md 상태, validation.md 결과·머지 판정, `histories.md`를 갱신한다
+- [x] 7.5 커밋: `docs(S1): mark S1 done and record exit checks`
 - [ ] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다
