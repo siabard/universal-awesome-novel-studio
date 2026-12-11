@@ -204,3 +204,13 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 결정(2026-12-11, S2-T06): 대조문은 근대 소설 4편 발췌(각 59 ~ 60줄, 빈 줄 포함)와 사용자 문단 전문이다. 출처는 각 파일 머리 주석과 픽스처 `README.md`에 적고, 테스트는 머리 주석을 셈에서 뺀다. `judge` 항목 예시 문단은 패턴 대상이 아니므로 넣지 않았다(스모크는 S4).
 - 확인(2026-12-11, S2-T06): 픽스처 9개 × 패턴·대사 패턴을 `/usr/bin/grep -cE`(BSD 2.6.0, `LC_ALL=en_US.UTF-8`·`C`)와 `countLines`로 비교 720건, 차이 0. 대조문 5개 모두 `count` 검출 0건.
 - 결과(2026-12-11, S2 마무리): `npm run verify` 통과(test 470/470, port --dry-run 재현성, check R1 ~ R11 PASS 11). 5개 호스트 `install` 후 `check --target` 모두 PASS 8. 금지 영역(`core`, `port`, `upstream`, `protocol`, `hosts`) 변경 0건, 버전 0.1.0 유지. 머지 판정은 "머지 가능, 사용자 승인 대기"다.
+
+## S2 병합
+
+- 지시(2026-12-11): "승인합니다. 병합하고 S3 진행을 준비하라."
+- 결과(2026-12-11): `feature/smell-phase-2-smell-skill`을 `feature/add-ai-smell-detector`로 fast-forward 병합했다(`4ae9d69`). S2 requirements 상태, validation 머지 판정, plan 7.6을 갱신했다.
+
+## S3 준비
+
+- 결과(2026-12-11): 기준 `4ae9d69`에서 `feature/smell-phase-3-host-exposure` 브랜치를 만들고 S3 명세(`2026-12-11-phase-3-host-exposure/` requirements·plan·validation)를 썼다. 미결 사항 Q1 ~ Q9를 사용자 결정으로 올렸다.
+- 확인(2026-12-11): 개발 머신에 `claude` 2.1.345, `pi` 1.7.0, `omp` 19.4.11이 있고 Antigravity CLI(`agy`)는 없다. 실측 방법은 이전 기능의 `p3-host-load.md`(도구를 끈 print 실행의 이벤트로 판정)를 따른다.

@@ -98,4 +98,4 @@ flowchart LR
 - [x] 7.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
 - [x] 7.4 roadmap.md S2 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
 - [x] 7.5 커밋: `docs(S2): mark S2 done and record exit checks`
-- [ ] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다
+- [x] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다
