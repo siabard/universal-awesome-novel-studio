@@ -103,3 +103,60 @@ export function makeProject(profile: Profile, episodes = 5): string {
   writeFiles(dir, f);
   return dir;
 }
+
+/**
+ * smell 산출물 (S4-T01). 정상 경로 네 가지: EP001 CLEAN(교정 1회), EP002 RESIDUAL(교정 2회),
+ * EP003 `--report` 진단만, 파일 대상 f01 CLEAN(교정 없음). makeProject('ported') 디렉토리에 더한다.
+ */
+export function addSmell(dir: string): void {
+  const s = 'revision/_workspace/smell/';
+  const f: Record<string, string> = {
+    [`${s}smell_plan.md`]: [
+      '# smell 진행 기록',
+      '',
+      '## 대상',
+      '',
+      '- [x] EP001 CLEAN (attempt 2, backup ep001.r1.md)',
+      '- [x] EP002 RESIDUAL 4 (attempt 3, backup ep002.r1.md)',
+      '- [ ] EP003 (report SMELLY, attempt 1)',
+      '- [x] EPf01 CLEAN (attempt 1)',
+      '',
+      '## 파일 대상',
+      '',
+      '| 번호 | 경로 |',
+      '|---|---|',
+      '| f01 | drafts/외전-1.md |',
+      '',
+    ].join('\n'),
+  };
+  const diag = (id: string, a: number, v: string) => {
+    f[`${s}ep${id}/diagnosis-${a}.md`] = `# smell-detector 진단 EP${id} (attempt ${a})\n\n판정: ${v}\n`;
+  };
+  const fix = (id: string, a: number) => {
+    f[`${s}ep${id}/changes-${a}.md`] = `# smell-rewriter 변경 EP${id} (attempt ${a})\n\n| # | 항목 | 줄 | 교정 전 | 교정 후 |\n|---|---|---|---|---|\n`;
+  };
+  const groups = (id: string, rewrites: number) => {
+    f[`revision/_workspace/_status/smell-detect-ep${id}.md`] = statusFile(`smell-detect-ep${id}`, ['smell-detector']);
+    if (rewrites === 0) return;
+    const g = `smell-rewrite-ep${id}`;
+    f[`revision/_workspace/_status/${g}.md`] = statusFile(g, ['smell-rewriter']);
+    f[`revision/_workspace/_replies/${g}/smell-rewriter.md`] = `# smell-rewriter 응답 (${g}, attempt 1)\n\n교정 1건, 고치지 않음 0건\n`;
+  };
+  diag('001', 1, 'SMELLY');
+  fix('001', 1);
+  diag('001', 2, 'CLEAN');
+  f[`${s}backup/ep001.r1.md`] = '# 1화\n본문\n';
+  groups('001', 1);
+  diag('002', 1, 'SMELLY');
+  fix('002', 1);
+  diag('002', 2, 'SMELLY');
+  fix('002', 2);
+  diag('002', 3, 'SMELLY');
+  f[`${s}backup/ep002.r1.md`] = '# 2화\n본문\n';
+  groups('002', 2);
+  diag('003', 1, 'SMELLY');
+  groups('003', 0);
+  diag('f01', 1, 'CLEAN');
+  groups('f01', 0);
+  writeFiles(dir, f);
+}

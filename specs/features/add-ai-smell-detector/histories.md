@@ -278,3 +278,8 @@ feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 �
   - Q11: 결함이 난 호스트·화만 재실행, 카탈로그·교정 지침을 고쳤으면 세 호스트 EP001 재실행.
   - Q12: 알려진 제약은 `audit/smell-smoke-results.md`에 모으고 S5-T02로 넘긴다.
   - Q13: tech_stack 5.4 진행 기록 예시를 SKILL.md 형식으로 정정한다.
+
+## S4 착수
+
+- 결과(2026-12-11, S4-T01): `verify-project`에 V-X1(진행 기록), V-X2(진단 보고서), V-X3(교정 산출물)을 더했다. `ported`만, `{W}_workspace/smell/`이 없으면 N/A. 진행 기록 파서는 SKILL.md Step 0.3 형식(괄호 안 `attempt`·`backup`·`report`, 파일 대상 `EPf01`)을 읽는다. `expected.md` 1·3장, 4.4절, tech_stack 5.4 예시(Q13)·8.2를 고쳤다. 기존 P4 샌드박스는 PASS 22에 V-X N/A 3.
+- 결정(2026-12-11, S4-T01): 진행 기록의 `[x]` 대상은 마지막 진단 앞의 진단이 모두 `SMELLY`여야 한다(교정은 SMELLY일 때만 하므로). 재지정으로 덮어쓴 대상의 남은 옛 파일(attempt보다 큰 번호)은 형식만 보고 필수로 보지 않는다.

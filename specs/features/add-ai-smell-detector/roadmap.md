@@ -157,7 +157,7 @@ flowchart LR
 
 목표: 실제 호스트에서 smell -> polish를 완주하고 결함을 고친다.
 
-- [ ] **S4-T01** `verify-project`의 smell 산출물 검사
+- [x] **S4-T01** `verify-project`의 smell 산출물 검사
   - DoD: tech_stack 8.2의 구조 검사를 구현한다. `_workspace/smell/`이 없으면 검사를 건너뛴다(N/A). 위반 픽스처(보고서 누락, 첫 줄 형식 오류, 백업 누락)로 실패를 확인한다.
   - 의존: S2-T04
 - [ ] **S4-T02** 스모크 체크리스트

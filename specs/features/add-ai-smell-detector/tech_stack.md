@@ -126,7 +126,7 @@ flowchart TD
 
 ```
 {WORK_DIR}/_workspace/smell/
-├── smell_plan.md            # 진행 기록: - [x] EP001 CLEAN (attempt 2) / - [x] EP002 RESIDUAL 3 / - [ ] EP003
+├── smell_plan.md            # 진행 기록: - [x] EP001 CLEAN (attempt 2, backup ep001.r1.md) / - [x] EP002 RESIDUAL 3 (attempt 3, backup ep002.r1.md) / - [ ] EP003 (report SMELLY, attempt 1) / - [ ] EP004
 ├── backup/ep{NNN}.r{K}.md   # 교정 전 원고
 └── ep{NNN}/
     ├── diagnosis-{A}.md     # 진단 보고서
@@ -137,6 +137,7 @@ flowchart TD
 - 판정 `CLEAN`은 CRITICAL·MAJOR 0건이고 MINOR가 화당 3건 이하인 상태다. 같은 MINOR 항목이 한 화에서 3건 이상 판정되면 묶어 MAJOR 1건으로 센다([카탈로그 명세](audit/smell-catalog-spec.md) 2.2·3장, [ADR-0021](decisions/0021-catalog-pattern-grammar-and-dialogue-subtraction.md)).
 - 변경 보고서는 행마다 항목 ID, 줄 번호, 교정 전 문장, 교정 후 문장을 쓴다. 지운 문장은 교정 후 칸을 `(삭제)`로 쓴다.
 - 산출물 경로는 원본 `_workspace/` 규약과 겹치지 않는다. 블랙보드 신규 경로는 `_workspace/smell/` 하나만 더한다.
+- 진행 기록 줄 형식의 정본은 `extensions/skills/smell/SKILL.md` Step 0.3이다(괄호 안 `attempt`, `backup`, `report <판정>`, 파일 대상 `EPf01`과 `## 파일 대상` 표). 위 예시는 S4-T01에서 이 형식으로 정정했다(2026-12-11, S4 Q13).
 - 역할 출력 파일 이름은 `report`로 시작하지 않는다. Claude Code 2.1.345는 서브에이전트가 `report`로 시작하는 파일(`report-1.md`, `report.md`)을 쓰려 하면 "Subagents should return findings as text, not write report files"로 막는다(S3-T02 실측, `ep001-report-1.md`·`07_rule-checker_report_ep001.md`는 허용). 그래서 진단 보고서 파일명은 `diagnosis-{A}.md`다(2026-12-11 정정). `ns check` R7(invoke-schema)이 `ns-invoke` 블록의 `outputs` 파일 이름으로 이 규칙을 검사한다.
 
 ## 6. 카탈로그 (`smell-catalog.md`)
@@ -225,7 +226,7 @@ flowchart TD
 |---|---|---|
 | 단위 테스트 | 레지스트리·충돌 검사, 렌더링 스냅샷(5개 호스트 × 지원 수준), 설치·업데이트(0.1.0 -> 0.2.0)·제거, 카탈로그 파서와 문법 검사 | `npm test` |
 | 패턴 픽스처 | `tools/test/fixtures/smell/`의 냄새 주입 원고와 기대 검출 목록, 대조문 | `count`·`screen` 패턴의 일치 줄이 기대 목록과 같다. 대조문에서 `count` 항목은 검출 0건이다 |
-| 구조 검사 | `ns verify-project` | `_workspace/smell/smell_plan.md`가 있으면 완료 화마다 진단 보고서가 있고 첫 줄 형식이 맞는지, 교정한 화에 백업과 변경 보고서가 있는지 검사한다 |
+| 구조 검사 | `ns verify-project` | `_workspace/smell/smell_plan.md`가 있으면 완료 화마다 진단 보고서가 있고 첫 줄 형식이 맞는지, 교정한 화에 백업과 변경 보고서가 있는지 검사한다. 규칙 V-X1(진행 기록), V-X2(진단 보고서), V-X3(교정 산출물), `ported` 프로필만, smell 디렉토리가 없으면 N/A([expected.md](../../../examples/mini-novel/expected.md) 4.4) |
 | 스모크 | `docs/smoke/<host>.md`의 smell 절 | Claude Code L2, Pi L0, Oh My Pi L2에서 mini-novel 원고에 `/ns-smell EP001-EP005` -> `/ns-polish` 완주 |
 
 - `npm run verify`(typecheck + test + `port --dry-run` + check)가 통과해야 한다(MUST). `port --dry-run`의 결과가 이 기능 전과 같아야 한다.

@@ -31,17 +31,17 @@ flowchart LR
 
 ## 1. `verify-project` smell 검사 (S4-T01, Q1 ~ Q4, Q13)
 
-- [ ] 1.1 `tools/lib/verify/records.ts`에 smell 진행 기록 파서를 더한다: `## 대상`의 줄(`[x]`/`[ ]`, `EP{NNN}`·`EPf{NN}`, `CLEAN`/`RESIDUAL N`, 괄호 안 `attempt`·`backup`·`report <판정>`)과 `## 파일 대상` 표. 형식이 틀린 줄은 줄 번호와 함께 오류로 돌려준다
-- [ ] 1.2 진단 보고서 첫 줄·`판정:` 줄, 변경 보고서 첫 줄 파서를 더한다(응답 파일은 기존 `parseReplyHeader`)
-- [ ] 1.3 `rules.ts`에 `V-X1` 진행 기록, `V-X2` 진단 보고서, `V-X3` 교정 산출물을 더한다. `ported`만(D2), `{W}_workspace/smell/`이 없으면 N/A(D3), 대상은 진행 기록의 모든 줄(Q2), 판정 수준은 Q3
+- [x] 1.1 `tools/lib/verify/records.ts`에 smell 진행 기록 파서를 더한다: `## 대상`의 줄(`[x]`/`[ ]`, `EP{NNN}`·`EPf{NN}`, `CLEAN`/`RESIDUAL N`, 괄호 안 `attempt`·`backup`·`report <판정>`)과 `## 파일 대상` 표. 형식이 틀린 줄은 줄 번호와 함께 오류로 돌려준다
+- [x] 1.2 진단 보고서 첫 줄·`판정:` 줄, 변경 보고서 첫 줄 파서를 더한다(응답 파일은 기존 `parseReplyHeader`)
+- [x] 1.3 `rules.ts`에 `V-X1` 진행 기록, `V-X2` 진단 보고서, `V-X3` 교정 산출물을 더한다. `ported`만(D2), `{W}_workspace/smell/`이 없으면 N/A(D3), 대상은 진행 기록의 모든 줄(Q2), 판정 수준은 Q3
   - V-X1: `smell_plan.md`가 있고 읽힌다, 대상 줄이 하나 이상, 파일 대상 번호가 표에 있다. RESIDUAL·미완료 `[ ]`는 WARN
   - V-X2: 대상마다 `diagnosis-1` ~ `diagnosis-A`(A = 진행 기록의 attempt)가 있고 첫 줄의 EP·attempt가 맞고 `판정:` 줄이 있다. `[x] CLEAN`이면 마지막 보고서가 CLEAN, `RESIDUAL`이면 attempt 3이고 SMELLY, `report <판정>`이면 진단 1의 판정과 같다
   - V-X3: attempt ≥ 2인 대상은 `changes-1` ~ `changes-(A-1)`(첫 줄 형식), 진행 기록에 적힌 백업 파일, 응답 파일 `_replies/smell-rewrite-ep{NNN}/smell-rewriter.md`(첫 줄, 상태 파일 attempt와 같음)이 있다. `smell-detect-ep{NNN}`·`smell-rewrite-ep{NNN}` 상태 파일이 있으면 역할이 `done`이다. 교정 기록(`changes-*`)이 있는데 백업이 진행 기록에 없으면 FAIL
-- [ ] 1.4 `examples/mini-novel/expected.md` 3장 표에 V-X1 ~ V-X3 행을, 4장에 smell 진행 기록 읽는 법을 더한다(표와 `RULES` 대조 테스트 통과)
-- [ ] 1.5 테스트: `verify-fixture.ts`에 smell 산출물을 만드는 도우미를 더하고, `verify-project.test.ts`에 정상(CLEAN, RESIDUAL, report, 파일 대상) 1건과 위반 픽스처(보고서 누락, 첫 줄 형식 오류, 백업 누락, 판정 불일치, 응답 파일 attempt 불일치, 진행 기록 형식 오류)마다 해당 규칙만 FAIL인지, smell 디렉토리 없음·`upstream` 프로필이면 N/A인지 본다
-- [ ] 1.6 tech_stack 5.4 진행 기록 예시를 SKILL.md 형식으로 정정하고 8.2 구조 검사 행에 규칙 ID를 적는다(Q13)
-- [ ] 1.7 `npm run verify` 통과
-- [ ] 1.8 커밋: `feat(S4-T01): verify smell artifacts in verify-project`
+- [x] 1.4 `examples/mini-novel/expected.md` 3장 표에 V-X1 ~ V-X3 행을, 4장에 smell 진행 기록 읽는 법을 더한다(표와 `RULES` 대조 테스트 통과)
+- [x] 1.5 테스트: `verify-fixture.ts`에 smell 산출물을 만드는 도우미를 더하고, `verify-project.test.ts`에 정상(CLEAN, RESIDUAL, report, 파일 대상) 1건과 위반 픽스처(보고서 누락, 첫 줄 형식 오류, 백업 누락, 판정 불일치, 응답 파일 attempt 불일치, 진행 기록 형식 오류)마다 해당 규칙만 FAIL인지, smell 디렉토리 없음·`upstream` 프로필이면 N/A인지 본다
+- [x] 1.6 tech_stack 5.4 진행 기록 예시를 SKILL.md 형식으로 정정하고 8.2 구조 검사 행에 규칙 ID를 적는다(Q13)
+- [x] 1.7 `npm run verify` 통과
+- [x] 1.8 커밋: `feat(S4-T01): verify smell artifacts in verify-project`
 
 ## 2. 스모크 체크리스트 (S4-T02, Q5 ~ Q8)
 

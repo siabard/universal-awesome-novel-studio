@@ -9,10 +9,10 @@ import { findInvokeBlocks, parseInvoke } from '../lib/invoke.ts';
 import { workspaceBase } from '../lib/render/invoke.ts';
 import { GOLDEN_GROUPS, RULES, verifyProject, type Profile, type VerifyReport } from '../lib/verify/rules.ts';
 import { parseNovelConfig } from '../lib/verify/novel-config.ts';
-import { parsePlan, parseStatusFile, parseVerdict } from '../lib/verify/records.ts';
+import { parsePlan, parseSmellDiagnosis, parseSmellPlan, parseStatusFile, parseVerdict } from '../lib/verify/records.ts';
 import { main } from '../ns.ts';
 import { REPO_ROOT, tmpDir } from './helpers.ts';
-import { makeProject, TITLE } from './verify-fixture.ts';
+import { addSmell, makeProject, TITLE } from './verify-fixture.ts';
 
 const BASELINE = path.join(REPO_ROOT, 'examples', 'mini-novel', '_baseline', 'claude-code');
 const EXPECTED_MD = path.join(REPO_ROOT, 'examples', 'mini-novel', 'expected.md');
@@ -22,9 +22,11 @@ function statuses(r: VerifyReport): Record<string, string> {
 }
 
 const BLACKBOARD = ['V-C5', 'V-B1', 'V-B2', 'V-B3', 'V-B4'];
+const SMELL = ['V-X1', 'V-X2', 'V-X3'];
 
+/** smell을 실행하지 않은 프로젝트: smell 규칙은 두 프로필 모두 N/A (S4 D2, D3) */
 function allPass(profile: Profile): Record<string, string> {
-  return Object.fromEntries(RULES.map((r) => [r.id, profile === 'upstream' && BLACKBOARD.includes(r.id) ? 'N/A' : 'PASS']));
+  return Object.fromEntries(RULES.map((r) => [r.id, SMELL.includes(r.id) || (profile === 'upstream' && BLACKBOARD.includes(r.id)) ? 'N/A' : 'PASS']));
 }
 
 function detailsOf(r: VerifyReport, id: string): string[] {
@@ -54,7 +56,7 @@ test('실제 기준선: upstream 자동 판별, FAIL 0, 블랙보드·집필 규
   const io = bufferOutput();
   assert.equal(await main(['verify-project', BASELINE], io), 0);
   assert.match(io.stdout[1]!, /^프로필: upstream \(자동 판별\), 화수: EP001 ~ EP005$/);
-  assert.equal(io.stdout.at(-1), '합계: PASS 17, FAIL 0, WARN 0, N/A 5');
+  assert.equal(io.stdout.at(-1), '합계: PASS 17, FAIL 0, WARN 0, N/A 8');
 });
 
 test('--profile ported로 기준선을 강제하면 블랙보드·집필 규칙이 FAIL (V4.4)', async () => {
@@ -256,6 +258,79 @@ test('파서: novel-config 범위 표기, 진행 기록 구분자, 판정, 상�
   assert.equal(parseVerdict('결과 없음'), undefined);
   assert.equal(typeof parseStatusFile('# g\n- a: done (attempt 1)\nupdated: x\n'), 'object');
   assert.equal(typeof parseStatusFile('# g\n- a: ok\nupdated: x\n'), 'string');
+});
+
+/** smell 산출물을 더한 ported 프로젝트. RESIDUAL(EP002)과 report(EP003)가 있어 V-X1은 WARN이다 */
+function smellProject(): string {
+  const dir = makeProject('ported');
+  addSmell(dir);
+  return dir;
+}
+const SMELL_OK = { ...allPass('ported'), 'V-X1': 'WARN', 'V-X2': 'PASS', 'V-X3': 'PASS' };
+
+test('smell 정상 산출물: CLEAN·RESIDUAL·report·파일 대상. RESIDUAL만 WARN이고 upstream이면 N/A (S4 V1.2, V1.4)', () => {
+  const dir = smellProject();
+  const r = verify(dir);
+  assert.deepEqual(statuses(r), SMELL_OK, r.items.flatMap((i) => i.details).join(' | '));
+  assert.deepEqual(detailsOf(r, 'V-X1'), ['EP002: 잔여 검출 4건으로 끝났다 (revision/_workspace/smell/smell_plan.md:6)']);
+  // 미완료 [ ]도 WARN이고 구조 위반이 아니다
+  edit(dir, 'revision/_workspace/smell/smell_plan.md', (s) => s.replace('- [x] EPf01 CLEAN (attempt 1)', '- [x] EPf01 CLEAN (attempt 1)\n- [ ] EP004'));
+  assert.deepEqual(statuses(verify(dir)), SMELL_OK);
+  assert.ok(detailsOf(verify(dir), 'V-X1').some((d) => d.startsWith('EP004: 미완료 [ ]')));
+  // --episodes와 무관하게 진행 기록의 모든 대상을 본다
+  fs.rmSync(path.join(dir, 'revision', '_workspace', 'smell', 'ep002', 'diagnosis-3.md'));
+  assert.equal(statuses(verify(dir, undefined, 1))['V-X2'], 'FAIL');
+  assert.deepEqual(statuses(verify(smellProject(), 'upstream')), allPass('upstream'));
+});
+
+test('smell 위반: 보고서 누락, 첫 줄 형식, 판정 불일치, 백업 누락, 응답 attempt, 진행 기록 형식 — 해당 규칙만 FAIL (S4 V1.3)', () => {
+  const cases: [string, (dir: string) => void, string, RegExp][] = [
+    ['진단 보고서 누락', (d) => fs.rmSync(path.join(d, 'revision/_workspace/smell/ep001/diagnosis-2.md')), 'V-X2', /ep001\/diagnosis-2\.md가 없다/],
+    ['진단 첫 줄 형식', (d) => edit(d, 'revision/_workspace/smell/ep002/diagnosis-1.md', (s) => s.replace('# smell-detector 진단', '# 진단')), 'V-X2', /ep002\/diagnosis-1\.md: 첫 줄이/],
+    ['진단 첫 줄 attempt', (d) => edit(d, 'revision/_workspace/smell/ep002/diagnosis-2.md', (s) => s.replace('(attempt 2)', '(attempt 1)')), 'V-X2', /EP002, 2와 다르다/],
+    ['판정 줄 없음', (d) => edit(d, 'revision/_workspace/smell/ep003/diagnosis-1.md', (s) => s.replace('판정: SMELLY', '')), 'V-X2', /"판정: CLEAN\|SMELLY" 줄이 없다/],
+    ['CLEAN인데 마지막 판정 SMELLY', (d) => edit(d, 'revision/_workspace/smell/ep001/diagnosis-2.md', (s) => s.replace('CLEAN', 'SMELLY')), 'V-X2', /CLEAN인데 진단 2의 판정은 SMELLY/],
+    ['report 판정 불일치', (d) => edit(d, 'revision/_workspace/smell/smell_plan.md', (s) => s.replace('report SMELLY', 'report CLEAN')), 'V-X2', /report CLEAN인데 진단 1의 판정은 SMELLY/],
+    ['변경 보고서 누락', (d) => fs.rmSync(path.join(d, 'revision/_workspace/smell/ep002/changes-2.md')), 'V-X3', /ep002\/changes-2\.md가 없다/],
+    ['백업 파일 누락', (d) => fs.rmSync(path.join(d, 'revision/_workspace/smell/backup/ep001.r1.md')), 'V-X3', /backup\/ep001\.r1\.md가 없다/],
+    ['진행 기록에 백업 없음', (d) => edit(d, 'revision/_workspace/smell/smell_plan.md', (s) => s.replace(', backup ep001.r1.md', '')), 'V-X3', /EP001: 교정 기록이 있는데 진행 기록에 백업이 없다/],
+    ['응답 attempt 불일치', (d) => edit(d, 'revision/_workspace/_status/smell-rewrite-ep001.md', (s) => s.replace('(attempt 1)', '(attempt 2)')), 'V-X3', /attempt 1가 상태 파일의 attempt 2와 다르다/],
+    ['상태 파일 pending', (d) => edit(d, 'revision/_workspace/_status/smell-detect-ep003.md', (s) => s.replace(': done', ': pending')), 'V-X3', /smell-detect-ep003\.md: smell-detector가 pending/],
+    ['진행 기록 형식', (d) => edit(d, 'revision/_workspace/smell/smell_plan.md', (s) => s.replace('- [x] EPf01 CLEAN (attempt 1)', '- [x] EPf01 끝남')), 'V-X1', /smell_plan\.md:\d+행: 대상 줄 형식이 아니다/],
+    ['완료인데 attempt 없음', (d) => edit(d, 'revision/_workspace/smell/smell_plan.md', (s) => s.replace('EPf01 CLEAN (attempt 1)', 'EPf01 CLEAN')), 'V-X1', /완료 \[x\]인데 attempt가 없다/],
+    ['파일 대상 표 누락', (d) => edit(d, 'revision/_workspace/smell/smell_plan.md', (s) => s.replace('| f01 | drafts/외전-1.md |', '')), 'V-X1', /파일 대상 f01가 "## 파일 대상" 표에 없다/],
+  ];
+  for (const [name, mutate, id, detail] of cases) {
+    const dir = smellProject();
+    mutate(dir);
+    const r = verify(dir);
+    const want = { ...SMELL_OK, [id]: 'FAIL' };
+    assert.deepEqual(statuses(r), want, `${name}: ${r.items.flatMap((i) => i.details).join(' | ')}`);
+    assert.ok(detailsOf(r, id).some((d) => detail.test(d)), `${name}: ${detailsOf(r, id).join(' | ')}`);
+  }
+  // smell 디렉토리는 있는데 진행 기록이 없으면 세 규칙 모두 FAIL
+  const dir = smellProject();
+  fs.rmSync(path.join(dir, 'revision/_workspace/smell/smell_plan.md'));
+  assert.deepEqual(statuses(verify(dir)), { ...SMELL_OK, 'V-X1': 'FAIL', 'V-X2': 'FAIL', 'V-X3': 'FAIL' });
+});
+
+test('파서: smell 진행 기록과 진단 보고서', () => {
+  const p = parseSmellPlan('# smell\n\n## 대상\n\n- [x] EP001 CLEAN (attempt 2, backup ep001.r1.md)\n- [x] EP012 RESIDUAL 3 (attempt 3, backup ep012.r2.md)\n- [ ] EP004 (report SMELLY, attempt 1)\n- [ ] EP005 (backup ep005.r1.md)\n- [ ] EPf01\n\n## 파일 대상\n\n| 번호 | 경로 |\n|---|---|\n| f01 | drafts/외전-1.md |\n');
+  assert.deepEqual(p.errors, []);
+  assert.deepEqual(
+    p.entries.map(({ line: _, ...e }) => e),
+    [
+      { done: true, id: '001', outcome: 'CLEAN', attempt: 2, backup: 'ep001.r1.md' },
+      { done: true, id: '012', outcome: 'RESIDUAL', residual: 3, attempt: 3, backup: 'ep012.r2.md' },
+      { done: false, id: '004', report: 'SMELLY', attempt: 1 },
+      { done: false, id: '005', backup: 'ep005.r1.md' },
+      { done: false, id: 'f01' },
+    ],
+  );
+  assert.deepEqual([...p.files], [['f01', 'drafts/외전-1.md']]);
+  assert.equal(parseSmellPlan('## 대상\n- [ ] EP001 CLEAN\n- [x] EP002 (report CLEAN, attempt 1)\n').errors.length, 3);
+  assert.deepEqual(parseSmellDiagnosis('# smell-detector 진단 EPf01 (attempt 2)\n\n**판정:** SMELLY\n'), { id: 'f01', attempt: 2, verdict: 'SMELLY' });
+  assert.equal(parseSmellDiagnosis('# smell-detector 진단 EP001\n판정: CLEAN\n'), undefined);
 });
 
 test('사용법 오류: 디렉토리 없음, 인자 없음, --episodes 0, --profile x (V4.6)', async () => {

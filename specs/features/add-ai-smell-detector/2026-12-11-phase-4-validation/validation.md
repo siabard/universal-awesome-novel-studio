@@ -15,12 +15,12 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V1.1 | 규칙과 문서 일치 | `node --test tools/test/verify-project.test.ts` (expected.md 3장 == `RULES`) | V-X1 ~ V-X3이 표와 `RULES`에 같은 ID·대상·U/P로 있음 | |
-| V1.2 | 정상 산출물 | 같은 테스트의 정상 픽스처 (CLEAN, RESIDUAL, `--report`, 파일 대상 `f01`) | V-X1 ~ V-X3 FAIL 0. RESIDUAL·미완료 `[ ]`만 WARN (Q3) | |
-| V1.3 | 위반 픽스처 | 같은 테스트 | 보고서 누락 → V-X2, 첫 줄 형식 오류 → V-X2, 판정 불일치 → V-X2, 백업 누락 → V-X3, 응답 파일 attempt 불일치 → V-X3, 진행 기록 형식 오류 → V-X1. 각각 그 규칙만 FAIL | |
-| V1.4 | N/A 조건 | 같은 테스트 | `{W}_workspace/smell/` 없음 → V-X1 ~ V-X3 N/A. `upstream` 프로필 → N/A (D2, D3) | |
-| V1.5 | 기존 기준선 불변 | `node tools/ns.ts verify-project examples/mini-novel/_smoke/pi-L0` 등 기존 사본 | 기존 22개 규칙 결과가 바뀌지 않고 V-X1 ~ V-X3은 N/A | |
-| V1.6 | tech_stack 정정 | tech_stack 5.4·8.2 | 진행 기록 예시가 SKILL.md 형식, 8.2에 규칙 ID (Q13) | |
+| V1.1 | 규칙과 문서 일치 | `node --test tools/test/verify-project.test.ts` (expected.md 3장 == `RULES`) | V-X1 ~ V-X3이 표와 `RULES`에 같은 ID·대상·U/P로 있음 | PASS 2026-12-11 |
+| V1.2 | 정상 산출물 | 같은 테스트의 정상 픽스처 (CLEAN, RESIDUAL, `--report`, 파일 대상 `f01`) | V-X1 ~ V-X3 FAIL 0. RESIDUAL·미완료 `[ ]`만 WARN (Q3) | PASS 2026-12-11: test 473/473 |
+| V1.3 | 위반 픽스처 | 같은 테스트 | 보고서 누락 → V-X2, 첫 줄 형식 오류 → V-X2, 판정 불일치 → V-X2, 백업 누락 → V-X3, 응답 파일 attempt 불일치 → V-X3, 진행 기록 형식 오류 → V-X1. 각각 그 규칙만 FAIL | PASS 2026-12-11 |
+| V1.4 | N/A 조건 | 같은 테스트 | `{W}_workspace/smell/` 없음 → V-X1 ~ V-X3 N/A. `upstream` 프로필 → N/A (D2, D3) | PASS 2026-12-11 |
+| V1.5 | 기존 기준선 불변 | `node tools/ns.ts verify-project examples/mini-novel/_smoke/pi-L0` 등 기존 사본 | 기존 22개 규칙 결과가 바뀌지 않고 V-X1 ~ V-X3은 N/A | PASS 2026-12-11: P4 Claude Code L2 샌드박스 PASS 22, V-X1 ~ V-X3 N/A |
+| V1.6 | tech_stack 정정 | tech_stack 5.4·8.2 | 진행 기록 예시가 SKILL.md 형식, 8.2에 규칙 ID (Q13) | PASS 2026-12-11 |
 
 ## V2. 스모크 체크리스트 (S4-T02)
 

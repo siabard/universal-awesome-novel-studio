@@ -11,10 +11,14 @@ import {
   parsePlan,
   parseReplyHeader,
   parseResearchStatus,
+  parseSmellChanges,
+  parseSmellDiagnosis,
+  parseSmellPlan,
   parseStatusFile,
   parseVerdict,
   verdictInText,
   type ResearchStatus,
+  type SmellEntry,
   type StatusFile,
 } from './records.ts';
 
@@ -100,6 +104,21 @@ export const RULES: readonly RuleDef[] = [
     ported: true,
   },
   { id: 'V-B4', title: '리서치 모드 기록', targets: ['_workspace/00_research/_status.md'], upstream: false, ported: true },
+  { id: 'V-X1', title: 'smell 진행 기록', targets: ['{W}_workspace/smell/smell_plan.md'], upstream: false, ported: true },
+  { id: 'V-X2', title: 'smell 진단 보고서', targets: ['{W}_workspace/smell/ep{NNN}/diagnosis-{A}.md'], upstream: false, ported: true },
+  {
+    id: 'V-X3',
+    title: 'smell 교정 산출물',
+    targets: [
+      '{W}_workspace/smell/backup/ep{NNN}.r{K}.md',
+      '{W}_workspace/smell/ep{NNN}/changes-{A}.md',
+      '{W}_workspace/_replies/smell-rewrite-ep{NNN}/smell-rewriter.md',
+      '{W}_workspace/_status/smell-detect-ep{NNN}.md',
+      '{W}_workspace/_status/smell-rewrite-ep{NNN}.md',
+    ],
+    upstream: false,
+    ported: true,
+  },
 ];
 
 /** 원본 허용 플랫폼 (core/skills/create/SKILL.md Step 0.5) */
@@ -408,6 +427,9 @@ export function verifyProject(opts: VerifyOptions): VerifyReport {
   // V-B1 ~ V-B3 (ported) ------------------------------------------------------
   if (ported) verifyBlackboard({ read, at, vars, eps, research, item, varsMissing });
 
+  // V-X1 ~ V-X3 (ported, smell 확장) ------------------------------------------
+  if (ported) verifySmell({ read, at, vars, item, varsMissing });
+
   return {
     profile,
     profileAuto: opts.profile === undefined,
@@ -481,6 +503,132 @@ function verifyBlackboard({ read, at, vars, eps, research, item, varsMissing }: 
         else if (h.role !== role || h.group !== group) item('V-B3').fail(`${replyRel}: 첫 줄의 역할·그룹(${h.role}, ${h.group})이 다르다`);
         else if (attempt !== undefined && h.attempt !== attempt) item('V-B3').fail(`${replyRel}: attempt ${h.attempt}가 상태 파일의 attempt ${attempt}와 다르다`);
       }
+    }
+  }
+}
+
+interface SmellInput {
+  read: (rel: string) => string | undefined;
+  at: (rel: string) => string;
+  vars: Record<string, string>;
+  item: (id: string) => Item;
+  varsMissing: readonly string[];
+}
+
+const SMELL_IDS = ['V-X1', 'V-X2', 'V-X3'] as const;
+
+/**
+ * smell 산출물 구조 (S4-T01, S4 Q1 ~ Q4). smell은 선택 단계이므로 `{W}_workspace/smell/`이 없으면 N/A다.
+ * 대상은 smell_plan.md의 모든 줄이다(--episodes와 무관). 구조 위반은 FAIL, RESIDUAL·미완료는 WARN.
+ */
+function verifySmell({ read, at, vars, item, varsMissing }: SmellInput): void {
+  if (varsMissing.includes('work_dir')) {
+    for (const id of SMELL_IDS) item(id).na = 'novel-config.md에서 project.work_dir을 읽지 못해 smell 디렉토리를 정할 수 없다';
+    return;
+  }
+  const base = expand('{W}_workspace/', vars);
+  const smell = `${base}smell/`;
+  if (!fs.existsSync(at(smell))) {
+    for (const id of SMELL_IDS) item(id).na = `${smell}이 없다 (smell을 실행하지 않음)`;
+    return;
+  }
+  const planRel = `${smell}smell_plan.md`;
+  const text = read(planRel);
+  if (text === undefined) {
+    item('V-X1').fail(`${planRel}가 없다`);
+    for (const id of ['V-X2', 'V-X3']) item(id).fail(`${planRel}를 읽을 수 없어 대상을 정할 수 없다 (V-X1)`);
+    return;
+  }
+  const plan = parseSmellPlan(text);
+  for (const e of plan.errors) item('V-X1').fail(`${planRel}:${e}`);
+  if (plan.entries.length === 0) item('V-X1').fail(`${planRel}: "## 대상" 아래 대상 줄이 없다`);
+
+  const statusOf = (group: string): StatusFile | undefined => {
+    const r = parseStatusFile(read(`${base}_status/${group}.md`) ?? '');
+    return typeof r === 'string' ? undefined : r;
+  };
+
+  for (const e of plan.entries) {
+    const where = `${planRel}:${e.line}`;
+    const label = `EP${e.id}`;
+    if (e.id.startsWith('f') && !plan.files.has(e.id)) item('V-X1').fail(`${where}: 파일 대상 ${e.id}가 "## 파일 대상" 표에 없다`);
+    if (e.outcome === 'RESIDUAL') item('V-X1').warn(`${label}: 잔여 검출 ${e.residual}건으로 끝났다 (${where})`);
+    if (!e.done && e.report === undefined) item('V-X1').warn(`${label}: 미완료 [ ] (${where})`);
+
+    const dir = `${smell}ep${e.id}/`;
+    // 판정할 수 있는 대상만 시도 수를 정한다. 미완료는 있는 파일의 형식만 본다
+    const diagnoses = e.done ? (e.attempt ?? 0) : e.report !== undefined ? 1 : 0;
+    const corrections = e.done ? Math.max(0, (e.attempt ?? 1) - 1) : 0;
+
+    // V-X2: 진단 보고서
+    const verdicts = new Map<number, string | undefined>();
+    for (let k = 1; k <= 3; k++) {
+      const rel = `${dir}diagnosis-${k}.md`;
+      const body = read(rel);
+      if (body === undefined) {
+        if (k <= diagnoses) item('V-X2').fail(`${rel}가 없다 (${label} 진단 시도 ${k})`);
+        continue;
+      }
+      const d = parseSmellDiagnosis(body);
+      if (!d) item('V-X2').fail(`${rel}: 첫 줄이 "# smell-detector 진단 ${label} (attempt ${k})" 형식이 아니다`);
+      else if (d.id !== e.id || d.attempt !== k) item('V-X2').fail(`${rel}: 첫 줄의 대상·attempt(EP${d.id}, ${d.attempt})가 ${label}, ${k}와 다르다`);
+      else if (d.verdict === undefined) item('V-X2').fail(`${rel}: "판정: CLEAN|SMELLY" 줄이 없다`);
+      else verdicts.set(k, d.verdict);
+    }
+    checkSmellVerdicts(e, verdicts, diagnoses, where, item('V-X2'));
+
+    // V-X3: 교정 산출물
+    for (let k = 1; k <= 2; k++) {
+      const rel = `${dir}changes-${k}.md`;
+      const body = read(rel);
+      if (body === undefined) {
+        if (k <= corrections) item('V-X3').fail(`${rel}가 없다 (${label} 교정 시도 ${k})`);
+        continue;
+      }
+      const c = parseSmellChanges(body);
+      if (!c) item('V-X3').fail(`${rel}: 첫 줄이 "# smell-rewriter 변경 ${label} (attempt ${k})" 형식이 아니다`);
+      else if (c.id !== e.id || c.attempt !== k) item('V-X3').fail(`${rel}: 첫 줄의 대상·attempt(EP${c.id}, ${c.attempt})가 ${label}, ${k}와 다르다`);
+    }
+    const hasChanges = corrections > 0 || fs.existsSync(at(`${dir}changes-1.md`));
+    if (e.backup !== undefined) {
+      if (!new RegExp(`^ep${e.id}\\.r[1-9][0-9]*\\.md$`).test(e.backup)) item('V-X3').fail(`${where}: 백업 이름이 ep${e.id}.r{K}.md 형식이 아니다: ${e.backup}`);
+      else if (read(`${smell}backup/${e.backup}`) === undefined) item('V-X3').fail(`${smell}backup/${e.backup}가 없다 (${where})`);
+    } else if (hasChanges) item('V-X3').fail(`${label}: 교정 기록이 있는데 진행 기록에 백업이 없다 (${where})`);
+
+    const group = `smell-rewrite-ep${e.id}`;
+    const rewriteStatus = statusOf(group);
+    if (corrections > 0) {
+      const replyRel = `${base}_replies/${group}/smell-rewriter.md`;
+      const reply = read(replyRel);
+      const h = reply === undefined ? undefined : parseReplyHeader(reply);
+      const attempt = rewriteStatus?.roles.find((r) => r.role === 'smell-rewriter')?.attempt;
+      if (reply === undefined) item('V-X3').fail(`${replyRel}가 없다`);
+      else if (!h) item('V-X3').fail(`${replyRel}: 첫 줄이 "# smell-rewriter 응답 (${group}, attempt N)" 형식이 아니다`);
+      else if (h.role !== 'smell-rewriter' || h.group !== group) item('V-X3').fail(`${replyRel}: 첫 줄의 역할·그룹(${h.role}, ${h.group})이 다르다`);
+      else if (attempt !== undefined && h.attempt !== attempt) item('V-X3').fail(`${replyRel}: attempt ${h.attempt}가 상태 파일의 attempt ${attempt}와 다르다`);
+    }
+    if (e.done || e.report !== undefined) {
+      for (const [g, st] of [[`smell-detect-ep${e.id}`, statusOf(`smell-detect-ep${e.id}`)], [group, rewriteStatus]] as const) {
+        for (const r of st?.roles ?? []) if (r.status !== 'done') item('V-X3').fail(`${base}_status/${g}.md: ${r.role}가 ${r.status} (attempt ${r.attempt})`);
+      }
+    }
+  }
+}
+
+/** 진행 기록의 결과와 진단 보고서 판정이 맞는지 (V-X2) */
+function checkSmellVerdicts(e: SmellEntry, verdicts: ReadonlyMap<number, string | undefined>, diagnoses: number, where: string, x2: Item): void {
+  if (diagnoses === 0) return;
+  const last = verdicts.get(diagnoses);
+  if (e.report !== undefined && last !== undefined && last !== e.report) x2.fail(`${where}: report ${e.report}인데 진단 1의 판정은 ${last}다`);
+  if (e.outcome === 'CLEAN' && last !== undefined && last !== 'CLEAN') x2.fail(`${where}: CLEAN인데 진단 ${diagnoses}의 판정은 ${last}다`);
+  if (e.outcome === 'RESIDUAL') {
+    if (diagnoses !== 3) x2.fail(`${where}: RESIDUAL은 진단 시도 3까지 한 뒤의 결과다 (attempt ${diagnoses})`);
+    else if (last !== undefined && last !== 'SMELLY') x2.fail(`${where}: RESIDUAL인데 진단 3의 판정은 ${last}다`);
+  }
+  if (e.done) {
+    for (let k = 1; k < diagnoses; k++) {
+      const v = verdicts.get(k);
+      if (v !== undefined && v !== 'SMELLY') x2.fail(`${where}: 진단 ${k}의 판정이 ${v}인데 교정을 이어 갔다 (교정은 SMELLY일 때만)`);
     }
   }
 }

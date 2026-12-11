@@ -15,6 +15,7 @@ ADR-0008의 결과 동등성 다섯 기준을 항목으로 옮겼다.
 | 지정한 화수가 완주되었다 | V-E1 |
 | 판정 게이트(PASS/REWRITE/REVISE)가 실행되고 기록되었다 | V-J1 ~ V-J4 |
 | 블랙보드 상태가 완료로 남아 있다 | V-B1 ~ V-B4 |
+| (확장) `/ns-smell` 산출물 구조가 규약대로다. smell은 선택 단계라 `{W}_workspace/smell/`이 없으면 N/A | V-X1 ~ V-X3 |
 
 결과: 항목마다 `PASS`, `FAIL`, `WARN`, `N/A`. FAIL이 하나라도 있으면 종료 코드 `1`이다. WARN은 원본이 허용하는 결과(부분통과, 리서치 생략 등)이거나 확인할 수 없는 기록이며 실패가 아니다.
 
@@ -63,6 +64,9 @@ ADR-0008의 결과 동등성 다섯 기준을 항목으로 옮겼다.
 | V-B2 | 그룹 완료: 6장의 그룹마다 상태 파일이 있고 모든 역할 `done` | `_workspace/_status/*.md`, `{W}_workspace/_status/*.md` | N/A | O | `protocol/blackboard.md` 3.2, 4.1 |
 | V-B3 | 응답 파일: 응답 파일을 둔 역할의 첫 줄 `attempt`가 상태 파일과 같음 | `{W}_workspace/_replies/create-p2-ep{NNN}/episode-creator.md`, `{W}_workspace/_replies/polish-p2-ep{NNN}/revision-executor.md`, `{W}_workspace/_replies/polish-p3-ep{NNN}/revision-reviewer.md` | N/A | O | `protocol/blackboard.md` 6장 |
 | V-B4 | 리서치 모드 기록 | `_workspace/00_research/_status.md` | N/A | O | `protocol/research-fallback.md` 4장 |
+| V-X1 | smell 진행 기록: 대상 줄 형식(4.4), 파일 대상 번호가 표에 있음. `RESIDUAL`·미완료 `[ ]`는 WARN | `{W}_workspace/smell/smell_plan.md` | N/A | O | `extensions/skills/smell/SKILL.md` Step 0.3, 1.5 |
+| V-X2 | smell 진단 보고서: 진단 시도마다 파일, 첫 줄, `판정:` 줄, 진행 기록의 결과와 마지막 판정이 맞음 | `{W}_workspace/smell/ep{NNN}/diagnosis-{A}.md` | N/A | O | `extensions/agents/smell-detector.md` 보고서 형식 |
+| V-X3 | smell 교정 산출물: 교정 시도마다 변경 보고서, 백업, 응답 파일 첫 줄과 attempt, smell 그룹 상태 파일 `done` | `{W}_workspace/smell/backup/ep{NNN}.r{K}.md`, `{W}_workspace/smell/ep{NNN}/changes-{A}.md`, `{W}_workspace/_replies/smell-rewrite-ep{NNN}/smell-rewriter.md`, `{W}_workspace/_status/smell-detect-ep{NNN}.md`, `{W}_workspace/_status/smell-rewrite-ep{NNN}.md` | N/A | O | `extensions/skills/smell/SKILL.md` 1.3, `extensions/agents/smell-rewriter.md` |
 
 ## 4. 기록 파일 읽는 법
 
@@ -82,6 +86,21 @@ ADR-0008의 결과 동등성 다섯 기준을 항목으로 옮겼다.
 
 - verdict 파일·응답 파일: `판정` 뒤 열 글자 안의 `:` 다음에 처음 나오는 `PASS`, `REWRITE`, `REVISE`. 없으면 파일 안에 단어 `PASS`만 있는지(REWRITE·REVISE 없이) 본다.
 - `upstream`의 polish 판정: `fix_plan.md`의 그 화 항목 줄에 `PASS`가 있으면 PASS, `REVISE`만 있으면 WARN. 원본은 이 줄 형식을 정하지 않았다(`revision-executor`가 갱신). 판정이 줄에 없으면 FAIL이다.
+
+### 4.4 smell 기록 (V-X1 ~ V-X3, `ported`만)
+
+`{W}_workspace/smell/`이 없으면 세 항목 모두 N/A다. 있으면 `smell_plan.md`의 `## 대상` 아래 모든 줄을 본다(`--episodes`와 무관, 파일 대상 포함).
+
+| 줄 | 뜻 | 진단 보고서 | 교정 산출물 |
+|---|---|---|---|
+| `- [x] EP{NNN} CLEAN (attempt A, backup ep{NNN}.rK.md)` | 끝남. 교정이 없었으면 `backup` 없음 | `diagnosis-1` ~ `diagnosis-A`, 마지막은 `CLEAN`, 앞의 것은 `SMELLY` | `changes-1` ~ `changes-(A-1)`, 백업, 응답 파일 |
+| `- [x] EP{NNN} RESIDUAL N (attempt 3, backup …)` | 교정 2회 뒤에도 남음 (WARN) | `diagnosis-1` ~ `diagnosis-3`, 모두 `SMELLY` | `changes-1`, `changes-2`, 백업, 응답 파일 |
+| `- [ ] EP{NNN} (report <판정>, attempt 1)` | `--report`로 진단만 함 | `diagnosis-1`, 판정이 줄과 같음 | 없음 |
+| `- [ ] EP{NNN}`, `- [ ] EP{NNN} (backup …)` | 미완료 (WARN) | 있는 파일의 형식만 | 적힌 백업이 있어야 함 |
+
+- `{NNN}`은 세 자리 화 번호이거나 파일 대상 번호(`f01`)다. 파일 대상은 `## 파일 대상` 표(`| f01 | <경로> |`)에 있어야 한다.
+- 진단 보고서 첫 줄은 `# smell-detector 진단 EP{NNN} (attempt A)`, 변경 보고서 첫 줄은 `# smell-rewriter 변경 EP{NNN} (attempt A)`다. 판정은 `판정: CLEAN|SMELLY` 줄에서 읽는다.
+- smell 그룹 상태 파일 형식은 V-B1이 본다. 끝났거나 `--report`인 대상의 smell 그룹 역할이 `done`이 아니면 V-X3 FAIL이다.
 
 ## 5. 기준선 비교 항목 (스모크, Phase 4 D22)
 
