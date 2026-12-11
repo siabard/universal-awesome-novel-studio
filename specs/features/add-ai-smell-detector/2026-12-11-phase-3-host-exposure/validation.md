@@ -15,9 +15,9 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V1.1 | 조합 수 | `audit/smell-render-review.md` 표 | 5개 호스트 × 지원 수준 × stub/copy 전부 | |
-| V1.2 | 자리표시자 | 같은 표 | 남은 설치 시점 자리표시자 0건, `check --target` PASS | |
-| V1.3 | 인자 전달 | 같은 문서 대조 | `ns-smell`의 인자 줄이 같은 호스트의 `ns-polish`와 같은 방식 | |
+| V1.1 | 조합 수 | `audit/smell-render-review.md` 표 | 5개 호스트 × 지원 수준 × stub/copy 전부 | PASS 2026-12-11: 26개 |
+| V1.2 | 자리표시자 | 같은 표 | 남은 설치 시점 자리표시자 0건, `check --target` PASS | PASS 2026-12-11 |
+| V1.3 | 인자 전달 | 같은 문서 대조 | `ns-smell`의 인자 줄이 같은 호스트의 `ns-polish`와 같은 방식 | PASS 2026-12-11 |
 
 ## V2. 명령 확장과 인자 (S3-T02)
 

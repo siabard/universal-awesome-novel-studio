@@ -25,10 +25,10 @@ flowchart LR
 
 ## 1. 렌더 결과 검토 (S3-T01)
 
-- [ ] 1.1 `ns build`로 5개 호스트 × 지원 수준 × stub/copy를 저장소 밖에 만든다 (Q1)
-- [ ] 1.2 조합마다 smell 파일 목록(`.novel-studio/skills/smell/`, `agents/smell-*.md`, 호스트 노출 파일), 남은 설치 시점 자리표시자 수, `ns check --target` 결과를 표로 만든다
-- [ ] 1.3 호스트마다 기본 수준 stub의 `ns-smell` 스텁·명령 파일을 `ns-polish`와 줄 단위로 대조한다. 다른 줄이 이름·description·본문 경로뿐인지, 인자 줄(`argsToken`, `skillArgsToken`)이 같은 방식인지
-- [ ] 1.4 `audit/smell-render-review.md`를 쓴다
+- [x] 1.1 `ns build`로 5개 호스트 × 지원 수준 × stub/copy를 저장소 밖에 만든다 (Q1)
+- [x] 1.2 조합마다 smell 파일 목록(`.novel-studio/skills/smell/`, `agents/smell-*.md`, 호스트 노출 파일), 남은 설치 시점 자리표시자 수, `ns check --target` 결과를 표로 만든다
+- [x] 1.3 호스트마다 기본 수준 stub의 `ns-smell` 스텁·명령 파일을 `ns-polish`와 줄 단위로 대조한다. 다른 줄이 이름·description·본문 경로뿐인지, 인자 줄(`argsToken`, `skillArgsToken`)이 같은 방식인지
+- [x] 1.4 `audit/smell-render-review.md`를 쓴다
 - [ ] 1.5 커밋: `docs(S3-T01): record smell render review`
 
 ## 2. 샌드박스 (Q2)
