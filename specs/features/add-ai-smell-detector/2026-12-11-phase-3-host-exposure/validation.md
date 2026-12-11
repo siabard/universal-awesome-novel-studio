@@ -55,4 +55,4 @@
 
 | 판정 | 날짜 | 메모 |
 |---|---|---|
-| 머지 가능, 사용자 승인 대기 | 2026-12-11 | V0 ~ V5 PASS. 수정 1건(진단 보고서 `diagnosis-{A}.md`, Claude Code 서브에이전트 `report*` 쓰기 차단)과 R7 출력 이름 검사 추가. 남은 사용자 확인 1건(Claude Code TUI `/ns-sm` 자동완성)은 S4-T03으로 넘김 |
+| 머지 가능 → 사용자 승인, fast-forward 병합함 (`d036798`) | 2026-12-11 | V0 ~ V5 PASS. 수정 1건(진단 보고서 `diagnosis-{A}.md`, Claude Code 서브에이전트 `report*` 쓰기 차단)과 R7 출력 이름 검사 추가. 남은 사용자 확인 1건(Claude Code TUI `/ns-sm` 자동완성)은 S4-T03으로 넘김 |

@@ -68,4 +68,4 @@ flowchart LR
 - [x] 7.4 roadmap.md S3 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
 - [x] 7.5 커밋: `docs(S3): mark S3 done and record exit checks`
 - [x] 7.5a 최종 점검 보완: plan 체크 정리, S3 이월 항목(Claude Code TUI 자동완성, Pi L0 `[알림]`, `diagnosis-{A}.md` 기대 관찰)을 roadmap S4에 등록, V4.1 근거 보완, 출력 파일 이름 규칙을 R7 invoke-schema 검사로 강제(위반 픽스처 포함). 커밋: `fix(S3-T02): reject role outputs named report*`, `docs(S3): carry S3 leftovers into S4`
-- [ ] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다
+- [x] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다

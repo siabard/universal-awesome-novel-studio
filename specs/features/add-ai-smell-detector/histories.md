@@ -227,3 +227,36 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 결과(2026-12-11, S3 마무리): `npm run verify` 통과(test 470/470, check R1 ~ R11 PASS 11). 5개 호스트 `install` 후 `check --target` 모두 PASS 8. 금지 영역 변경 0건, 버전 0.1.0 유지. 머지 판정은 "머지 가능, 사용자 승인 대기". 사용자 확인 항목: Claude Code TUI `/ns-sm` 자동완성.
 - 지시(2026-12-11): S3 plan 최종 점검에서 나온 빠진 부분 1 ~ 6을 모두 진행하고 커밋.
 - 결과(2026-12-11, S3 최종 점검): plan 1.5·5.4 체크(5.4는 `1a3738a`에 합쳐짐). S3 이월 항목을 roadmap S4에 등록했다(S4-T02 기대 관찰에 `diagnosis-{A}.md`와 이월 항목, S4-T03 Claude Code TUI 자동완성 사용자 확인, S4-T04 Pi L0 `[알림]`). validation V4.1에 Pi·Oh My Pi는 수정 전 이름으로 실행했다는 근거를 보탰다. 출력 이름 규칙을 `validateInvoke`에 넣어 R7이 검사하게 했다(core·protocol 예시에는 걸리는 출력이 없다, V4.4).
+
+## S3 병합
+
+- 지시(2026-12-11): "승인과 병합을 하라."
+- 결과(2026-12-11): `feature/smell-phase-3-host-exposure`를 `feature/add-ai-smell-detector`로 fast-forward 병합했다(`d036798`). S3 requirements 상태, validation 머지 판정, plan 7.6은 S4 명세 커밋에서 갱신했다.
+
+
+# S4 작업 진행
+
+@specs/features/add-ai-smell-detector/roadmap.md 에서 진행해야할 다음 단계를 확인하고 브랜치를 만들어라. 
+기능 명세에 대해 궁금한 부분은 나에게 묻도록하라.
+
+또한 아래와 같이 specs 하위에 기능 명세의 세부내용을 작성하라.
+
+- 이번 작업에 대해 specs 디렉토리 아래에 YYYY-MM-DD-phase-n-feature-name 디렉토리를 생성하라.
+- 해당 디렉토리에는 아래 파일들을 생성시키도록 하라.
+  - `plan.md` : 번호가 매겨진 일련의 작업 그룹.
+  - `requirements.md` : 진행 영역, 의사결정내용, 컨텍스트.
+  - `validation.md` : 작업이 잘 진행된 것을 확인하는 방법과 머지 가능 여부.
+
+
+feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 만들도록 하라.
+
+@specs/features/add-ai-smell-detector/mission.md 와 @pecs/features/add-ai-smell-detector/tech_stack.md, @specs/features/add-ai-smell-detector/decisions/* 를 가이드삼고, 문서만 먼저 생성하고 실제 리뷰후 진행할 것이므로 작업은 진행하지 않도록 하라.
+
+결정사항에 대해서는 @specs/features/add-ai-smell-detector/histories.md 파일에 기록하라.
+
+## S4 준비
+
+- 결정(2026-12-11): 다음 단계는 S4(검증, S4-T01 ~ S4-T07)다. S3 종료 조건을 만족하고 병합했으므로 기준 `feature/add-ai-smell-detector` @ `d036798`에서 `feature/smell-phase-4-validation`을 만들었다.
+- 결과(2026-12-11): S4 명세(`2026-12-11-phase-4-validation/` requirements·plan·validation)를 썼다. 작업은 진행하지 않았다. 미결 사항 Q1 ~ Q13을 사용자 결정으로 올렸다(requirements.md 5장).
+- 확인(2026-12-11): `claude` 2.1.345, `pi` 1.7.0, `omp` 19.4.11. P4 샌드박스(`~/novels/ns-sandbox/p4/claude-code-L2` 등)가 남아 있고, Claude Code L2 샌드박스는 5화 완주·`verify-project` PASS 22 상태다. Oh My Pi P4 샌드박스는 EP001만 있다.
+- 발견(2026-12-11): smell 진행 기록 형식이 tech_stack 5.4 예시와 SKILL.md(괄호 안 `backup …`, 파일 대상 `EPf01`)에서 다르고, 기존 `parsePlan`은 `EPf01`을 읽지 못한다(Q13, plan 1.1). S3 샌드박스에는 기획·집필 산출물과 상태 파일이 없어 `verify-project` 전 항목을 판정할 수 없다(Q5).

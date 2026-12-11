@@ -5,7 +5,7 @@
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) 4장 · [ADR-0016](../decisions/0016-extensions-canonical-source.md), [ADR-0018](../decisions/0018-smell-run-model.md)
 > 이전 실측 방법: [p3-host-load.md](../../../archive/2026-11-20-universal/audit/p3-host-load.md) (이전 기능 Phase 3 호스트 로드 실측)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **완료, 병합 승인 대기** (2026-12-11). Q1 ~ Q9 모두 추천안으로 확정. 머지 판정: [validation.md](validation.md) V5.
+> 상태: **완료, 병합함** (2026-12-11, 사용자 승인 후 `feature/add-ai-smell-detector`로 fast-forward `d036798`). Q1 ~ Q9 모두 추천안으로 확정. 머지 판정: [validation.md](validation.md) V5.
 
 ## 1. 목적
 
