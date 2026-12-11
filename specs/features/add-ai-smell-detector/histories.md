@@ -134,3 +134,8 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 결과(2026-12-11): `npm run verify` 통과(test 443/443, port --dry-run 재현성, check R1 ~ R9 PASS). 금지 영역(`core`, `port`, `protocol`, `hosts`, `templates`, `extensions`, `upstream`) 변경 0건. 머지 판정은 "머지 가능, 사용자 승인 대기"다. 병합(plan 7.6)은 사용자 승인 뒤 fast-forward로 한다.
 - 지시(2026-12-11): 병합을 승인한다. `feature/add-ai-smell-detector`로 병합한다.
 - 결정(2026-12-11): `feature/smell-phase-0-audit`를 `feature/add-ai-smell-detector`로 fast-forward 병합한다(plan 7.6). 병합 전 마지막 커밋에 승인과 병합 기록을 넣었다. 다음 단계는 S1(`feature/smell-phase-1-extension-foundation`)이다.
+
+# S1 작업 진행
+
+- 지시(2026-12-11): roadmap에서 다음 단계를 확인하고 브랜치를 만든다.
+- 결정(2026-12-11): 다음 단계는 S1(확장 정본 기반, S1-T01 ~ S1-T06)이다. S0 종료 조건을 만족했으므로(S0 validation V7) 기준 브랜치 `feature/add-ai-smell-detector` @ `4f57dd6`에서 `feature/smell-phase-1-extension-foundation`을 만들었다.
