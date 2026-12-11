@@ -162,16 +162,16 @@ flowchart LR
   - 의존: S2-T04
 - [ ] **S4-T02** 스모크 체크리스트
   - 산출물: `docs/smoke/{claude-code,pi,oh-my-pi}.md`의 smell 절. 대상은 mini-novel 5화 원고, 순서는 `/ns-smell EP001-EP005 --report` -> `/ns-smell EP001-EP005` -> `/ns-polish`
-  - DoD: 단계별 기대 관찰(보고서 첫 줄, 백업 파일명, `smell_plan.md` 상태, 재실행 시 이어 가기)이 있다.
+  - DoD: 단계별 기대 관찰(보고서 첫 줄, 진단 보고서 파일명 `diagnosis-{A}.md`, 백업 파일명, `smell_plan.md` 상태, 재실행 시 이어 가기)이 있다. S3 이월 항목(Claude Code TUI `/ns-sm` 자동완성, Pi L0 `[알림]` 문장 출력)이 해당 호스트 절에 있다.
   - 의존: S4-T01
 - [ ] **S4-T03** 스모크: Claude Code (L2)
-  - DoD: 체크리스트를 완주하고 `verify-project`를 통과한다. 결과를 `audit/smell-smoke-results.md`에, 산출물 사본을 `examples/mini-novel/_smoke/claude-code-L2-smell/`에 남긴다.
+  - DoD: 체크리스트를 완주하고 `verify-project`를 통과한다. 결과를 `audit/smell-smoke-results.md`에, 산출물 사본을 `examples/mini-novel/_smoke/claude-code-L2-smell/`에 남긴다. TUI에서 `/ns-sm` 입력 시 `ns-smell`이 자동완성 목록에 보이는지 사용자가 확인한다(S3 이월, 폴더 신뢰 승인 필요).
   - 의존: S4-T02
 - [ ] **S4-T04** 스모크: Pi (L0)
-  - DoD: S4-T03과 같다. L0에서 역할 전환 선언과 블랙보드만으로 detector -> rewriter -> detector가 이어지는지 본다.
+  - DoD: S4-T03과 같다(자동완성 항목 제외). L0에서 역할 전환 선언과 블랙보드만으로 detector -> rewriter -> detector가 이어지는지 본다. 스킬 헤더의 L0 `[알림]` 문장을 출력하는지 기록한다(S3 이월, S3에서는 출력하지 않음).
   - 의존: S4-T02
 - [ ] **S4-T05** 스모크: Oh My Pi (L2)
-  - DoD: S4-T03과 같다.
+  - DoD: S4-T03과 같다(자동완성 항목 제외).
   - 의존: S4-T02
 - [ ] **S4-T06** 교정 품질 검토
   - 산출물: 세 호스트 변경 보고서에서 보존 위반(사건·수치·호칭·보이스 변경), 바꿔치기형 교정, `MOBILE` 상한 위반, 사람 흉내(일부러 넣은 비문)를 센 기록

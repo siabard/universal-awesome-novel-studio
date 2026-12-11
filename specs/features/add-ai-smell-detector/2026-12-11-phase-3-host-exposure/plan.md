@@ -29,7 +29,7 @@ flowchart LR
 - [x] 1.2 조합마다 smell 파일 목록(`.novel-studio/skills/smell/`, `agents/smell-*.md`, 호스트 노출 파일), 남은 설치 시점 자리표시자 수, `ns check --target` 결과를 표로 만든다
 - [x] 1.3 호스트마다 기본 수준 stub의 `ns-smell` 스텁·명령 파일을 `ns-polish`와 줄 단위로 대조한다. 다른 줄이 이름·description·본문 경로뿐인지, 인자 줄(`argsToken`, `skillArgsToken`)이 같은 방식인지
 - [x] 1.4 `audit/smell-render-review.md`를 쓴다
-- [ ] 1.5 커밋: `docs(S3-T01): record smell render review`
+- [x] 1.5 커밋: `docs(S3-T01): record smell render review` (`9dda88f`)
 
 ## 2. 샌드박스 (Q2)
 
@@ -53,7 +53,7 @@ flowchart LR
 - [x] 5.1 호스트마다 `/ns-smell EP001 --report`를 도구를 켜고 보내, 본문 읽기와 진단 역할 호출 시작까지 확인한다(턴 제한). 샌드박스 `git status`로 원고가 바뀌지 않았는지 본다
 - [x] 5.2 PTY에서 각 호스트 TUI의 `/ns-sm` 자동완성을 확인한다. 못 읽으면 사용자 확인 항목으로 남긴다
 - [x] 5.3 사용자 환경에 남은 기록(세션 기록 경로)을 적는다
-- [ ] 5.4 커밋: `docs(S3-T02): record smell host load and trigger checks`
+- [x] 5.4 커밋: `docs(S3-T02): record smell host load and trigger checks` (따로 만들지 않고 6.2 커밋 `1a3738a`에 함께 들어감. histories "S3 결정사항")
 
 ## 6. 결함 수정 (Q9)
 
@@ -67,4 +67,5 @@ flowchart LR
 - [x] 7.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
 - [x] 7.4 roadmap.md S3 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
 - [x] 7.5 커밋: `docs(S3): mark S3 done and record exit checks`
+- [x] 7.5a 최종 점검 보완: plan 체크 정리, S3 이월 항목(Claude Code TUI 자동완성, Pi L0 `[알림]`, `diagnosis-{A}.md` 기대 관찰)을 roadmap S4에 등록, V4.1 근거 보완, 출력 파일 이름 규칙을 R7 invoke-schema 검사로 강제(위반 픽스처 포함). 커밋: `fix(S3-T02): reject role outputs named report*`, `docs(S3): carry S3 leftovers into S4`
 - [ ] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다

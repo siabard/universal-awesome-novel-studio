@@ -225,3 +225,5 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 관찰(2026-12-11, S3-T02): Pi L0 실행이 스킬 헤더의 L0 `[알림]` 문장을 출력하지 않았다. S4 스모크 체크 항목으로 넘긴다.
 - 기록(2026-12-11): 커밋 `1a3738a`(fix(S3-T02))에 S3-T02 실측 기록(`audit/smell-host-load.md`, plan·validation·histories 갱신)도 함께 들어갔다. 커밋을 둘로 나누려 했으나 선택 범위를 잘못 지정했다.
 - 결과(2026-12-11, S3 마무리): `npm run verify` 통과(test 470/470, check R1 ~ R11 PASS 11). 5개 호스트 `install` 후 `check --target` 모두 PASS 8. 금지 영역 변경 0건, 버전 0.1.0 유지. 머지 판정은 "머지 가능, 사용자 승인 대기". 사용자 확인 항목: Claude Code TUI `/ns-sm` 자동완성.
+- 지시(2026-12-11): S3 plan 최종 점검에서 나온 빠진 부분 1 ~ 6을 모두 진행하고 커밋.
+- 결과(2026-12-11, S3 최종 점검): plan 1.5·5.4 체크(5.4는 `1a3738a`에 합쳐짐). S3 이월 항목을 roadmap S4에 등록했다(S4-T02 기대 관찰에 `diagnosis-{A}.md`와 이월 항목, S4-T03 Claude Code TUI 자동완성 사용자 확인, S4-T04 Pi L0 `[알림]`). validation V4.1에 Pi·Oh My Pi는 수정 전 이름으로 실행했다는 근거를 보탰다. 출력 이름 규칙을 `validateInvoke`에 넣어 R7이 검사하게 했다(core·protocol 예시에는 걸리는 출력이 없다, V4.4).

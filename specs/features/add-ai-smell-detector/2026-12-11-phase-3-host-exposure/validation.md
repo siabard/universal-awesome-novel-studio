@@ -37,9 +37,10 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V4.1 | 실행 시작 | 같은 문서 | 세 호스트에서 `/ns-smell EP001 --report`가 smell 본문을 읽고 진단 역할 호출에 들어감. 원고 무변경(`git status`) | PASS 2026-12-11: Claude Code는 진단 보고서 파일명 수정 뒤 통과(4장) |
+| V4.1 | 실행 시작 | 같은 문서 | 세 호스트에서 `/ns-smell EP001 --report`가 smell 본문을 읽고 진단 역할 호출에 들어감. 원고 무변경(`git status`) | PASS 2026-12-11: Claude Code는 진단 보고서 파일명 수정 뒤 통과(4장). Pi·Oh My Pi는 수정 전 이름(`report-1.md`)으로 실행했고 수정 뒤 다시 실행하지 않았다(바뀐 것은 출력 경로 문자열뿐). 새 이름 `diagnosis-{A}.md`는 S4 스모크(S4-T02 기대 관찰)에서 확인한다 |
 | V4.2 | 자동완성 | 같은 문서 | `/ns-sm` 입력 시 `ns-smell`이 보이는지 기록(또는 사용자 확인으로 넘긴 사유) | PASS 2026-12-11: Pi·Oh My Pi 확인. Claude Code는 폴더 신뢰 승인이 전역 상태를 바꿔 사용자 확인으로 넘김 |
 | V4.3 | 결함 수정 | `git log`, 같은 문서 | 결함이 있었다면 `extensions/` 수정과 재실측 결과가 있음. 없으면 N/A | PASS 2026-12-11: `report-{A}.md` → `diagnosis-{A}.md` |
+| V4.4 | 출력 이름 규칙 강제 | `npm test`(`invoke.test.ts`, `check-repo.test.ts` R7 위반 픽스처) | `ns-invoke` 출력 파일 이름이 `report`로 시작하면 R7이 실패한다 | PASS 2026-12-11 |
 
 ## V5. Exit Criteria와 머지 판정
 
@@ -54,4 +55,4 @@
 
 | 판정 | 날짜 | 메모 |
 |---|---|---|
-| 머지 가능, 사용자 승인 대기 | 2026-12-11 | V0 ~ V5 PASS. 수정 1건(진단 보고서 `diagnosis-{A}.md`, Claude Code 서브에이전트 `report*` 쓰기 차단). 남은 사용자 확인 1건: Claude Code TUI `/ns-sm` 자동완성 |
+| 머지 가능, 사용자 승인 대기 | 2026-12-11 | V0 ~ V5 PASS. 수정 1건(진단 보고서 `diagnosis-{A}.md`, Claude Code 서브에이전트 `report*` 쓰기 차단)과 R7 출력 이름 검사 추가. 남은 사용자 확인 1건(Claude Code TUI `/ns-sm` 자동완성)은 S4-T03으로 넘김 |
