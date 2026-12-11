@@ -122,6 +122,7 @@ S0에서는 **`extensions/`, `tools/lib/`, `templates/`, `core/`, `port/`, `prot
 ## 5. 미결 사항 (사용자 결정 필요)
 
 > 2026-12-11 사용자 결정: Q1 ~ Q13 모두 "추천" 열의 안을 채택한다. 기록: [histories.md](../histories.md) "S0 결정사항".
+> 2026-12-11 S0-T05 원천 결정: Q-F1 ~ Q-F3 모두 추천안 채택([fixture-sources.md](../audit/fixture-sources.md) 5.1). 근대 소설 대조문 4편 승인. 사용자 문단은 받으면 같은 문서에 기록하고 원천 승인을 마친다(plan 6.3).
 
 | ID | 질문 | 선택지 | 추천 |
 |---|---|---|---|
