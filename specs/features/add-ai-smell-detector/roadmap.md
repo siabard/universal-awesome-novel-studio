@@ -38,24 +38,24 @@ flowchart LR
 
 목표: 아카이브 이동 뒤 깨진 상태를 바로잡고, llm-smells를 한국어 웹소설 기준으로 걸러 카탈로그의 항목·등급·기준값을 정한다.
 
-- [ ] **S0-T01** 아카이브 이동 뒤 문서 링크와 테스트 정리
+- [x] **S0-T01** 아카이브 이동 뒤 문서 링크와 테스트 정리
   - 배경: `specs/` -> `specs/archive/2026-11-20-universal/` 이동(커밋 `d1c0158`)으로 상대 링크 72건이 깨졌고, `tools/test/docs-links.test.ts`가 `specs/roadmap.md`를 필수 대상으로 요구해 실패한다(2026-12-11 확인). 깨진 링크는 README·README_KO·CHANGELOG·index.html, `docs/`, `examples/mini-novel/`, 아카이브 안의 `../docs/` 같은 상위 경로 참조에 있다.
   - 산출물: 링크 갱신, 테스트의 필수 대상 목록 갱신, `specs/README.md`(헌장 위치 안내: 기능별 `features/`, 이전 헌장 `archive/`)
   - DoD: `npm test`가 통과한다. 아카이브 문서의 본문은 링크 경로 외에는 바꾸지 않는다.
   - 의존: 없음
-- [ ] **S0-T02** llm-smells 항목 대응표
+- [x] **S0-T02** llm-smells 항목 대응표
   - 산출물: `audit/llm-smells-mapping.md`. llm-smells `SKILL.md` Checklist A ~ G와 `archived/LLM_SMELLS_DIRECTORY.md` 1 ~ 6장의 모든 항목에 대해 채택 / 변형 / 제외, 제외 사유, 한국어 대응 표현, 대응 원본 축(BANNED, TRANS 5A ~ 5C, SUMMARY, UNIFORM, MOBILE 등)을 적는다. 기준 커밋은 `a3c4da3`이다.
   - DoD: 항목 누락이 없다. A ~ D 중 제외한 항목과 E ~ G 전체에 사유가 있다. 원본 축과 판정이 모순될 수 있는 항목(짧은 문장 vs `MOBILE`, 감정 대사 vs `VOICE`)이 따로 표시되어 있다.
   - 의존: 없음
-- [ ] **S0-T03** 실제 AI 원고 표본 조사
+- [x] **S0-T03** 실제 AI 원고 표본 조사
   - 산출물: `audit/smell-corpus-survey.md`. `examples/mini-novel/_baseline/claude-code/`와 `_smoke/*/`의 에피소드 원고(모두 모델이 쓴 글)에서 S0-T02 후보 항목의 화당 출현 수를 세고, 모델·호스트별 차이와 한국어에서만 보이는 새 후보를 기록한다. 원본 polish 전후 원고가 모두 있으면 polish가 이미 걷어 내는 항목도 표시한다.
   - DoD: 후보 항목마다 화당 출현 수(최소·최대·중앙값)가 있다. 셀 때 쓴 명령은 tech_stack 6.2 문법을 따른 `grep -cE`다. 원고는 읽기만 한다.
   - 의존: S0-T02
-- [ ] **S0-T04** 카탈로그 명세 확정
+- [x] **S0-T04** 카탈로그 명세 확정
   - 산출물: `audit/smell-catalog-spec.md`. 확정 항목 목록(ID, 범주, 등급, 방식 `count`/`screen`/`judge`, 패턴, 기준값, 대응 축), `CLEAN` 판정의 MINOR 화당 상한, 대사·서술 구분 규칙, `MOBILE`·`VOICE`·`SILENCE`와의 충돌 처리 규칙
   - DoD: 모든 `count` 항목의 기준값이 S0-T03 표본 수치로 설명된다. 원본 축과의 모순이 0건이다(mission 원칙 2).
   - 의존: S0-T03
-- [ ] **S0-T05** 픽스처 원천 결정
+- [x] **S0-T05** 픽스처 원천 결정 (사용자 대조문 문단은 S2-T06 착수 전까지 받는다. 2026-12-11 이월, histories "S0 마무리")
   - 산출물: 냄새 주입 원고의 작성 방식(mini-novel 원고 발췌에 항목별 문장 주입 또는 새로 작성), 대조문 출처(저작권 만료 근대 소설 발췌 또는 사용자 제공 문단)와 저작권 확인 기록
   - DoD: 대조문 출처마다 저작권 상태 근거가 있다. 사용자가 원천을 승인했다.
   - 의존: S0-T04
@@ -126,7 +126,7 @@ flowchart LR
 - [ ] **S2-T06** 패턴 픽스처 테스트
   - 산출물: `tools/test/fixtures/smell/`(냄새 주입 원고, 기대 검출 목록, 대조문), 테스트 파일
   - DoD: `count`·`screen` 패턴의 일치 줄이 기대 목록과 같다. 대조문에서 `count` 항목 검출이 0건이다. 줄 수 기준(`grep -c`와 같은 의미)으로 센다.
-  - 의존: S2-T01, S0-T05
+  - 의존: S2-T01, S0-T05, 사용자 대조문 문단(S0-T05에서 이월)
 
 **Exit Criteria**: `npm run verify`가 통과한다. 카탈로그 검사와 패턴 픽스처 테스트가 통과한다.
 

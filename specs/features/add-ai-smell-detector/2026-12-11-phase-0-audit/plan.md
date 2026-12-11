@@ -28,7 +28,7 @@ flowchart LR
 - [x] 0.1 `feature/add-ai-smell-detector`(`7d1130a`)에서 `feature/smell-phase-0-audit` 브랜치를 만든다 (Q1)
 - [x] 0.2 `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/`에 `requirements.md`, `plan.md`, `validation.md`를 작성한다
 - [x] 0.3 사용자 리뷰를 받고 미결 사항 Q1 ~ Q13의 답을 requirements.md에 반영한다. Q1이 (b)면 `master`에서 브랜치를 다시 따고 `d1c0158`, `7d1130a`, 이 명세 커밋을 옮긴다
-- [ ] 0.4 사용자의 착수 지시를 받는다
+- [x] 0.4 사용자의 착수 지시를 받는다 (2026-12-11)
 
 ## 1. 아카이브 이동 뒤 링크·테스트 정리 (S0-T01)
 
@@ -117,18 +117,18 @@ flowchart LR
 
 - [x] 6.1 냄새 주입 원고 작성 방식을 문서로 정한다 (Q11)
   - (a)면: `count`·`screen` 항목마다 양성 줄과 근접 음성 줄을 몇 줄씩 둘지, 기대 검출 목록의 형식(항목 ID, 줄 번호), 파일 하나로 둘지 범주별로 나눌지
-- [ ] 6.2 대조문 출처를 정한다 (Q12) — 근대 소설 후보 정리 완료(2026-12-11, `audit/fixture-sources.md`). 사용자 문단과 Q-F1 ~ Q-F3 결정 대기
+- [x] 6.2 대조문 출처를 정한다 (Q12) — 근대 소설 4편 확정(2026-12-11, `audit/fixture-sources.md` 5.1). 사용자 문단은 S2-T06 전으로 이월
   - 사용자 문단: 분량, 저장소 커밋과 MIT·Apache 라이선스 아래 배포 동의 방식
   - 근대 소설: 후보 작품과 작가 사망 연도(1962년까지 사망한 작가), 원문 판본과 출처(위키문헌 등), 현대어 교정본을 쓰지 않는 이유(편집자 권리 문제 회피)
-- [ ] 6.3 `audit/fixture-sources.md`를 쓰고 사용자 승인을 받는다. 승인 날짜와 범위를 requirements.md 5장에 기록한다
+- [x] 6.3 `audit/fixture-sources.md`를 쓰고 사용자 승인을 받는다. 승인 날짜와 범위를 requirements.md 5장에 기록한다
   - 이 그룹에서 픽스처 파일 자체는 만들지 않는다(S2-T06)
-- [ ] 6.4 커밋: `docs(S0-T05): decide fixture sources`
+- [x] 6.4 커밋: `docs(S0-T05): decide fixture sources`
 
 ## 7. 마무리
 
-- [ ] 7.1 `npm run verify`를 실행해 통과를 확인한다
-- [ ] 7.2 `git diff --stat feature/add-ai-smell-detector -- core port protocol hosts templates extensions upstream`가 비어 있음을 확인한다. `tools/`의 변경은 `tools/test/docs-links.test.ts`, `tools/test/render/fragments.test.ts` 두 개뿐이다(D1)
-- [ ] 7.3 roadmap.md S0의 S0-T01 ~ S0-T05를 `- [x]`로 바꾸고 requirements.md 상태를 갱신한다
-- [ ] 7.4 validation.md의 결과 칸을 채우고 머지 판정(V7)을 기록한다
-- [ ] 7.5 커밋: `docs(S0): mark S0 done and record exit checks`
+- [x] 7.1 `npm run verify`를 실행해 통과를 확인한다
+- [x] 7.2 `git diff --stat feature/add-ai-smell-detector -- core port protocol hosts templates extensions upstream`가 비어 있음을 확인한다. `tools/`의 변경은 `tools/test/docs-links.test.ts`, `tools/test/render/fragments.test.ts` 두 개뿐이다(D1)
+- [x] 7.3 roadmap.md S0의 S0-T01 ~ S0-T05를 `- [x]`로 바꾸고 requirements.md 상태를 갱신한다
+- [x] 7.4 validation.md의 결과 칸을 채우고 머지 판정(V7)을 기록한다
+- [x] 7.5 커밋: `docs(S0): mark S0 done and record exit checks`
 - [ ] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 병합한다. 이전 Phase처럼 fast-forward(`git merge --ff-only`)로 이력을 직선으로 유지한다

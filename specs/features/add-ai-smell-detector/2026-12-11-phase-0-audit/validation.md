@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | V0.1 | 브랜치 기준 | `git merge-base --is-ancestor 7d1130a HEAD && echo ok` | `ok` (Q1 (a)). Q1이 (b)면 `master`가 조상이고 아카이브 이동·헌장 커밋이 옮겨져 있음 | PASS 2026-12-11: `ok`, Q1 (a) 확정 |
 | V0.2 | 미결 사항 답 | requirements.md 5장 열람 | Q1 ~ Q13에 답과 날짜가 있음 | PASS 2026-12-11: 모두 추천안 |
-| V0.3 | 사용자 파일 보존 | `git diff BASE -- specs/features/add-ai-smell-detector/histories.md` | 에이전트 커밋이 이 파일을 바꾸지 않음 (사용자 커밋만) | |
+| V0.3 | 사용자 파일 보존 | `git diff BASE -- specs/features/add-ai-smell-detector/histories.md` | 에이전트 커밋이 이 파일을 바꾸지 않음 (사용자 커밋만) || N/A 2026-12-11: 사용자 지시("결정사항은 histories.md에 기록하라", S0 착수)로 에이전트가 이 파일에 기록을 덧붙였다. 사용자가 쓴 줄은 바꾸지 않았다 |
 
 ## V1. 링크·테스트 정리 (S0-T01)
 
@@ -72,31 +72,31 @@
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
 | V5.1 | 주입 원고 방식 | `audit/fixture-sources.md` | Q11 결정대로 양성·근접 음성 줄 수, 기대 검출 목록 형식, 파일 구성이 정해져 있음 | PASS 2026-12-11: fixture-sources 7장 |
-| V5.2 | 대조문 저작권 | 같은 문서 | 출처마다 작가·작품·사망 연도(1962년까지), 원문 판본과 출처, 판단 근거가 있음. 사용자 문단이면 배포 동의 기록이 있음 | |
-| V5.3 | 사용자 승인 | requirements.md 5장 | 승인 날짜와 승인 범위가 기록됨 | |
-| V5.4 | 픽스처 미작성 | `git diff --stat BASE -- tools/test/fixtures` | 출력 없음 (S2-T06에서 작성) | |
+| V5.2 | 대조문 저작권 | 같은 문서 | 출처마다 작가·작품·사망 연도(1962년까지), 원문 판본과 출처, 판단 근거가 있음. 사용자 문단이면 배포 동의 기록이 있음 || 부분 PASS 2026-12-11: 근대 소설 4편은 작가·사망 연도·판 ID·라이선스 틀·판단 근거 기록. 사용자 문단의 배포 동의는 문단을 받을 때 기록(S2-T06 전, histories "S0 마무리") |
+| V5.3 | 사용자 승인 | requirements.md 5장 | 승인 날짜와 승인 범위가 기록됨 || 부분 PASS 2026-12-11: Q-F1 ~ Q-F3 승인과 근대 소설 4편 승인 기록. 사용자 문단 승인은 이월 |
+| V5.4 | 픽스처 미작성 | `git diff --stat BASE -- tools/test/fixtures` | 출력 없음 (S2-T06에서 작성) || PASS 2026-12-11: 출력 없음 |
 
 ## V6. 범위 준수
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V6.1 | 금지 영역 무변경 | `git diff --stat BASE -- core port protocol hosts templates extensions upstream` | 출력 없음 | |
-| V6.2 | 도구 변경 범위 | `git diff --name-only BASE -- tools` | `tools/test/docs-links.test.ts`, `tools/test/render/fragments.test.ts`만 (D1) | |
-| V6.3 | 서브모듈 무변경 | `git submodule status` | `bb720652a3ef0aadebe731309a4bc8d21a686aa4`, 접두 문자 없음 | |
-| V6.4 | 원문 미커밋 | `git diff --name-only BASE \| /usr/bin/grep -iE 'llm-smells\|LLM_SMELLS'` | `audit/llm-smells-mapping.md`만 (원문 사본 없음) | |
+| V6.1 | 금지 영역 무변경 | `git diff --stat BASE -- core port protocol hosts templates extensions upstream` | 출력 없음 || PASS 2026-12-11: 출력 없음 |
+| V6.2 | 도구 변경 범위 | `git diff --name-only BASE -- tools` | `tools/test/docs-links.test.ts`, `tools/test/render/fragments.test.ts`만 (D1) || PASS 2026-12-11: docs-links.test.ts, render/fragments.test.ts |
+| V6.3 | 서브모듈 무변경 | `git submodule status` | `bb720652a3ef0aadebe731309a4bc8d21a686aa4`, 접두 문자 없음 || PASS 2026-12-11: `bb72065` |
+| V6.4 | 원문 미커밋 | `git diff --name-only BASE \| /usr/bin/grep -iE 'llm-smells\|LLM_SMELLS'` | `audit/llm-smells-mapping.md`만 (원문 사본 없음) || PASS 2026-12-11: llm-smells-mapping.md만 |
 
 ## V7. Exit Criteria와 머지 판정
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V7.1 | 전체 검증 | `npm run verify` | 통과 (typecheck, test, `port --dry-run`, check) | |
-| V7.2 | 대응표·명세 | V2, V4 | 모두 PASS. 원본 축과의 모순 0건 | |
-| V7.3 | 픽스처 원천 | V5 | 모두 PASS | |
-| V7.4 | 로드맵 갱신 | roadmap.md S0 | S0-T01 ~ S0-T05가 `- [x]` | |
-| V7.5 | 커밋 메시지 | `git log --oneline BASE..HEAD` | 작업 커밋마다 `S0-Tnn` 또는 `S0` 표기 | |
+| V7.1 | 전체 검증 | `npm run verify` | 통과 (typecheck, test, `port --dry-run`, check) || PASS 2026-12-11: typecheck, test 443/443, port --dry-run 재현성, check R1 ~ R9 PASS |
+| V7.2 | 대응표·명세 | V2, V4 | 모두 PASS. 원본 축과의 모순 0건 || PASS 2026-12-11: V2, V4 모두 PASS |
+| V7.3 | 픽스처 원천 | V5 | 모두 PASS || 부분 PASS 2026-12-11: V5.1·V5.4 PASS, V5.2·V5.3 사용자 문단만 이월 |
+| V7.4 | 로드맵 갱신 | roadmap.md S0 | S0-T01 ~ S0-T05가 `- [x]` || PASS 2026-12-11: S0-T01 ~ S0-T05 `- [x]` (T05는 사용자 문단 이월 메모) |
+| V7.5 | 커밋 메시지 | `git log --oneline BASE..HEAD` | 작업 커밋마다 `S0-Tnn` 또는 `S0` 표기 || PASS 2026-12-11: 작업 커밋 6개 모두 S0 또는 S0-Tnn 표기 |
 
 **머지 가능 조건**: V0 ~ V7의 모든 항목이 PASS 또는 사유가 적힌 N/A이고, 사용자가 대응표·카탈로그 명세·픽스처 원천을 승인했다. 조건을 만족하면 `feature/smell-phase-0-audit`를 `feature/add-ai-smell-detector`로 fast-forward 병합한다(plan 7.6). `master` 병합은 S5에서 한다.
 
 | 판정 | 날짜 | 메모 |
 |---|---|---|
-| | | |
+| 머지 가능 (사용자 승인 대기) | 2026-12-11 | V0 ~ V7 모두 PASS 또는 사유 있는 N/A·부분 PASS. 부분 PASS는 사용자 문단 하나(S2-T06 전까지 받기로 이월, histories "S0 마무리"). 병합은 사용자 승인 뒤 plan 7.6 |

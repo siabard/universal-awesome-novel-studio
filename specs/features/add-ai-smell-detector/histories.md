@@ -125,3 +125,10 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
   - Q-F2: SM-A02(분위기 부사), SM-D06(서술 말줄임표)을 `count`에서 `screen`으로 바꾼다. 카탈로그 명세 1·3·4·7장과 ADR-0021 결과 절(갱신 메모)을 고쳤다. 방식은 count 7 / screen 14 / judge 9가 되었다.
   - Q-F3: 대조문 세트는 「운수 좋은 날」, 「메밀꽃 필 무렵」, 「백치 아다다」(주) + 「동백꽃」(보조, 1인칭 구어체) + 사용자 문단. 네 작품은 Q-F2 반영 뒤 `count` 검출 0건이다.
 - 미결(2026-12-11): 사용자 문단(1,500 ~ 3,000자, Apache-2.0 배포 동의)을 받으면 S0-T05 원천 승인을 마친다.
+
+## S0 마무리
+
+- 지시(2026-12-11): 사용자 문단은 나중에 제공한다. 우선 plan 그룹 7 마무리를 진행한다.
+- 결정(2026-12-11): 사용자 대조문 문단은 S2-T06(패턴 픽스처 작성) 착수 전까지 받는다. roadmap의 S0-T05를 완료로 표시하고 S2-T06 의존에 "사용자 대조문 문단"을 더했다. validation V5.2·V5.3·V7.3은 부분 PASS로 기록했다.
+- 결정(2026-12-11): validation V0.3(에이전트가 histories.md를 바꾸지 않음)은 사용자 지시로 기록을 덧붙였으므로 N/A로 처리했다.
+- 결과(2026-12-11): `npm run verify` 통과(test 443/443, port --dry-run 재현성, check R1 ~ R9 PASS). 금지 영역(`core`, `port`, `protocol`, `hosts`, `templates`, `extensions`, `upstream`) 변경 0건. 머지 판정은 "머지 가능, 사용자 승인 대기"다. 병합(plan 7.6)은 사용자 승인 뒤 fast-forward로 한다.
