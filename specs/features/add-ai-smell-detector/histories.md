@@ -139,3 +139,22 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 
 - 지시(2026-12-11): roadmap에서 다음 단계를 확인하고 브랜치를 만든다.
 - 결정(2026-12-11): 다음 단계는 S1(확장 정본 기반, S1-T01 ~ S1-T06)이다. S0 종료 조건을 만족했으므로(S0 validation V7) 기준 브랜치 `feature/add-ai-smell-detector` @ `4f57dd6`에서 `feature/smell-phase-1-extension-foundation`을 만들었다.
+- 지시(2026-12-11): 기능 명세에 대해 궁금한 부분은 묻고, S1 `plan.md`, `requirements.md`, `validation.md`를 작성한다. 작업은 진행하지 않는다.
+- 결정(2026-12-11): S1 명세를 `2026-12-11-phase-1-extension-foundation/`에 작성했다. 미결 사항 Q1 ~ Q12는 requirements.md 5장에 있다(리뷰 대기).
+
+## S1 결정사항
+
+- 결정(2026-12-11): S1 미결 사항 Q1 ~ Q12를 모두 추천안대로 한다.
+  - Q1: 렌더러 `Sources`에 `extensionsDir`를 더하고 core와 확장 목록을 합쳐 같은 코드로 렌더링한다.
+  - Q2: `extensions/registry.ts`에는 이름 목록(`EXTENSION_SKILLS`, `EXTENSION_AGENTS`)만 둔다. 명령 표 문구의 정본은 `AGENTS.block.md`다.
+  - Q3: S1 골격은 frontmatter, 실제 호출 블록 2개, "S2 전 골격, 실행하지 않는다" 표시를 갖는다.
+  - Q4: `install.json` 스키마는 바꾸지 않는다(`schema: 1`, 확장 파일도 `managed`).
+  - Q5: 접두사 없는 확장 명령(`/smell`) 검사는 `port/`를 고치지 않고 `tools/lib/check/`에 같은 경계 규칙으로 만들어 R10과 I6에서 쓴다.
+  - Q6: 설치 기록에 확장이 없으면 I3의 확장 누락은 경고로 처리한다.
+  - Q7: 0.1.0 설치본 업데이트는 확장 없는 `Sources`로 단위 테스트하고, 실제 `v0.1.0` 태그로 한 번 수동 확인한다.
+  - Q8: R4 ~ R8은 대상만 넓히고 새 검사는 R10 `extensions-registry` 하나다.
+  - Q9: `AGENTS.block.md` 명령 표에 `/ns-smell` 행, 권장 순서에 create -> smell(선택) -> polish.
+  - Q10: `NOTICE`에 llm-smells 절과 MIT 허가 문구 전문을 더한다.
+  - Q11: S1 동안 포크 버전은 `0.1.0` 그대로 둔다. `0.2.0`은 S5-T04.
+  - Q12: tech_stack 9장의 "`core/PORTED_FROM.md`는 바뀌지 않는다"를 사실대로 정정했다(포크 버전 행과 lock은 `ns port`가 다시 쓰고, core 본문은 바뀌지 않음). ADR 없이 정정만 했다.
+- 지시(2026-12-11): 결정사항을 기록하고 문서를 커밋한다.

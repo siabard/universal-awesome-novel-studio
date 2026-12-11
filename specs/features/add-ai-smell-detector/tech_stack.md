@@ -232,5 +232,5 @@ flowchart TD
 
 ## 9. 버전
 
-- 포크 버전 `0.2.0`(minor). 원본 버전과 `core/PORTED_FROM.md`는 바뀌지 않는다.
+- 포크 버전 `0.2.0`(minor). 원본 버전과 원본 커밋은 바뀌지 않는다. 포크 버전을 올리면 `ns port`가 `core/PORTED_FROM.md`의 "포크 버전" 행과 `port/upstream.lock.json`의 `fork.version`을 다시 쓴다(R3가 `package.json`과 셋이 같은지 본다). core 본문 파일(`agents/`, `skills/`)은 바뀌지 않는다. 버전은 S5-T04에서 올린다(S1 Q11, Q12 사실 정정, 2026-12-11).
 - `extensions/PROVENANCE.md`에 llm-smells 커밋(`a3c4da34f1f22f954d08317662a9df178d30c50a`, 2026-12-11 확인)을 적는다. llm-smells가 갱신되어도 자동으로 따라가지 않는다. 유지보수자가 변경을 읽고 카탈로그와 대응표를 고친 뒤 커밋을 갱신한다.
