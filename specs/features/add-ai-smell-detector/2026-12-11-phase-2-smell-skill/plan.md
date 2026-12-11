@@ -86,9 +86,9 @@ flowchart LR
 
 ## 6. 패턴 픽스처 (S2-T06)
 
-- [ ] 6.1 `tools/test/fixtures/smell/`: 주입 원고(Q10), `expected.json`, 대조문(근대 소설 4편 발췌 + 사용자 문단, Q9), 대조문 출처 표기(`README.md`: 작품, 판본, oldid, 저작권 근거)
-- [ ] 6.2 테스트: `count`·`screen` 패턴(서술 차감 포함)의 일치 줄이 기대 목록과 같음, 대조문에서 `count` 항목 검출 0건
-- [ ] 6.3 개발 머신 `/usr/bin/grep -cE`(BSD)와 테스트 셈이 픽스처에서 같은지 한 번 확인해 validation에 기록
+- [x] 6.1 `tools/test/fixtures/smell/`: 주입 원고(Q10), `expected.json`, 대조문(근대 소설 4편 발췌 + 사용자 문단, Q9), 대조문 출처 표기(`README.md`: 작품, 판본, oldid, 저작권 근거)
+- [x] 6.2 테스트: `count`·`screen` 패턴(서술 차감 포함)의 일치 줄이 기대 목록과 같음, 대조문에서 `count` 항목 검출 0건
+- [x] 6.3 개발 머신 `/usr/bin/grep -cE`(BSD)와 테스트 셈이 픽스처에서 같은지 한 번 확인해 validation에 기록
 - [ ] 6.4 커밋: `test(S2-T06): add smell pattern fixtures`
 
 ## 7. 마무리

@@ -61,10 +61,10 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V6.1 | 주입 원고 | 픽스처 테스트 | `count`·`screen` 패턴(서술 차감 포함)의 일치 줄이 `expected.json`과 같음 | |
-| V6.2 | 대조문 | 픽스처 테스트 | 대조문마다 `count` 항목 검출 0건 | |
-| V6.3 | grep 일치 | plan 6.3 | `/usr/bin/grep -cE`와 테스트 셈이 같음. 명령과 결과 요약을 이 칸에 기록 | |
-| V6.4 | 출처 표기 | `tools/test/fixtures/smell/README.md` | 작품·판본·oldid·저작권 근거, 사용자 문단의 배포 동의 | |
+| V6.1 | 주입 원고 | 픽스처 테스트 | `count`·`screen` 패턴(서술 차감 포함)의 일치 줄이 `expected.json`과 같음 | PASS 2026-12-11: 기대 목록은 fixture-sources.md 7장대로 `expected.md`(일치 줄 109행, 근접 음성 20행) |
+| V6.2 | 대조문 | 픽스처 테스트 | 대조문마다 `count` 항목 검출 0건 | PASS 2026-12-11: 근대 소설 4편 발췌와 사용자 문단 전문 |
+| V6.3 | grep 일치 | plan 6.3 | `/usr/bin/grep -cE`와 테스트 셈이 같음. 명령과 결과 요약을 이 칸에 기록 | PASS 2026-12-11: 픽스처 9개 × 21개 항목의 패턴·대사 패턴을 `/usr/bin/grep -cE`(BSD grep 2.6.0, `LC_ALL=en_US.UTF-8`과 `C`)와 `countLines`로 비교 720건, 차이 0 |
+| V6.4 | 출처 표기 | `tools/test/fixtures/smell/README.md` | 작품·판본·oldid·저작권 근거, 사용자 문단의 배포 동의 | PASS 2026-12-11 |
 
 ## V7. Exit Criteria와 머지 판정
 
