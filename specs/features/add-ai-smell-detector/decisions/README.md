@@ -11,5 +11,6 @@
 | [0018](0018-smell-run-model.md) | `/ns-smell` 실행 모델: 진단 + 제자리 교정, 역할 2개, 교정 최대 2회 | 채택 |
 | [0019](0019-detection-catalog-and-search-count.md) | 탐지 방식: 카탈로그 패턴(search.count) + LLM 판정 | 채택 |
 | [0020](0020-independent-from-polish-and-project-rules.md) | polish와 독립, 작품별 규칙은 `WRITING_RULES.md` | 채택 |
+| [0021](0021-catalog-pattern-grammar-and-dialogue-subtraction.md) | 카탈로그 패턴 문법 보강과 대사 줄 차감 셈 | 채택 |
 
 이전 헌장의 ADR 0001 ~ 0015는 [archive](../../../archive/2026-11-20-universal/decisions/README.md)에 있고, 대체하지 않는 한 그대로 유효하다.
