@@ -127,6 +127,9 @@ test('update: 확장 없이 설치한 대상에 확장을 더하고, 사용자 �
   const mineContent = `${original}\n사용자 메모\n`;
   fs.writeFileSync(path.join(target, mine), mineContent);
   const novelHashes = Object.keys(NOVEL).map((p) => hash(read(target, p)));
+  // 확장 이전 설치본의 WRITING_RULES.md(seed)에는 AI 냄새 절이 없다. update는 seed를 건드리지 않는다 (S2-T05)
+  const oldRules = read(target, 'WRITING_RULES.md').replace(/\n## AI 냄새 예외·추가 규칙\n[\s\S]*?(?=\n## )/, '');
+  fs.writeFileSync(path.join(target, 'WRITING_RULES.md'), oldRules);
 
   fs.renameSync(path.join(ext, 'extensions'), path.join(root, 'extensions'));
   const r = await ns(root, 'update', '--target', target);
@@ -137,6 +140,8 @@ test('update: 확장 없이 설치한 대상에 확장을 더하고, 사용자 �
   assert.equal(read(target, mine), mineContent);
   assert.equal(read(target, `${mine}.new`), original);
   assert.deepEqual(Object.keys(NOVEL).map((p) => hash(read(target, p))), novelHashes);
+  assert.equal(read(target, 'WRITING_RULES.md'), oldRules);
+  assert.ok(!oldRules.includes('AI 냄새') && !fs.existsSync(path.join(target, 'WRITING_RULES.md.new')));
   const ij = JSON.parse(read(target, '.novel-studio/install.json'));
   for (const p of smellFiles) assert.equal(ij.files[p].sha256, hash(read(target, p)), p);
 

@@ -63,7 +63,7 @@ test('AGENTS.block.md: 능력 용어 표기가 protocol/capabilities.md와 같�
 
 test('WRITING_RULES.md 템플릿: 에이전트가 찾는 항목 제목이 있다 (Q6-A)', () => {
   const wr = fs.readFileSync(path.join(TEMPLATES, 'WRITING_RULES.md'), 'utf8');
-  for (const h of ['문체·시점·에피소드 구성', '에피소드 집필 프로세스', '금지 표현 목록', '침묵 상한', '영어 규칙', '캐릭터 보이스표', '호칭표', '비언어 태그표', '수치 추적 항목', '캐릭터 능력 매트릭스', '시대 고증 규칙']) {
+  for (const h of ['문체·시점·에피소드 구성', '에피소드 집필 프로세스', '금지 표현 목록', '침묵 상한', '영어 규칙', '캐릭터 보이스표', '호칭표', '비언어 태그표', 'AI 냄새 예외·추가 규칙', '수치 추적 항목', '캐릭터 능력 매트릭스', '시대 고증 규칙']) {
     assert.match(wr, new RegExp(`^## ${h}$`, 'm'), h);
   }
   for (const h of ['수확량 기준표', '면적 추적표', '재무 기준']) {

@@ -80,8 +80,8 @@ flowchart LR
 
 ## 5. `WRITING_RULES.md` 절 (S2-T05)
 
-- [ ] 5.1 `templates/WRITING_RULES.md`에 tech_stack 7장 절을 더한다(캐릭터 보이스표 다음 등 위치는 기존 절 순서를 보고 정한다)
-- [ ] 5.2 템플릿 테스트가 절 제목을 확인한다. seed가 `update`에서 바뀌지 않는 기존 수명주기 테스트 통과
+- [x] 5.1 `templates/WRITING_RULES.md`에 tech_stack 7장 절을 더한다(캐릭터 보이스표 다음 등 위치는 기존 절 순서를 보고 정한다)
+- [x] 5.2 템플릿 테스트가 절 제목을 확인한다. seed가 `update`에서 바뀌지 않는 기존 수명주기 테스트 통과
 - [ ] 5.3 커밋: `feat(S2-T05): add smell exception section to WRITING_RULES template`
 
 ## 6. 패턴 픽스처 (S2-T06)
