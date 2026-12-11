@@ -58,13 +58,13 @@ flowchart LR
 ## 6. 결함 수정 (Q9)
 
 - [x] 6.1 실측에서 나온 결함을 `extensions/`에서 고치고 해당 실측을 다시 한다. 어댑터 쪽 결함은 기록만 하고 알린다
-- [ ] 6.2 고친 것이 있으면 테스트·스냅샷을 갱신하고 커밋: `fix(S3-T02): …`
+- [x] 6.2 고친 것이 있으면 테스트·스냅샷을 갱신하고 커밋: `fix(S3-T02): …`
 
 ## 7. 마무리
 
-- [ ] 7.1 `npm run verify` 통과
-- [ ] 7.2 5개 호스트 `install` 후 `check --target` 통과
-- [ ] 7.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
-- [ ] 7.4 roadmap.md S3 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
-- [ ] 7.5 커밋: `docs(S3): mark S3 done and record exit checks`
+- [x] 7.1 `npm run verify` 통과
+- [x] 7.2 5개 호스트 `install` 후 `check --target` 통과
+- [x] 7.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
+- [x] 7.4 roadmap.md S3 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
+- [x] 7.5 커밋: `docs(S3): mark S3 done and record exit checks`
 - [ ] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다

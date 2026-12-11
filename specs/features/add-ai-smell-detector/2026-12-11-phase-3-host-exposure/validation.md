@@ -45,13 +45,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V5.1 | 전체 검증 | `npm run verify` | 통과 | |
-| V5.2 | 설치 검사 | 5개 호스트 `install` 후 `check --target` | 5개 모두 PASS | |
-| V5.3 | 금지 영역 | `git diff --stat BASE -- core port upstream protocol hosts` | 출력 없음 | |
-| V5.4 | 로드맵 | roadmap.md S3 | S3-T01, S3-T02 `- [x]` | |
+| V5.1 | 전체 검증 | `npm run verify` | 통과 | PASS 2026-12-11: test 470/470, check R1 ~ R11 PASS 11 |
+| V5.2 | 설치 검사 | 5개 호스트 `install` 후 `check --target` | 5개 모두 PASS | PASS 2026-12-11 |
+| V5.3 | 금지 영역 | `git diff --stat BASE -- core port upstream protocol hosts` | 출력 없음 | PASS 2026-12-11 |
+| V5.4 | 로드맵 | roadmap.md S3 | S3-T01, S3-T02 `- [x]` | PASS 2026-12-11 |
 
 **머지 가능 조건**: V0 ~ V5가 모두 PASS 또는 사유가 적힌 N/A이고, 사용자가 승인했다. 조건을 만족하면 `feature/smell-phase-3-host-exposure`를 `feature/add-ai-smell-detector`로 fast-forward 병합한다(plan 7.6).
 
 | 판정 | 날짜 | 메모 |
 |---|---|---|
-| | | |
+| 머지 가능, 사용자 승인 대기 | 2026-12-11 | V0 ~ V5 PASS. 수정 1건(진단 보고서 `diagnosis-{A}.md`, Claude Code 서브에이전트 `report*` 쓰기 차단). 남은 사용자 확인 1건: Claude Code TUI `/ns-sm` 자동완성 |
