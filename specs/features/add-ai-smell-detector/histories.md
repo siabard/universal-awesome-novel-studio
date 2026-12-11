@@ -171,3 +171,4 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 결정(2026-12-11, S1-T05): R5 ~ R7은 core와 확장 문서를 설치 배치(`skills/…`, `agents/…`)로 합쳐 한 번에 검사하고 오류 위치만 `core/…`·`extensions/…`로 되돌려 쓴다. 확장 스킬이 core 역할을, core 문서가 확장 경로를 가리키는 경우가 설치 결과와 같은 기준으로 판정된다.
 - 결정(2026-12-11, S1-T05): 접두사 없는 확장 명령 패턴(`unprefixedExtensionPattern`)은 S1에서 `port/`를 고치지 않으므로 `tools/lib/render/extensions.ts`에 같은 경계 조건으로 두고 같은 경계 사례로 테스트한다. 설치 모드 I6은 `installTokenRules()`(금지 토큰 + 확장 패턴)를 줄 출처 판정과 함께 쓴다.
 - 결정(2026-12-11, S1-T05): `extensions/`가 없는 저장소 사본에서 R10은 SKIP이다(D8).
+- 결정(2026-12-11, S1-T06): 문서 링크 테스트(`docs-links.test.ts`) 대상에 `extensions/` 문서를 더해 `PROVENANCE.md`의 저장소 상대 링크를 검사한다. NOTICE의 llm-smells 절은 영어 원문을 재배포하지 않고 한국어 카탈로그로 다시 썼다는 사실과 MIT 허가 문구 전문을 적는다.

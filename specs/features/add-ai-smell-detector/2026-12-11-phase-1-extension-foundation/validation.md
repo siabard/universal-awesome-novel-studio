@@ -67,9 +67,9 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V6.1 | 출처 파일 | `extensions/PROVENANCE.md` 열람 | 저장소 URL, 커밋 `a3c4da34f1f22f954d08317662a9df178d30c50a`, 원천 sha256, MIT, 수용 방식, 대응표 요약과 링크 | |
-| V6.2 | NOTICE | `grep -n 'shitijkarsolia' NOTICE`, 열람 | `Copyright (c) 2026 shitijkarsolia`와 MIT 허가 문구 전문 | |
-| V6.3 | 설치 제외 | `find dist -name PROVENANCE.md -o -name registry.ts` | 출력 없음 (D3) | |
+| V6.1 | 출처 파일 | `extensions/PROVENANCE.md` 열람 | 저장소 URL, 커밋 `a3c4da34f1f22f954d08317662a9df178d30c50a`, 원천 sha256, MIT, 수용 방식, 대응표 요약과 링크 | PASS 2026-12-11: 문서 링크 테스트 대상에 `extensions/`를 더했다 |
+| V6.2 | NOTICE | `grep -n 'shitijkarsolia' NOTICE`, 열람 | `Copyright (c) 2026 shitijkarsolia`와 MIT 허가 문구 전문 | PASS 2026-12-11 |
+| V6.3 | 설치 제외 | `find dist -name PROVENANCE.md -o -name registry.ts` | 출력 없음 (D3) | PASS 2026-12-11: 5개 호스트 build 뒤 출력 없음 |
 
 ## V7. Exit Criteria와 머지 판정
 

@@ -111,9 +111,9 @@ flowchart LR
 
 ## 6. 출처와 라이선스 (S1-T06)
 
-- [ ] 6.1 `extensions/PROVENANCE.md`를 쓴다: 저장소 URL, 기준 커밋 `a3c4da34f1f22f954d08317662a9df178d30c50a`, 원천 파일 sha256(대응표 머리와 같은 값), 라이선스(MIT), 이 저장소의 수용 방식(ADR-0017), 대응표 요약(범주별 처리 건수)과 [`audit/llm-smells-mapping.md`](../audit/llm-smells-mapping.md) 링크. 저장소 상대 링크로 쓴다(설치하지 않는 파일)
-- [ ] 6.2 `NOTICE`에 llm-smells 절을 더한다 (Q10): 원본 출처 절과 같은 형식, `Copyright (c) 2026 shitijkarsolia`, MIT 허가 문구 전문
-- [ ] 6.3 R4(금지 토큰)와 문서 링크 테스트가 `PROVENANCE.md`를 통과하는지 본다
+- [x] 6.1 `extensions/PROVENANCE.md`를 쓴다: 저장소 URL, 기준 커밋 `a3c4da34f1f22f954d08317662a9df178d30c50a`, 원천 파일 sha256(대응표 머리와 같은 값), 라이선스(MIT), 이 저장소의 수용 방식(ADR-0017), 대응표 요약(범주별 처리 건수)과 [`audit/llm-smells-mapping.md`](../audit/llm-smells-mapping.md) 링크. 저장소 상대 링크로 쓴다(설치하지 않는 파일)
+- [x] 6.2 `NOTICE`에 llm-smells 절을 더한다 (Q10): 원본 출처 절과 같은 형식, `Copyright (c) 2026 shitijkarsolia`, MIT 허가 문구 전문
+- [x] 6.3 R4(금지 토큰)와 문서 링크 테스트가 `PROVENANCE.md`를 통과하는지 본다
 - [ ] 6.4 커밋: `docs(S1-T06): add llm-smells provenance and NOTICE`
 
 ## 7. 마무리
