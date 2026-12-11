@@ -204,6 +204,11 @@ test('R4 ~ R7: extensions/ 문서의 금지 토큰, frontmatter, {{NS_ROOT}} 링
   const rd = run(d);
   assert.equal(statuses(rd)['R7'], 'FAIL');
   assert.ok(rd.find((x) => x.id === 'R7')!.details.some((x) => /^extensions\/skills\/smell\/SKILL\.md:\d+ \[ns-invoke\] .*no-such-role/.test(x)));
+
+  // 출력 파일 이름이 report로 시작하면 Claude Code 서브에이전트가 쓰지 못한다 (S3-T02)
+  const e = copyRepo();
+  edit(e, 'extensions/skills/smell/SKILL.md', (s) => s.replace('outputs: ["{WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md"]', 'outputs: ["{WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md"]'));
+  onlyFails(run(e), 'R7', /^extensions\/skills\/smell\/SKILL\.md:\d+ \[ns-invoke\] smell-detector: 출력 파일 이름이 report로 시작한다/);
 });
 
 test('R10: 레지스트리 밖 디렉토리, core 이름 충돌, 명령 표 누락, 접두사 없는 /smell (S1-T05, Q5)', () => {

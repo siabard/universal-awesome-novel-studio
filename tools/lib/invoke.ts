@@ -345,7 +345,11 @@ export function validateInvoke(b: InvokeBlock, ctx: SchemaContext): string[] {
     seen.add(r.role);
     if (!ctx.roleExists(r.role)) errors.push(`역할 정의가 없다: agents/${r.role}.md`);
     if (r.outputs.length === 0) errors.push(`${r.role}: outputs가 비어 있다`);
-    for (const o of r.outputs) if (o.trim() === '') errors.push(`${r.role}: 빈 출력 경로`);
+    for (const o of r.outputs) {
+      if (o.trim() === '') errors.push(`${r.role}: 빈 출력 경로`);
+      // Claude Code 2.1.345는 서브에이전트가 이름이 report로 시작하는 파일을 쓰지 못하게 막는다 (S3-T02 실측)
+      else if (/^report/i.test(o.slice(o.lastIndexOf('/') + 1))) errors.push(`${r.role}: 출력 파일 이름이 report로 시작한다: ${o}`);
+    }
   }
   return errors;
 }

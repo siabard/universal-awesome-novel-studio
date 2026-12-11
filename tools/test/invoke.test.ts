@@ -150,6 +150,8 @@ test('validateInvoke: 스키마 의미 검사', () => {
   }
   const dup: InvokeBlock = { group: 'g', mode: 'parallel', roles: [{ role: 'a', outputs: ['o'], prompt: 'p' }, { role: 'a', outputs: ['o'], prompt: 'p' }] };
   assert.match(validateInvoke(dup, ctx).join('\n'), /두 번/);
+  const reportOut: InvokeBlock = { group: 'g', mode: 'sequential', roles: [{ role: 'a', outputs: ['{WORK_DIR}/x/report-{A}.md', 'reports/ok.md', 'ep001-report.md'], prompt: 'p' }] };
+  assert.deepEqual(validateInvoke(reportOut, ctx), ['a: 출력 파일 이름이 report로 시작한다: {WORK_DIR}/x/report-{A}.md']);
 });
 
 test('parseCapabilityIds: capabilities.md 2장 표의 ID', () => {
