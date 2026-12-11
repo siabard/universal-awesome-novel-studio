@@ -26,8 +26,8 @@ flowchart LR
 
 ## 0. 사전 작업
 
-- [ ] 0.1 requirements.md 5장 Q1 ~ Q13의 답을 받아 `histories.md`에 기록하고, 답이 추천안과 다르면 이 plan과 validation을 고친다
-- [ ] 0.2 커밋: `docs(S4): record Q1-Q13 decisions`
+- [x] 0.1 requirements.md 5장 Q1 ~ Q13의 답을 받아 `histories.md`에 기록하고, 답이 추천안과 다르면 이 plan과 validation을 고친다
+- [x] 0.2 커밋: `docs(S4): record Q1-Q13 decisions`
 
 ## 1. `verify-project` smell 검사 (S4-T01, Q1 ~ Q4, Q13)
 

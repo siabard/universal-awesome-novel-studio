@@ -260,3 +260,21 @@ feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 �
 - 결과(2026-12-11): S4 명세(`2026-12-11-phase-4-validation/` requirements·plan·validation)를 썼다. 작업은 진행하지 않았다. 미결 사항 Q1 ~ Q13을 사용자 결정으로 올렸다(requirements.md 5장).
 - 확인(2026-12-11): `claude` 2.1.345, `pi` 1.7.0, `omp` 19.4.11. P4 샌드박스(`~/novels/ns-sandbox/p4/claude-code-L2` 등)가 남아 있고, Claude Code L2 샌드박스는 5화 완주·`verify-project` PASS 22 상태다. Oh My Pi P4 샌드박스는 EP001만 있다.
 - 발견(2026-12-11): smell 진행 기록 형식이 tech_stack 5.4 예시와 SKILL.md(괄호 안 `backup …`, 파일 대상 `EPf01`)에서 다르고, 기존 `parsePlan`은 `EPf01`을 읽지 못한다(Q13, plan 1.1). S3 샌드박스에는 기획·집필 산출물과 상태 파일이 없어 `verify-project` 전 항목을 판정할 수 없다(Q5).
+
+## S4 결정사항
+
+- 지시(2026-12-11): "Q1 ~ Q13 모두 추천안으로 진행하라. 결정사항을 기록하고 S4 작업을 시작하라."
+- 결정(2026-12-11): S4 미결 사항 Q1 ~ Q13을 모두 추천안대로 한다.
+  - Q1: `verify-project` smell 규칙은 `V-X1` 진행 기록, `V-X2` 진단 보고서, `V-X3` 교정 산출물 세 개다.
+  - Q2: 검사 대상은 `smell_plan.md`의 모든 대상(파일 대상 포함)이고 `--episodes`와 무관하다.
+  - Q3: 구조 위반만 FAIL, `RESIDUAL`과 미완료 `[ ]`는 WARN, `--report` 기록은 진단 1을 확인하고 PASS.
+  - Q4: 파일 존재, 첫 줄, `판정:` 줄만 본다. 내용 검토는 S4-T06.
+  - Q5: P4 Claude Code L2 샌드박스 프로젝트에서 polish 산출물을 지운 공통 시드를 세 호스트가 쓴다.
+  - Q6: `--report` → 본 실행 → 인자 없는 재실행 → `/ns-polish EP001-EP005`, 세 호스트 모두 5화.
+  - Q7: 강제 중단·재개는 Claude Code에서 1회.
+  - Q8: 에이전트가 print 모드로 실행, 호스트 기본 모델. 대화형 확인만 사용자가 한다.
+  - Q9: 저장소 사본은 smell 산출물, 원고 2벌(smell 후·polish 후), 검사 출력, MANIFEST. 시드는 출처와 sha256만.
+  - Q10: 원고 diff 전수 검토, 기계 후보 추출, 호스트마다 EP001 사용자 표본 검토.
+  - Q11: 결함이 난 호스트·화만 재실행, 카탈로그·교정 지침을 고쳤으면 세 호스트 EP001 재실행.
+  - Q12: 알려진 제약은 `audit/smell-smoke-results.md`에 모으고 S5-T02로 넘긴다.
+  - Q13: tech_stack 5.4 진행 기록 예시를 SKILL.md 형식으로 정정한다.

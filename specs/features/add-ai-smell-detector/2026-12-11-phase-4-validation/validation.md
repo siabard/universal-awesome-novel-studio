@@ -8,8 +8,8 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V0.1 | 브랜치 기준 | `git merge-base --is-ancestor d036798 HEAD && echo ok` | `ok` | |
-| V0.2 | 미결 사항 답 | requirements.md 5장, `histories.md` | Q1 ~ Q13에 답과 날짜가 있음 | |
+| V0.1 | 브랜치 기준 | `git merge-base --is-ancestor d036798 HEAD && echo ok` | `ok` | PASS 2026-12-11 |
+| V0.2 | 미결 사항 답 | requirements.md 5장, `histories.md` | Q1 ~ Q13에 답과 날짜가 있음 | PASS 2026-12-11 |
 
 ## V1. `verify-project` smell 검사 (S4-T01)
 
