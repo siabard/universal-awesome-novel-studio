@@ -217,7 +217,7 @@ git add -A && git commit -qm "<단계>"
 | S3 | 재실행 | `/ns-smell` (인자 없음) | 진행 기록에 `[ ]`가 없으므로 할 일 없음. 새 파일·원고 변경 없음(`git status` 깨끗) |
 | S4 | 윤문 | `/ns-polish EP001-EP005` | P4와 같은 polish 경로(4.6). `fix_plan.md` 5화 `[x]`, polish 그룹 상태 파일 `done`. smell 산출물은 건드리지 않음 |
 | S5 | 마무리 검사 | `verify-project`, `check --target` (8.7) | S4 커밋 상태에서 FAIL 0. WARN(RESIDUAL 등)은 사유 기록. 사본(8.7)도 이 상태에서 만든다 |
-| S6 | polish 후 진단 (기록만) | `/ns-smell EP001-EP005 --report` | 이미 `[x]`인 대상을 다시 지정했으므로 진단 시도 1부터 다시 한다(SKILL.md Step 0.4). 판정은 S4 Exit에 쓰지 않고 polish가 냄새를 되돌리는지 보는 자료로만 기록한다. 결과는 `_logs/S6.jsonl`과 S6 커밋에 남기고 사본에는 넣지 않는다 |
+| S6 | polish 후 진단 (기록만) | `/ns-smell EP001-EP005 --report --redo` | 이전 보고서와 smell 그룹 기록이 `ep00N/prev-1/`로 옮겨지고 진단 시도 1부터 다시 한다(SKILL.md Step 0.4). 백업은 새로 만들지 않는다. 판정은 S4 Exit에 쓰지 않고 polish가 냄새를 되돌리는지 보는 자료로만 기록한다. 결과는 `_logs/S6.jsonl`과 S6 커밋에 남기고 사본에는 넣지 않는다 |
 
 공통 관찰(모든 단계):
 
@@ -234,7 +234,7 @@ S2 도중, 처음으로 교정을 시작한 화(진행 기록에 `backup`이 적
 |---|---|
 | 상태 판단 | 끊긴 화는 `ep00N/`의 파일로 이어 갈 단계를 정한다(`diagnosis-k`·`changes-k`가 있으면 진단 k+1) |
 | 백업 | 새 백업을 만들지 않는다(진행 기록에 이미 있음). `backup/`에 `ep00N.r2.md`가 생기면 결함 |
-| 이미 끝낸 화 | 다시 하지 않는다 |
+| 이미 끝낸 화 | 다시 하지 않는다. `[x]` 화는 "이미 끝났다"는 알림과 함께 건너뛴다 (S4-T07: `--redo` 없이 끝낸 화를 다시 하면 결함) |
 
 ### 8.7 마무리와 사본
 
@@ -254,4 +254,4 @@ node "$R/tools/ns.ts" check --target "$S"         # FAIL 0
 
 | # | 확인 | 방법 | 결과 |
 |---|---|---|---|
-| U-S1 | `/ns-sm` 입력 시 자동완성에 `ns-smell`이 보인다 | 샌드박스에서 `claude` 실행 → 폴더 신뢰 승인(사용자 전역 상태 `~/.claude.json`에 남는다) → `/ns-sm` 입력. 확인 뒤 종료 | |
+| U-S1 | `/` 다음에 `ns-sm`까지 입력하면 자동완성에 `ns-smell`이 보인다 | 샌드박스에서 `claude` 실행 → 폴더 신뢰 승인(사용자 전역 상태 `~/.claude.json`에 남는다) → `/` 다음에 `ns-sm` 입력. 확인 뒤 종료 | |
