@@ -5,7 +5,7 @@
 > 가이드 문서: [mission.md](../mission.md) G3·G6 · [tech_stack.md](../tech_stack.md) 5장·8.2 · [ADR-0018](../decisions/0018-smell-run-model.md), [ADR-0019](../decisions/0019-detection-catalog-and-search-count.md), [ADR-0020](../decisions/0020-independent-from-polish-and-project-rules.md)
 > 이전 스모크 방법: [docs/smoke/](../../../../docs/smoke/claude-code.md) (이전 기능 P4) · [smoke-results.md](../../../archive/2026-11-20-universal/audit/smoke-results.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **진행 중** (2026-12-11). Q1 ~ Q13 모두 추천안으로 확정(histories "S4 결정사항").
+> 상태: **완료, 병합 승인 대기** (2026-12-11). Claude Code 스모크(S4-T03)는 사용자 결정으로 뺐다. 머지 판정: [validation.md](validation.md) V6. Q1 ~ Q13 모두 추천안으로 확정(histories "S4 결정사항").
 
 ## 1. 목적
 

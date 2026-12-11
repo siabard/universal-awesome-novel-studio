@@ -76,43 +76,43 @@ flowchart LR
 
 ## 5. 스모크: Pi L0 (S4-T04)
 
-- [ ] 5.1 그룹 4.1과 같은 절차(Pi `install` 기본 L0, 실행마다 `-a`)
-- [ ] 5.2 L0 관찰: `[알림]` 문장, 역할 전환 선언, detector → rewriter → detector가 블랙보드 파일만으로 이어지는지
-- [ ] 5.3 `verify-project`, `check --target`, 원고 밖 파일 무변경
-- [ ] 5.4 결과 기록과 `_smoke/pi-L0-smell/` 사본
-- [ ] 5.5 커밋: `docs(S4-T04): record Pi L0 smell smoke`
+- [x] 5.1 그룹 4.1과 같은 절차(Pi `install` 기본 L0, 실행마다 `-a`)
+- [x] 5.2 L0 관찰: `[알림]` 문장, 역할 전환 선언, detector → rewriter → detector가 블랙보드 파일만으로 이어지는지
+- [x] 5.3 `verify-project`, `check --target`, 원고 밖 파일 무변경
+- [x] 5.4 결과 기록과 `_smoke/pi-L0-smell/` 사본
+- [x] 5.5 커밋: `docs(S4-T04): record Pi L0 smell smoke`
 
 ## 6. 스모크: Oh My Pi L2 (S4-T05)
 
-- [ ] 6.1 그룹 4.1과 같은 절차
-- [ ] 6.2 L2 관찰: `task` 호출, 작업 지시 파일, `wait`
-- [ ] 6.3 `verify-project`, `check --target`, 원고 밖 파일 무변경
-- [ ] 6.4 결과 기록과 `_smoke/oh-my-pi-L2-smell/` 사본
-- [ ] 6.5 커밋: `docs(S4-T05): record Oh My Pi L2 smell smoke`
+- [x] 6.1 그룹 4.1과 같은 절차
+- [x] 6.2 L2 관찰: `task` 호출, 작업 지시 파일, `wait`
+- [x] 6.3 `verify-project`, `check --target`, 원고 밖 파일 무변경
+- [x] 6.4 결과 기록과 `_smoke/oh-my-pi-L2-smell/` 사본
+- [x] 6.5 커밋: `docs(S4-T05): record Oh My Pi L2 smell smoke`
 
 ## 7. 교정 품질 검토 (S4-T06, Q10)
 
-- [ ] 7.1 호스트·화마다 smell 직전 커밋과 smell 직후 커밋의 원고 diff를 모은다
-- [ ] 7.2 기계 후보 추출: 바뀐 줄에서 숫자, 고유명사·호칭(설계 문서의 캐릭터 시트·호칭표), 대사 따옴표 줄의 화자 표지 변화를 뽑는다. `MOBILE`은 바뀐 문단의 줄 수와 문장 길이를 센다. 도구는 저장소 밖 임시 스크립트로 하고 결과만 기록한다
-- [ ] 7.3 에이전트 판정: 보존 위반(사건·수치·호칭·보이스), 바꿔치기형 교정(단어만 바꿈), `MOBILE` 상한 위반, 사람 흉내(일부러 넣은 비문)를 변경 보고서 행 전부에 대해 판정한다
-- [ ] 7.4 사용자 표본 검토: 호스트마다 EP001 판정표를 보여 주고 기준을 맞춘다
-- [ ] 7.5 `audit/smell-quality-review.md`: 호스트·화별 건수, 근거 줄, 원인 추정. 보존 위반이 있으면 그룹 8로 넘긴다
-- [ ] 7.6 커밋: `docs(S4-T06): smell rewrite quality review`
+- [x] 7.1 호스트·화마다 smell 직전 커밋과 smell 직후 커밋의 원고 diff를 모은다
+- [x] 7.2 기계 후보 추출: 바뀐 줄에서 숫자, 고유명사·호칭(설계 문서의 캐릭터 시트·호칭표), 대사 따옴표 줄의 화자 표지 변화를 뽑는다. `MOBILE`은 바뀐 문단의 줄 수와 문장 길이를 센다. 도구는 저장소 밖 임시 스크립트로 하고 결과만 기록한다
+- [x] 7.3 에이전트 판정: 보존 위반(사건·수치·호칭·보이스), 바꿔치기형 교정(단어만 바꿈), `MOBILE` 상한 위반, 사람 흉내(일부러 넣은 비문)를 변경 보고서 행 전부에 대해 판정한다
+- [x] 7.4 사용자 표본 검토: 호스트마다 EP001 판정표를 보여 주고 기준을 맞춘다
+- [x] 7.5 `audit/smell-quality-review.md`: 호스트·화별 건수, 근거 줄, 원인 추정. 보존 위반이 있으면 그룹 8로 넘긴다
+- [x] 7.6 커밋: `docs(S4-T06): smell rewrite quality review`
 
 ## 8. 결함 수정 루프 (S4-T07, Q11, Q12)
 
-- [ ] 8.1 그룹 4 ~ 7의 결함 목록을 만든다: 확장 결함(고침), 도구 결함(고침), core·protocol·어댑터 원인(알려진 제약, D7)
-- [ ] 8.2 고친다. 카탈로그를 고쳤으면 R11과 패턴 픽스처 테스트를 다시 통과하고 근거 수치를 남긴다(D8)
-- [ ] 8.3 재검증(Q11): 결함이 난 호스트·화를 새 샌드박스 사본에서 다시 돌리고, 카탈로그·교정 지침을 고쳤으면 세 호스트 EP001을 다시 돌린다. 품질 검토(그룹 7)도 해당 범위만 다시 한다
-- [ ] 8.4 알려진 제약을 `audit/smell-smoke-results.md` "알려진 제약" 절에 모은다(Q12)
-- [ ] 8.5 커밋: 수정마다 `fix(S4-T07): …`, 기록은 `docs(S4-T07): …`
+- [x] 8.1 그룹 4 ~ 7의 결함 목록을 만든다: 확장 결함(고침), 도구 결함(고침), core·protocol·어댑터 원인(알려진 제약, D7)
+- [x] 8.2 고친다. 카탈로그를 고쳤으면 R11과 패턴 픽스처 테스트를 다시 통과하고 근거 수치를 남긴다(D8)
+- [x] 8.3 재검증(Q11): 결함이 난 호스트·화를 새 샌드박스 사본에서 다시 돌리고, 카탈로그·교정 지침을 고쳤으면 세 호스트 EP001을 다시 돌린다. 품질 검토(그룹 7)도 해당 범위만 다시 한다
+- [x] 8.4 알려진 제약을 `audit/smell-smoke-results.md` "알려진 제약" 절에 모은다(Q12)
+- [x] 8.5 커밋: 수정마다 `fix(S4-T07): …`, 기록은 `docs(S4-T07): …`
 
 ## 9. 마무리
 
-- [ ] 9.1 `npm run verify` 통과
-- [ ] 9.2 5개 호스트 `install` 후 `check --target` 통과
-- [ ] 9.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
-- [ ] 9.4 `package.json` 버전이 `0.1.0`이다
-- [ ] 9.5 roadmap.md S4 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
-- [ ] 9.6 커밋: `docs(S4): mark S4 done and record exit checks`
+- [x] 9.1 `npm run verify` 통과
+- [x] 9.2 5개 호스트 `install` 후 `check --target` 통과
+- [x] 9.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
+- [x] 9.4 `package.json` 버전이 `0.1.0`이다
+- [x] 9.5 roadmap.md S4 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
+- [x] 9.6 커밋: `docs(S4): mark S4 done and record exit checks`
 - [ ] 9.7 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다

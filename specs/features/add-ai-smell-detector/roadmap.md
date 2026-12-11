@@ -167,17 +167,17 @@ flowchart LR
 - [x] **S4-T03** 스모크: Claude Code (L2) — **뺌** (2026-12-11 사용자 결정: 원본 하네스가 Claude Code용이므로 smell 스모크가 필요 없다. 중단 전까지의 관찰은 `audit/smell-smoke-results.md`에 남김)
   - DoD: 체크리스트를 완주하고 `verify-project`를 통과한다. 결과를 `audit/smell-smoke-results.md`에, 산출물 사본을 `examples/mini-novel/_smoke/claude-code-L2-smell/`에 남긴다. TUI에서 `/ns-sm` 입력 시 `ns-smell`이 자동완성 목록에 보이는지 사용자가 확인한다(S3 이월, 폴더 신뢰 승인 필요).
   - 의존: S4-T02
-- [ ] **S4-T04** 스모크: Pi (L0)
+- [x] **S4-T04** 스모크: Pi (L0)
   - DoD: 체크리스트를 완주하고 `verify-project`를 통과한다. 결과를 `audit/smell-smoke-results.md`에, 산출물 사본을 `examples/mini-novel/_smoke/<host>-<level>-smell/`에 남긴다. L0에서 역할 전환 선언과 블랙보드만으로 detector -> rewriter -> detector가 이어지는지 본다. 스킬 헤더의 L0 `[알림]` 문장을 출력하는지 기록한다(S3 이월, S3에서는 출력하지 않음).
   - 의존: S4-T02
-- [ ] **S4-T05** 스모크: Oh My Pi (L2)
+- [x] **S4-T05** 스모크: Oh My Pi (L2)
   - DoD: 체크리스트를 완주하고 `verify-project`를 통과한다. 결과를 `audit/smell-smoke-results.md`에, 산출물 사본을 `examples/mini-novel/_smoke/<host>-<level>-smell/`에 남긴다.
   - 의존: S4-T02
-- [ ] **S4-T06** 교정 품질 검토
+- [x] **S4-T06** 교정 품질 검토
   - 산출물: 세 호스트 변경 보고서에서 보존 위반(사건·수치·호칭·보이스 변경), 바꿔치기형 교정, `MOBILE` 상한 위반, 사람 흉내(일부러 넣은 비문)를 센 기록
   - DoD: 보존 위반이 0건이다. 나머지는 건수와 원인을 기록하고 S4-T07로 넘긴다.
   - 의존: S4-T04, S4-T05
-- [ ] **S4-T07** 결함 수정 루프
+- [x] **S4-T07** 결함 수정 루프
   - DoD: 스모크와 품질 검토의 결함을 고치거나 알려진 제약으로 문서화한다. 카탈로그를 고쳤으면 패턴 픽스처 테스트를 다시 통과한다. 고친 호스트는 재검증한다.
   - 의존: S4-T06
 

@@ -1,0 +1,28 @@
+[verify-project] /Users/siabard/novels/ns-sandbox/s4/oh-my-pi-L2-r2
+프로필: ported (자동 판별), 화수: EP001 ~ EP005
+PASS V-S1 제안서
+PASS V-S2 큰 설계 3종
+PASS V-S3 작은 설계 (EP001 ~ EP025)
+PASS V-S4 리서치 R1 ~ R8
+PASS V-S5 에피소드 원고
+PASS V-S6 create 작업 파일
+PASS V-S7 polish 진단 보고서
+PASS V-S8 작업 기록 파일
+PASS V-C1 novel-config.md 형식
+PASS V-C2 필수 필드
+PASS V-C3 플랫폼
+PASS V-C4 EP 범위
+PASS V-C5 집필 규칙 파일
+PASS V-E1 화수
+PASS V-J1 create 진행 기록
+PASS V-J2 create 판정
+PASS V-J3 polish 진행 기록
+PASS V-J4 polish 판정
+PASS V-B1 상태 파일 형식
+PASS V-B2 그룹 완료
+PASS V-B3 응답 파일
+PASS V-B4 리서치 모드 기록
+PASS V-X1 smell 진행 기록
+PASS V-X2 smell 진단 보고서
+PASS V-X3 smell 교정 산출물
+합계: PASS 25, FAIL 0, WARN 0, N/A 0
