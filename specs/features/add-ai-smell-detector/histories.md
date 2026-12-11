@@ -298,3 +298,15 @@ feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 �
 - 결과(2026-12-11, S4-T06): 바뀐 문단 Pi 15, Oh My Pi 19를 모두 판정했다. 보존 위반·바꿔치기·`MOBILE` 위반·사람 흉내 모두 0, 확인 권장 3건. 사용자가 두 호스트 EP001 판정에 동의했다. 중단한 Claude Code 교정(바뀐 문단 60)은 판정하지 않고 보존 위반 후보 3건만 참고로 적었다. 기록: `audit/smell-quality-review.md`.
 - 결과(2026-12-11, S4-T07): 결함 2건(F-1 `--redo`, F-2 스모크 문서 검사)을 고쳤다. 알려진 제약 4건(K-1 Pi L0 알림 미출력, K-2 Pi L0 역할 선언·재읽기 일부 누락, K-3 polish가 경구 마무리를 다시 만듦, K-4 Claude Code 백업 일괄 생성)을 S5-T02로 넘긴다. 카탈로그·교정 지침은 고치지 않았다.
 - 결과(2026-12-11, S4 마무리): `npm run verify` 통과(test 473/473, check R1 ~ R11 PASS 11). 5개 호스트 `install` 후 `check --target` 모두 PASS 8. 금지 영역 변경 0건, 버전 0.1.0 유지. 머지 판정은 "머지 가능, 사용자 승인 대기"다.
+
+## S4 병합
+
+- 지시(2026-12-11): "승인합니다. 병합하고 S5 진행을 준비하라."
+- 결과(2026-12-11): `feature/smell-phase-4-validation`을 `feature/add-ai-smell-detector`로 fast-forward 병합했다(`4d0e4e9`). S4 requirements 상태, validation 머지 판정, plan 9.7은 S5 명세 커밋에서 갱신했다.
+
+## S5 준비
+
+- 결정(2026-12-11): 다음 단계는 S5(문서와 릴리스, S5-T01 ~ S5-T04)다. 기준 `feature/add-ai-smell-detector` @ `4d0e4e9`에서 `feature/smell-phase-5-docs-release`를 만들었다.
+- 결과(2026-12-11): S5 명세(`2026-12-11-phase-5-docs-release/` requirements·plan·validation)를 썼다. 작업은 진행하지 않았다. 미결 사항 Q1 ~ Q12를 사용자 결정으로 올렸다(requirements.md 5장).
+- 확인(2026-12-11): `master`는 기준 브랜치의 조상이다(fast-forward 가능, 42커밋 차이). 설치본의 명령 파일은 Pi·Oh My Pi 13개(스킬 11개), Claude Code는 스킬 11개와 별칭 명령 2개다. 사용자 문서의 "12개" 표기 7곳과 `index.html`의 명령 수 문구를 S5에서 고친다.
+- 발견(2026-12-11): README 두 벌의 "원본 명령 ↔ ns 명령" 표는 테스트가 모든 행에 원본 명령을 요구해 `/ns-smell` 행을 넣을 수 없다(Q2). 버전을 올리면 `npm run port`가 `core/PORTED_FROM.md`와 `port/upstream.lock.json`의 포크 버전을 다시 쓰므로 S5만 D1 예외로 둔다(Q10, tech_stack 9장).

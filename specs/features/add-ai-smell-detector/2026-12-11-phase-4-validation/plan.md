@@ -115,4 +115,4 @@ flowchart LR
 - [x] 9.4 `package.json` 버전이 `0.1.0`이다
 - [x] 9.5 roadmap.md S4 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
 - [x] 9.6 커밋: `docs(S4): mark S4 done and record exit checks`
-- [ ] 9.7 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다
+- [x] 9.7 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다
