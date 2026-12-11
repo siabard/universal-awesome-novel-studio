@@ -1,6 +1,6 @@
 // 사용자 문서와 코드의 대조 (Phase 5 D4, D6, plan 2.2·2.5, validation V2.3·V2.4)
 // - 문서의 `node tools/ns.ts <명령>`은 실제 명령·옵션이어야 한다
-// - 문서의 `/ns-<이름>`은 노출 명령(port/commands.ts)이어야 한다
+// - 문서의 `/ns-<이름>`은 노출 명령(port/commands.ts, extensions/registry.ts)이어야 한다
 // - README·호스트 비교 표의 명령 대응표와 호스트 표는 port/commands.ts, hosts/*/host.json과 같아야 한다
 // 대상 문서는 아래 목록에 이름으로 적는다. 목록에 있는데 파일이 없으면 실패한다(문서를 빼먹지 않게).
 
@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { EXTENSION_SKILLS } from '../../extensions/registry.ts';
 import { ALIASES, COMMANDS } from '../../port/commands.ts';
 import { main } from '../ns.ts';
 import { checkNsCalls, nsCommandNames, parseHelp, stripCode, tableAfter, type CliSpec } from './doc-lint.ts';
@@ -78,7 +79,8 @@ test('문서의 ns 명령과 옵션은 CLI에 있다 (D4, V2.3)', async () => {
 });
 
 test('문서의 /ns-* 이름은 노출 명령이다 (D4, V2.3)', () => {
-  const known = new Set<string>([...COMMANDS, ...ALIASES]);
+  // 노출 이름 검사(tools/lib/render/exposure.ts)와 같은 집합: core 명령, 별칭, 확장 스킬 (tech_stack 4장)
+  const known = new Set<string>([...COMMANDS, ...ALIASES, ...EXTENSION_SKILLS]);
   const bad: string[] = [];
   for (const f of USER_DOCS) {
     for (const { line, name } of nsCommandNames(read(f))) if (!known.has(name)) bad.push(`${f}:${line} /ns-${name}`);
