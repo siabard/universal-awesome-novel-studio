@@ -27,7 +27,7 @@ function statuses(results: readonly CheckResult[]): Record<string, string> {
   return Object.fromEntries(results.map((r) => [r.id, r.status]));
 }
 
-const ALL_PASS = { R1: 'PASS', R2: 'PASS', R3: 'PASS', R4: 'PASS', R5: 'PASS', R6: 'PASS', R7: 'PASS', R8: 'PASS', R9: 'PASS', R10: 'PASS' };
+const ALL_PASS = { R1: 'PASS', R2: 'PASS', R3: 'PASS', R4: 'PASS', R5: 'PASS', R6: 'PASS', R7: 'PASS', R8: 'PASS', R9: 'PASS', R10: 'PASS', R11: 'PASS' };
 
 /** 하나만 FAIL이고 나머지는 PASS인지 */
 function onlyFails(results: readonly CheckResult[], id: string, detail: RegExp): void {
@@ -43,11 +43,11 @@ function edit(root: string, rel: string, f: (s: string) => string): void {
 
 const run = (root: string, upstreamDir = REAL_UPSTREAM) => runRepoChecks({ root, upstreamDir });
 
-test('실제 저장소: R1 ~ R10 모두 PASS, ns check 종료 코드 0 (V1.1)', async () => {
+test('실제 저장소: R1 ~ R11 모두 PASS, ns check 종료 코드 0 (V1.1)', async () => {
   assert.deepEqual(statuses(runRepoChecks({ root: REPO_ROOT })), ALL_PASS);
   const io = bufferOutput();
   assert.equal(await main(['check'], io), 0);
-  assert.match(io.stdout.at(-1)!, /^합계: PASS 10, FAIL 0, WARN 0, SKIP 0$/);
+  assert.match(io.stdout.at(-1)!, /^합계: PASS 11, FAIL 0, WARN 0, SKIP 0$/);
 });
 
 test('임시 복사본은 그대로면 모두 PASS이고 check는 아무것도 쓰지 않는다 (V1.6)', () => {
@@ -234,10 +234,21 @@ test('R10: 레지스트리 밖 디렉토리, core 이름 충돌, 명령 표 누�
   }
 });
 
-test('R10: extensions/가 없으면 SKIP이고 나머지는 PASS (S1 D8)', () => {
+test('R10·R11: extensions/가 없으면 SKIP이고 나머지는 PASS (S1 D8)', () => {
   const root = copyRepo();
   fs.rmSync(path.join(root, 'extensions'), { recursive: true });
-  assert.deepEqual(statuses(run(root)), { ...ALL_PASS, R10: 'SKIP' });
+  assert.deepEqual(statuses(run(root)), { ...ALL_PASS, R10: 'SKIP', R11: 'SKIP' });
+});
+
+test('R11: 카탈로그 금지 문법, 역참조 표에 없는 출처는 R11만 실패 (S2-T01, V1.5)', () => {
+  const catalog = 'extensions/skills/smell/references/smell-catalog.md';
+  const a = copyRepo();
+  edit(a, catalog, (s) => s.replace('- 패턴: `(결국|어쩌면|에 있어서|라는 점에서)`', '- 패턴: `\\b(결국|어쩌면|에 있어서|라는 점에서)`'));
+  onlyFails(run(a), 'R11', /^extensions\/skills\/smell\/references\/smell-catalog\.md:\d+: SM-A07: 패턴 .*이스케이프 \\b/);
+
+  const b = copyRepo();
+  edit(b, 'extensions/PROVENANCE.md', (s) => s.replace('| S-A15 | 변형 | SM-A04 |\n', ''));
+  onlyFails(run(b), 'R11', /SM-A04: 출처 S-A15가 extensions\/PROVENANCE\.md 역참조 표에 없다/);
 });
 
 test('R9: 유예 목록 파일이 있으면 실패', () => {

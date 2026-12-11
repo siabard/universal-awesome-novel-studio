@@ -116,6 +116,7 @@ test('update: 확장 없이 설치한 대상에 확장을 더하고, 사용자 �
     '.novel-studio/agents/smell-detector.md',
     '.novel-studio/agents/smell-rewriter.md',
     '.novel-studio/skills/smell/SKILL.md',
+    '.novel-studio/skills/smell/references/smell-catalog.md',
     '.pi/prompts/ns-smell.md',
     '.pi/skills/ns-smell/SKILL.md',
   ];

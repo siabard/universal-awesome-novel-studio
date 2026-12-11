@@ -10,6 +10,7 @@
 // R8 hosts              hosts/*/host.json, 정본 문서의 설치 시점 변수 집합, 모든 호스트·수준 렌더링과 사후 검사
 // R9 no-deferred        port/deferred-tokens.json이 없음 (P2 Exit 조건)
 // R10 extensions-registry  확장 레지스트리 ↔ 디렉토리 1:1, 이름 충돌, 명령 표, 접두사 없는 확장 명령 (ADR-0016, S1 Q5, Q8)
+// R11 smell-catalog     카탈로그 형식·ID·패턴 문법·출처 ID ↔ extensions/PROVENANCE.md 역참조 표 (ADR-0019, S2 Q4)
 //
 // 쓰지 않고 재생성하지 않는다. 재생성 비교는 `port --dry-run`의 몫이다.
 // 검사 규칙은 다시 쓰지 않고 port·render의 함수를 호출한다 (D2).
@@ -26,6 +27,7 @@ import { frontmatterCheck, invokeCheck, nsRootLinkCheck, scanTokens } from '../p
 import { formatIssue, type PortFile, type Postcheck } from '../port/types.ts';
 import { postcheckTree } from '../render/exposure.ts';
 import { extensionIssues, REPO_REGISTRY, unprefixedExtensionPattern } from '../render/extensions.ts';
+import { CATALOG_PATH, catalogIssues, parseProvenanceMap } from '../smell/catalog.ts';
 import { HostConfigError, LEVELS, levelRank, listHostIds, loadHost, type HostConfig } from '../render/hosts.ts';
 import { INSTALL_VARS, PLACEHOLDER_RE } from '../render/placeholders.ts';
 import { commandTable, renderTree, repoSources, type InstallMode } from '../render/tree.ts';
@@ -217,6 +219,19 @@ export function runRepoChecks(opts: RepoCheckOptions): CheckResult[] {
 
   // R10 ---------------------------------------------------------------------
   results.push(checkExtensions(root, coreDir, [...templateFiles, ...extRepoFiles]));
+
+  // R11 ---------------------------------------------------------------------
+  {
+    const id = 'R11';
+    const name = 'smell-catalog AI 냄새 카탈로그';
+    const catalogPath = path.join(root, ...CATALOG_PATH.split('/'));
+    if (!fs.existsSync(catalogPath)) results.push(skipped(id, name, `${CATALOG_PATH}가 없다`));
+    else {
+      const provenancePath = path.join(root, 'extensions', 'PROVENANCE.md');
+      const provenance = fs.existsSync(provenancePath) ? parseProvenanceMap(read(provenancePath)) : new Map<string, string>();
+      results.push(resultOf(id, name, catalogIssues(read(catalogPath), provenance)));
+    }
+  }
   return results;
 }
 

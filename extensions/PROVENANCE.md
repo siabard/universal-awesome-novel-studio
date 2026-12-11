@@ -37,3 +37,46 @@
 | 합계 | 11 | 16 | 8 | 35 | 70 |
 
 원천 디렉토리 121행: 변형 1, 통합 94, 제외 26.
+
+### 원천 ID → 카탈로그 항목
+
+카탈로그(`skills/smell/references/smell-catalog.md`) 항목의 "출처" 필드에서 괄호 밖 원천 ID가 이 표에 있어야 하고, 표의 항목 ID는 카탈로그에 있어야 한다(`ns check` R11). 통합 행(괄호 안)은 대상 행을 따른다. `S-…`는 원천 `SKILL.md` 체크리스트, `D-…`는 원천 디렉토리 표 행, `N..`은 이 저장소가 S0 감사에서 더한 후보(원천에 없음)다. 원천 ID 규칙은 [대응표](../specs/features/add-ai-smell-detector/audit/llm-smells-mapping.md) 1장, 이 표의 근거는 [카탈로그 명세](../specs/features/add-ai-smell-detector/audit/smell-catalog-spec.md) 8장이다.
+
+| 원천 ID | 처리 | 항목 |
+|---|---|---|
+| S-A01 | 변형 | SM-A01 |
+| S-A02 | 변형 | SM-A01 |
+| S-A03 | 변형 | SM-A02 |
+| S-A08 | 변형 | SM-A03 |
+| S-A15 | 변형 | SM-A04 |
+| S-A21 | 변형 | SM-A05 |
+| S-A25 | 변형 | SM-A06 |
+| S-A29 | 변형 | SM-A07 |
+| S-A30 | 변형 | SM-A08 |
+| S-B1 | 채택 | SM-B01 |
+| S-B2 | 채택 | SM-B02 |
+| S-B3 | 채택 | SM-B03 |
+| S-B4 | 채택 | SM-B04 |
+| S-B5 | 채택 | SM-B05 |
+| S-B6 | 채택 | SM-B06 |
+| S-B7 | 변형 | SM-B07 |
+| S-B8 | 변형 | SM-B05 |
+| S-C02 | 채택 | SM-C01 |
+| S-C03 | 변형 | SM-C02 |
+| S-C04 | 채택 | SM-C03 |
+| S-C05 | 채택 | SM-C04 |
+| S-C06 | 채택 | SM-C05 |
+| S-D01 | 변형 | SM-D01 |
+| S-D02 | 변형 | SM-D02 |
+| S-D04 | 변형 | SM-D03 |
+| S-D05 | 채택 | SM-D04 |
+| S-D06 | 변형 | SM-D05 |
+| D-1.4-06 | 변형 | SM-C06 |
+| N01 | S0 신규 | SM-D06 |
+| N02 | S0 신규 | — (제외: 표본 0건, 원천 근거 없음) |
+| N03 | S0 신규 | SM-A09 |
+| N04 | S0 신규 | SM-A10 |
+| N05 | S0 신규 | — (제외: 표본 1건) |
+| N06 | S0 신규 | — (제외: 표본 0건, SILENCE와 겹침) |
+| N07 | S0 신규 | SM-B08 |
+| N08 | S0 신규 | SM-B05 |

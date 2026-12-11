@@ -24,21 +24,21 @@ flowchart LR
 - [x] 0.1 requirements.md 5장 Q1 ~ Q11의 답을 받아 `histories.md`에 기록한다
 - [x] 0.2 Q3 (a)면 tech_stack 6.1 예시의 출처 필드를 원천 ID 형식으로 고친다
 - [x] 0.3 Q9 (a)면 사용자 문단과 배포 동의 문장을 받아 `audit/fixture-sources.md`의 원천 승인을 마친다
-- [ ] 0.4 커밋: `docs(S2): record Q1-Q11 decisions`
+- [x] 0.4 커밋: `docs(S2): record Q1-Q11 decisions`
 
 ## 1. 카탈로그와 R11 (S2-T01)
 
-- [ ] 1.1 `tools/lib/smell/catalog.ts`를 만든다 (Q1)
+- [x] 1.1 `tools/lib/smell/catalog.ts`를 만든다 (Q1)
   - `parseCatalog(text)`: `### SM-…` 항목마다 필드(범주, 등급, 방식, 패턴[], 대사 패턴[], 기준, 출처, 대응 축, 판정 기준, 교정 방향, 예)를 읽는다. 위치(줄 번호)를 함께 돌려준다
   - `patternIssues(p)`: tech_stack 6.2 금지 목록(`\b`, `\d`, `\s`, `\w`, `(?`, 역참조, 비탐욕 수량자, POSIX 클래스, 대괄호 안 비ASCII, `.{m,n}`)과 `RegExp(p, 'u')` 컴파일
   - `dialoguePattern(p)`: `^(["']|“|‘).*(<p>)` (ADR-0021)
   - `countLines(text, p)`, `narrativeCount(text, p)` = 전체 − 대사 (D5)
-- [ ] 1.2 `extensions/skills/smell/references/smell-catalog.md`를 쓴다
+- [x] 1.2 `extensions/skills/smell/references/smell-catalog.md`를 쓴다
   - 머리말: 읽는 법(방식, 셈, 대사·서술, 등급 승격, `CLEAN` 판정, 원본 축 충돌 처리 — 명세 2 ~ 3, 5 ~ 6장 요약)
   - 항목 30개: tech_stack 6.1 형식 + 대사 패턴. 패턴 둘은 Q2 형식. 출처는 Q3 형식. "예"는 교정 전 -> 후 한 쌍
-- [ ] 1.3 `extensions/PROVENANCE.md`에 역참조 표(원천 ID → 항목 ID)를 더한다 (Q4)
-- [ ] 1.4 `ns check` R11 `smell-catalog`: 필수 필드, ID 형식 `SM-[A-D][0-9]{2}`·유일, 범주와 ID 글자 일치, 등급·방식 값, `count`·`screen`의 패턴·기준, 서술 항목의 대사 패턴이 1.1 규칙으로 만든 것과 같음, 패턴 문법, 출처 ID ↔ `PROVENANCE.md` 표
-- [ ] 1.5 테스트: 파서·문법 검사 단위 테스트, 명세 7장과 카탈로그 비교(Q8), R11 위반 픽스처(필드 누락, ID 중복, 금지 문법, 없는 출처 ID)
+- [x] 1.3 `extensions/PROVENANCE.md`에 역참조 표(원천 ID → 항목 ID)를 더한다 (Q4)
+- [x] 1.4 `ns check` R11 `smell-catalog`: 필수 필드, ID 형식 `SM-[A-D][0-9]{2}`·유일, 범주와 ID 글자 일치, 등급·방식 값, `count`·`screen`의 패턴·기준, 서술 항목의 대사 패턴이 1.1 규칙으로 만든 것과 같음, 패턴 문법, 출처 ID ↔ `PROVENANCE.md` 표
+- [x] 1.5 테스트: 파서·문법 검사 단위 테스트, 명세 7장과 카탈로그 비교(Q8), R11 위반 픽스처(필드 누락, ID 중복, 금지 문법, 없는 출처 ID)
 - [ ] 1.6 커밋: `feat(S2-T01): add smell catalog and ns check R11`
 
 ## 2. 교정 지침 (S2-T02)

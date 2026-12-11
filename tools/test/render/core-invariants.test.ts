@@ -17,6 +17,14 @@ import { fixtureSources } from './helpers.ts';
 const src = fixtureSources();
 const LEVELS: Level[] = ['L0', 'L1', 'L2'];
 const SKILLS = fs.readdirSync(path.join(REPO_ROOT, 'core', 'skills')).sort();
+/** 스킬 references 파일 수: core 10 + 확장 */
+const N_REFS = ['core', 'extensions'].reduce((n, d) => {
+  const skills = path.join(REPO_ROOT, d, 'skills');
+  return n + fs.readdirSync(skills).reduce((m, s) => {
+    const refs = path.join(skills, s, 'references');
+    return m + (fs.existsSync(refs) ? fs.readdirSync(refs, { recursive: true }).filter((f) => fs.statSync(path.join(refs, String(f))).isFile()).length : 0);
+  }, 0);
+}, 0);
 const GROUP_COUNT: Record<string, number> = { propose: 2, 'design-big': 4, 'design-small': 3, create: 3, polish: 3, rewrite: 3 };
 const PARALLEL_SKILLS = ['create', 'polish', 'rewrite'];
 
@@ -248,7 +256,7 @@ test('트리 구조: testhost (스텁, 별칭 명령 2개, 에이전트 등록 �
   const paths = [...r.tree.keys()];
   assert.equal(paths.filter((p) => /^\.novel-studio\/agents\/[a-z-]+\.md$/.test(p)).length, N_AGENTS);
   assert.equal(paths.filter((p) => /^\.novel-studio\/skills\/[a-z-]+\/SKILL\.md$/.test(p)).length, N_SKILLS);
-  assert.equal(paths.filter((p) => /^\.novel-studio\/skills\/[a-z-]+\/references\//.test(p)).length, 10);
+  assert.equal(paths.filter((p) => /^\.novel-studio\/skills\/[a-z-]+\/references\//.test(p)).length, N_REFS);
   assert.deepEqual(
     paths.filter((p) => p.startsWith('.novel-studio/protocol/')),
     ['blackboard.md', 'capabilities.md', 'capability-levels.md', 'invocation.md', 'research-fallback.md'].map((f) => `.novel-studio/protocol/${f}`),
@@ -259,7 +267,7 @@ test('트리 구조: testhost (스텁, 별칭 명령 2개, 에이전트 등록 �
   assert.equal(r.tree.get('AGENTS.md')!.kind, 'block');
   assert.equal(r.tree.get('WRITING_RULES.md')!.kind, 'seed');
   assert.ok(!paths.includes('.novel-studio/install.json'));
-  assert.equal(paths.length, N_AGENTS + N_SKILLS + 10 + 5 + N_SKILLS + 2 + 2);
+  assert.equal(paths.length, N_AGENTS + N_SKILLS + N_REFS + 5 + N_SKILLS + 2 + 2);
 });
 
 test('트리 구조: testproc (명령 파일 12개, 스킬 이름은 명령이 아님)', () => {
