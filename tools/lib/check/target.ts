@@ -2,11 +2,11 @@
 //
 // I1 install-record     install.json 스키마, 알려진 호스트·수준, 저장소와 같은 버전인지(다르면 경고, D5)
 // I2 files              기록된 파일이 모두 있음. 해시가 다른 managed·block은 사용자 수정(경고, --strict면 실패)
-// I3 exposure           노출 이름 (render/exposure.ts의 checkExposure)
+// I3 exposure           노출 이름 (render/exposure.ts의 checkExposure). 설치되지 않은 확장은 경고 (S1 Q6)
 // I4 placeholders       설치 시점 자리표시자 0건 (postcheckTree)
 // I5 invoke-markers     렌더링되지 않은 ns-invoke 펜스 0건(postcheckTree), 표지 주석 짝, 역할 작업 지시의 첫 문단,
-//                       저장소와 버전이 같으면 스킬별 그룹 목록이 정본과 같음
-// I6 forbidden-tokens   줄 출처 허용 기준 (D4). 버전이 다르면 SKIP (D5)
+//                       저장소와 버전이 같으면 스킬별 그룹 목록이 정본(core/, extensions/)과 같음
+// I6 forbidden-tokens   줄 출처 허용 기준 (D4), 접두사 없는 확장 명령 포함. 버전이 다르면 SKIP (D5)
 // I7 context-blocks     컨텍스트 파일 마커 블록이 한 쌍
 // I8 host-registration  호스트 에이전트 등록 경로·--append-system-prompt 없음 (postcheckTree)
 //
@@ -15,17 +15,17 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { forbiddenTokens } from '../../../port/forbidden-tokens.ts';
 import { CheckError, UsageError } from '../cli.ts';
 import { findInvokeBlocks, parseInvoke } from '../invoke.ts';
 import { LOCK_PATH, readLock } from '../port/lock.ts';
 import { scanTokens } from '../port/postcheck.ts';
 import { BlockError, findBlock } from '../render/context-block.ts';
-import { checkExposure, postcheckTree } from '../render/exposure.ts';
+import { checkExposure, installedExtensions, postcheckTree } from '../render/exposure.ts';
+import { REPO_REGISTRY } from '../render/extensions.ts';
 import { HostConfigError, levelRank, listHostIds, loadHost, type HostConfig } from '../render/hosts.ts';
 import { INSTALL_JSON, sha256, type Tree } from '../render/tree.ts';
 import { readRecord, recordPath, type InstallRecord } from '../install/record.ts';
-import { hostLinePatterns, isAllowedLine, type LinePatterns } from './provenance.ts';
+import { hostLinePatterns, installTokenRules, isAllowedLine, type LinePatterns } from './provenance.ts';
 import { resultOf, skipped, type CheckResult } from './result.ts';
 
 export interface TargetCheckOptions {
@@ -169,7 +169,11 @@ export function runTargetChecks(opts: TargetCheckOptions): CheckResult[] {
     if (!fs.existsSync(d)) continue;
     for (const f of fs.readdirSync(d)) if (f.startsWith('ns-')) registration.push(`${dir}/${f}: 호스트 에이전트 등록 파일은 만들지 않는다 (ADR-0014)`);
   }
-  results.push(resultOf('I3', 'exposure 노출 이름', exposure));
+  const installedExt = installedExtensions(tree);
+  const missingExt = REPO_REGISTRY.skills
+    .filter((s) => !installedExt.includes(s))
+    .map((s) => `확장 ${s}가 설치되어 있지 않다 (확장 이전 설치본). 'node tools/ns.ts update --target ...'로 더한다`);
+  results.push(resultOf('I3', 'exposure 노출 이름', exposure, missingExt));
   results.push(resultOf('I4', 'placeholders 설치 시점 자리표시자', placeholders));
 
   // I5 ----------------------------------------------------------------------
@@ -241,12 +245,14 @@ export function checkMarkers(file: string, content: string, level: string): stri
   return errors;
 }
 
-/** 저장소 정본(core/skills/<s>/SKILL.md)의 그룹 목록과 설치본 스킬 본문의 표지 목록이 같은지 (I5) */
+/** 저장소 정본(core/skills/<s>/SKILL.md, extensions/skills/<s>/SKILL.md)의 그룹 목록과 설치본 스킬 본문의 표지 목록이 같은지 (I5) */
 function compareGroups(root: string, files: ReadonlyMap<string, string>): string[] {
   const errors: string[] = [];
   const skillsDir = path.join(root, 'core', 'skills');
-  for (const skill of fs.readdirSync(skillsDir).sort()) {
-    const core = readIf(path.join(skillsDir, skill, 'SKILL.md'));
+  const sources: [string, string][] = fs.readdirSync(skillsDir).sort().map((s) => [s, path.join(skillsDir, s, 'SKILL.md')]);
+  for (const s of REPO_REGISTRY.skills) sources.push([s, path.join(root, 'extensions', 'skills', s, 'SKILL.md')]);
+  for (const [skill, sourcePath] of sources) {
+    const core = readIf(sourcePath);
     if (core === undefined) continue;
     const expected = findInvokeBlocks(core).map((b) => {
       const block = parseInvoke(b.body, b.line + 1);
@@ -275,11 +281,12 @@ function compareGroups(root: string, files: ReadonlyMap<string, string>): string
   return errors;
 }
 
-/** 줄 출처 기준 금지 토큰 (I6, D4) */
+/** 줄 출처 기준 금지 토큰 (I6, D4). 접두사 없는 확장 명령(S1 Q5)도 같은 기준으로 본다 */
 function checkTokens(patterns: LinePatterns, files: ReadonlyMap<string, string>): string[] {
   const errors: string[] = [];
+  const rules = installTokenRules();
   for (const [p, content] of files) {
-    const occ = scanTokens([{ path: p, content }], forbiddenTokens);
+    const occ = scanTokens([{ path: p, content }], rules);
     if (occ.length === 0) continue;
     const lines = content.split('\n');
     const byLine = new Map<number, typeof occ>();

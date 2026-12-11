@@ -18,7 +18,7 @@ const REAL_UPSTREAM = path.join(REPO_ROOT, UPSTREAM_PATH);
 /** 저장소 정본 부분의 임시 복사본 (서브모듈은 실제 경로를 읽기만 한다) */
 function copyRepo(): string {
   const root = tmpDir('ns-check-');
-  for (const d of ['core', 'protocol', 'templates', 'hosts', 'port']) copyDir(path.join(REPO_ROOT, d), path.join(root, d));
+  for (const d of ['core', 'protocol', 'templates', 'hosts', 'port', 'extensions']) copyDir(path.join(REPO_ROOT, d), path.join(root, d));
   fs.copyFileSync(path.join(REPO_ROOT, 'package.json'), path.join(root, 'package.json'));
   return root;
 }
@@ -27,7 +27,7 @@ function statuses(results: readonly CheckResult[]): Record<string, string> {
   return Object.fromEntries(results.map((r) => [r.id, r.status]));
 }
 
-const ALL_PASS = { R1: 'PASS', R2: 'PASS', R3: 'PASS', R4: 'PASS', R5: 'PASS', R6: 'PASS', R7: 'PASS', R8: 'PASS', R9: 'PASS' };
+const ALL_PASS = { R1: 'PASS', R2: 'PASS', R3: 'PASS', R4: 'PASS', R5: 'PASS', R6: 'PASS', R7: 'PASS', R8: 'PASS', R9: 'PASS', R10: 'PASS' };
 
 /** 하나만 FAIL이고 나머지는 PASS인지 */
 function onlyFails(results: readonly CheckResult[], id: string, detail: RegExp): void {
@@ -43,11 +43,11 @@ function edit(root: string, rel: string, f: (s: string) => string): void {
 
 const run = (root: string, upstreamDir = REAL_UPSTREAM) => runRepoChecks({ root, upstreamDir });
 
-test('실제 저장소: R1 ~ R9 모두 PASS, ns check 종료 코드 0 (V1.1)', async () => {
+test('실제 저장소: R1 ~ R10 모두 PASS, ns check 종료 코드 0 (V1.1)', async () => {
   assert.deepEqual(statuses(runRepoChecks({ root: REPO_ROOT })), ALL_PASS);
   const io = bufferOutput();
   assert.equal(await main(['check'], io), 0);
-  assert.match(io.stdout.at(-1)!, /^합계: PASS 9, FAIL 0, WARN 0, SKIP 0$/);
+  assert.match(io.stdout.at(-1)!, /^합계: PASS 10, FAIL 0, WARN 0, SKIP 0$/);
 });
 
 test('임시 복사본은 그대로면 모두 PASS이고 check는 아무것도 쓰지 않는다 (V1.6)', () => {
@@ -178,6 +178,66 @@ test('R8: 허용 집합 밖의 설치 시점 변수, 깨진 host.json, 렌더링
   const c = copyRepo();
   edit(c, 'templates/render/output.md', (s) => `${s}\n{{NO_SUCH_FRAGMENT_VAR}}\n`);
   onlyFails(run(c), 'R8', /렌더링 실패: .*NO_SUCH_FRAGMENT_VAR/);
+});
+
+test('R4 ~ R7: extensions/ 문서의 금지 토큰, frontmatter, {{NS_ROOT}} 링크, ns-invoke (S1-T05, Q8)', () => {
+  const a = copyRepo();
+  edit(a, 'extensions/agents/smell-detector.md', (s) => `${s}\nClaude Code 전용 문장\n`);
+  onlyFails(run(a), 'R4', /^extensions\/agents\/smell-detector\.md:\d+:\d+ \[claude-code\]/);
+
+  const b = copyRepo();
+  edit(b, 'extensions/agents/smell-rewriter.md', (s) => s.replace(/^name: smell-rewriter$/m, 'name: smell-fixer'));
+  const rb = run(b);
+  assert.equal(statuses(rb)['R5'], 'FAIL');
+  assert.ok(rb.find((x) => x.id === 'R5')!.details.some((d) => /^extensions\/agents\/smell-rewriter\.md:\d+ \[frontmatter\] name\(smell-fixer\)이 파일명\(smell-rewriter\)과 다르다/.test(d)));
+
+  const c = copyRepo();
+  edit(c, 'extensions/skills/smell/SKILL.md', (s) => `${s}\n{{NS_ROOT}}/skills/nope/SKILL.md를 읽는다\n`);
+  onlyFails(run(c), 'R6', /^extensions\/skills\/smell\/SKILL\.md:\d+:\d+ \[ns-root-links\] 가리키는 파일이 없다/);
+  // protocol·templates가 확장 경로를 가리키는 것은 허용한다
+  const c2 = copyRepo();
+  edit(c2, 'protocol/blackboard.md', (s) => `${s}\n{{NS_ROOT}}/agents/smell-detector.md\n`);
+  assert.deepEqual(statuses(run(c2)), ALL_PASS);
+
+  const d = copyRepo();
+  edit(d, 'extensions/skills/smell/SKILL.md', (s) => s.replace('role: smell-detector', 'role: no-such-role'));
+  const rd = run(d);
+  assert.equal(statuses(rd)['R7'], 'FAIL');
+  assert.ok(rd.find((x) => x.id === 'R7')!.details.some((x) => /^extensions\/skills\/smell\/SKILL\.md:\d+ \[ns-invoke\] .*no-such-role/.test(x)));
+});
+
+test('R10: 레지스트리 밖 디렉토리, core 이름 충돌, 명령 표 누락, 접두사 없는 /smell (S1-T05, Q5)', () => {
+  const a = copyRepo();
+  fs.mkdirSync(path.join(a, 'extensions', 'skills', 'stray'));
+  const ra = run(a);
+  assert.equal(statuses(ra)['R10'], 'FAIL');
+  assert.ok(ra.find((x) => x.id === 'R10')!.details.some((d) => /extensions\/skills\/stray\/: .*EXTENSION_SKILLS에 등록되지 않았다/.test(d)));
+
+  const b = copyRepo();
+  fs.copyFileSync(path.join(b, 'core', 'agents', 'rule-checker.md'), path.join(b, 'core', 'agents', 'smell-detector.md'));
+  const rb = run(b);
+  assert.equal(statuses(rb)['R10'], 'FAIL');
+  assert.ok(rb.find((x) => x.id === 'R10')!.details.some((d) => /확장 역할 smell-detector가 core 역할과 이름이 같다/.test(d)));
+
+  const c = copyRepo();
+  edit(c, 'templates/AGENTS.block.md', (s) => s.replace(/^\| `\/ns-smell` .*\n/m, ''));
+  const rc = run(c);
+  assert.equal(statuses(rc)['R10'], 'FAIL');
+  assert.ok(rc.find((x) => x.id === 'R10')!.details.some((d) => /명령 표에 \/ns-smell가 없다/.test(d)));
+
+  for (const rel of ['templates/AGENTS.block.md', 'extensions/skills/smell/SKILL.md']) {
+    const d = copyRepo();
+    // AGENTS.block.md는 마커 블록 안(첫 줄 뒤), SKILL.md는 frontmatter 뒤(끝)에 넣는다
+    const line = '원고를 다 쓰면 /smell 을 실행한다';
+    edit(d, rel, (s) => (rel.startsWith('templates/') ? s.replace('\n', `\n${line}\n`) : `${s}\n${line}\n`));
+    onlyFails(run(d), 'R10', new RegExp(`^${rel.replace(/[./]/g, '\\$&')}:\\d+:\\d+ \\[extension-unprefixed\\] 접두사 없는 확장 명령`));
+  }
+});
+
+test('R10: extensions/가 없으면 SKIP이고 나머지는 PASS (S1 D8)', () => {
+  const root = copyRepo();
+  fs.rmSync(path.join(root, 'extensions'), { recursive: true });
+  assert.deepEqual(statuses(run(root)), { ...ALL_PASS, R10: 'SKIP' });
 });
 
 test('R9: 유예 목록 파일이 있으면 실패', () => {

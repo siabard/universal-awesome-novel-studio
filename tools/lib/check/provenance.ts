@@ -13,7 +13,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { forbiddenTokens } from '../../../port/forbidden-tokens.ts';
-import { scanTokens } from '../port/postcheck.ts';
+import { scanTokens, type ForbiddenTokenDef } from '../port/postcheck.ts';
+import { unprefixedExtensionPattern } from '../render/extensions.ts';
 import type { HostConfig } from '../render/hosts.ts';
 import { PLACEHOLDER_RE, stripLeadingComment } from '../render/placeholders.ts';
 
@@ -43,9 +44,15 @@ function toRegex(line: string, anchored: boolean): RegExp {
   return new RegExp(anchored ? `^${body}$` : body);
 }
 
+/** 설치본 금지 토큰: port/forbidden-tokens.ts + 접두사 없는 확장 명령 (S1 Q5) */
+export function installTokenRules(): ForbiddenTokenDef[] {
+  const ext = unprefixedExtensionPattern();
+  return [...forbiddenTokens, ...(ext ? [{ id: 'extension-unprefixed', pattern: ext, description: '접두사 없는 확장 명령. /ns-<name>을 쓴다' }] : [])];
+}
+
 function countTokens(text: string): Map<string, number> {
   const out = new Map<string, number>();
-  for (const o of scanTokens([{ path: '', content: text }], forbiddenTokens)) out.set(o.token, (out.get(o.token) ?? 0) + 1);
+  for (const o of scanTokens([{ path: '', content: text }], installTokenRules())) out.set(o.token, (out.get(o.token) ?? 0) + 1);
   return out;
 }
 

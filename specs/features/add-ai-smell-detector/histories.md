@@ -168,3 +168,6 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 정정(2026-12-11, S1-T02): smell 스킬도 L0에서는 core 스킬과 같은 L0 알림이 나온다(렌더러 규칙: L0은 그룹 모드와 관계없이 알림). tech_stack 5.3의 "저하 알림은 없다"와 ADR-0018 근거 문구를 "L1 알림이 없다"로 정정했다. 결정은 바뀌지 않는다.
 - 결정(2026-12-11, S1-T04): 설치기(`tools/lib/install/`)는 고치지 않았다. 확장 파일은 기존 managed 규칙으로 기록·갱신·제거·호스트 전환된다. 사용자가 고친 관리 파일은 렌더링이 바뀌지 않아도 기존 D19 규칙대로 `.new`가 생긴다(확장과 무관한 기존 동작).
 - 확인(2026-12-11, S1-T04 Q7): 실제 `v0.1.0` 태그 사본으로 Pi 설치 → 이 브랜치 `update`: 새로 만듦 5, 갱신 1(AGENTS.md), .new 0, `check --target` PASS 8.
+- 결정(2026-12-11, S1-T05): R5 ~ R7은 core와 확장 문서를 설치 배치(`skills/…`, `agents/…`)로 합쳐 한 번에 검사하고 오류 위치만 `core/…`·`extensions/…`로 되돌려 쓴다. 확장 스킬이 core 역할을, core 문서가 확장 경로를 가리키는 경우가 설치 결과와 같은 기준으로 판정된다.
+- 결정(2026-12-11, S1-T05): 접두사 없는 확장 명령 패턴(`unprefixedExtensionPattern`)은 S1에서 `port/`를 고치지 않으므로 `tools/lib/render/extensions.ts`에 같은 경계 조건으로 두고 같은 경계 사례로 테스트한다. 설치 모드 I6은 `installTokenRules()`(금지 토큰 + 확장 패턴)를 줄 출처 판정과 함께 쓴다.
+- 결정(2026-12-11, S1-T05): `extensions/`가 없는 저장소 사본에서 R10은 SKIP이다(D8).

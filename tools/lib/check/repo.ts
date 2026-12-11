@@ -3,12 +3,13 @@
 // R1 upstream-clean     서브모듈 초기화·작업 트리 무변경·커밋이 lock과 같음
 // R2 core-hash          core/ 파일 목록과 sha256이 core/PORTED_FROM.md 해시 표와 같음 (직접 수정 감지)
 // R3 lock-consistency   lock, PORTED_FROM.md, package.json의 원본 커밋·버전·포크 버전이 같음
-// R4 forbidden-tokens   core/(PORTED_FROM 포함), protocol/, templates/의 금지 토큰 0건
-// R5 frontmatter        core/의 Agent Skills 규격 (port 사후 검사 함수)
-// R6 ns-root-links      core/, protocol/, templates/의 {{NS_ROOT}} 링크 실존 (port 사후 검사 함수)
-// R7 invoke-schema      core/의 ns-invoke 블록 스키마 (port 사후 검사 함수)
+// R4 forbidden-tokens   core/(PORTED_FROM 포함), protocol/, templates/, extensions/의 금지 토큰 0건
+// R5 frontmatter        core/와 extensions/의 Agent Skills 규격 (port 사후 검사 함수)
+// R6 ns-root-links      core/, extensions/, protocol/, templates/의 {{NS_ROOT}} 링크 실존 (port 사후 검사 함수)
+// R7 invoke-schema      core/와 extensions/의 ns-invoke 블록 스키마 (port 사후 검사 함수)
 // R8 hosts              hosts/*/host.json, 정본 문서의 설치 시점 변수 집합, 모든 호스트·수준 렌더링과 사후 검사
 // R9 no-deferred        port/deferred-tokens.json이 없음 (P2 Exit 조건)
+// R10 extensions-registry  확장 레지스트리 ↔ 디렉토리 1:1, 이름 충돌, 명령 표, 접두사 없는 확장 명령 (ADR-0016, S1 Q5, Q8)
 //
 // 쓰지 않고 재생성하지 않는다. 재생성 비교는 `port --dry-run`의 몫이다.
 // 검사 규칙은 다시 쓰지 않고 port·render의 함수를 호출한다 (D2).
@@ -24,9 +25,10 @@ import { parsePortedFromHashes, PORTED_FROM, sha256 } from '../port/ported-from.
 import { frontmatterCheck, invokeCheck, nsRootLinkCheck, scanTokens } from '../port/postcheck.ts';
 import { formatIssue, type PortFile, type Postcheck } from '../port/types.ts';
 import { postcheckTree } from '../render/exposure.ts';
+import { extensionIssues, REPO_REGISTRY, unprefixedExtensionPattern } from '../render/extensions.ts';
 import { HostConfigError, LEVELS, levelRank, listHostIds, loadHost, type HostConfig } from '../render/hosts.ts';
 import { INSTALL_VARS, PLACEHOLDER_RE } from '../render/placeholders.ts';
-import { renderTree, repoSources, type InstallMode } from '../render/tree.ts';
+import { commandTable, renderTree, repoSources, type InstallMode } from '../render/tree.ts';
 import { checkIntegrity, readUpstreamInfo, UPSTREAM_PATH } from '../upstream.ts';
 import { resultOf, skipped, type CheckResult } from './result.ts';
 
@@ -64,6 +66,11 @@ export function parsePortedFromHeader(content: string): Record<string, string> {
 
 function postcheckErrors(check: Postcheck, files: readonly PortFile[]): string[] {
   return check.run(files).errors.map(formatIssue);
+}
+
+/** 설치 배치(skills/…, agents/…)로 합친 core·확장 파일을 검사하고, 오류 위치를 정본 경로(core/…, extensions/…)로 쓴다 */
+function installedLayoutErrors(check: Postcheck, files: readonly PortFile[], extPaths: ReadonlySet<string>): string[] {
+  return check.run(files).errors.map((i) => formatIssue(i.file ? { ...i, file: `${extPaths.has(i.file) ? 'extensions' : 'core'}/${i.file}` } : i));
 }
 
 export function runRepoChecks(opts: RepoCheckOptions): CheckResult[] {
@@ -151,28 +158,37 @@ export function runRepoChecks(opts: RepoCheckOptions): CheckResult[] {
     results.push(resultOf('R3', 'lock-consistency lock·PORTED_FROM·package.json 일치', errors));
   }
 
+  // 확장 정본 (ADR-0016). 설치되는 문서는 skills/·agents/ 아래, PROVENANCE.md는 저장소 전용
+  const extDir = path.join(root, 'extensions');
+  const extDocs = filesUnder(extDir, '', (rel) => rel.endsWith('.md'));
+  const extInstalled = extDocs.filter((f) => f.path.startsWith('skills/') || f.path.startsWith('agents/'));
+  const extPaths = new Set(extInstalled.map((f) => f.path));
+  const installed = [...coreFiles, ...extInstalled];
+
   // R4 ----------------------------------------------------------------------
   const protocolFiles = filesUnder(path.join(root, 'protocol'), 'protocol/', (rel) => rel.endsWith('.md'));
   const templateFiles = filesUnder(path.join(root, 'templates'), 'templates/', (rel) => rel.endsWith('.md'));
+  const extRepoFiles = extDocs.map((f) => ({ ...f, path: `extensions/${f.path}` }));
   {
     const scanned: PortFile[] = [
       ...coreFiles.map((f) => ({ ...f, path: `core/${f.path}` })),
       ...(portedFrom !== undefined ? [{ path: `core/${PORTED_FROM}`, content: portedFrom }] : []),
       ...protocolFiles,
       ...templateFiles,
+      ...extRepoFiles,
     ];
     const errors = scanTokens(scanned, forbiddenTokens).map((o) => `${o.file}:${o.line}:${o.col} [${o.token}] ${o.excerpt}`);
-    results.push(resultOf('R4', 'forbidden-tokens 금지 토큰 (core/, protocol/, templates/)', errors));
+    results.push(resultOf('R4', 'forbidden-tokens 금지 토큰 (core/, protocol/, templates/, extensions/)', errors));
   }
 
   // R5 ~ R7 -----------------------------------------------------------------
-  results.push(resultOf('R5', 'frontmatter Agent Skills 규격', postcheckErrors(frontmatterCheck(), coreFiles)));
+  results.push(resultOf('R5', 'frontmatter Agent Skills 규격', installedLayoutErrors(frontmatterCheck(), installed, extPaths)));
   {
-    // 설치 시 {{NS_ROOT}} 아래에는 core/의 agents·skills와 protocol/이 놓인다
+    // 설치 시 {{NS_ROOT}} 아래에는 core/와 extensions/의 agents·skills, protocol/이 놓인다
     const known = [...protocolFiles.map((f) => f.path)];
     const errors = [
-      ...postcheckErrors(nsRootLinkCheck(known), coreFiles).map((e) => `core/${e}`),
-      ...postcheckErrors(nsRootLinkCheck([...coreFiles.map((f) => f.path), ...known]), [...protocolFiles, ...templateFiles]),
+      ...installedLayoutErrors(nsRootLinkCheck(known), installed, extPaths),
+      ...postcheckErrors(nsRootLinkCheck([...installed.map((f) => f.path), ...known]), [...protocolFiles, ...templateFiles]),
     ];
     results.push(resultOf('R6', 'ns-root-links {{NS_ROOT}} 링크 실존', errors));
   }
@@ -180,7 +196,7 @@ export function runRepoChecks(opts: RepoCheckOptions): CheckResult[] {
     let errors: string[];
     try {
       const ids = parseCapabilityIds(read(path.join(root, 'protocol', 'capabilities.md')));
-      errors = postcheckErrors(invokeCheck(ids), coreFiles).map((e) => `core/${e}`);
+      errors = installedLayoutErrors(invokeCheck(ids), installed, extPaths);
     } catch (e) {
       errors = [`protocol/capabilities.md를 읽을 수 없다: ${(e as Error).message}`];
     }
@@ -188,7 +204,7 @@ export function runRepoChecks(opts: RepoCheckOptions): CheckResult[] {
   }
 
   // R8 ----------------------------------------------------------------------
-  results.push(checkHosts(root, [...coreFiles.map((f) => ({ ...f, path: `core/${f.path}` })), ...protocolFiles, ...templateFiles]));
+  results.push(checkHosts(root, [...coreFiles.map((f) => ({ ...f, path: `core/${f.path}` })), ...protocolFiles, ...templateFiles, ...extRepoFiles]));
 
   // R9 ----------------------------------------------------------------------
   results.push(
@@ -198,7 +214,31 @@ export function runRepoChecks(opts: RepoCheckOptions): CheckResult[] {
       fs.existsSync(path.join(root, DEFERRED_PATH)) ? [`${DEFERRED_PATH}가 있다. 유예 목록은 P2 Exit에서 삭제했다`] : [],
     ),
   );
+
+  // R10 ---------------------------------------------------------------------
+  results.push(checkExtensions(root, coreDir, [...templateFiles, ...extRepoFiles]));
   return results;
+}
+
+/** R10: 확장 레지스트리 ↔ 디렉토리, 이름 충돌, 명령 표, 접두사 없는 확장 명령 */
+function checkExtensions(root: string, coreDir: string, docs: readonly PortFile[]): CheckResult {
+  const id = 'R10';
+  const name = 'extensions-registry 확장 레지스트리와 명령 표';
+  const extDir = path.join(root, 'extensions');
+  if (!fs.existsSync(extDir)) return skipped(id, name, 'extensions/가 없다');
+  const errors = extensionIssues(extDir, coreDir, REPO_REGISTRY);
+  try {
+    commandTable(read(path.join(root, 'templates', 'AGENTS.block.md')), REPO_REGISTRY.skills, REPO_REGISTRY.skills);
+  } catch (e) {
+    errors.push((e as Error).message);
+  }
+  const pattern = unprefixedExtensionPattern(REPO_REGISTRY.skills);
+  if (pattern) {
+    for (const o of scanTokens(docs, [{ id: 'extension-unprefixed', pattern, description: '' }])) {
+      errors.push(`${o.file}:${o.line}:${o.col} [${o.token}] 접두사 없는 확장 명령. /ns-<name>을 쓴다: ${o.excerpt}`);
+    }
+  }
+  return resultOf(id, name, errors);
 }
 
 /** R8: 정본 문서의 설치 시점 변수 집합 + 모든 호스트 × 지원 수준 × 모드 렌더링과 사후 검사 */

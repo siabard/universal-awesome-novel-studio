@@ -89,24 +89,24 @@ flowchart LR
 - [x] 4.5 실제 `v0.1.0` 설치본 업데이트 수동 확인 (Q7)
   - `git archive v0.1.0 | tar -x -C /tmp/ns-v010` → 그 사본으로 `/tmp/ns-novel-v010`에 `install --host pi`
   - 이 브랜치의 `node tools/ns.ts update --target /tmp/ns-novel-v010` → 확장 파일 추가, `.new` 없음, `check --target` 결과를 validation에 기록
-- [ ] 4.6 커밋: `test(S1-T04): cover extension files in install lifecycle`
+- [x] 4.6 커밋: `test(S1-T04): cover extension files in install lifecycle`
 
 ## 5. `ns check` 확장 (S1-T05)
 
-- [ ] 5.1 R4 ~ R7의 대상에 `extensions/` 아래 `.md`를 더한다 (Q8)
+- [x] 5.1 R4 ~ R7의 대상에 `extensions/` 아래 `.md`를 더한다 (Q8)
   - R4: 금지 토큰. `PROVENANCE.md` 포함
   - R5: `extensions/skills/<s>/SKILL.md`, `extensions/agents/<r>.md`를 `skills/...`, `agents/...` 상대 경로로 넘겨 `frontmatterCheck` 재사용
   - R6: 알려진 경로 = core 역할·스킬 + 확장 역할·스킬 + protocol. core 문서와 확장 문서 모두 이 목록으로 검사
   - R7: 확장 `SKILL.md`의 `ns-invoke` 스키마. `roles[].role`이 core 또는 확장 역할에 있는지
   - 결과 이름의 대상 표기를 고친다(예: "금지 토큰 (core/, protocol/, templates/, extensions/)")
-- [ ] 5.2 R8: 렌더링에 확장이 들어가므로 바꿀 코드는 없을 것으로 본다. 확장 파일의 설치 시점 변수도 허용 집합 검사 대상에 넣는다
-- [ ] 5.3 R10 `extensions-registry`: 그룹 2의 모듈로 레지스트리 1:1, 이름 충돌, 명령 표 일치를 보고, 확장 정본·`templates/`에서 접두사 없는 확장 명령(`/smell`)을 찾는다 (Q5)
+- [x] 5.2 R8: 렌더링에 확장이 들어가므로 바꿀 코드는 없을 것으로 본다. 확장 파일의 설치 시점 변수도 허용 집합 검사 대상에 넣는다
+- [x] 5.3 R10 `extensions-registry`: 그룹 2의 모듈로 레지스트리 1:1, 이름 충돌, 명령 표 일치를 보고, 확장 정본·`templates/`에서 접두사 없는 확장 명령(`/smell`)을 찾는다 (Q5)
   - 접두사 없는 확장 명령 패턴은 `port/commands.ts`와 같은 경계 조건으로 만들고 같은 경계 사례로 테스트한다
-- [ ] 5.4 설치 모드
+- [x] 5.4 설치 모드
   - I3: 기대 집합에 확장 스킬. 설치 기록에 `.novel-studio/skills/<확장>/`이 없으면 확장 누락은 경고(Q6)
   - I5: 정본 그룹 대조에 확장 스킬을 더한다
   - I6: 접두사 없는 확장 명령도 줄 출처 판정에 넣는다
-- [ ] 5.5 위반 픽스처 테스트(`check-repo.test.ts`, `check-target.test.ts`): 레지스트리 누락, core 이름 충돌, 확장 문서의 금지 토큰, 깨진 `{{NS_ROOT}}` 링크, 잘못된 `ns-invoke`, 접두사 없는 `/smell`, 확장 없는 `0.1.0` 설치본(경고만)
+- [x] 5.5 위반 픽스처 테스트(`check-repo.test.ts`, `check-target.test.ts`): 레지스트리 누락, core 이름 충돌, 확장 문서의 금지 토큰, 깨진 `{{NS_ROOT}}` 링크, 잘못된 `ns-invoke`, 접두사 없는 `/smell`, 확장 없는 `0.1.0` 설치본(경고만)
 - [ ] 5.6 커밋: `feat(S1-T05): extend ns check to extensions`
 
 ## 6. 출처와 라이선스 (S1-T06)

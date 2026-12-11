@@ -58,10 +58,10 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V5.1 | 저장소 검사 | `node tools/ns.ts check` | R1 ~ R10 PASS. R4 ~ R7 이름에 `extensions/`가 들어감 | |
-| V5.2 | 위반 픽스처 | `node --test tools/test/check-repo.test.ts` | 레지스트리 누락(R10), core 이름 충돌(R10), 확장 금지 토큰(R4), 깨진 링크(R6), 잘못된 `ns-invoke`(R7), 접두사 없는 `/smell`(R10)이 각각 해당 검사만 실패 | |
-| V5.3 | 경계 규칙 일치 | R10 접두사 패턴 테스트 | `port/commands.ts` 경계 사례와 같은 입력에서 같은 판정 | |
-| V5.4 | 설치 모드 | `node --test tools/test/check-target.test.ts` | I3·I5가 확장을 대조. 확장 없는 설치본은 I3 경고만(Q6) | |
+| V5.1 | 저장소 검사 | `node tools/ns.ts check` | R1 ~ R10 PASS. R4 ~ R7 이름에 `extensions/`가 들어감 | PASS 2026-12-11: PASS 10. 이름에 대상 디렉토리를 적는 R4만 표기를 고쳤다(R5 ~ R7 이름에는 원래 대상 표기가 없다). 위치는 `extensions/…`로 보고한다 |
+| V5.2 | 위반 픽스처 | `node --test tools/test/check-repo.test.ts` | 레지스트리 누락(R10), core 이름 충돌(R10), 확장 금지 토큰(R4), 깨진 링크(R6), 잘못된 `ns-invoke`(R7), 접두사 없는 `/smell`(R10)이 각각 해당 검사만 실패 | PASS 2026-12-11: 금지 토큰(R4)·링크(R6)·접두사 없는 `/smell`(R10)은 해당 검사만 실패. 등록 안 된 디렉토리·명령 표 누락은 렌더링도 실패하므로 R8이 함께, core 이름 충돌은 core 수정이라 R2가 함께 실패한다(기존 R5 테스트와 같은 방식). `extensions/` 없으면 R10 SKIP |
+| V5.3 | 경계 규칙 일치 | R10 접두사 패턴 테스트 | `port/commands.ts` 경계 사례와 같은 입력에서 같은 판정 | PASS 2026-12-11: extensions.test.ts |
+| V5.4 | 설치 모드 | `node --test tools/test/check-target.test.ts` | I3·I5가 확장을 대조. 확장 없는 설치본은 I3 경고만(Q6) | PASS 2026-12-11: I6도 접두사 없는 `/smell`을 줄 출처 기준으로 본다 |
 
 ## V6. 출처와 라이선스 (S1-T06)
 

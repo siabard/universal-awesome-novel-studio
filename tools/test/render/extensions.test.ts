@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { EXTENSION_AGENTS, EXTENSION_SKILLS } from '../../../extensions/registry.ts';
-import { extensionIssues } from '../../lib/render/extensions.ts';
+import { extensionIssues, unprefixedExtensionPattern } from '../../lib/render/extensions.ts';
 import { checkExposure, postcheckTree } from '../../lib/render/exposure.ts';
 import { LEVELS, levelRank, listHostIds, loadHost, type Level } from '../../lib/render/hosts.ts';
 import { RenderError } from '../../lib/render/invoke.ts';
@@ -29,6 +29,26 @@ test('레지스트리와 확장 디렉토리가 1:1이고 core와 이름이 겹�
   assert.deepEqual(extensionIssues(src.extensionsDir, src.coreDir), []);
   assert.deepEqual([...EXTENSION_SKILLS], ['smell']);
   assert.deepEqual([...EXTENSION_AGENTS], ['smell-detector', 'smell-rewriter']);
+});
+
+test('접두사 없는 확장 명령: port/commands.ts와 같은 경계 사례 (Q5)', () => {
+  const hits = (s: string) => [...s.matchAll(unprefixedExtensionPattern()!)].map((m) => m[1]);
+  for (const s of ['/smell', '원고를 다 쓰면 /smell 을 실행', '(/smell)', '`/smell EP001`', '/smell.']) assert.deepEqual(hits(s), ['smell'], s);
+  for (const s of [
+    'skills/smell/SKILL.md',
+    '{{NS_ROOT}}/skills/smell/SKILL.md',
+    '{WORK_DIR}/_workspace/smell/ep{NNN}',
+    './smell',
+    '진단/smell 작업',
+    '/smells, /smell-x, /smell_x, /smell/',
+    '/ns-smell, /ns-smell EP001',
+    'https://example.com/smell',
+    'ep{N}/smell',
+    '$/smell',
+  ]) {
+    assert.deepEqual(hits(s), [], s);
+  }
+  assert.equal(unprefixedExtensionPattern([]), undefined);
 });
 
 test('확장 스킬·역할이 .novel-studio/에 렌더링된다 (V2.1)', () => {

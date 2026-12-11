@@ -12,6 +12,7 @@ import type { CheckResult } from '../lib/check/result.ts';
 import { LEVELS, levelRank, listHostIds, loadHost } from '../lib/render/hosts.ts';
 import { main } from '../ns.ts';
 import { REPO_ROOT, tmpDir } from './helpers.ts';
+import { fixtureRoot } from './render/helpers.ts';
 
 const ALL_PASS = { I1: 'PASS', I2: 'PASS', I3: 'PASS', I4: 'PASS', I5: 'PASS', I6: 'PASS', I7: 'PASS', I8: 'PASS' };
 
@@ -163,6 +164,29 @@ test('I3·I8: 접두사 없는 노출 스킬(기록됨), 호스트 에이전트 
   const rb = check(b);
   assert.deepEqual(statuses(rb), { ...ALL_PASS, I8: 'FAIL' });
   assert.deepEqual(details(rb, 'I8'), ['.claude/agents/ns-rule-checker.md: 호스트 에이전트 등록 파일은 만들지 않는다 (ADR-0014)']);
+});
+
+test('확장: 확장 이전 설치본은 I3 경고만, 확장 그룹 변조는 I5, 접두사 없는 /smell은 I6 (S1-T05, Q6)', async () => {
+  const root = fixtureRoot();
+  fs.rmSync(path.join(root, 'extensions'), { recursive: true });
+  const old = path.join(tmpDir('ns-check-target-'), 'novel');
+  const io = bufferOutput();
+  assert.equal(await main(['build', '--host', 'pi', '--out', old], io, root), 0, io.stderr.join('\n'));
+  const ro = check(old);
+  assert.deepEqual(statuses(ro), { ...ALL_PASS, I3: 'WARN' });
+  assert.ok(details(ro, 'I3').some((d) => /^확장 smell가 설치되어 있지 않다/.test(d)));
+
+  const a = await build('pi');
+  edit(a, '.novel-studio/skills/smell/SKILL.md', (s) => s.replaceAll('smell-rewrite-ep{NNN}', 'smell-fix-ep{NNN}'));
+  const ra = check(a);
+  assert.deepEqual(statuses(ra), { ...ALL_PASS, I2: 'WARN', I5: 'FAIL' });
+  assert.ok(details(ra, 'I5').some((d) => /^\.novel-studio\/skills\/smell\/SKILL\.md: 호출 블록이 정본과 다르다/.test(d)));
+
+  const b = await build('pi');
+  edit(b, '.novel-studio/skills/smell/SKILL.md', (s) => `${s}\n다 쓰면 /smell 을 실행한다\n`);
+  const rb = check(b);
+  assert.deepEqual(statuses(rb), { ...ALL_PASS, I2: 'WARN', I6: 'FAIL' });
+  assert.ok(details(rb, 'I6').some((d) => /^\.novel-studio\/skills\/smell\/SKILL\.md:\d+:\d+ \[extension-unprefixed\]/.test(d)));
 });
 
 test('I1: 저장소와 버전이 다르면 경고하고 정본 대조 항목은 건너뛴다 (D5, V2.7)', async () => {

@@ -89,3 +89,13 @@ export function loadExtensions(extensionsDir: string | undefined, coreDir: strin
   if (issues.length > 0) throw new RenderError(`확장 정본 오류:\n${issues.map((i) => `  ${i}`).join('\n')}`);
   return { dir: extensionsDir, skills: [...registry.skills], agents: [...registry.agents] };
 }
+
+/**
+ * 접두사 없는 확장 명령 표기 `/smell`. 경계 조건은 port/commands.ts의 unprefixedCommandPattern과 같다
+ * (S1 Q5. S1은 port/를 고치지 않으므로 같은 조건을 여기에 둔다). 캡처 그룹 1은 확장 이름이다.
+ */
+export function unprefixedExtensionPattern(names: readonly string[] = REPO_REGISTRY.skills): RegExp | undefined {
+  if (names.length === 0) return undefined;
+  const sorted = [...names].sort((a, b) => b.length - a.length || compareStrings(a, b));
+  return new RegExp(`(?<![\\p{L}\\p{N}_./{}$-])/(${sorted.join('|')})(?![A-Za-z0-9_/-])`, 'gu');
+}
