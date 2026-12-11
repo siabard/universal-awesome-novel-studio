@@ -158,3 +158,7 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
   - Q11: S1 동안 포크 버전은 `0.1.0` 그대로 둔다. `0.2.0`은 S5-T04.
   - Q12: tech_stack 9장의 "`core/PORTED_FROM.md`는 바뀌지 않는다"를 사실대로 정정했다(포크 버전 행과 lock은 `ns port`가 다시 쓰고, core 본문은 바뀌지 않음). ADR 없이 정정만 했다.
 - 지시(2026-12-11): 결정사항을 기록하고 문서를 커밋한다.
+
+## S1 착수
+
+- 지시(2026-12-11): S1 작업을 진행한다. `plan.md` 순서대로 진행하고 결정사항은 `histories.md`에 기록한다.

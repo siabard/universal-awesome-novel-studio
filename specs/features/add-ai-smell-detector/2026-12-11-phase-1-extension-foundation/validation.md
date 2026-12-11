@@ -17,10 +17,10 @@
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
 | V1.1 | 레이아웃 | `find extensions -type f \| sort` | `extensions/registry.ts`, `extensions/skills/smell/SKILL.md`, `extensions/agents/smell-detector.md`, `extensions/agents/smell-rewriter.md` (그룹 6 뒤 `PROVENANCE.md` 추가) | |
-| V1.2 | 타입 검사 대상 | `npm run typecheck`, `tsconfig.json` 열람 | `extensions/**/*.ts`가 `include`에 있고 통과 | |
+| V1.2 | 타입 검사 대상 | `npm run typecheck`, `tsconfig.json` 열람 | `extensions/**/*.ts`가 `include`에 있고 통과 | PASS 2026-12-11 |
 | V1.3 | 골격 규약 | 그룹 5 뒤 `node tools/ns.ts check`의 R4 ~ R7 | 확장 파일에서 실패 0건 | |
-| V1.4 | 골격 표시 | `extensions/skills/smell/SKILL.md` 열람 | 첫 단락에 "S2 전 골격, 실행하지 않는다"가 있고, 호출 블록 2개의 그룹·역할·출력 경로가 tech_stack 5.3과 같음 | |
-| V1.5 | port 재현성 | `npm run port:dry` | "재현성 확인: 생성 결과가 커밋된 core/와 lock에 일치한다" | |
+| V1.4 | 골격 표시 | `extensions/skills/smell/SKILL.md` 열람 | 첫 단락에 "S2 전 골격, 실행하지 않는다"가 있고, 호출 블록 2개의 그룹·역할·출력 경로가 tech_stack 5.3과 같음 | PASS 2026-12-11 |
+| V1.5 | port 재현성 | `npm run port:dry` | "재현성 확인: 생성 결과가 커밋된 core/와 lock에 일치한다" | PASS 2026-12-11 (그룹 1 뒤) |
 
 ## V2. 정본 로더 (S1-T02)
 

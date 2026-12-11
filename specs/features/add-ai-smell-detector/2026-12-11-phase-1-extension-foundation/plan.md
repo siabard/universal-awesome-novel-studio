@@ -31,22 +31,22 @@ flowchart LR
 - [x] 0.2 `specs/features/add-ai-smell-detector/2026-12-11-phase-1-extension-foundation/`에 `requirements.md`, `plan.md`, `validation.md`를 작성한다
 - [x] 0.3 사용자 리뷰를 받고 Q1 ~ Q12의 답을 requirements.md와 `histories.md`에 반영한다
 - [x] 0.4 Q12가 (a)면 tech_stack 9장 문구를 고친다(같은 커밋)
-- [ ] 0.5 사용자의 착수 지시를 받는다
+- [x] 0.5 사용자의 착수 지시를 받는다 (2026-12-11)
 
 ## 1. 레이아웃·레지스트리·골격 (S1-T01)
 
-- [ ] 1.1 `extensions/registry.ts`를 쓴다 (Q2)
+- [x] 1.1 `extensions/registry.ts`를 쓴다 (Q2)
   - `export const EXTENSION_SKILLS = ['smell'] as const;`, `export const EXTENSION_AGENTS = ['smell-detector', 'smell-rewriter'] as const;`
   - 런타임 의존 없음, 지울 수 있는 문법만(tech_stack 2장 TypeScript 제약)
   - `tsconfig.json`의 `include`(지금 `tools/**/*.ts`, `port/**/*.ts`)에 `extensions/**/*.ts`를 더한다
-- [ ] 1.2 `extensions/skills/smell/SKILL.md` 골격 (Q3)
+- [x] 1.2 `extensions/skills/smell/SKILL.md` 골격 (Q3)
   - frontmatter: `name: smell`, description(트리거 문구 "AI냄새제거", "AI 냄새", "탈AI", "디슬롭", "de-slop", "smell"과 `/ns-smell` 사용 예, 1024자 이하)
   - 첫 단락: "S2에서 본문을 쓰기 전의 골격이다. 이 스킬을 실행하지 않는다"
   - tech_stack 5.3대로 `smell-detect-ep{NNN}`(역할 smell-detector, 출력 `{WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md`), `smell-rewrite-ep{NNN}`(역할 smell-rewriter, 출력 `changes-{A}.md`와 `_replies/smell-rewrite-ep{NNN}/smell-rewriter.md`) 두 `ns-invoke` 블록. `prompt`는 한 줄 자리 문장
-- [ ] 1.3 `extensions/agents/smell-detector.md`, `smell-rewriter.md` 골격: core 역할 정의와 같은 frontmatter 키, 한 줄 역할 설명, "S2에서 작성" 표시
-- [ ] 1.4 골격이 tech_stack 3장 규약을 지키는지 기존 사후 검사 함수(`frontmatterCheck`, `scanTokens`, `nsRootLinkCheck`, `invokeCheck`)로 한 번 돌려 본다(그룹 5의 R4 ~ R7 확장 전 임시 확인, 스크립트는 `/tmp`)
-- [ ] 1.5 `npm run port:dry`가 바뀌지 않음을 확인한다
-- [ ] 1.6 커밋: `feat(S1-T01): add extensions registry and smell skeleton`
+- [x] 1.3 `extensions/agents/smell-detector.md`, `smell-rewriter.md` 골격: core 역할 정의와 같은 frontmatter 키, 한 줄 역할 설명, "S2에서 작성" 표시
+- [x] 1.4 골격이 tech_stack 3장 규약을 지키는지 기존 사후 검사 함수(`frontmatterCheck`, `scanTokens`, `nsRootLinkCheck`, `invokeCheck`)로 한 번 돌려 본다(그룹 5의 R4 ~ R7 확장 전 임시 확인, 스크립트는 `/tmp`)
+- [x] 1.5 `npm run port:dry`가 바뀌지 않음을 확인한다
+- [x] 1.6 커밋: `feat(S1-T01): add extensions registry and smell skeleton`
 
 ## 2. 정본 로더 (S1-T02)
 
