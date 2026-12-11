@@ -105,6 +105,77 @@ test('update: 새 렌더링에서 빠진 파일은 고치지 않았으면 지우
   assert.ok(!(a in ij.files) && !(b in ij.files));
 });
 
+test('update: 확장 없이 설치한 대상에 확장을 더하고, 사용자 수정·소설 산출물은 그대로, uninstall은 확장도 지운다 (S1-T04, Q7)', async () => {
+  const root = fixtureRoot();
+  const ext = tmpDir();
+  fs.renameSync(path.join(root, 'extensions'), path.join(ext, 'extensions'));
+  const target = tmpDir();
+  writeFiles(target, NOVEL);
+  assert.equal((await ns(root, 'install', '--host', 'pi', '--target', target)).code, 0);
+  const smellFiles = [
+    '.novel-studio/agents/smell-detector.md',
+    '.novel-studio/agents/smell-rewriter.md',
+    '.novel-studio/skills/smell/SKILL.md',
+    '.pi/prompts/ns-smell.md',
+    '.pi/skills/ns-smell/SKILL.md',
+  ];
+  for (const p of smellFiles) assert.ok(!fs.existsSync(path.join(target, p)), p);
+  const mine = '.novel-studio/agents/rule-checker.md';
+  const original = read(target, mine);
+  const mineContent = `${original}\n사용자 메모\n`;
+  fs.writeFileSync(path.join(target, mine), mineContent);
+  const novelHashes = Object.keys(NOVEL).map((p) => hash(read(target, p)));
+
+  fs.renameSync(path.join(ext, 'extensions'), path.join(root, 'extensions'));
+  const r = await ns(root, 'update', '--target', target);
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, new RegExp(`새로 만듦 ${smellFiles.length}, 갱신 0,`));
+  for (const p of smellFiles) assert.ok(fs.existsSync(path.join(target, p)), p);
+  // 고친 관리 파일은 바이트 그대로, 새 렌더링은 기존 규칙(D19)대로 .new에
+  assert.equal(read(target, mine), mineContent);
+  assert.equal(read(target, `${mine}.new`), original);
+  assert.deepEqual(Object.keys(NOVEL).map((p) => hash(read(target, p))), novelHashes);
+  const ij = JSON.parse(read(target, '.novel-studio/install.json'));
+  for (const p of smellFiles) assert.equal(ij.files[p].sha256, hash(read(target, p)), p);
+
+  assert.equal((await ns(root, 'uninstall', '--target', target)).code, 0);
+  for (const p of smellFiles) assert.ok(!fs.existsSync(path.join(target, p)), p);
+  assert.deepEqual(Object.keys(NOVEL).map((p) => hash(read(target, p))), novelHashes);
+});
+
+test('install: 확장 파일은 managed로 기록되고, 두 번째 설치는 바꾸지 않으며, 기록 밖 같은 경로는 .new, 호스트 전환은 이전 노출을 지운다 (S1-T04)', async () => {
+  const root = fixtureRoot();
+  const target = tmpDir();
+  writeFiles(target, { ...NOVEL, '.pi/prompts/ns-smell.md': '내가 만든 명령\n', '_workspace/smell/ep001/report-A.md': '# 보고서\n' });
+  const first = await ns(root, 'install', '--host', 'pi', '--target', target);
+  assert.equal(first.code, 0, first.err);
+  assert.equal(read(target, '.pi/prompts/ns-smell.md'), '내가 만든 명령\n');
+  assert.ok(read(target, '.pi/prompts/ns-smell.md.new').includes('`.novel-studio/skills/smell/SKILL.md`를 읽고'));
+  const ij = JSON.parse(read(target, '.novel-studio/install.json'));
+  assert.equal(ij.schema, 1);
+  for (const p of ['.novel-studio/agents/smell-detector.md', '.novel-studio/skills/smell/SKILL.md', '.pi/skills/ns-smell/SKILL.md']) {
+    assert.equal(ij.files[p].kind, 'managed', p);
+  }
+  const before = readTreeDir(target);
+  const again = await ns(root, 'install', '--host', 'pi', '--target', target);
+  assert.equal(again.code, 0, again.err);
+  assert.match(again.out, /새로 만듦 0, 갱신 0,/);
+  assert.deepEqual(readTreeDir(target), before);
+
+  fs.rmSync(path.join(target, '.pi/prompts/ns-smell.md.new'));
+  fs.rmSync(path.join(target, '.pi/prompts/ns-smell.md'));
+  const sw = await ns(root, 'install', '--host', 'claude-code', '--switch-host', '--target', target);
+  assert.equal(sw.code, 0, sw.err);
+  assert.ok(!fs.existsSync(path.join(target, '.pi/skills/ns-smell')));
+  assert.ok(fs.existsSync(path.join(target, '.claude/skills/ns-smell/SKILL.md')));
+  assert.equal(read(target, '_workspace/smell/ep001/report-A.md'), '# 보고서\n');
+
+  assert.equal((await ns(root, 'uninstall', '--target', target)).code, 0);
+  assert.ok(!fs.existsSync(path.join(target, '.novel-studio/skills/smell')));
+  assert.ok(!fs.existsSync(path.join(target, '.claude/skills/ns-smell')));
+  assert.equal(read(target, '_workspace/smell/ep001/report-A.md'), '# 보고서\n');
+});
+
 test('update: 설치 기록의 수준·모델을 그대로 쓴다', async () => {
   const { root, target } = await installed('pi', ['--level', 'L2', '--model', 'm1']);
   const r = await ns(root, 'update', '--target', target);

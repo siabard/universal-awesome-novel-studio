@@ -77,16 +77,16 @@ flowchart LR
 
 ## 4. 설치 수명주기 (S1-T04)
 
-- [ ] 4.1 `tools/test/lifecycle.test.ts`(또는 새 테스트 파일)에 확장 시나리오를 더한다
+- [x] 4.1 `tools/test/lifecycle.test.ts`(또는 새 테스트 파일)에 확장 시나리오를 더한다
   - 새 설치: 확장 파일이 `install.json`에 `managed`로 기록된다 (Q4)
   - 업데이트: 확장 없는 `Sources`로 설치한 디렉토리에 확장 있는 `Sources`로 `update` → 확장 파일이 더해지고, 사용자가 고친 core 파일은 `.new`로 보호된다 (Q7)
   - 기록에 없는 경로에 사용자가 같은 이름의 파일을 만들어 둔 경우 → `.new`
   - 제거: 확장 파일이 지워지고, `_workspace/smell/`과 소설 산출물은 남는다
   - 멱등: 같은 인자로 두 번 설치하면 두 번째는 파일을 바꾸지 않는다
-- [ ] 4.2 테스트가 실패하는 곳만 `tools/lib/install/apply.ts`를 고친다. 고칠 것이 없으면 그렇게 기록한다
-- [ ] 4.3 `ns-smell`이 `--switch-host`로 다른 호스트에 옮겨질 때 이전 호스트의 `ns-smell` 파일이 지워지는지 테스트한다
-- [ ] 4.4 `uninstall`이 `.novel-studio/skills/smell/`과 `.novel-studio/agents/smell-*.md`를 지우는지 확인한다
-- [ ] 4.5 실제 `v0.1.0` 설치본 업데이트 수동 확인 (Q7)
+- [x] 4.2 테스트가 실패하는 곳만 `tools/lib/install/apply.ts`를 고친다. 고칠 것이 없으면 그렇게 기록한다
+- [x] 4.3 `ns-smell`이 `--switch-host`로 다른 호스트에 옮겨질 때 이전 호스트의 `ns-smell` 파일이 지워지는지 테스트한다
+- [x] 4.4 `uninstall`이 `.novel-studio/skills/smell/`과 `.novel-studio/agents/smell-*.md`를 지우는지 확인한다
+- [x] 4.5 실제 `v0.1.0` 설치본 업데이트 수동 확인 (Q7)
   - `git archive v0.1.0 | tar -x -C /tmp/ns-v010` → 그 사본으로 `/tmp/ns-novel-v010`에 `install --host pi`
   - 이 브랜치의 `node tools/ns.ts update --target /tmp/ns-novel-v010` → 확장 파일 추가, `.new` 없음, `check --target` 결과를 validation에 기록
 - [ ] 4.6 커밋: `test(S1-T04): cover extension files in install lifecycle`
