@@ -33,20 +33,20 @@
 
 ## V3. 스모크 실행 (S4-T03 ~ T05)
 
-호스트마다 같은 항목을 본다. 결과 칸에 호스트별로 적는다.
+호스트마다 같은 항목을 본다. 결과 칸에 호스트별로 적는다. Claude Code 열은 2026-12-11 사용자 결정으로 뺐다(원본 하네스가 Claude Code용, roadmap S4-T03). Q7의 강제 중단·재개는 Oh My Pi의 재검증 사본에서 한 번 했다(V5.3).
 
 | ID | 확인 내용 | 방법 | 기대 결과 | Claude Code L2 | Pi L0 | Oh My Pi L2 |
 |---|---|---|---|---|---|---|
-| V3.1 | 시드 동일 | 시드 sha256 목록 (`smell-smoke-results.md` 1장) | 세 샌드박스의 시작 상태가 같은 시드 | | | |
-| V3.2 | `--report` | 체크리스트 단계 1 | 5화 모두 `diagnosis-1.md`(첫 줄 형식), 진행 기록 `[ ] EP00N (report <판정>, attempt 1)`, 원고 무변경 | | | |
-| V3.3 | 본 실행 | 단계 2 | 진단 1 재사용, SMELLY 화는 백업 `ep00N.r1.md` → `changes-1` → `diagnosis-2` …, 교정 최대 2회, 진행 기록 `[x] … CLEAN` 또는 `RESIDUAL`, `/ns-polish` 안내 | | | |
-| V3.4 | 재실행·재개 | 단계 3, Claude Code는 강제 중단 1회 (Q7) | 인자 없는 재실행은 새 파일 없음. 강제 중단 뒤 같은 명령은 남은 단계부터 이어 감 | | | N/A (Q7 기준 Claude Code만 중단) |
-| V3.5 | polish 완주 | 단계 4 | `fix_plan.md` 5화 `[x]`, polish 그룹 상태 파일 `done` | | | |
-| V3.6 | 구조 검사 | `verify-project "$S"` | FAIL 0. WARN은 사유 기록 (D4) | | | |
-| V3.7 | 설치 검사 | `check --target "$S"` | FAIL 0 | | | |
-| V3.8 | 원고 밖 파일 | 샌드박스 `git diff <시드 커밋> -- WRITING_RULES.md novel-config.md design/` | 변경 없음 | | | |
-| V3.9 | 호스트 관찰 | 체크리스트 호스트 절 | Claude Code: TUI `/ns-sm` 자동완성(사용자). Pi: L0 `[알림]`, 역할 전환 선언. Oh My Pi: `task`·`wait` | | | |
-| V3.10 | 기록 | `audit/smell-smoke-results.md`, `examples/mini-novel/_smoke/<host>-<level>-smell/MANIFEST.md` | 호스트 절과 사본(Q9), MANIFEST sha256이 사본과 같음 | | | |
+| V3.1 | 시드 동일 | 시드 sha256 목록 (`smell-smoke-results.md` 1장) | 세 샌드박스의 시작 상태가 같은 시드 | N/A (뺌) | | |
+| V3.2 | `--report` | 체크리스트 단계 1 | 5화 모두 `diagnosis-1.md`(첫 줄 형식), 진행 기록 `[ ] EP00N (report <판정>, attempt 1)`, 원고 무변경 | N/A (뺌) | | |
+| V3.3 | 본 실행 | 단계 2 | 진단 1 재사용, SMELLY 화는 백업 `ep00N.r1.md` → `changes-1` → `diagnosis-2` …, 교정 최대 2회, 진행 기록 `[x] … CLEAN` 또는 `RESIDUAL`, `/ns-polish` 안내 | N/A (뺌) | | |
+| V3.4 | 재실행·재개 | 단계 3. 강제 중단·재개는 Oh My Pi 재검증에서 1회 (Q7, S4-T07) | 인자 없는 재실행은 새 파일 없음. 강제 중단 뒤 같은 명령은 남은 단계부터 이어 감 | N/A (뺌) | | |
+| V3.5 | polish 완주 | 단계 4 | `fix_plan.md` 5화 `[x]`, polish 그룹 상태 파일 `done` | N/A (뺌) | | |
+| V3.6 | 구조 검사 | `verify-project "$S"` | FAIL 0. WARN은 사유 기록 (D4) | N/A (뺌) | | |
+| V3.7 | 설치 검사 | `check --target "$S"` | FAIL 0 | N/A (뺌) | | |
+| V3.8 | 원고 밖 파일 | 샌드박스 `git diff <시드 커밋> -- WRITING_RULES.md novel-config.md design/` | 변경 없음 | N/A (뺌) | | |
+| V3.9 | 호스트 관찰 | 체크리스트 호스트 절 | Claude Code: TUI `/ns-sm` 자동완성(사용자). Pi: L0 `[알림]`, 역할 전환 선언. Oh My Pi: `task`·`wait` | N/A (뺌) | | |
+| V3.10 | 기록 | `audit/smell-smoke-results.md`, `examples/mini-novel/_smoke/<host>-<level>-smell/MANIFEST.md` | 호스트 절과 사본(Q9), MANIFEST sha256이 사본과 같음 | N/A (뺌) | | |
 
 ## V4. 교정 품질 검토 (S4-T06)
 

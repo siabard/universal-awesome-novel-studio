@@ -63,14 +63,16 @@ flowchart LR
 - [x] 3.2 polish 산출물을 지운다(Q5 목록). 지울 목록은 `core/skills/polish/SKILL.md`의 출력과 P4 `smoke-results.md`의 polish 산출물로 확정해 체크리스트에 적는다
 - [x] 3.3 시드 검사: 임시로 `install --host claude-code` 후 `verify-project`에서 polish 규칙(V-S7, V-J3, V-J4, polish 그룹 V-B2·V-B3)만 FAIL이고 나머지가 PASS인지 확인한 뒤 설치 파일을 지운다. 시드 파일 목록과 sha256을 `audit/smell-smoke-results.md` 1장에 적는다
 
-## 4. 스모크: Claude Code L2 (S4-T03)
+## 4. 스모크: Claude Code L2 (S4-T03) — 뺌 (2026-12-11 사용자 결정)
 
-- [ ] 4.1 시드 복사 → 설치 → 커밋. 체크리스트 단계를 차례로 실행하고 단계마다 샌드박스를 커밋한다(smell 직전, `--report` 후, smell 후, polish 후)
-- [ ] 4.2 강제 중단·재개 1회(Q7)
-- [ ] 4.3 `verify-project`(FAIL 0), `check --target`(FAIL 0), 원고 밖 파일 무변경
-- [ ] 4.4 사용자 확인: TUI `/ns-sm` 자동완성 (사용자에게 요청하고 결과를 기록)
-- [ ] 4.5 `audit/smell-smoke-results.md` Claude Code 절, `examples/mini-novel/_smoke/claude-code-L2-smell/` 사본(Q9)
-- [ ] 4.6 커밋: `docs(S4-T03): record Claude Code L2 smell smoke`
+원본 하네스가 Claude Code용이므로 smell 스모크를 하지 않는다. S1 ~ S3(진단, 본 실행, 강제 중단 뒤 재개, 재실행)까지 한 관찰과 중단한 윤문은 `audit/smell-smoke-results.md` 2장에 기록만 남긴다.
+
+- [-] 4.1 시드 복사 → 설치 → 커밋. 체크리스트 단계를 차례로 실행하고 단계마다 샌드박스를 커밋한다(smell 직전, `--report` 후, smell 후, polish 후)
+- [-] 4.2 강제 중단·재개 1회(Q7)
+- [-] 4.3 `verify-project`(FAIL 0), `check --target`(FAIL 0), 원고 밖 파일 무변경
+- [-] 4.4 사용자 확인: TUI `/ns-sm` 자동완성 (사용자에게 요청하고 결과를 기록)
+- [-] 4.5 `audit/smell-smoke-results.md` Claude Code 절, `examples/mini-novel/_smoke/claude-code-L2-smell/` 사본(Q9)
+- [-] 4.6 커밋: `docs(S4-T03): record Claude Code L2 smell smoke`
 
 ## 5. 스모크: Pi L0 (S4-T04)
 
