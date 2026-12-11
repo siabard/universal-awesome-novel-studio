@@ -52,18 +52,18 @@ flowchart LR
 
 ## 3. 역할 정의 (S2-T03)
 
-- [ ] 3.1 `smell-detector.md`
+- [x] 3.1 `smell-detector.md`
   - 읽을 파일: 원고, 카탈로그, `WRITING_RULES.md`의 예외·추가 규칙 절과 캐릭터 보이스표, `novel-config.md` 보존 가드레일(있으면), 직전 화(SM-C06, 원고 디렉토리에 있을 때만)
   - 절차: `count`는 `search.count`(서술 항목은 전체 − 대사), `screen`은 `search`로 후보 줄을 얻어 후보마다 판정(Q7), `judge`는 읽고 판정. 스크립트 작성 금지, 단일 검색 명령 허용
   - 예외 규칙 적용, 등급 승격, 판정 `CLEAN` | `SMELLY`
   - 보고서 형식: 첫 줄 `# smell-detector 진단 EP{NNN} (attempt A)`, 판정, 범주·등급 집계, 검출 목록(항목 ID, 등급, 줄 번호, 원문, 근거, 교정 방향), `count`·`screen` 집계(미판정 후보 수 포함), 적용한 예외 규칙, 대사 검출의 "VOICE 확인 권장"
   - 원고·설정 문서를 고치지 않는다
-- [ ] 3.2 `smell-rewriter.md`
+- [x] 3.2 `smell-rewriter.md`
   - 읽을 파일: 진단 보고서, 원고, 교정 지침, 보존 가드레일
   - 검출 위치와 그 앞뒤 문장만 고친다. 사건·설정·수치·호칭·화자 불변. MOBILE 상한, SILENCE 키워드 수 비증가 확인
   - 변경 보고서 형식(행마다 항목 ID, 줄 번호, 전, 후. 지우면 `(삭제)`), 응답 파일(완료 판정용)
   - 원고 밖 파일을 고치지 않는다
-- [ ] 3.3 R5(frontmatter), R4(금지 토큰), R6(링크) 통과 확인
+- [x] 3.3 R5(frontmatter), R4(금지 토큰), R6(링크) 통과 확인
 - [ ] 3.4 커밋: `feat(S2-T03): write smell-detector and smell-rewriter roles`
 
 ## 4. 오케스트레이터 (S2-T04)
