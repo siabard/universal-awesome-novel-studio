@@ -104,26 +104,26 @@ flowchart LR
 
 목표: 카탈로그, 역할 정의, 오케스트레이터 본문을 쓴다.
 
-- [ ] **S2-T01** 카탈로그 `smell-catalog.md` (ADR-0019)
+- [x] **S2-T01** 카탈로그 `smell-catalog.md` (ADR-0019)
   - 산출물: S0-T04 명세대로 쓴 카탈로그, R11 `smell-catalog` 검사 활성화
   - DoD: tech_stack 6.1 형식과 6.2 문법을 지킨다. 모든 항목의 출처 ID가 `PROVENANCE.md` 대응표에 있다.
   - 의존: S0-T04, S1-T05
-- [ ] **S2-T02** 교정 지침 `rewrite-guide.md`
+- [x] **S2-T02** 교정 지침 `rewrite-guide.md`
   - 산출물: 다시 쓰기 원칙(바꿔치기 금지, 자르기 우선, 사람 흉내 금지, 보존 대상), 범주별 교정 전후 예시, `MOBILE` 상한 안에서 고치는 방법
   - DoD: 카탈로그의 모든 범주에 전후 예시가 하나 이상 있다. 예시 자체가 카탈로그 항목에 걸리지 않는다(교정 후 문장에 `count` 패턴 검출 0건, 테스트).
   - 의존: S2-T01
-- [ ] **S2-T03** 역할 정의 `smell-detector.md`, `smell-rewriter.md`
+- [x] **S2-T03** 역할 정의 `smell-detector.md`, `smell-rewriter.md`
   - DoD: detector는 카탈로그, 예외 규칙, 가드레일을 읽고 tech_stack 5.4 형식의 보고서를 쓴다. 셀 수 있는 패턴은 search.count 능력으로 센다(스크립트 작성 금지). rewriter는 보고서의 검출 위치만 고치고 변경 보고서와 응답 파일을 쓴다. 두 역할 모두 원고 밖의 설정 문서를 고치지 않는다.
   - 의존: S2-T01, S2-T02
-- [ ] **S2-T04** 오케스트레이터 `SKILL.md` (ADR-0018)
+- [x] **S2-T04** 오케스트레이터 `SKILL.md` (ADR-0018)
   - 산출물: description(트리거 문구: AI냄새제거, AI 냄새, 탈AI, 디슬롭, de-slop, smell), 인자 해석(5.1), 초기화, `smell-detect-ep{NNN}`·`smell-rewrite-ep{NNN}` 호출 블록, 교정 최대 2회 루프, 백업 규칙, `smell_plan.md` 갱신, 중단 후 재개, 완료 시 `/ns-polish` 안내, `--report`
   - DoD: `ns-invoke` 스키마 검사(R7)를 통과한다. L0 / L1 / L2 렌더링 결과의 출력 경로가 같다(스냅샷).
   - 의존: S2-T03
-- [ ] **S2-T05** `WRITING_RULES.md` 템플릿 절 (ADR-0020)
+- [x] **S2-T05** `WRITING_RULES.md` 템플릿 절 (ADR-0020)
   - 산출물: tech_stack 7장의 "AI 냄새 예외·추가 규칙" 절. 절이 없는 기존 설치본을 위한 안내 문구(SKILL.md)
   - DoD: 템플릿 테스트가 절 제목을 확인한다. 기존 설치본의 `WRITING_RULES.md`(seed)는 `update`가 건드리지 않는다.
   - 의존: S2-T04
-- [ ] **S2-T06** 패턴 픽스처 테스트
+- [x] **S2-T06** 패턴 픽스처 테스트
   - 산출물: `tools/test/fixtures/smell/`(냄새 주입 원고, 기대 검출 목록, 대조문), 테스트 파일
   - DoD: `count`·`screen` 패턴의 일치 줄이 기대 목록과 같다. 대조문에서 `count` 항목 검출이 0건이다. 줄 수 기준(`grep -c`와 같은 의미)으로 센다.
   - 의존: S2-T01, S0-T05, 사용자 대조문 문단(S0-T05에서 이월)

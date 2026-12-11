@@ -203,3 +203,4 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 결정(2026-12-11, S2-T06): 기대 목록은 S2 Q10 문구의 `expected.json`이 아니라 S0 `fixture-sources.md` 7장(Q11 결정)대로 `expected.md` 표로 두었다. 1장은 파일·줄·항목(이름표)·구분(후보, 대사, 비후보), 2장은 파일별 `count` 검출이다. 다른 항목 패턴에 걸리는 줄(예: 곡선 따옴표 대사 줄의 SM-D02 곡선)도 모두 적는다.
 - 결정(2026-12-11, S2-T06): 대조문은 근대 소설 4편 발췌(각 59 ~ 60줄, 빈 줄 포함)와 사용자 문단 전문이다. 출처는 각 파일 머리 주석과 픽스처 `README.md`에 적고, 테스트는 머리 주석을 셈에서 뺀다. `judge` 항목 예시 문단은 패턴 대상이 아니므로 넣지 않았다(스모크는 S4).
 - 확인(2026-12-11, S2-T06): 픽스처 9개 × 패턴·대사 패턴을 `/usr/bin/grep -cE`(BSD 2.6.0, `LC_ALL=en_US.UTF-8`·`C`)와 `countLines`로 비교 720건, 차이 0. 대조문 5개 모두 `count` 검출 0건.
+- 결과(2026-12-11, S2 마무리): `npm run verify` 통과(test 470/470, port --dry-run 재현성, check R1 ~ R11 PASS 11). 5개 호스트 `install` 후 `check --target` 모두 PASS 8. 금지 영역(`core`, `port`, `upstream`, `protocol`, `hosts`) 변경 0건, 버전 0.1.0 유지. 머지 판정은 "머지 가능, 사용자 승인 대기"다.

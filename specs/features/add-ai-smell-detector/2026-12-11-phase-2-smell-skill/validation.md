@@ -70,14 +70,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V7.1 | 전체 검증 | `npm run verify` | 통과 | |
-| V7.2 | 설치 검사 | 5개 호스트 `install --host <h> --target /tmp/ns-s2-<h>` 후 `check --target` | 5개 모두 PASS | |
-| V7.3 | 금지 영역 | `git diff --stat BASE -- core port upstream protocol hosts` | 출력 없음 | |
-| V7.4 | 로드맵 | roadmap.md S2 | S2-T01 ~ S2-T06 `- [x]` | |
-| V7.5 | 커밋 메시지 | `git log --oneline BASE..HEAD` | 작업 커밋마다 `S2` 또는 `S2-Tnn` | |
+| V7.1 | 전체 검증 | `npm run verify` | 통과 | PASS 2026-12-11: typecheck, test 470/470, port --dry-run 재현성, check R1 ~ R11 PASS 11 |
+| V7.2 | 설치 검사 | 5개 호스트 `install --host <h> --target /tmp/ns-s2-<h>` 후 `check --target` | 5개 모두 PASS | PASS 2026-12-11: 5개 호스트 모두 I1 ~ I8 PASS 8 (I5가 smell 그룹을 정본과 대조) |
+| V7.3 | 금지 영역 | `git diff --stat BASE -- core port upstream protocol hosts` | 출력 없음 | PASS 2026-12-11 |
+| V7.4 | 로드맵 | roadmap.md S2 | S2-T01 ~ S2-T06 `- [x]` | PASS 2026-12-11 |
+| V7.5 | 커밋 메시지 | `git log --oneline BASE..HEAD` | 작업 커밋마다 `S2` 또는 `S2-Tnn` | PASS 2026-12-11 |
 
 **머지 가능 조건**: V0 ~ V7이 모두 PASS 또는 사유가 적힌 N/A이고, 사용자가 승인했다. 조건을 만족하면 `feature/smell-phase-2-smell-skill`을 `feature/add-ai-smell-detector`로 fast-forward 병합한다(plan 7.6).
 
 | 판정 | 날짜 | 메모 |
 |---|---|---|
-| | | |
+| 머지 가능, 사용자 승인 대기 | 2026-12-11 | V0 ~ V7 PASS. 정정 4건(SM-A03 출처 표기, 파일 대상 번호 소문자, tech_stack 5.3 `{A}`, 기대 목록 `expected.md`) |
