@@ -51,41 +51,41 @@ flowchart LR
 
 ## 2. llm-smells 항목 대응표 (S0-T02)
 
-- [ ] 2.1 기준 커밋 `a3c4da3`의 `SKILL.md`, `archived/LLM_SMELLS_DIRECTORY.md`, `LICENSE`를 `/tmp/llm-smells-a3c4da3/`에 내려받는다. 저장소에는 넣지 않는다(ADR-0017)
-- [ ] 2.2 원천 항목을 나열하고 ID를 붙인다 (D3)
+- [x] 2.1 기준 커밋 `a3c4da3`의 `SKILL.md`, `archived/LLM_SMELLS_DIRECTORY.md`, `LICENSE`를 `/tmp/llm-smells-a3c4da3/`에 내려받는다. 저장소에는 넣지 않는다(ADR-0017)
+- [x] 2.2 원천 항목을 나열하고 ID를 붙인다 (D3)
   - `SKILL.md`: Checklist A ~ G의 글머리표, B는 `B1` ~ `B9`. 예상 70개
   - 디렉토리: 1 ~ 6장 표의 데이터 행. 예상 121개
   - 측정 방법과 실제 개수를 문서 머리에 적는다. requirements 3.3의 예상과 다르면 차이를 설명한다
-- [ ] 2.3 `audit/llm-smells-mapping.md`를 쓴다. 행마다 다음 칸을 채운다
+- [x] 2.3 `audit/llm-smells-mapping.md`를 쓴다. 행마다 다음 칸을 채운다
   - 원천 ID, 원문 요지(영어 원문을 길게 옮기지 않고 한 줄로 요약), 범주(A ~ G)
   - 처리: 채택 / 변형 / 제외 / 통합(-> S-xx, Q5)
   - 한국어 대응 표현(채택·변형만). 예: contrastive negation -> "X가 아니었다. Y였다", em-dash -> 대시(—)·줄표 남용
   - 대응 원본 축(BANNED, TRANS-5A/5B/5C, SUMMARY, UNIFORM, MOBILE, VOICE, SILENCE, HOOK 등). 없으면 비움
   - 충돌 표시: 원본 축과 판정이 어긋날 수 있으면 `충돌:<축>`과 한 줄 설명(짧은 문장 vs MOBILE, 감정 대사 vs VOICE 등)
   - 제외 사유: 제외한 행 전부. E ~ G와 영어 전용 항목(곡선 따옴표의 영어 규칙, "The" 제목 B9, 영어 어휘 목록 등)
-- [ ] 2.4 한국어에만 있는 후보를 따로 모은다
+- [x] 2.4 한국어에만 있는 후보를 따로 모은다
   - 원본 `TRANS 5B`·`5C`에 없는 한국어 AI 습관 후보(예: "~의 무게", "숨을 삼켰다", "입꼬리가 올라갔다" 같은 반복 신체 반응, "그 순간", 말줄임표 연타)를 "신규 후보" 절에 적는다. 출처는 "S0 신규"로 표시하고, 근거는 그룹 3의 표본 수치로 채운다
-- [ ] 2.5 요약 표를 문서 머리에 둔다: 범주별 채택·변형·제외·통합 건수, 충돌 표시 건수
-- [ ] 2.6 커밋: `docs(S0-T02): add llm-smells mapping`
+- [x] 2.5 요약 표를 문서 머리에 둔다: 범주별 채택·변형·제외·통합 건수, 충돌 표시 건수
+- [x] 2.6 커밋: 대응표 6장이 조사 문서를 링크하므로 그룹 3과 한 커밋으로 묶었다(`docs(S0-T02, S0-T03): ...`, histories 기록)
 
 ## 3. 실제 AI 원고 표본 조사 (S0-T03)
 
-- [ ] 3.1 표본 목록을 만든다 (Q6, D4)
+- [x] 3.1 표본 목록을 만든다 (Q6, D4)
   - 저장소: `examples/mini-novel/_baseline/claude-code/episode/ep00{1..5}.md`, `examples/mini-novel/tutorial-pi-L0/episode/ep00{1..5}.md`
   - Q6 (b)면 `~/novels/ns-sandbox/p4/*/episode/*.md`, `~/novels/ns-sandbox/baseline-claude/episode/*.md`
   - 파일마다 경로, 바이트 수, 글자 수(`wc -m`), sha256, 실행(호스트·수준·모델)을 표로 적는다. sha256이 같은 파일은 하나만 센다
   - 모델은 각 실행의 `RUN_LOG.md`, `MANIFEST.md`, 스모크 기록(`specs/archive/2026-11-20-universal/audit/smoke-results.md`)에서 확인한다. 확인하지 못하면 "미확인"으로 적는다 (Q7)
-- [ ] 3.2 그룹 2의 채택·변형·신규 후보 가운데 패턴으로 셀 수 있는 항목마다 시험 패턴을 쓴다
+- [x] 3.2 그룹 2의 채택·변형·신규 후보 가운데 패턴으로 셀 수 있는 항목마다 시험 패턴을 쓴다
   - tech_stack 6.2 부분집합만 쓴다. 쓴 패턴은 그대로 survey 문서에 남긴다
-- [ ] 3.3 표본마다 `LC_ALL=en_US.UTF-8 /usr/bin/grep -cE '<패턴>' <파일>`로 센다 (D5)
+- [x] 3.3 표본마다 `LC_ALL=en_US.UTF-8 /usr/bin/grep -cE '<패턴>' <파일>`로 센다 (D5)
   - 후보별 화당 최소·최대·중앙값, 실행별(호스트·수준) 평균을 표로 적는다
   - 카운트 명령은 한 줄짜리 `grep -cE`만 쓰고, 반복은 셸 루프로 돌린다. 원고는 읽기만 한다
-- [ ] 3.4 검출 줄을 표본으로 몇 개씩 읽어 오탐 비율을 대략 적는다(후보당 최대 10줄). 대사 안의 일치와 서술의 일치를 나눠 센다
-- [ ] 3.5 polish가 이미 잡는 항목을 표시한다 (Q8)
+- [x] 3.4 검출 줄을 표본으로 몇 개씩 읽어 오탐 비율을 대략 적는다(후보당 최대 10줄). 대사 안의 일치와 서술의 일치를 나눠 센다
+- [x] 3.5 polish가 이미 잡는 항목을 표시한다 (Q8)
   - `revision/_workspace/07_rule-checker_report_ep*.md`(기준선, tutorial-pi-L0, 사용 가능한 sandbox 실행)에서 `BANNED`·`TRANS` 검출 인용을 모아 후보와 대응시킨다
-- [ ] 3.6 표본의 화당 분량(글자 수) 분포를 적는다. 기준값 단위(Q9) 판단 근거다
-- [ ] 3.7 `audit/smell-corpus-survey.md`를 쓴다: 표본 목록, 패턴, 집계 표, 오탐 관찰, polish 대응, 모델 편향, 측정 환경(OS, grep 버전, 로캘)
-- [ ] 3.8 커밋: `docs(S0-T03): add AI manuscript corpus survey`
+- [x] 3.6 표본의 화당 분량(글자 수) 분포를 적는다. 기준값 단위(Q9) 판단 근거다
+- [x] 3.7 `audit/smell-corpus-survey.md`를 쓴다: 표본 목록, 패턴, 집계 표, 오탐 관찰, polish 대응, 모델 편향, 측정 환경(OS, grep 버전, 로캘)
+- [x] 3.8 커밋: 그룹 2와 한 커밋 (`docs(S0-T02, S0-T03): add llm-smells mapping and corpus survey`)
 
 ## 4. 중간 커밋·리뷰
 
