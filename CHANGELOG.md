@@ -3,7 +3,7 @@
 이 프로젝트의 릴리스 기록이다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르고, 버전은 [SemVer](https://semver.org/lang/ko/)를 따른다.
 
 - 포크 버전의 단일 출처는 `package.json`의 `version`이다. 설치본의 `.novel-studio/install.json`과 `core/PORTED_FROM.md`에 같은 값이 기록된다.
-- 원본(upstream) 버전을 올려 포팅하면 포크 버전은 최소 minor를 올린다([tech_stack.md 10장](specs/tech_stack.md#10-버전-정책)).
+- 원본(upstream) 버전을 올려 포팅하면 포크 버전은 최소 minor를 올린다([tech_stack.md 10장](specs/archive/2026-11-20-universal/tech_stack.md#10-버전-정책)).
 - 날짜는 로컬 저장소에서 릴리스를 준비한 날이다.
 
 ## [Unreleased]
@@ -37,7 +37,7 @@
 | Antigravity CLI 1.5.14 (L2) | 축약 | 알려진 제약 AG-1 하나(`.design-hashes` 위치) |
 | Generic | 실측 없음 (Tier 3, 동작 보장 없음) | - |
 
-기록: [specs/audit/smoke-results.md](specs/audit/smoke-results.md), [specs/audit/tutorial-run.md](specs/audit/tutorial-run.md)
+기록: [specs/archive/2026-11-20-universal/audit/smoke-results.md](specs/archive/2026-11-20-universal/audit/smoke-results.md), [specs/archive/2026-11-20-universal/audit/tutorial-run.md](specs/archive/2026-11-20-universal/audit/tutorial-run.md)
 
 ### 알려진 제약
 

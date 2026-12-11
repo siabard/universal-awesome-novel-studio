@@ -1,7 +1,7 @@
 # 호스트 가이드: Oh My Pi
 
 > 등급: **Tier 2**. **검증 범위는 축약 스모크다**: 기획(`/ns-propose`)과, Claude Code 실행의 설계 산출물 위에서 1화 집필(`/ns-create EP001`)·윤문(`/ns-polish EP001`)만 실행했다. 5화 전체 경로는 실행하지 않았다. 실측: Oh My Pi 19.1.1 (2026-11-24, 2026-11-26 버전 같음).
-> 근거: [smoke-results.md 4장](../../specs/audit/smoke-results.md#4-oh-my-pi-l2-tier-2-축약), [docs/smoke/oh-my-pi.md](../smoke/oh-my-pi.md), [p3-host-load.md](../../specs/audit/p3-host-load.md). 다른 호스트: [호스트 비교](README.md)
+> 근거: [smoke-results.md 4장](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#4-oh-my-pi-l2-tier-2-축약), [docs/smoke/oh-my-pi.md](../smoke/oh-my-pi.md), [p3-host-load.md](../../specs/archive/2026-11-20-universal/audit/p3-host-load.md). 다른 호스트: [호스트 비교](README.md)
 
 ## 1. 요약
 

@@ -54,7 +54,7 @@ test('역할 정의 문단이 invocation.md 7.2, ADR-0014와 같다 (D12)', () =
   const text = frags.get('role-definition.md').text;
   assert.equal(text, '[역할 정의] 작업을 시작하기 전에 {{NS_ROOT}}/agents/{{ROLE}}.md를 읽고, 이 작업이 끝날 때까지 그 지침을 따른다.');
   assert.ok(protocol('invocation.md').includes(`\n${text.replace('{{ROLE}}', '<role>')}\n`));
-  const adr = fs.readFileSync(path.join(REPO_ROOT, 'specs', 'decisions', '0014-role-definition-delivery.md'), 'utf8');
+  const adr = fs.readFileSync(path.join(REPO_ROOT, 'specs', 'archive', '2026-11-20-universal', 'decisions', '0014-role-definition-delivery.md'), 'utf8');
   assert.ok(adr.includes('[역할 정의] 작업을 시작하기 전에 `.novel-studio/agents/<role>.md`를 읽고, 이 작업이 끝날 때까지 그 지침을 따른다.'));
 });
 

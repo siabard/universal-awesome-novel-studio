@@ -3,7 +3,7 @@
 > 작업: P3 Exit (plan 그룹 12, Q7) · 2026-11-21
 > 위치: 저장소 밖 `~/novels/ns-sandbox/p3/exit-<host>/` (`ns install`로 설치하고 git 저장소로 초기화)
 > 입력(기준선과 같음): 장르 "회귀 + 전문가물", 플랫폼 "문피아", 컨셉 "회귀한 지방 소도시 약사가 동네 약국을 살린다"
-> 관련: [기준선 RUN_LOG](../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md) · [p3-host-load.md](p3-host-load.md) · [validation](../2026-11-21-phase-3-renderer-adapters/validation.md) V12
+> 관련: [기준선 RUN_LOG](../../../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md) · [p3-host-load.md](p3-host-load.md) · [validation](../2026-11-21-phase-3-renderer-adapters/validation.md) V12
 
 ## 0. 방법
 

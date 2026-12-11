@@ -1,6 +1,6 @@
 # Audit — 튜토리얼 따라 하기 기록
 
-> 작업: P5-T01 (Phase 5 plan 5.7, 7, 10) · 튜토리얼: [docs/tutorial/mini-novel-5ep.md](../../docs/tutorial/mini-novel-5ep.md)
+> 작업: P5-T01 (Phase 5 plan 5.7, 7, 10) · 튜토리얼: [docs/tutorial/mini-novel-5ep.md](../../../../docs/tutorial/mini-novel-5ep.md)
 > 방식: 사용자가 별도 세션에서 튜토리얼만 보고 진행한다(Phase 5 Q1, D13). 에이전트는 참여하지 않고, 받은 결과를 이 문서에 정리해 문서를 고친다.
 > 결과 전달: 이 문서의 3 ~ 5장을 채우거나, 메모(막힌 곳, 문서와 달랐던 화면, 걸린 시간)와 **소설 디렉토리 경로**만 알려 줘도 된다. 경로를 받으면 에이전트가 `check --target`·`verify-project`를 읽기 전용으로 실행해 붙인다(그 디렉토리에 쓰지 않는다).
 

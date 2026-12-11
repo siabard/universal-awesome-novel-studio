@@ -24,7 +24,7 @@ S0에서는 **`extensions/`, `tools/lib/`, `templates/`, `core/`, `port/`, `prot
 
 | 작업 | 영역 | 주요 산출물 |
 |---|---|---|
-| S0-T01 | 아카이브 이동 뒤 링크·테스트 정리 | 깨진 링크 72건 수정, `tools/test/docs-links.test.ts` 필수 대상 목록, `specs/README.md` |
+| S0-T01 | 아카이브 이동 뒤 링크·테스트 정리 | 깨진 링크 72건 수정, `tools/test/docs-links.test.ts` 필수 대상 목록, `tools/test/render/fragments.test.ts`의 ADR-0014 경로, `specs/README.md` |
 | S0-T02 | llm-smells 항목 대응표 | `audit/llm-smells-mapping.md` |
 | S0-T03 | 실제 AI 원고 표본 조사 | `audit/smell-corpus-survey.md` |
 | S0-T04 | 카탈로그 명세 확정 | `audit/smell-catalog-spec.md`, 필요하면 ADR-0021 이후와 헌장 갱신(Q13) |
@@ -110,7 +110,7 @@ S0에서는 **`extensions/`, `tools/lib/`, `templates/`, `core/`, `port/`, `prot
 
 | ID | 결정 | 근거 |
 |---|---|---|
-| D1 | S0의 산출물은 문서다. 코드 변경은 `docs-links.test.ts`의 필수 대상 목록뿐이다 | 1장. S1 전에 확장 코드를 만들지 않는다 |
+| D1 | S0의 산출물은 문서다. 코드 변경은 테스트가 옛 헌장 경로를 가리키는 두 곳뿐이다: `docs-links.test.ts`의 필수 대상 목록, `render/fragments.test.ts`가 읽는 ADR-0014 경로(2026-12-11 실행 중 발견) | 1장. S1 전에 확장 코드를 만들지 않는다 |
 | D2 | 아카이브 문서는 링크 경로 외에 한 글자도 바꾸지 않는다 | roadmap S0-T01 DoD |
 | D3 | 대응표의 원천 ID는 `S-<체크리스트><번호>`(`S-A01`, `S-B1`, `S-C03`)와 `D-<절>-<행 번호>`(`D-1.2-07`)로 쓴다 | 원문이 바뀌어도 어느 행인지 추적하기 위해서다(S6-T07) |
 | D4 | 표본 원고는 읽기만 하고 저장소에 복사하지 않는다. 표본마다 경로, 바이트 수, sha256을 기록한다 | 재현성. 저장소 밖 원고를 커밋하지 않는다 |

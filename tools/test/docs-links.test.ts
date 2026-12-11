@@ -30,7 +30,13 @@ export function linkTargets(root = REPO_ROOT): string[] {
 test('문서의 상대 링크와 앵커가 모두 실존한다 (D3, V2.1)', () => {
   const files = linkTargets();
   assert.ok(files.length >= 100, `검사 파일 수: ${files.length}`);
-  for (const must of ['docs/upstream-sync.md', 'specs/roadmap.md', 'examples/mini-novel/tutorial-pi-L0/README.md']) {
+  for (const must of [
+    'docs/upstream-sync.md',
+    'specs/README.md',
+    'specs/archive/2026-11-20-universal/roadmap.md',
+    'specs/features/add-ai-smell-detector/roadmap.md',
+    'examples/mini-novel/tutorial-pi-L0/README.md',
+  ]) {
     assert.ok(files.includes(path.join(REPO_ROOT, must)), `대상에 ${must}가 없다`);
   }
   for (const not of ['_baseline', '_smoke', path.join('tutorial-pi-L0', 'design')]) {

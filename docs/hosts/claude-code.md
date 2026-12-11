@@ -1,7 +1,7 @@
 # 호스트 가이드: Claude Code
 
 > 등급: **Tier 1** (원본 하네스와의 회귀 기준). 실측: Claude Code 2.1.330 (P4 스모크, 2026-11-23 ~ 24). 2026-11-26 확인 버전은 2.1.331이며 다시 실측하지 않았다.
-> 근거: [smoke-results.md 1장](../../specs/audit/smoke-results.md#1-claude-code-l2), [render-equivalence-claude-code.md](../../specs/audit/render-equivalence-claude-code.md), [ADR-0014](../../specs/decisions/0014-role-definition-delivery.md). 다른 호스트: [호스트 비교](README.md)
+> 근거: [smoke-results.md 1장](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#1-claude-code-l2), [render-equivalence-claude-code.md](../../specs/archive/2026-11-20-universal/audit/render-equivalence-claude-code.md), [ADR-0014](../../specs/archive/2026-11-20-universal/decisions/0014-role-definition-delivery.md). 다른 호스트: [호스트 비교](README.md)
 
 ## 1. 요약
 
@@ -26,7 +26,7 @@ node "$NS/tools/ns.ts" check --target "$D"       # 합계: PASS 8, FAIL 0
 
 생기는 파일: `.novel-studio/`, `.claude/skills/ns-*` 10개, `.claude/commands/ns-lint.md`·`ns-revise.md`, `CLAUDE.md`, `AGENTS.md`, `WRITING_RULES.md`. 역할을 Claude Code 서브에이전트로 등록하지 않으므로 `.claude/agents/`는 만들지 않는다(ADR-0014).
 
-**기존 `CLAUDE.md`가 있을 때** ([ADR-0013](../../specs/decisions/0013-install-layout-single-host.md)):
+**기존 `CLAUDE.md`가 있을 때** ([ADR-0013](../../specs/archive/2026-11-20-universal/decisions/0013-install-layout-single-host.md)):
 
 - 설치는 `CLAUDE.md`에 마커 블록(`<!-- novel-studio:begin -->` ~ `end`)만 더하고 블록 밖은 바이트 그대로 둔다.
 - 블록 밖에 내용(원본 하네스 시절의 집필 규칙 등)이 있으면 `WRITING_RULES.md`를 만들지 않는다. 그때 하네스는 `CLAUDE.md`를 집필 규칙으로 **읽기만** 한다. 설치가 규칙을 `WRITING_RULES.md`로 옮기기를 권하는 안내를 낸다. 옮기면 `novel-config.md`의 `writing_rules`도 `WRITING_RULES.md`로 고친다.
@@ -93,8 +93,8 @@ node "$NS/tools/ns.ts" install --host pi --target "$D" --switch-host
 
 | 원본 | 이 하네스 |
 |---|---|
-| 플러그인으로 설치 | 소설 디렉토리마다 `ns install --host claude-code` (하네스 버전이 소설 디렉토리에 고정된다, [ADR-0005](../../specs/decisions/0005-install-model.md)) |
-| `/propose`, `/create` 등 (플러그인 형식 `/novel-studio:propose`) | `/ns-propose`, `/ns-create` 등 ([ADR-0011](../../specs/decisions/0011-slash-command-ns-prefix.md)). 대응표는 [README_KO.md](../../README_KO.md#원본-명령과-ns--명령) |
+| 플러그인으로 설치 | 소설 디렉토리마다 `ns install --host claude-code` (하네스 버전이 소설 디렉토리에 고정된다, [ADR-0005](../../specs/archive/2026-11-20-universal/decisions/0005-install-model.md)) |
+| `/propose`, `/create` 등 (플러그인 형식 `/novel-studio:propose`) | `/ns-propose`, `/ns-create` 등 ([ADR-0011](../../specs/archive/2026-11-20-universal/decisions/0011-slash-command-ns-prefix.md)). 대응표는 [README_KO.md](../../README_KO.md#원본-명령과-ns--명령) |
 | 집필 규칙 `CLAUDE.md` | 그대로 읽힌다(2장). 새 작품은 `WRITING_RULES.md` |
 | 산출물(`design/`, `episode/`, `revision/`, `_workspace/`, `novel-config.md`) | 같은 경로·형식. 이어서 쓸 수 있다. 이 하네스는 `_workspace/_status/`, `_replies/` 같은 기록 파일을 더 만든다 |
 
@@ -108,7 +108,7 @@ node "$NS/tools/ns.ts" install --host pi --target "$D" --switch-host
 | 1.6 #7 | 병렬 역할이 백그라운드로 돌고 완료 알림으로 이어진다 | Claude Code 2.1.330 동작 | 없음(결과 같음). 진행 중 화면 출력이 적다 | 기다린다 |
 | 1.6 #6 | 진행 문구가 도중에 영어로 바뀔 때가 있다 | 모델 행동 (결함 아님) | 없음. 산출물은 한국어 | - |
 
-출처: [smoke-results.md 결함 목록](../../specs/audit/smoke-results.md#결함-목록-p4-t09), [1.6](../../specs/audit/smoke-results.md#16-이상-사항과-분류-d28)
+출처: [smoke-results.md 결함 목록](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#결함-목록-p4-t09), [1.6](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#16-이상-사항과-분류-d28)
 
 ## 9. 문제 해결
 

@@ -4,7 +4,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 실행 | 2026-11-23, P4 Pi L0 스모크 ([smoke-results.md 2장](../../../specs/audit/smoke-results.md#2-pi-l0)) |
+| 실행 | 2026-11-23, P4 Pi L0 스모크 ([smoke-results.md 2장](../../../specs/archive/2026-11-20-universal/audit/smoke-results.md#2-pi-l0)) |
 | 호스트·모델 | Pi 1.5.2, `anthropic` / `claude-opus-5-5`, thinking `medium` |
 | 하네스 | 커밋 `ef2286f` (설치 `node tools/ns.ts install --host pi --target <dir>`, L0, stub) |
 | 입력 | 회귀 + 전문가물, 문피아, "회귀한 지방 소도시 약사가 동네 약국을 살린다". 기획안 1번 |

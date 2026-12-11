@@ -17,13 +17,13 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V1.1 | 링크 검사 | `node --test tools/test/docs-links.test.ts` | 모든 테스트 통과 | |
-| V1.2 | 전체 테스트 | `npm test` | 통과 | |
-| V1.3 | 아카이브는 링크만 바뀜 | `git diff -U0 BASE -- specs/archive \| grep -E '^[-+][^-+]' \| grep -vc ']('` | `0` (바뀐 줄이 모두 링크를 포함) | |
-| V1.4 | 아카이브 줄 수 불변 | `git diff --numstat BASE -- specs/archive` | 파일마다 추가 줄 수와 삭제 줄 수가 같음 | |
-| V1.5 | 필수 대상 목록 | `docs-links.test.ts` 열람 | `specs/roadmap.md`가 없고 Q4 결정대로의 경로가 있음 | |
-| V1.6 | 경로 안내 | `specs/README.md` 열람 | 헌장 위치, 진행 중인 기능, 옛 경로 -> 새 경로 대응이 있고, 링크가 아닌 경로 언급 9곳의 해석 안내가 있음 (Q3) | |
-| V1.7 | 링크 아닌 언급은 그대로 | `git diff --stat BASE -- port protocol hosts` | 출력 없음 (Q3 (a)) | |
+| V1.1 | 링크 검사 | `node --test tools/test/docs-links.test.ts` | 모든 테스트 통과 | PASS 2026-12-11: 4/4 |
+| V1.2 | 전체 테스트 | `npm test` | 통과 | PASS 2026-12-11: 443/443. 첫 실행에서 `render/fragments.test.ts`가 옛 ADR 경로로 실패해 고침(plan 1.6) |
+| V1.3 | 아카이브는 링크만 바뀜 | `git diff -U0 BASE -- specs/archive \| grep -E '^[-+][^-+]' \| grep -vc ']('` | `0` (바뀐 줄이 모두 링크를 포함) | PASS 2026-12-11: 0 |
+| V1.4 | 아카이브 줄 수 불변 | `git diff --numstat BASE -- specs/archive` | 파일마다 추가 줄 수와 삭제 줄 수가 같음 | PASS 2026-12-11: 11개 파일 모두 같음 |
+| V1.5 | 필수 대상 목록 | `docs-links.test.ts` 열람 | `specs/roadmap.md`가 없고 Q4 결정대로의 경로가 있음 | PASS 2026-12-11 |
+| V1.6 | 경로 안내 | `specs/README.md` 열람 | 헌장 위치, 진행 중인 기능, 옛 경로 -> 새 경로 대응이 있고, 링크가 아닌 경로 언급 9곳의 해석 안내가 있음 (Q3) | PASS 2026-12-11 |
+| V1.7 | 링크 아닌 언급은 그대로 | `git diff --stat BASE -- port protocol hosts` | 출력 없음 (Q3 (a)) | PASS 2026-12-11 |
 
 ## V2. llm-smells 대응표 (S0-T02)
 
@@ -81,7 +81,7 @@
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
 | V6.1 | 금지 영역 무변경 | `git diff --stat BASE -- core port protocol hosts templates extensions upstream` | 출력 없음 | |
-| V6.2 | 도구 변경 범위 | `git diff --name-only BASE -- tools` | `tools/test/docs-links.test.ts`만 | |
+| V6.2 | 도구 변경 범위 | `git diff --name-only BASE -- tools` | `tools/test/docs-links.test.ts`, `tools/test/render/fragments.test.ts`만 (D1) | |
 | V6.3 | 서브모듈 무변경 | `git submodule status` | `bb720652a3ef0aadebe731309a4bc8d21a686aa4`, 접두 문자 없음 | |
 | V6.4 | 원문 미커밋 | `git diff --name-only BASE \| /usr/bin/grep -iE 'llm-smells\|LLM_SMELLS'` | `audit/llm-smells-mapping.md`만 (원문 사본 없음) | |
 

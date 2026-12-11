@@ -1,6 +1,6 @@
 # MANIFEST — 튜토리얼 예시 (Pi L0)
 
-> 원본: `~/novels/ns-sandbox/p4/pi-L0/` (P4 Pi L0 스모크, 실행 2026-11-23, 하네스 커밋 `ef2286f`, [smoke-results.md 2장](../../../specs/audit/smoke-results.md#2-pi-l0))
+> 원본: `~/novels/ns-sandbox/p4/pi-L0/` (P4 Pi L0 스모크, 실행 2026-11-23, 하네스 커밋 `ef2286f`, [smoke-results.md 2장](../../../specs/archive/2026-11-20-universal/audit/smoke-results.md#2-pi-l0))
 > 대상: 설치 파일(`.novel-studio/`, `.pi/`, `AGENTS.md`), `.git/`, `_logs/`를 뺀 산출물 전체. `WRITING_RULES.md`는 설치가 만든 빈 템플릿(`templates/WRITING_RULES.md`와 같음)이지만 사용자가 채우는 파일이고 이 실행이 읽은 파일이라 넣었다. 그 밖의 목록과 해시는 [`_smoke/pi-L0/MANIFEST.md`](../_smoke/pi-L0/MANIFEST.md)와 같다.
 > 사본 만든 날: 2026-11-26 (Phase 5 plan 1.5)
 

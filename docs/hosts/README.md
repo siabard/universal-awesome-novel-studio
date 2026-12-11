@@ -1,6 +1,6 @@
 # 호스트 가이드
 
-이 하네스는 같은 소설 디렉토리 구조와 같은 판정 기준으로 여러 에이전트 호스트에서 동작한다. 호스트마다 실행 방식(능력 수준)과 웹 리서치 방법이 다르다. 실측 근거는 [smoke-results.md](../../specs/audit/smoke-results.md)에 있다(2026-11-23 ~ 24).
+이 하네스는 같은 소설 디렉토리 구조와 같은 판정 기준으로 여러 에이전트 호스트에서 동작한다. 호스트마다 실행 방식(능력 수준)과 웹 리서치 방법이 다르다. 실측 근거는 [smoke-results.md](../../specs/archive/2026-11-20-universal/audit/smoke-results.md)에 있다(2026-11-23 ~ 24).
 
 ## 어떤 호스트를 고를까
 
@@ -23,7 +23,7 @@
 
 ## 가이드가 없는 호스트
 
-**Antigravity** (Tier 2): 설치와 렌더링은 지원하지만 이 릴리스에서는 가이드를 쓰지 않았다. `.agent/skills/ns-*`(별칭도 스킬), 역할은 `invoke_subagent`의 `self` 서브에이전트로 실행한다. CLI(`agy`)로 축약 스모크를, IDE로 사용자 확인을 했다. 실측 기록: [smoke-results.md 5장](../../specs/audit/smoke-results.md#5-antigravity-l2-tier-2-축약), 체크리스트: [docs/smoke/antigravity.md](../smoke/antigravity.md). 알려진 제약:
+**Antigravity** (Tier 2): 설치와 렌더링은 지원하지만 이 릴리스에서는 가이드를 쓰지 않았다. `.agent/skills/ns-*`(별칭도 스킬), 역할은 `invoke_subagent`의 `self` 서브에이전트로 실행한다. CLI(`agy`)로 축약 스모크를, IDE로 사용자 확인을 했다. 실측 기록: [smoke-results.md 5장](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#5-antigravity-l2-tier-2-축약), 체크리스트: [docs/smoke/antigravity.md](../smoke/antigravity.md). 알려진 제약:
 
 - **AG-1**: 집필 단계가 `.design-hashes`를 `revision/`이 아니라 프로젝트 루트에 다른 형식으로 쓰고 완료라고 보고했다(1회 관찰). 그러면 `/ns-rewrite`의 설정 변경 감지가 기준을 못 찾는다. `/ns-create` 뒤 `revision/.design-hashes`가 있는지 확인하고, 없으면 다시 요청한다.
 - 웹 조회 도구 `read_url_content`를 매핑한 수정(AG-2)은 다시 실측하지 않았다. 별칭 스킬 `ns-lint`와 `ns-polish` 중 어느 이름이 골라지는지는 가릴 수 없었지만 결과는 같았다(A2).

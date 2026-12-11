@@ -1,7 +1,7 @@
 # 호스트 가이드: Pi
 
 > 등급: **Tier 1** (실사용 1차 대상). 실측: Pi 1.5.2 (P4 스모크, 2026-11-23 ~ 24), Pi 1.6.1 (튜토리얼 따라 하기 L0, 2026-11-26). Pi는 스스로 업데이트할 수 있다(따라 하기 도중 1.5.2 -> 1.6.1). L2와 MCP는 1.5.2에서만 실측했다. 처음 써 본다면 [5화 미니 소설 튜토리얼](../tutorial/mini-novel-5ep.md)부터 따라 한다.
-> 근거: [smoke-results.md 2장(L0)·3장(L2)](../../specs/audit/smoke-results.md#2-pi-l0), [ADR-0012](../../specs/decisions/0012-pi-subagent-path.md), [ADR-0015](../../specs/decisions/0015-host-defaults-from-p4-smoke.md). 다른 호스트: [호스트 비교](README.md)
+> 근거: [smoke-results.md 2장(L0)·3장(L2)](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#2-pi-l0), [ADR-0012](../../specs/archive/2026-11-20-universal/decisions/0012-pi-subagent-path.md), [ADR-0015](../../specs/archive/2026-11-20-universal/decisions/0015-host-defaults-from-p4-smoke.md). 다른 호스트: [호스트 비교](README.md)
 
 ## 1. 요약
 
@@ -37,7 +37,7 @@ node "$NS/tools/ns.ts" check --target "$D"       # 합계: PASS 8, FAIL 0
 | `WRITING_RULES.md` | 집필 규칙 템플릿 (없을 때만 만든다. 설계 뒤 채운다) |
 
 - Node.js 22.18 이상만 있으면 된다. `npm install`은 필요 없다.
-- 소설 디렉토리 하나에는 호스트 하나만 설치한다([ADR-0013](../../specs/decisions/0013-install-layout-single-host.md)).
+- 소설 디렉토리 하나에는 호스트 하나만 설치한다([ADR-0013](../../specs/archive/2026-11-20-universal/decisions/0013-install-layout-single-host.md)).
 - 하네스 저장소 안에는 설치할 수 없다(설치가 거부된다).
 
 ## 3. 처음 실행: 프로젝트 신뢰
@@ -156,7 +156,7 @@ pi mcp remove <이름> -l                                                       
 - 등록한 뒤 세션을 다시 시작하고 같은 명령을 다시 실행한다. 검색 도구를 찾으면 질문 없이 `mcp` 모드로 자동 리서치를 한다. 조회 도구가 없는 서버면 `[알림] 이 호스트는 웹 검색은 되지만 웹 페이지 조회가 안 된다. 리서치는 검색 결과의 스니펫만으로 진행하므로 상세도가 낮을 수 있다.`가 한 번 나온다.
 - L2에서는 자식 프로세스도 `.pi/mcp.json`을 읽어야 하므로 영구 신뢰가 필요하다(4.2).
 
-**P4 시험 기록 (추천 아님, PL2-3)**: P4 Pi L2 스모크는 `duckduckgo-mcp-server` 0.7.0(PyPI, 로컬 stdio, API 키 없음)을 `pi mcp add -l ddg-search --description "web search (DuckDuckGo)" -- uvx --from 'duckduckgo-mcp-server[browser]==0.7.0' duckduckgo-mcp-server`로 등록했다. 검색은 대부분 봇 차단으로 결과가 없었고(시험 7회 중 성공 1회, 한국어 검색은 모두 차단), 리서치는 같은 서버의 조회 도구(`fetch_content`)로 검색 결과 페이지를 직접 읽어 진행됐다. 출처가 좁아진다. 검색 서버 조사는 [로드맵 P6-T08](../../specs/roadmap.md#p6-후속-단계-out-of-scope-backlog)에서 한다. 상세: [docs/smoke/pi.md 4장](../smoke/pi.md#4-mcp-준비-l2만-phase-4-q4q4-1-d37)
+**P4 시험 기록 (추천 아님, PL2-3)**: P4 Pi L2 스모크는 `duckduckgo-mcp-server` 0.7.0(PyPI, 로컬 stdio, API 키 없음)을 `pi mcp add -l ddg-search --description "web search (DuckDuckGo)" -- uvx --from 'duckduckgo-mcp-server[browser]==0.7.0' duckduckgo-mcp-server`로 등록했다. 검색은 대부분 봇 차단으로 결과가 없었고(시험 7회 중 성공 1회, 한국어 검색은 모두 차단), 리서치는 같은 서버의 조회 도구(`fetch_content`)로 검색 결과 페이지를 직접 읽어 진행됐다. 출처가 좁아진다. 검색 서버 조사는 [로드맵 P6-T08](../../specs/archive/2026-11-20-universal/roadmap.md#p6-후속-단계-out-of-scope-backlog)에서 한다. 상세: [docs/smoke/pi.md 4장](../smoke/pi.md#4-mcp-준비-l2만-phase-4-q4q4-1-d37)
 
 ## 6. 업데이트, 제거, 호스트 전환
 
@@ -167,7 +167,7 @@ node "$NS/tools/ns.ts" install --host claude-code --target "$D" --switch-host   
 ```
 
 - 사용자가 고친 설치 파일은 덮어쓰지 않고 옆에 `<파일>.new`를 만든다. `WRITING_RULES.md`는 설치·업데이트·제거 모두 건드리지 않는다.
-- 하네스 저장소를 새 버전으로 바꾼 뒤 `update`를 하면 새 버전으로 바뀐다. 장편 연재 중이면 하네스 버전을 함부로 바꾸지 않는다(설치본이 버전을 고정한다, [ADR-0005](../../specs/decisions/0005-install-model.md)).
+- 하네스 저장소를 새 버전으로 바꾼 뒤 `update`를 하면 새 버전으로 바뀐다. 장편 연재 중이면 하네스 버전을 함부로 바꾸지 않는다(설치본이 버전을 고정한다, [ADR-0005](../../specs/archive/2026-11-20-universal/decisions/0005-install-model.md)).
 
 ## 7. 알려진 제약
 
@@ -183,7 +183,7 @@ node "$NS/tools/ns.ts" install --host claude-code --target "$D" --switch-host   
 | smoke 3.6 #6 | 실행 중인 `pi -p`를 명령줄로 찾을 수 없다 | Pi가 프로세스 제목을 `pi`로 바꾼다 | 중단한 줄 알았던 프로세스가 남아 파일을 쓸 수 있다 | 8장 |
 | PL0-1 | 윤문 후 글자수가 5,000자보다 조금 적을 수 있다 | 원본 윤문의 분량 기준은 상대 변화(±15%)뿐이다(원본 방법론) | 원본 집필 하한 아래 | 필요하면 그 화를 `/ns-polish`로 다시 다듬는다. 원본 기여 후보(P6-T05) |
 
-출처: [smoke-results.md 결함 목록](../../specs/audit/smoke-results.md#결함-목록-p4-t09), [3.6](../../specs/audit/smoke-results.md#36-이상-사항과-분류-d28)
+출처: [smoke-results.md 결함 목록](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#결함-목록-p4-t09), [3.6](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#36-이상-사항과-분류-d28)
 
 ## 8. 문제 해결
 

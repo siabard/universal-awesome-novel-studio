@@ -4,7 +4,7 @@
 
 > 대상: Pi 기본 설치(능력 수준 L0). 다른 호스트는 [호스트 가이드](../hosts/README.md)를 본다.
 > 예시: 이 튜토리얼과 같은 입력으로 한 번 실행한 결과가 [examples/mini-novel/tutorial-pi-L0/](../../examples/mini-novel/tutorial-pi-L0/README.md)에 있다. 각 단계의 "생기는 파일"은 그 예시에 연결된다.
-> 근거: 기대 화면과 시간은 P4 Pi L0 실측([smoke-results.md 2장](../../specs/audit/smoke-results.md#2-pi-l0))과 사용자 따라 하기(2026-11-26, Pi 1.6.1, [tutorial-run.md](../../specs/audit/tutorial-run.md))에서 가져왔다.
+> 근거: 기대 화면과 시간은 P4 Pi L0 실측([smoke-results.md 2장](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#2-pi-l0))과 사용자 따라 하기(2026-11-26, Pi 1.6.1, [tutorial-run.md](../../specs/archive/2026-11-20-universal/audit/tutorial-run.md))에서 가져왔다.
 
 ## 0. 이 튜토리얼로 만드는 것
 

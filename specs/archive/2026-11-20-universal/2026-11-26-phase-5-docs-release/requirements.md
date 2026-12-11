@@ -3,7 +3,7 @@
 > 대상 로드맵: [roadmap.md P5](../roadmap.md#p5-문서-튜토리얼-릴리스-docs--release) (P5-T01 ~ P5-T06)
 > 작업 브랜치: `feature/phase-5-docs-release` (기준: `master` @ `04e4da6`)
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) · [decisions/](../decisions/README.md)
-> 입력 문서: [smoke-results.md](../audit/smoke-results.md) (Pi L0 기대 화면 2장, Oh My Pi 4장, 결함 목록) · [upstream-rehearsal.md](../audit/upstream-rehearsal.md) · [docs/upstream-sync.md](../../docs/upstream-sync.md) (초안) · [docs/smoke/](../../docs/smoke/) · [examples/mini-novel/](../../examples/mini-novel/README.md) · [mini-scale-analysis.md](../audit/mini-scale-analysis.md) (S-1 ~ S-18, 5장 검토 포인트) · [ADR-0005](../decisions/0005-install-model.md) (이전 안내) · [ADR-0015](../decisions/0015-host-defaults-from-p4-smoke.md) (호스트 가이드에 넣을 것) · [Phase 4 requirements](../2026-11-23-phase-4-validation/requirements.md)
+> 입력 문서: [smoke-results.md](../audit/smoke-results.md) (Pi L0 기대 화면 2장, Oh My Pi 4장, 결함 목록) · [upstream-rehearsal.md](../audit/upstream-rehearsal.md) · [docs/upstream-sync.md](../../../../docs/upstream-sync.md) (초안) · [docs/smoke/](../../../../docs/smoke/) · [examples/mini-novel/](../../../../examples/mini-novel/README.md) · [mini-scale-analysis.md](../audit/mini-scale-analysis.md) (S-1 ~ S-18, 5장 검토 포인트) · [ADR-0005](../decisions/0005-install-model.md) (이전 안내) · [ADR-0015](../decisions/0015-host-defaults-from-p4-smoke.md) (호스트 가이드에 넣을 것) · [Phase 4 requirements](../2026-11-23-phase-4-validation/requirements.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
 > 상태: **확정 (2026-11-26 문서 리뷰 완료, 착수)**. Q1 ~ Q10은 2026-11-26 사용자 답변으로 정했다(5장). Q5의 질문("clone이 필요한가?")에는 D30으로 답하고 그 해석을 리뷰 대상으로 둔다. 2026-11-26 사용자 "다음 단계로 이행하라"로 리뷰를 마치고 착수했다.
 

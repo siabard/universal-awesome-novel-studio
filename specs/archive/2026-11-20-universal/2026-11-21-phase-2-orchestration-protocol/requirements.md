@@ -3,7 +3,7 @@
 > 대상 로드맵: [roadmap.md P2](../roadmap.md#p2-오케스트레이션-프로토콜-orchestration-protocol) (P2-T01 ~ P2-T09)
 > 작업 브랜치: `feature/phase-2-orchestration-protocol` (기준: `master` @ `a8c4ba8`)
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) · [decisions/](../decisions/README.md)
-> 입력 문서: [claude-dependencies.md](../audit/claude-dependencies.md) (4장 오버레이 후보, F-01 ~ F-06) · [forbidden-token-reconciliation.md](../audit/forbidden-token-reconciliation.md) · [host-capabilities.md](../audit/host-capabilities.md) · [pi-subagent-options.md](../audit/pi-subagent-options.md) · [기준선 RUN_LOG](../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md)
+> 입력 문서: [claude-dependencies.md](../audit/claude-dependencies.md) (4장 오버레이 후보, F-01 ~ F-06) · [forbidden-token-reconciliation.md](../audit/forbidden-token-reconciliation.md) · [host-capabilities.md](../audit/host-capabilities.md) · [pi-subagent-options.md](../audit/pi-subagent-options.md) · [기준선 RUN_LOG](../../../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
 > 상태: **완료** (2026-11-21 착수·완료·최종 승인, `master` 병합). Q1 ~ Q12는 모두 추천안으로 확정되었다(2026-11-21 사용자 답변). 헌장 반영(plan 0.4)을 마쳤다.
 
@@ -98,7 +98,7 @@
 `design-big` OV-03(Phase 2, 약 80줄)과 `design-small` OV-12(Phase 2 시작, 약 100줄)는 팀원 프롬프트 원문을 품고 있다. 이 프롬프트 본문은 통신 지시(SendMessage 등)를 뺀 나머지를 그대로 옮겨야 한다.
 
 ### 3.5 기준선에서 관찰한 사실
-- Claude Code 2.1.322(대화형, 실험 플래그 켬)에서도 `TeamCreate`, `TaskCreate`, `TaskGet`, `TeamDelete`가 없었다. 원본 `design-big`은 "새 에이전트를 만들어 차례대로 실행하고 앞 단계 결과는 파일로 넘기는" 방식으로, `design-small`은 "서브에이전트로 순차 실행(character-architect -> 리더 핸드오프 -> plot-hook-engineer)"으로 완주했다 ([RUN_LOG](../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md) 0, 2, 4단계).
+- Claude Code 2.1.322(대화형, 실험 플래그 켬)에서도 `TeamCreate`, `TaskCreate`, `TaskGet`, `TeamDelete`가 없었다. 원본 `design-big`은 "새 에이전트를 만들어 차례대로 실행하고 앞 단계 결과는 파일로 넘기는" 방식으로, `design-small`은 "서브에이전트로 순차 실행(character-architect -> 리더 핸드오프 -> plot-hook-engineer)"으로 완주했다 ([RUN_LOG](../../../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md) 0, 2, 4단계).
 - 즉 현재 Claude Code에서도 원본은 **이미 블랙보드 순차 방식으로 동작**하고 있다. ADR-0003의 결정(팀 기능을 모든 호스트에서 블랙보드로 대체)이 회귀 기준선과 같은 실행 방식이다.
 - `design-small`에서 리더는 `_workspace/00_design-small_context_1~25화.md`라는 컨텍스트 파일을 스스로 만들어 팀원 대신 넘겼다 (Q7의 근거).
 

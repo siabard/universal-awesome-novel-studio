@@ -1,7 +1,7 @@
 # 원본 업데이트 반영 절차
 
-> 상태: **확정** (P5-T03, 2026-11-26). P4-T08 리허설로 검증한 초안을 정리했다. 요약: [tech_stack.md 8장](../specs/tech_stack.md#8-원본-업데이트-절차-요약)
-> 리허설 기록: [specs/audit/upstream-rehearsal.md](../specs/audit/upstream-rehearsal.md) (13단계, 부록 A)
+> 상태: **확정** (P5-T03, 2026-11-26). P4-T08 리허설로 검증한 초안을 정리했다. 요약: [tech_stack.md 8장](../specs/archive/2026-11-20-universal/tech_stack.md#8-원본-업데이트-절차-요약)
+> 리허설 기록: [specs/archive/2026-11-20-universal/audit/upstream-rehearsal.md](../specs/archive/2026-11-20-universal/audit/upstream-rehearsal.md) (13단계, 부록 A)
 > 대상 독자: 이 저장소의 유지보수자. 소설을 쓰는 사용자는 이 문서가 필요 없다.
 > 원칙: 원본(서브모듈) 안의 파일은 고치지 않는다. 모든 변경은 `port/`의 변환 정의(규칙, 구조 변환, 오버레이, 명령 목록)로 표현하고, `core/`는 `ns port`로만 바꾼다(mission 원칙 2, ADR-0010).
 
@@ -108,7 +108,7 @@ skills/design-big/SKILL.md [OV-03] 원본 구간이 바뀌었다. 앵커 "### Ph
 - 처리:
   1. diff를 읽고 원본 변경을 오버레이 본문(`port/overlays/<대상>/OV-xx.md`)에 같은 뜻으로 옮긴다. 본문은 중립화된 표현(`{{NS_ROOT}}`, `/ns-*`, 능력 용어)으로 쓴다.
   2. 해시 줄만 갱신한다: `node tools/ns.ts port --accept OV-xx`. 앵커 제목이 바뀌었으면 frontmatter의 `anchor`도 고친다.
-- 새 오버레이를 쓸 때는 [tech_stack.md 4.3](../specs/tech_stack.md#43-3계층-오버레이-overlays)의 형식을 따른다. `upstream_sha256`에 0을 64개 적어 두고 `node tools/ns.ts port --accept OV-xx`로 채운다. 블록 오버레이의 경계 줄 제약은 4장 R-11.
+- 새 오버레이를 쓸 때는 [tech_stack.md 4.3](../specs/archive/2026-11-20-universal/tech_stack.md#43-3계층-오버레이-overlays)의 형식을 따른다. `upstream_sha256`에 0을 64개 적어 두고 `node tools/ns.ts port --accept OV-xx`로 채운다. 블록 오버레이의 경계 줄 제약은 4장 R-11.
 - 리허설: 4·5단계(OV-03), 6·7단계(새 블록 오버레이 OV-24).
 
 ### 2.4 남은 금지 토큰
@@ -149,7 +149,7 @@ agents/x.md:12:5 [claude-plugin-root] ...${CLAUDE_PLUGIN_ROOT}/skills/...
 
 ## 4. 알려진 제약
 
-리허설에서 드러났지만 고치지 않은 것이다([upstream-rehearsal.md 3장](../specs/audit/upstream-rehearsal.md#3-리허설이-드러낸-결함과-처리) #10, #11).
+리허설에서 드러났지만 고치지 않은 것이다([upstream-rehearsal.md 3장](../specs/archive/2026-11-20-universal/audit/upstream-rehearsal.md#3-리허설이-드러낸-결함과-처리) #10, #11).
 
 | ID | 제약 | 영향 | 대응 |
 |---|---|---|---|
@@ -178,5 +178,5 @@ git commit -m "chore(upstream): port v<버전> (<짧은 커밋>)"
 
 ## 부록 A. 리허설과 실제 원본 확인
 
-- **합성 리허설 (2026-11-23)**: 저장소 복제본에서 원본에 네 가지 변경(오버레이 대상 구간 수정, 새 서브에이전트 호출, 새 경로 변수 참조, 새 스킬)을 한 커밋으로 넣고 이 절차만 보고 처리했다. 13단계, 약 4분 20초에 `port`와 `npm run verify`가 성공으로 돌아왔다. 단계별 명령·출력·고친 파일은 [upstream-rehearsal.md 2장](../specs/audit/upstream-rehearsal.md#2-단계-기록)에 있다. 픽스처는 `tools/test/fixtures/upstream-next/`, 자동 테스트는 `tools/test/upstream-next.test.ts`다.
-- **실제 원본 확인 (2026-11-23)**: `git -C upstream/awesome-novel-studio fetch origin` 결과 `origin/main`이 고정 커밋 `bb72065`(v1.1.0)와 같아 새 커밋이 없었다. 실제 원본으로는 리허설하지 않았다([upstream-rehearsal.md 4장](../specs/audit/upstream-rehearsal.md#4-실제-원본-최신-커밋-q10-plan-66)).
+- **합성 리허설 (2026-11-23)**: 저장소 복제본에서 원본에 네 가지 변경(오버레이 대상 구간 수정, 새 서브에이전트 호출, 새 경로 변수 참조, 새 스킬)을 한 커밋으로 넣고 이 절차만 보고 처리했다. 13단계, 약 4분 20초에 `port`와 `npm run verify`가 성공으로 돌아왔다. 단계별 명령·출력·고친 파일은 [upstream-rehearsal.md 2장](../specs/archive/2026-11-20-universal/audit/upstream-rehearsal.md#2-단계-기록)에 있다. 픽스처는 `tools/test/fixtures/upstream-next/`, 자동 테스트는 `tools/test/upstream-next.test.ts`다.
+- **실제 원본 확인 (2026-11-23)**: `git -C upstream/awesome-novel-studio fetch origin` 결과 `origin/main`이 고정 커밋 `bb72065`(v1.1.0)와 같아 새 커밋이 없었다. 실제 원본으로는 리허설하지 않았다([upstream-rehearsal.md 4장](../specs/archive/2026-11-20-universal/audit/upstream-rehearsal.md#4-실제-원본-최신-커밋-q10-plan-66)).

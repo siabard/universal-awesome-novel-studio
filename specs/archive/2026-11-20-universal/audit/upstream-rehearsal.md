@@ -1,7 +1,7 @@
 # Audit — 원본 업데이트 리허설
 
-> 작업: P4-T08 (plan 6.5, 6.6) · 2026-11-23 · 절차 문서: [docs/upstream-sync.md](../../docs/upstream-sync.md) (초안)
-> 픽스처: [tools/test/fixtures/upstream-next/](../../tools/test/fixtures/upstream-next/README.md) · 자동 테스트: `tools/test/upstream-next.test.ts`
+> 작업: P4-T08 (plan 6.5, 6.6) · 2026-11-23 · 절차 문서: [docs/upstream-sync.md](../../../../docs/upstream-sync.md) (초안)
+> 픽스처: [tools/test/fixtures/upstream-next/](../../../../tools/test/fixtures/upstream-next/README.md) · 자동 테스트: `tools/test/upstream-next.test.ts`
 > 관련: [Phase 4 requirements](../2026-11-23-phase-4-validation/requirements.md) D31 ~ D34, Q9, Q10
 
 ## 1. 방법

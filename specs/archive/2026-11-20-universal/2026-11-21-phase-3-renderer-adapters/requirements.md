@@ -3,7 +3,7 @@
 > 대상 로드맵: [roadmap.md P3](../roadmap.md#p3-렌더러와-호스트-어댑터-renderer--adapters) (P3-T01 ~ P3-T09)
 > 작업 브랜치: `feature/phase-3-renderer-adapters` (기준: `master` @ `e70b43c`)
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) · [decisions/](../decisions/README.md)
-> 입력 문서: [host-capabilities.md](../audit/host-capabilities.md) (H-01 ~ H-07) · [pi-subagent-options.md](../audit/pi-subagent-options.md) · [Phase 2 requirements](../2026-11-21-phase-2-orchestration-protocol/requirements.md) (D7, D21, D27, Q8, Q10) · `protocol/*.md` · [기준선 RUN_LOG](../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md)
+> 입력 문서: [host-capabilities.md](../audit/host-capabilities.md) (H-01 ~ H-07) · [pi-subagent-options.md](../audit/pi-subagent-options.md) · [Phase 2 requirements](../2026-11-21-phase-2-orchestration-protocol/requirements.md) (D7, D21, D27, Q8, Q10) · `protocol/*.md` · [기준선 RUN_LOG](../../../../examples/mini-novel/_baseline/claude-code/RUN_LOG.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
 > 상태: **완료** (2026-11-21 착수·승인·`master` 병합). Q1 ~ Q8과 Q4-1이 모두 확정되었다(2026-11-21 사용자 답변. Q4는 수정 추천 B', Q4-1은 (a), 나머지는 추천안). 헌장·ADR 반영(plan 0.4)을 마쳤다.
 

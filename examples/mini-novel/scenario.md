@@ -1,6 +1,6 @@
 # 골든 시나리오: 입력과 답변 원칙
 
-> 작업: P4-T02 · 기준선과 같은 입력을 쓴다([기준선 RUNBOOK](_baseline/claude-code/RUNBOOK.md) 1·3장, [mini-scale-analysis.md](../../specs/audit/mini-scale-analysis.md) 4장).
+> 작업: P4-T02 · 기준선과 같은 입력을 쓴다([기준선 RUNBOOK](_baseline/claude-code/RUNBOOK.md) 1·3장, [mini-scale-analysis.md](../../specs/archive/2026-11-20-universal/audit/mini-scale-analysis.md) 4장).
 > 모든 호스트의 스모크가 이 문서를 따른다. 사용자 선택이 호스트 간 비교의 변수가 되지 않게 하기 위해서다(Phase 4 D20).
 
 ## 1. 입력

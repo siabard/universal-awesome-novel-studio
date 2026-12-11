@@ -1,8 +1,8 @@
 # 골든 프로젝트: 5화 미니 소설
 
-결과 동등성(mission G2)과 Claude Code 회귀(G4)를 판정하는 기준 프로젝트다. 호스트가 달라도 같은 입력으로 같은 산출물 구조와 같은 판정 게이트 기록이 나와야 한다([ADR-0008](../../specs/decisions/0008-local-only-validation.md)). 본문 품질은 자동 비교하지 않는다.
+결과 동등성(mission G2)과 Claude Code 회귀(G4)를 판정하는 기준 프로젝트다. 호스트가 달라도 같은 입력으로 같은 산출물 구조와 같은 판정 게이트 기록이 나와야 한다([ADR-0008](../../specs/archive/2026-11-20-universal/decisions/0008-local-only-validation.md)). 본문 품질은 자동 비교하지 않는다.
 
-> 작업: P4-T02 · 근거: [mini-scale-analysis.md](../../specs/audit/mini-scale-analysis.md) (방침 "장편으로 설계하고 처음 5화만 집필", S-1) · [Phase 4 requirements](../../specs/2026-11-23-phase-4-validation/requirements.md) D8 ~ D17
+> 작업: P4-T02 · 근거: [mini-scale-analysis.md](../../specs/archive/2026-11-20-universal/audit/mini-scale-analysis.md) (방침 "장편으로 설계하고 처음 5화만 집필", S-1) · [Phase 4 requirements](../../specs/archive/2026-11-20-universal/2026-11-23-phase-4-validation/requirements.md) D8 ~ D17
 
 ## 구성
 
@@ -32,4 +32,4 @@ node tools/ns.ts verify-project <dir> --episodes 1
 
 ## 기준선 비교
 
-스모크 결과는 [specs/audit/smoke-results.md](../../specs/audit/smoke-results.md)에 적는다. 비교 항목은 [expected.md](expected.md) 5장이다. 판정 결과(PASS/REWRITE/REVISE 횟수)와 글자수의 차이는 LLM 출력이 비결정적이라 실패가 아니라 기록 대상이다.
+스모크 결과는 [specs/archive/2026-11-20-universal/audit/smoke-results.md](../../specs/archive/2026-11-20-universal/audit/smoke-results.md)에 적는다. 비교 항목은 [expected.md](expected.md) 5장이다. 판정 결과(PASS/REWRITE/REVISE 횟수)와 글자수의 차이는 LLM 출력이 비결정적이라 실패가 아니라 기록 대상이다.

@@ -23,7 +23,7 @@ A **converter that lets the AI web novel writing harness [MJbae/awesome-novel-st
 | Antigravity (`antigravity`) | Tier 2 | L2 | L2 | Reduced run | none ([host comparison](docs/hosts/README.md)) |
 | Generic (`generic`) | Tier 3 | L0 | L0 | Not guaranteed | none ([host comparison](docs/hosts/README.md)) |
 
-Generic is a general install for other agents that read `AGENTS.md` and `.agents/skills/` (OpenCode etc.). Test records: [specs/audit/smoke-results.md](specs/audit/smoke-results.md).
+Generic is a general install for other agents that read `AGENTS.md` and `.agents/skills/` (OpenCode etc.). Test records: [specs/archive/2026-11-20-universal/audit/smoke-results.md](specs/archive/2026-11-20-universal/audit/smoke-results.md).
 
 ## Quick start
 
@@ -117,7 +117,7 @@ node tools/ns.ts --help
 | [Host guides](docs/hosts/README.md) | Installation, capability levels, web research, known limitations per host |
 | [Upstream update procedure](docs/upstream-sync.md) | For maintainers |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
-| [specs/mission.md](specs/mission.md), [tech_stack.md](specs/tech_stack.md), [roadmap.md](specs/roadmap.md), [decisions/](specs/decisions/README.md) | Goals, technical decisions, roadmap, decision records |
+| [specs/archive/2026-11-20-universal/mission.md](specs/archive/2026-11-20-universal/mission.md), [tech_stack.md](specs/archive/2026-11-20-universal/tech_stack.md), [roadmap.md](specs/archive/2026-11-20-universal/roadmap.md), [decisions/](specs/archive/2026-11-20-universal/decisions/README.md) | Goals, technical decisions, roadmap, decision records |
 
 ## Attribution and license
 

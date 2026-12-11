@@ -1,6 +1,6 @@
 # Audit — P4 스모크 결과
 
-> 작업: P4-T05 ~ P4-T07, P4-T09 · 체크리스트: [docs/smoke/](../../docs/smoke/) · 입력: [examples/mini-novel/scenario.md](../../examples/mini-novel/scenario.md) · 기대: [expected.md](../../examples/mini-novel/expected.md)
+> 작업: P4-T05 ~ P4-T07, P4-T09 · 체크리스트: [docs/smoke/](../../../../docs/smoke/) · 입력: [examples/mini-novel/scenario.md](../../../../examples/mini-novel/scenario.md) · 기대: [expected.md](../../../../examples/mini-novel/expected.md)
 > 양식: Phase 4 requirements D21 ~ D23. 실행마다 아래 "실행 절 양식"을 복사해 채운다. 칸이 해당 없으면 "-".
 > 원자료: 각 샌드박스의 `_logs/`(커밋하지 않음). 판정 기록 사본: `examples/mini-novel/_smoke/<host>-<level>/` (Q7)
 
@@ -8,11 +8,11 @@
 
 | 실행 | 범위 | 체크리스트 | 상태 |
 |---|---|---|---|
-| Claude Code L2 | 5화 전체 경로 + `rewrite` 비교 | [claude-code.md](../../docs/smoke/claude-code.md) | 완료 (2026-11-23). `verify-project` 처음 FAIL 18 -> 파서 수정(CC-1) 뒤 PASS 22. U1 확인 |
-| Pi L0 | 5화 전체 경로 | [pi.md](../../docs/smoke/pi.md) | 실행 완료 (2026-11-23). `verify-project` PASS 22, 글자수 1화 하한 미달(PL0-1) |
-| Pi L2 | 5화 전체 경로 | [pi.md](../../docs/smoke/pi.md) | 완료 (2026-11-24, 세 번째 시도). `verify-project` PASS 22. U2·U3 확인 |
-| Oh My Pi L2 | 축약 (Q6) | [oh-my-pi.md](../../docs/smoke/oh-my-pi.md) | 완료 (2026-11-24). PASS 22, `task` 병렬 확인. O1 대기 |
-| Antigravity L2 | 축약 (Q6) | [antigravity.md](../../docs/smoke/antigravity.md) | 완료 (2026-11-24). PASS 21, FAIL 1(AG-1). A1 ~ A3 대기 |
+| Claude Code L2 | 5화 전체 경로 + `rewrite` 비교 | [claude-code.md](../../../../docs/smoke/claude-code.md) | 완료 (2026-11-23). `verify-project` 처음 FAIL 18 -> 파서 수정(CC-1) 뒤 PASS 22. U1 확인 |
+| Pi L0 | 5화 전체 경로 | [pi.md](../../../../docs/smoke/pi.md) | 실행 완료 (2026-11-23). `verify-project` PASS 22, 글자수 1화 하한 미달(PL0-1) |
+| Pi L2 | 5화 전체 경로 | [pi.md](../../../../docs/smoke/pi.md) | 완료 (2026-11-24, 세 번째 시도). `verify-project` PASS 22. U2·U3 확인 |
+| Oh My Pi L2 | 축약 (Q6) | [oh-my-pi.md](../../../../docs/smoke/oh-my-pi.md) | 완료 (2026-11-24). PASS 22, `task` 병렬 확인. O1 대기 |
+| Antigravity L2 | 축약 (Q6) | [antigravity.md](../../../../docs/smoke/antigravity.md) | 완료 (2026-11-24). PASS 21, FAIL 1(AG-1). A1 ~ A3 대기 |
 
 ---
 

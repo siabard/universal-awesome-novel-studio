@@ -32,21 +32,22 @@ flowchart LR
 
 ## 1. 아카이브 이동 뒤 링크·테스트 정리 (S0-T01)
 
-- [ ] 1.1 깨진 링크 목록을 다시 뽑는다
+- [x] 1.1 깨진 링크 목록을 다시 뽑는다 (2026-12-11: 72건, requirements 3.2와 같음)
   - `tools/test/doc-lint.ts`의 `checkLinks`와 `docs-links.test.ts`의 `linkTargets`를 쓰는 일회용 스크립트를 `/tmp`에 두고 실행한다(저장소에 남기지 않는다)
   - 결과가 requirements 3.2의 72건과 다르면 차이를 기록한다
-- [ ] 1.2 최상위 문서 14건: `README.md`, `README_KO.md`, `CHANGELOG.md`, `index.html`의 `specs/...` 링크를 `specs/archive/2026-11-20-universal/...`로 바꾼다 (Q2)
-- [ ] 1.3 `docs/` 28건: `docs/hosts/{README,claude-code,oh-my-pi,pi}.md`, `docs/tutorial/mini-novel-5ep.md`, `docs/upstream-sync.md`의 링크 경로에 `archive/2026-11-20-universal/`를 넣는다
-- [ ] 1.4 `examples/mini-novel/` 7건: `README.md`, `scenario.md`, `tutorial-pi-L0/README.md`, `tutorial-pi-L0/MANIFEST.md`
+- [x] 1.2 최상위 문서 14건: `README.md`, `README_KO.md`, `CHANGELOG.md`, `index.html`의 `specs/...` 링크를 `specs/archive/2026-11-20-universal/...`로 바꾼다 (Q2)
+- [x] 1.3 `docs/` 28건: `docs/hosts/{README,claude-code,oh-my-pi,pi}.md`, `docs/tutorial/mini-novel-5ep.md`, `docs/upstream-sync.md`의 링크 경로에 `archive/2026-11-20-universal/`를 넣는다
+- [x] 1.4 `examples/mini-novel/` 7건: `README.md`, `scenario.md`, `tutorial-pi-L0/README.md`, `tutorial-pi-L0/MANIFEST.md`
   - `tutorial-pi-L0/MANIFEST.md`의 해시 표는 복사한 산출물만 다루고 `README.md`·`MANIFEST.md` 자신은 넣지 않는다(2026-12-11 확인). 링크를 고쳐도 해시 표는 바뀌지 않는다
-- [ ] 1.5 아카이브 내부 23건: `specs/archive/2026-11-20-universal/**`에서 저장소 루트 쪽을 가리키는 상대 경로에 `../../`를 더한다. 링크 대상 경로 외에는 바꾸지 않는다 (D2)
-- [ ] 1.6 `tools/test/docs-links.test.ts`의 필수 대상 목록에서 `specs/roadmap.md`를 빼고 Q4 결정대로 바꾼다
-- [ ] 1.7 `specs/README.md`를 쓴다
+- [x] 1.5 아카이브 내부 23건: `specs/archive/2026-11-20-universal/**`에서 저장소 루트 쪽을 가리키는 상대 경로에 `../../`를 더한다. 링크 대상 경로 외에는 바꾸지 않는다 (D2)
+- [x] 1.6 `tools/test/docs-links.test.ts`의 필수 대상 목록에서 `specs/roadmap.md`를 빼고 Q4 결정대로 바꾼다
+  - 실행 중 발견(2026-12-11): `tools/test/render/fragments.test.ts`가 `specs/decisions/0014-role-definition-delivery.md`를 경로 조각(`'specs', 'decisions'`)으로 읽어 실패했다. 아카이브 경로로 바꿨다(D1 갱신)
+- [x] 1.7 `specs/README.md`를 쓴다
   - 헌장 위치: 기능별 `features/<기능>/`, 이전 헌장 `archive/2026-11-20-universal/`
   - 현재 진행 중인 기능과 그 헌장 링크
   - 옛 경로 -> 새 경로 대응 (`specs/mission.md` -> `specs/archive/2026-11-20-universal/mission.md` 등). 링크가 아닌 경로 언급 9곳(requirements 3.2)이 이 표로 해석된다는 안내 (Q3)
-- [ ] 1.8 `npm test`를 실행해 통과를 확인한다(V1)
-- [ ] 1.9 커밋: `docs(S0-T01): repair links after charter archive move`
+- [x] 1.8 `npm test`를 실행해 통과를 확인한다(V1)
+- [x] 1.9 커밋: `docs(S0-T01): repair links after charter archive move`
 
 ## 2. llm-smells 항목 대응표 (S0-T02)
 
@@ -126,7 +127,7 @@ flowchart LR
 ## 7. 마무리
 
 - [ ] 7.1 `npm run verify`를 실행해 통과를 확인한다
-- [ ] 7.2 `git diff --stat feature/add-ai-smell-detector -- core port protocol hosts templates extensions upstream`가 비어 있음을 확인한다. `tools/`의 변경은 `tools/test/docs-links.test.ts` 하나뿐이다
+- [ ] 7.2 `git diff --stat feature/add-ai-smell-detector -- core port protocol hosts templates extensions upstream`가 비어 있음을 확인한다. `tools/`의 변경은 `tools/test/docs-links.test.ts`, `tools/test/render/fragments.test.ts` 두 개뿐이다(D1)
 - [ ] 7.3 roadmap.md S0의 S0-T01 ~ S0-T05를 `- [x]`로 바꾸고 requirements.md 상태를 갱신한다
 - [ ] 7.4 validation.md의 결과 칸을 채우고 머지 판정(V7)을 기록한다
 - [ ] 7.5 커밋: `docs(S0): mark S0 done and record exit checks`
