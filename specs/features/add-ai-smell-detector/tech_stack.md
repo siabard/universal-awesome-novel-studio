@@ -118,7 +118,7 @@ flowchart TD
 | `smell-detect-ep{NNN}` | sequential | smell-detector | `{WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md` |
 | `smell-rewrite-ep{NNN}` | sequential | smell-rewriter | `{WORK_DIR}/_workspace/smell/ep{NNN}/changes-{A}.md`, `{WORK_DIR}/_workspace/_replies/smell-rewrite-ep{NNN}/smell-rewriter.md` |
 
-- `{A}`는 실행 시점에 오케스트레이터가 채우는 시도 번호다. 그룹 상태 파일 `_workspace/_status/<group>.md`의 `attempt`와 같다.
+- `{A}`는 실행 시점에 오케스트레이터가 채우는 진단·교정 시도 번호다(진단 1 ~ 3, 교정 1 ~ 2). 오케스트레이터가 `ep{NNN}/`의 보고서 파일로 정한다(`SKILL.md` 1.1). 출력 확인 실패로 같은 시도를 다시 실행하면 그룹 상태 파일 `_workspace/_status/<group>.md`의 `attempt`만 늘고 `{A}`는 그대로다(S2-T04 정정).
 - smell-rewriter가 고치는 원고는 호출 전부터 있던 파일이므로, 완료 판정을 위해 응답 파일(`_replies/`)을 둔다(기존 기술 스택 4.6).
 - 능력 수준 L0 / L1 / L2 모두 같은 그룹과 같은 출력 경로를 쓴다. 두 그룹 모두 원래 순차이므로 L1에서는 저하 알림이 없다. L0에서는 core 스킬과 같은 규칙(`protocol/capability-levels.md`)으로 "한 에이전트가 역할을 차례로 수행한다"는 L0 알림이 스킬 시작 때 한 번 나온다(S1-T02에서 확인, 2026-12-11 정정).
 

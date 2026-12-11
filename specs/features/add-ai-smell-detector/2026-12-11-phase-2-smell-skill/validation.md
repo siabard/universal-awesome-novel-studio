@@ -44,10 +44,10 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V4.1 | 골격 안내 제거 | `grep -n '골격' extensions/skills/smell/SKILL.md` | 출력 없음 | |
-| V4.2 | 흐름 | 열람 | 인자 6형식, 초기화, 진단 → 백업 → 교정 → 재진단, 교정 최대 2회, RESIDUAL, `smell_plan.md`, 재개, `--report`, `/ns-polish` 안내 | |
-| V4.3 | 렌더링 | `extensions.test.ts`, 스냅샷 | L0 / L1 / L2 출력 경로가 같음. 그룹·출력 경로가 S1과 같음 (D8) | |
-| V4.4 | 스키마 | R7, I5 | PASS | |
+| V4.1 | 골격 안내 제거 | `grep -n '골격' extensions/skills/smell/SKILL.md` | 출력 없음 | PASS 2026-12-11 |
+| V4.2 | 흐름 | 열람 | 인자 6형식, 초기화, 진단 → 백업 → 교정 → 재진단, 교정 최대 2회, RESIDUAL, `smell_plan.md`, 재개, `--report`, `/ns-polish` 안내 | PASS 2026-12-11 |
+| V4.3 | 렌더링 | `extensions.test.ts`, 스냅샷 | L0 / L1 / L2 출력 경로가 같음. 그룹·출력 경로가 S1과 같음 (D8) | PASS 2026-12-11: 스냅샷 ext-smell.pi.L0~L2 갱신. reads 추가 |
+| V4.4 | 스키마 | R7, I5 | PASS | PASS 2026-12-11 |
 
 ## V5. `WRITING_RULES.md` 절 (S2-T05)
 

@@ -68,14 +68,14 @@ flowchart LR
 
 ## 4. 오케스트레이터 (S2-T04)
 
-- [ ] 4.1 `SKILL.md` 본문을 쓴다. 골격 안내를 지운다
+- [x] 4.1 `SKILL.md` 본문을 쓴다. 골격 안내를 지운다
   - 인자 해석(tech_stack 5.1), 파일 대상 번호(Q5), `--report`
   - 초기화: `novel-config.md`(있으면 `episode_dir`, `work_dir`, 가드레일, `writing_rules`), 예외 규칙 절 확인과 안내(Q11), `smell_plan.md` 생성·재개
   - 에피소드 루프: 진단 → (SMELLY면) 백업 → 교정 → 재진단, 최대 2회 교정, RESIDUAL 기록(tech_stack 5.2 흐름)
   - 호출 블록 2개는 S1 그룹·출력 경로 유지(D8). 프롬프트에 원고 경로, 카탈로그·지침 경로, attempt, 직전 보고서 경로
   - 기록과 다음 화, 여러 화는 사용자 입력 없이 진행, 끝나면 `/ns-polish` 안내
-- [ ] 4.2 렌더링 스냅샷 갱신(`ext-smell.pi.L0~L2`), 출력 경로가 세 수준에서 같음을 기존 테스트로 확인
-- [ ] 4.3 R7(`ns-invoke` 스키마), I5(그룹 대조) 통과 확인
+- [x] 4.2 렌더링 스냅샷 갱신(`ext-smell.pi.L0~L2`), 출력 경로가 세 수준에서 같음을 기존 테스트로 확인
+- [x] 4.3 R7(`ns-invoke` 스키마), I5(그룹 대조) 통과 확인
 - [ ] 4.4 커밋: `feat(S2-T04): write smell orchestrator`
 
 ## 5. `WRITING_RULES.md` 절 (S2-T05)

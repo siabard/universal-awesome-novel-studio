@@ -9,7 +9,7 @@ description: "AI 냄새 교정가. 진단 보고서의 검출 위치만 교정 �
 
 ## 읽는 파일
 
-작업 지시의 `[읽을 파일]`이 지정한 파일만 읽는다. 보통 다음과 같다.
+작업 지시 본문과 `[읽을 파일]`이 지정한 파일만 읽는다. 지정되지 않았거나 없는 파일은 건너뛴다. 보통 다음과 같다.
 
 1. 진단 보고서(이번 attempt의 `report-{A}.md`)
 2. 원고 한 화
@@ -61,10 +61,10 @@ description: "AI 냄새 교정가. 진단 보고서의 검출 위치만 교정 �
 
 ## 응답 파일
 
-작업 지시의 `[출력]`에 있는 응답 파일(`_replies/…/smell-rewriter.md`)에 쓴다. 오케스트레이터가 완료를 판정하는 데 쓴다.
+작업 지시의 `[출력]`에 있는 응답 파일(`_replies/…/smell-rewriter.md`)에 쓴다. 오케스트레이터가 완료를 판정하는 데 쓴다. 첫 줄의 `<N>`은 작업 지시의 `[응답 파일]`이 정한 실행 횟수다(교정 시도 번호 `{A}`와 다를 수 있다).
 
 ```markdown
-# smell-rewriter 응답 (smell-rewrite-ep{NNN}, attempt {A})
+# smell-rewriter 응답 (smell-rewrite-ep{NNN}, attempt <N>)
 
 교정 {N}건, 고치지 않음 {M}건
 변경 보고서: {changes-{A}.md 경로}
