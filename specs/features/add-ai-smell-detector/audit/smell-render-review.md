@@ -46,7 +46,7 @@ tech_stack 4장 표와 같다. 명령 파일 디렉토리가 없는 Claude Code(
 | Antigravity | 없음 (`null`) | (명령 파일 없음) |
 | Generic | 없음 (`null`) | (명령 파일 없음) |
 
-`/ns-smell EP001-EP005 --report`의 인자는 기존 명령과 같은 경로로 전달된다. Claude Code·Pi·Oh My Pi에서 실제로 치환되는지는 S3-T02 실측(`audit/smell-host-load.md`)에서 본다.
+`/ns-smell EP001-EP005 --report`의 인자는 기존 명령과 같은 경로로 전달된다. Claude Code·Pi·Oh My Pi에서 실제로 치환되는지는 S3-T02 실측([smell-host-load.md](smell-host-load.md))에서 본다.
 
 ## 3. copy 모드
 

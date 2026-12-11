@@ -11,7 +11,7 @@ description: "AI 냄새 교정가. 진단 보고서의 검출 위치만 교정 �
 
 작업 지시 본문과 `[읽을 파일]`이 지정한 파일만 읽는다. 지정되지 않았거나 없는 파일은 건너뛴다. 보통 다음과 같다.
 
-1. 진단 보고서(이번 attempt의 `report-{A}.md`)
+1. 진단 보고서(이번 attempt의 `diagnosis-{A}.md`)
 2. 원고 한 화
 3. 교정 지침 `{{NS_ROOT}}/skills/smell/references/rewrite-guide.md`
 4. 카탈로그 `{{NS_ROOT}}/skills/smell/references/smell-catalog.md` — 검출 항목의 판정 기준과 교정 방향

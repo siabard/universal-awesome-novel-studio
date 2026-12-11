@@ -27,7 +27,7 @@ description: "윤문 전 AI 냄새 제거 스킬. 한국어 웹소설 원고에�
 ├── smell_plan.md            # 진행 기록
 ├── backup/ep{NNN}.r{K}.md   # 교정 전 원고
 └── ep{NNN}/
-    ├── report-{A}.md        # 진단 보고서 (A = 진단 시도 번호 1 ~ 3)
+    ├── diagnosis-{A}.md     # 진단 보고서 (A = 진단 시도 번호 1 ~ 3)
     └── changes-{A}.md       # 변경 보고서 (A = 교정 시도 번호 1 ~ 2)
 ```
 
@@ -100,8 +100,8 @@ description: "윤문 전 AI 냄새 제거 스킬. 한국어 웹소설 원고에�
 | 있는 파일 | 다음 단계 |
 |---|---|
 | 없음 | 진단 시도 1 |
-| `report-k`까지, `changes-(k-1)`까지 | 마지막 보고서의 판정이 `CLEAN`이거나 k = 3이면 1.5 기록. 아니면 1.3 교정 시도 k |
-| `report-k`까지, `changes-k`까지 | 진단 시도 k+1 |
+| `diagnosis-k`까지, `changes-(k-1)`까지 | 마지막 보고서의 판정이 `CLEAN`이거나 k = 3이면 1.5 기록. 아니면 1.3 교정 시도 k |
+| `diagnosis-k`까지, `changes-k`까지 | 진단 시도 k+1 |
 
 `--report`면 진단 시도 1만 하고 1.5로 간다.
 
@@ -115,7 +115,7 @@ mode: sequential
 roles:
   - role: smell-detector
     reads: ["{{NS_ROOT}}/skills/smell/references/smell-catalog.md"]
-    outputs: ["{WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md"]
+    outputs: ["{WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md"]
     prompt: |
       원고 {MANUSCRIPT}(EP{NNN})를 AI 냄새 카탈로그에 따라 진단한다. 진단 시도 {A}회차다.
       원고를 고치지 않는다.
@@ -142,10 +142,10 @@ group: smell-rewrite-ep{NNN}
 mode: sequential
 roles:
   - role: smell-rewriter
-    reads: ["{{NS_ROOT}}/skills/smell/references/rewrite-guide.md", "{{NS_ROOT}}/skills/smell/references/smell-catalog.md", "{WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md"]
+    reads: ["{{NS_ROOT}}/skills/smell/references/rewrite-guide.md", "{{NS_ROOT}}/skills/smell/references/smell-catalog.md", "{WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md"]
     outputs: ["{WORK_DIR}/_workspace/smell/ep{NNN}/changes-{A}.md", "{WORK_DIR}/_workspace/_replies/smell-rewrite-ep{NNN}/smell-rewriter.md"]
     prompt: |
-      진단 보고서 {WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md의 검출 위치만
+      진단 보고서 {WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md의 검출 위치만
       원고 {MANUSCRIPT}(EP{NNN})에서 교정 지침에 따라 고친다. 교정 시도 {A}회차다.
       원고는 파일 수정 능력으로 해당 줄만 고치고, 원고 밖의 파일은 고치지 않는다.
 

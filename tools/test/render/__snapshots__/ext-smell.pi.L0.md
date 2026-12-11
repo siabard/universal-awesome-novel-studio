@@ -35,7 +35,7 @@ description: "윤문 전 AI 냄새 제거 스킬. 한국어 웹소설 원고에�
 ├── smell_plan.md            # 진행 기록
 ├── backup/ep{NNN}.r{K}.md   # 교정 전 원고
 └── ep{NNN}/
-    ├── report-{A}.md        # 진단 보고서 (A = 진단 시도 번호 1 ~ 3)
+    ├── diagnosis-{A}.md     # 진단 보고서 (A = 진단 시도 번호 1 ~ 3)
     └── changes-{A}.md       # 변경 보고서 (A = 교정 시도 번호 1 ~ 2)
 ```
 
@@ -108,8 +108,8 @@ description: "윤문 전 AI 냄새 제거 스킬. 한국어 웹소설 원고에�
 | 있는 파일 | 다음 단계 |
 |---|---|
 | 없음 | 진단 시도 1 |
-| `report-k`까지, `changes-(k-1)`까지 | 마지막 보고서의 판정이 `CLEAN`이거나 k = 3이면 1.5 기록. 아니면 1.3 교정 시도 k |
-| `report-k`까지, `changes-k`까지 | 진단 시도 k+1 |
+| `diagnosis-k`까지, `changes-(k-1)`까지 | 마지막 보고서의 판정이 `CLEAN`이거나 k = 3이면 1.5 기록. 아니면 1.3 교정 시도 k |
+| `diagnosis-k`까지, `changes-k`까지 | 진단 시도 k+1 |
 
 `--report`면 진단 시도 1만 하고 1.5로 간다.
 
@@ -131,7 +131,7 @@ description: "윤문 전 AI 냄새 제거 스킬. 한국어 웹소설 원고에�
 4. **완료 확인.** 역할 종료 선언 뒤 그 역할의 출력 파일을 `.novel-studio/protocol/blackboard.md` 4장 기준으로 확인하고 상태를 `done` 또는 `failed`로 고친다. 그다음 역할은 블랙보드 파일만 근거로 삼는다.
 5. **그룹 마감.** 모든 역할이 `done`이면 상태 파일의 `updated:` 줄에 완료를 적고 다음 단계로 간다. `failed`가 있으면 이 스킬의 에러 처리를 따른다(`.novel-studio/protocol/blackboard.md` 4.2).
 
-**역할 1. `smell-detector`** -> 출력: `{WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md`
+**역할 1. `smell-detector`** -> 출력: `{WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md`
 
 작업 지시 (펜스 내용 전체):
 
@@ -151,7 +151,7 @@ description: "윤문 전 AI 냄새 제거 스킬. 한국어 웹소설 원고에�
 judge 항목은 원고를 읽고 판정한다. 첫 줄이 "# smell-detector 진단 EP{NNN} (attempt {A})"인 보고서를 쓴다.
 
 [출력] 이 작업의 결과는 아래 파일에 있어야 한다. 작업을 마치기 전에 모두 저장한다.
-- {WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md
+- {WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md
 [읽을 파일] 작업을 시작하기 전에 아래 파일을 읽는다.
 - .novel-studio/skills/smell/references/smell-catalog.md
 ```
@@ -185,7 +185,7 @@ judge 항목은 원고를 읽고 판정한다. 첫 줄이 "# smell-detector 진�
 ```text
 [역할 정의] 작업을 시작하기 전에 .novel-studio/agents/smell-rewriter.md를 읽고, 이 작업이 끝날 때까지 그 지침을 따른다.
 
-진단 보고서 {WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md의 검출 위치만
+진단 보고서 {WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md의 검출 위치만
 원고 {MANUSCRIPT}(EP{NNN})에서 교정 지침에 따라 고친다. 교정 시도 {A}회차다.
 원고는 파일 수정 능력으로 해당 줄만 고치고, 원고 밖의 파일은 고치지 않는다.
 
@@ -202,7 +202,7 @@ judge 항목은 원고를 읽고 판정한다. 첫 줄이 "# smell-detector 진�
 [읽을 파일] 작업을 시작하기 전에 아래 파일을 읽는다.
 - .novel-studio/skills/smell/references/rewrite-guide.md
 - .novel-studio/skills/smell/references/smell-catalog.md
-- {WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md
+- {WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md
 [응답 파일] 위 출력 중 _replies/ 아래 파일은 첫 줄을 "# smell-rewriter 응답 (smell-rewrite-ep{NNN}, attempt <N>)"로 쓰고,
 그 아래에 이 작업의 보고(판정, 실행 보고서 등)를 적는다.
 ```

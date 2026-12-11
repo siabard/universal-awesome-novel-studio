@@ -153,7 +153,7 @@ test('update: 확장 없이 설치한 대상에 확장을 더하고, 사용자 �
 test('install: 확장 파일은 managed로 기록되고, 두 번째 설치는 바꾸지 않으며, 기록 밖 같은 경로는 .new, 호스트 전환은 이전 노출을 지운다 (S1-T04)', async () => {
   const root = fixtureRoot();
   const target = tmpDir();
-  writeFiles(target, { ...NOVEL, '.pi/prompts/ns-smell.md': '내가 만든 명령\n', '_workspace/smell/ep001/report-A.md': '# 보고서\n' });
+  writeFiles(target, { ...NOVEL, '.pi/prompts/ns-smell.md': '내가 만든 명령\n', '_workspace/smell/ep001/diagnosis-A.md': '# 보고서\n' });
   const first = await ns(root, 'install', '--host', 'pi', '--target', target);
   assert.equal(first.code, 0, first.err);
   assert.equal(read(target, '.pi/prompts/ns-smell.md'), '내가 만든 명령\n');
@@ -175,12 +175,12 @@ test('install: 확장 파일은 managed로 기록되고, 두 번째 설치는 �
   assert.equal(sw.code, 0, sw.err);
   assert.ok(!fs.existsSync(path.join(target, '.pi/skills/ns-smell')));
   assert.ok(fs.existsSync(path.join(target, '.claude/skills/ns-smell/SKILL.md')));
-  assert.equal(read(target, '_workspace/smell/ep001/report-A.md'), '# 보고서\n');
+  assert.equal(read(target, '_workspace/smell/ep001/diagnosis-A.md'), '# 보고서\n');
 
   assert.equal((await ns(root, 'uninstall', '--target', target)).code, 0);
   assert.ok(!fs.existsSync(path.join(target, '.novel-studio/skills/smell')));
   assert.ok(!fs.existsSync(path.join(target, '.claude/skills/ns-smell')));
-  assert.equal(read(target, '_workspace/smell/ep001/report-A.md'), '# 보고서\n');
+  assert.equal(read(target, '_workspace/smell/ep001/diagnosis-A.md'), '# 보고서\n');
 });
 
 test('update: 설치 기록의 수준·모델을 그대로 쓴다', async () => {

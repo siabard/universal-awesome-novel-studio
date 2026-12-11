@@ -115,7 +115,7 @@ flowchart TD
 
 | 그룹 | 모드 | 역할 | outputs |
 |---|---|---|---|
-| `smell-detect-ep{NNN}` | sequential | smell-detector | `{WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md` |
+| `smell-detect-ep{NNN}` | sequential | smell-detector | `{WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md` |
 | `smell-rewrite-ep{NNN}` | sequential | smell-rewriter | `{WORK_DIR}/_workspace/smell/ep{NNN}/changes-{A}.md`, `{WORK_DIR}/_workspace/_replies/smell-rewrite-ep{NNN}/smell-rewriter.md` |
 
 - `{A}`는 실행 시점에 오케스트레이터가 채우는 진단·교정 시도 번호다(진단 1 ~ 3, 교정 1 ~ 2). 오케스트레이터가 `ep{NNN}/`의 보고서 파일로 정한다(`SKILL.md` 1.1). 출력 확인 실패로 같은 시도를 다시 실행하면 그룹 상태 파일 `_workspace/_status/<group>.md`의 `attempt`만 늘고 `{A}`는 그대로다(S2-T04 정정).
@@ -129,7 +129,7 @@ flowchart TD
 ├── smell_plan.md            # 진행 기록: - [x] EP001 CLEAN (attempt 2) / - [x] EP002 RESIDUAL 3 / - [ ] EP003
 ├── backup/ep{NNN}.r{K}.md   # 교정 전 원고
 └── ep{NNN}/
-    ├── report-{A}.md        # 진단 보고서
+    ├── diagnosis-{A}.md     # 진단 보고서
     └── changes-{A}.md       # 변경 보고서 (교정 전후 문장 대조)
 ```
 
@@ -137,6 +137,7 @@ flowchart TD
 - 판정 `CLEAN`은 CRITICAL·MAJOR 0건이고 MINOR가 화당 3건 이하인 상태다. 같은 MINOR 항목이 한 화에서 3건 이상 판정되면 묶어 MAJOR 1건으로 센다([카탈로그 명세](audit/smell-catalog-spec.md) 2.2·3장, [ADR-0021](decisions/0021-catalog-pattern-grammar-and-dialogue-subtraction.md)).
 - 변경 보고서는 행마다 항목 ID, 줄 번호, 교정 전 문장, 교정 후 문장을 쓴다. 지운 문장은 교정 후 칸을 `(삭제)`로 쓴다.
 - 산출물 경로는 원본 `_workspace/` 규약과 겹치지 않는다. 블랙보드 신규 경로는 `_workspace/smell/` 하나만 더한다.
+- 역할 출력 파일 이름은 `report`로 시작하지 않는다. Claude Code 2.1.345는 서브에이전트가 `report`로 시작하는 파일(`report-1.md`, `report.md`)을 쓰려 하면 "Subagents should return findings as text, not write report files"로 막는다(S3-T02 실측, `ep001-report-1.md`·`07_rule-checker_report_ep001.md`는 허용). 그래서 진단 보고서 파일명은 `diagnosis-{A}.md`다(2026-12-11 정정).
 
 ## 6. 카탈로그 (`smell-catalog.md`)
 

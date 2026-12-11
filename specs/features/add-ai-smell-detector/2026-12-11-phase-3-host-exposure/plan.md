@@ -33,31 +33,31 @@ flowchart LR
 
 ## 2. 샌드박스 (Q2)
 
-- [ ] 2.1 `~/novels/ns-sandbox/s3/{claude-code,pi,oh-my-pi}`: 호스트별 `install`, mini-novel 기준 원고 5화와 `novel-config.md` 복사, `git init` 후 커밋
-- [ ] 2.2 원고·설정 경로가 `novel-config.md`와 맞는지 확인
+- [x] 2.1 `~/novels/ns-sandbox/s3/{claude-code,pi,oh-my-pi}`: 호스트별 `install`, mini-novel 기준 원고 5화와 `novel-config.md` 복사, `git init` 후 커밋
+- [x] 2.2 원고·설정 경로가 `novel-config.md`와 맞는지 확인
 
 ## 3. 명령 확장과 인자 (S3-T02, Q3)
 
-- [ ] 3.1 Claude Code: `system/init`의 `skills`·`slash_commands`에 `ns-smell`이 있는지, `/ns-smell EP001-EP005 --report` 확장(세션 기록 `isMeta`)과 `$ARGUMENTS` 치환
-- [ ] 3.2 Pi: 시스템 프롬프트 스킬 목록, `/ns-smell EP001-EP005 --report` 명령 확장, `/skill:ns-smell EP001-EP005 --report`의 인자 위치
-- [ ] 3.3 Oh My Pi: 스킬 목록, 명령 파일 확장과 인자
-- [ ] 3.4 결과를 `audit/smell-host-load.md`에 기록
+- [x] 3.1 Claude Code: `system/init`의 `skills`·`slash_commands`에 `ns-smell`이 있는지, `/ns-smell EP001-EP005 --report` 확장(세션 기록 `isMeta`)과 `$ARGUMENTS` 치환
+- [x] 3.2 Pi: 시스템 프롬프트 스킬 목록, `/ns-smell EP001-EP005 --report` 명령 확장, `/skill:ns-smell EP001-EP005 --report`의 인자 위치
+- [x] 3.3 Oh My Pi: 스킬 목록, 명령 파일 확장과 인자
+- [x] 3.4 결과를 `audit/smell-host-load.md`에 기록
 
 ## 4. 자연어 트리거 (S3-T02, Q4)
 
-- [ ] 4.1 호스트마다 두 요청("이 화 AI 냄새 빼 줘 (episode/ep001.md)", "AI냄새제거 EP001")을 보내고 첫 도구 호출로 smell 스킬 선택 여부를 판정한다
-- [ ] 4.2 결과가 갈리면 한 번 더 실행해 둘 다 기록한다. 동작하지 않는 호스트는 알려진 제약으로 적는다 (D4)
+- [x] 4.1 호스트마다 두 요청("이 화 AI 냄새 빼 줘 (episode/ep001.md)", "AI냄새제거 EP001")을 보내고 첫 도구 호출로 smell 스킬 선택 여부를 판정한다
+- [x] 4.2 결과가 갈리면 한 번 더 실행해 둘 다 기록한다. 동작하지 않는 호스트는 알려진 제약으로 적는다 (D4)
 
 ## 5. 실행 시작과 자동완성 (S3-T02, Q5, Q6)
 
-- [ ] 5.1 호스트마다 `/ns-smell EP001 --report`를 도구를 켜고 보내, 본문 읽기와 진단 역할 호출 시작까지 확인한다(턴 제한). 샌드박스 `git status`로 원고가 바뀌지 않았는지 본다
-- [ ] 5.2 PTY에서 각 호스트 TUI의 `/ns-sm` 자동완성을 확인한다. 못 읽으면 사용자 확인 항목으로 남긴다
-- [ ] 5.3 사용자 환경에 남은 기록(세션 기록 경로)을 적는다
+- [x] 5.1 호스트마다 `/ns-smell EP001 --report`를 도구를 켜고 보내, 본문 읽기와 진단 역할 호출 시작까지 확인한다(턴 제한). 샌드박스 `git status`로 원고가 바뀌지 않았는지 본다
+- [x] 5.2 PTY에서 각 호스트 TUI의 `/ns-sm` 자동완성을 확인한다. 못 읽으면 사용자 확인 항목으로 남긴다
+- [x] 5.3 사용자 환경에 남은 기록(세션 기록 경로)을 적는다
 - [ ] 5.4 커밋: `docs(S3-T02): record smell host load and trigger checks`
 
 ## 6. 결함 수정 (Q9)
 
-- [ ] 6.1 실측에서 나온 결함을 `extensions/`에서 고치고 해당 실측을 다시 한다. 어댑터 쪽 결함은 기록만 하고 알린다
+- [x] 6.1 실측에서 나온 결함을 `extensions/`에서 고치고 해당 실측을 다시 한다. 어댑터 쪽 결함은 기록만 하고 알린다
 - [ ] 6.2 고친 것이 있으면 테스트·스냅샷을 갱신하고 커밋: `fix(S3-T02): …`
 
 ## 7. 마무리

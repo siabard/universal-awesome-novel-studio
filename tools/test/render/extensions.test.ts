@@ -78,7 +78,7 @@ test('확장 호출 블록이 수준마다 core와 같은 방식으로 렌더링
     outputs.add(JSON.stringify([...new Set(paths)]));
   }
   assert.equal(outputs.size, 1, [...outputs].join('\n'));
-  assert.ok([...outputs][0]!.includes('{WORK_DIR}/_workspace/smell/ep{NNN}/report-{A}.md'));
+  assert.ok([...outputs][0]!.includes('{WORK_DIR}/_workspace/smell/ep{NNN}/diagnosis-{A}.md'));
 });
 
 test('5개 호스트의 ns-smell 노출 파일이 tech_stack 4장 표와 같다 (V3.1)', () => {

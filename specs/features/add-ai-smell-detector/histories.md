@@ -218,3 +218,8 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 ## S3 결정사항
 
 - 지시(2026-12-11): Q1 ~ Q9 모두 추천안. 결정을 기록하고 호스트 CLI 실행을 포함해 바로 S3 착수.
+- 결과(2026-12-11, S3-T01): 26개 조합 렌더 검토. 자리표시자 0건, `check --target` 모두 PASS 8, `ns-smell` 노출 파일은 `ns-polish`와 이름·description·본문 경로만 다르다(`audit/smell-render-review.md`).
+- 결과(2026-12-11, S3-T02): 세 호스트 모두 `/ns-smell` 확장·인자 전달·스킬 목록 확인, 자연어 요청 6회 모두 smell 선택, `--report` 실행 시작 확인(`audit/smell-host-load.md`).
+- 발견·수정(2026-12-11, S3-T02, Q9): Claude Code 2.1.345는 서브에이전트가 `report`로 시작하는 파일을 쓰지 못하게 막는다("Subagents should return findings as text, not write report files"). smell 진단 보고서 `report-{A}.md`가 걸려 L2 실행이 실패했다. 진단 보고서 파일명을 `diagnosis-{A}.md`로 바꾸고(extensions, tech_stack 5.3·5.4, ADR-0018 정정) 다시 실행해 통과했다. core 출력(`07_<role>_report_…`)은 이 규칙에 걸리지 않음을 확인했다.
+- 결정(2026-12-11, S3-T02, Q6): Claude Code TUI 자동완성은 폴더 신뢰 승인이 사용자 전역 상태를 바꾸므로 확인하지 않고 사용자 확인 항목으로 넘겼다(D3). Pi·Oh My Pi는 PTY 화면으로 확인했다(Oh My Pi는 `ns-smell`이 한 번만 보인다).
+- 관찰(2026-12-11, S3-T02): Pi L0 실행이 스킬 헤더의 L0 `[알림]` 문장을 출력하지 않았다. S4 스모크 체크 항목으로 넘긴다.

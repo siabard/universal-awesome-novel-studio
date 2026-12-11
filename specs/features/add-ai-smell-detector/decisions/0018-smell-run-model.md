@@ -11,7 +11,7 @@
 - 역할은 smell-detector(진단)와 smell-rewriter(교정) 2개다. 그룹 `smell-detect-ep{NNN}`, `smell-rewrite-ep{NNN}`를 순차 `ns-invoke`로 부른다.
 - 교정은 에피소드당 최대 2회이고, 교정마다 detector가 다시 진단한다. 세 번째 진단 뒤에도 남은 검출은 잔여로 기록하고 멈춘다.
 - 첫 교정 전에 원고를 `_workspace/smell/backup/ep{NNN}.r{K}.md`로 백업한다. 이미 있는 백업은 덮어쓰지 않는다.
-- 산출물은 `_workspace/smell/` 아래에 둔다: `smell_plan.md`, `backup/`, `ep{NNN}/report-{A}.md`, `ep{NNN}/changes-{A}.md`.
+- 산출물은 `_workspace/smell/` 아래에 둔다: `smell_plan.md`, `backup/`, `ep{NNN}/diagnosis-{A}.md`, `ep{NNN}/changes-{A}.md`. (정정 2026-12-11, S3-T02: 진단 보고서 파일명을 `report-{A}.md`에서 바꿨다. Claude Code 2.1.345가 서브에이전트의 `report`로 시작하는 파일 쓰기를 막기 때문이다. 결정은 바뀌지 않았다)
 
 ## 근거
 - 진단과 교정을 다른 역할로 나누면 교정한 쪽이 자기 결과를 검사하지 않는다. 재진단이 교정의 검증이 된다.

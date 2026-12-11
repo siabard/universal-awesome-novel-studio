@@ -23,23 +23,23 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V2.1 | Claude Code | `audit/smell-host-load.md` | `ns-smell`이 skills·slash_commands에 있고, 확장 본문에 `EP001-EP005 --report`가 들어감 | |
-| V2.2 | Pi | 같은 문서 | 스킬 목록에 `ns-smell`, 명령 확장에 인자, `/skill:ns-smell`은 인자를 스킬 블록 뒤에 붙임 | |
-| V2.3 | Oh My Pi | 같은 문서 | 스킬 목록에 `ns-smell`, 명령 파일 확장에 인자 | |
+| V2.1 | Claude Code | `audit/smell-host-load.md` | `ns-smell`이 skills·slash_commands에 있고, 확장 본문에 `EP001-EP005 --report`가 들어감 | PASS 2026-12-11 |
+| V2.2 | Pi | 같은 문서 | 스킬 목록에 `ns-smell`, 명령 확장에 인자, `/skill:ns-smell`은 인자를 스킬 블록 뒤에 붙임 | PASS 2026-12-11 |
+| V2.3 | Oh My Pi | 같은 문서 | 스킬 목록에 `ns-smell`, 명령 파일 확장에 인자 | PASS 2026-12-11 |
 
 ## V3. 자연어 트리거 (S3-T02)
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V3.1 | 세 호스트 × 요청 두 개 | 같은 문서 | 각 실행의 첫 도구 호출과 smell 선택 여부가 기록됨. 동작하지 않는 호스트는 알려진 제약으로 적힘 | |
+| V3.1 | 세 호스트 × 요청 두 개 | 같은 문서 | 각 실행의 첫 도구 호출과 smell 선택 여부가 기록됨. 동작하지 않는 호스트는 알려진 제약으로 적힘 | PASS 2026-12-11: 6회 모두 smell 선택 |
 
 ## V4. 실행 시작과 자동완성 (S3-T02)
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V4.1 | 실행 시작 | 같은 문서 | 세 호스트에서 `/ns-smell EP001 --report`가 smell 본문을 읽고 진단 역할 호출에 들어감. 원고 무변경(`git status`) | |
-| V4.2 | 자동완성 | 같은 문서 | `/ns-sm` 입력 시 `ns-smell`이 보이는지 기록(또는 사용자 확인으로 넘긴 사유) | |
-| V4.3 | 결함 수정 | `git log`, 같은 문서 | 결함이 있었다면 `extensions/` 수정과 재실측 결과가 있음. 없으면 N/A | |
+| V4.1 | 실행 시작 | 같은 문서 | 세 호스트에서 `/ns-smell EP001 --report`가 smell 본문을 읽고 진단 역할 호출에 들어감. 원고 무변경(`git status`) | PASS 2026-12-11: Claude Code는 진단 보고서 파일명 수정 뒤 통과(4장) |
+| V4.2 | 자동완성 | 같은 문서 | `/ns-sm` 입력 시 `ns-smell`이 보이는지 기록(또는 사용자 확인으로 넘긴 사유) | PASS 2026-12-11: Pi·Oh My Pi 확인. Claude Code는 폴더 신뢰 승인이 전역 상태를 바꿔 사용자 확인으로 넘김 |
+| V4.3 | 결함 수정 | `git log`, 같은 문서 | 결함이 있었다면 `extensions/` 수정과 재실측 결과가 있음. 없으면 N/A | PASS 2026-12-11: `report-{A}.md` → `diagnosis-{A}.md` |
 
 ## V5. Exit Criteria와 머지 판정
 
