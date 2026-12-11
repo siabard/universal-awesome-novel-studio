@@ -173,3 +173,13 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 - 결정(2026-12-11, S1-T05): `extensions/`가 없는 저장소 사본에서 R10은 SKIP이다(D8).
 - 결정(2026-12-11, S1-T06): 문서 링크 테스트(`docs-links.test.ts`) 대상에 `extensions/` 문서를 더해 `PROVENANCE.md`의 저장소 상대 링크를 검사한다. NOTICE의 llm-smells 절은 영어 원문을 재배포하지 않고 한국어 카탈로그로 다시 썼다는 사실과 MIT 허가 문구 전문을 적는다.
 - 결과(2026-12-11, S1 마무리): `npm run verify` 통과(test 458/458, port --dry-run 재현성, check R1 ~ R10 PASS 10). 5개 호스트 `install` 후 `check --target` 모두 PASS 8, ns-smell 노출 파일이 tech_stack 4장 표와 같다. 금지 영역(`core`, `port`, `upstream`, `protocol`, `hosts`) 변경 0건, 버전 0.1.0 유지. 머지 판정은 "머지 가능, 사용자 승인 대기"다.
+
+## S1 병합
+
+- 지시(2026-12-11): "승인합니다. 병합하고 S2 진행을 준비하라."
+- 결과(2026-12-11): `feature/smell-phase-1-extension-foundation`을 `feature/add-ai-smell-detector`로 fast-forward 병합했다(`dbe913f`). S1 requirements 상태, validation 머지 판정, plan 7.6을 갱신했다.
+
+## S2 준비
+
+- 결과(2026-12-11): 기준 `dbe913f`에서 `feature/smell-phase-2-smell-skill` 브랜치를 만들고 S2 명세(`2026-12-11-phase-2-smell-skill/` requirements·plan·validation)를 썼다. 미결 사항 Q1 ~ Q11을 사용자 결정으로 올렸다.
+- 발견(2026-12-11): roadmap S2-T01 DoD·tech_stack 8.1 R11은 "출처 ID가 `PROVENANCE.md` 대응표에 있다"를 요구하지만 S1-T06의 `PROVENANCE.md`에는 ID 표가 없다(Q4). tech_stack 6.1 예시의 출처 필드는 서술형인데 명세는 원천 ID를 쓴다(Q3). 패턴이 둘인 항목(SM-D02, SM-D03)은 6.1 형식에 맞는 표기가 없다(Q2).

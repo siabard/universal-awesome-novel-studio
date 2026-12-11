@@ -123,4 +123,4 @@ flowchart LR
 - [x] 7.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 비어 있다 (D1)
 - [x] 7.4 roadmap.md S1의 S1-T01 ~ S1-T06을 `- [x]`로 바꾸고, requirements.md 상태, validation.md 결과·머지 판정, `histories.md`를 갱신한다
 - [x] 7.5 커밋: `docs(S1): mark S1 done and record exit checks`
-- [ ] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다
+- [x] 7.6 사용자 승인 뒤 `feature/add-ai-smell-detector`로 fast-forward 병합한다

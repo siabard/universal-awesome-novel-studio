@@ -4,7 +4,7 @@
 > 작업 브랜치: `feature/smell-phase-1-extension-foundation` (기준: `feature/add-ai-smell-detector` @ `4f57dd6`)
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) · [decisions/](../decisions/README.md) (특히 [ADR-0016](../decisions/0016-extensions-canonical-source.md), [ADR-0017](../decisions/0017-llm-smells-korean-catalog.md))
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md) · S0 산출물 [audit/](../audit/llm-smells-mapping.md)
-> 상태: **완료, 병합 승인 대기** (2026-12-11). Q1 ~ Q12 모두 추천안으로 확정. 머지 판정: [validation.md](validation.md) V7.
+> 상태: **완료, 병합함** (2026-12-11, 사용자 승인 후 `feature/add-ai-smell-detector`로 fast-forward). Q1 ~ Q12 모두 추천안으로 확정. 머지 판정: [validation.md](validation.md) V7.
 
 ## 1. 목적
 
