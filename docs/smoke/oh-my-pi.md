@@ -51,3 +51,25 @@ omp -p --mode json --session-id <id> "<명령>" > _logs/<단계>-turn1.jsonl
 | # | 확인 | 방법 | 결과 |
 |---|---|---|---|
 | O1 | `/` 자동완성에 `ns-` 이름이 스킬과 명령 파일로 **두 번** 보이는지, 고르면 어느 쪽이 실행되는지 | 샌드박스에서 `omp` 실행 후 `/ns-` 입력 | |
+
+## 5. smell 스모크 (S4, L2)
+
+> 작업: S4-T02, S4-T05 · 공통 절차: [claude-code.md](claude-code.md) 8장 (시드, 단계 S1 ~ S6, 기대 관찰, 사본). 이 절은 Oh My Pi의 차이만 적는다.
+
+| 항목 | 값 |
+|---|---|
+| 호스트 | 실행 전 `omp --version` 기록 (S3 실측 19.4.11) |
+| 능력 수준 | L2 (기본). `install --host oh-my-pi --target .` |
+| 샌드박스 | `~/novels/ns-sandbox/s4/oh-my-pi-L2/` |
+| 실행 | `omp -p --mode json "<명령>" > _logs/<단계>.jsonl` (단계마다 새 실행) |
+| 설치 파일 | `.omp/skills/ns-smell/SKILL.md`, `.omp/prompts/ns-smell.md` 포함 |
+
+L2 관찰 (S1, S2에서):
+
+| 확인 | 기대 |
+|---|---|
+| 역할 호출 | `smell-detect-ep00N`·`smell-rewrite-ep00N`은 순차 그룹이라 `task` 한 번에 작업 1개. 작업이 `[역할 정의]` 문단으로 시작한다 |
+| 대기 | `wait`로 끝을 기다리고 폴링(`sleep` 반복)이 없다 |
+| 완료 판정 | 오케스트레이터가 보고서 첫 줄과 응답 파일을 확인한 뒤 다음 단계로 간다 |
+
+자동완성은 S3에서 확인했다(`ns-smell` 한 줄).

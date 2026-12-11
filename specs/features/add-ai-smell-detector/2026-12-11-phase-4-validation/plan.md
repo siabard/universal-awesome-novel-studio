@@ -45,23 +45,23 @@ flowchart LR
 
 ## 2. 스모크 체크리스트 (S4-T02, Q5 ~ Q8)
 
-- [ ] 2.1 `docs/smoke/claude-code.md`에 "smell 스모크" 절을 더한다(D6). 공통 부분(시드 준비, 단계표, 기대 관찰)은 이 절에 두고 Pi·Oh My Pi 절에서 링크한다
+- [x] 2.1 `docs/smoke/claude-code.md`에 "smell 스모크" 절을 더한다(D6). 공통 부분(시드 준비, 단계표, 기대 관찰)은 이 절에 두고 Pi·Oh My Pi 절에서 링크한다
   - 고정 조건: 호스트 버전, 모델, 수준, 샌드박스 `~/novels/ns-sandbox/s4/<host>-<level>/`
   - 준비: 시드 복사, `install --host`, `check --target`, git 커밋
   - 단계표(Q6): `--report` → 본 실행 → 인자 없는 재실행 → `/ns-polish EP001-EP005` → polish 후 `--report`(기록만, 위험 4) → `verify-project`
   - 단계별 기대 관찰: 진단 보고서 첫 줄과 파일명 `diagnosis-{A}.md`, `smell_plan.md` 줄 상태, 백업 파일명 `ep{NNN}.r1.md`, 변경 보고서·응답 파일, 상태 파일, 원고 밖 파일 무변경(`git status`), 완료 안내 문구(`/ns-polish` 안내)
   - 재개(Q7): `--report` → 본 실행에서 진단 1 재사용, Claude Code 강제 중단 절차
   - 사용자 확인: TUI `/ns-sm` 자동완성(S3 이월)
-- [ ] 2.2 `docs/smoke/pi.md`에 L0 smell 절: 공통 절 링크, L0 `[알림]` 문장 출력 여부(S3 이월), `[역할 시작]`/`[역할 종료]` 선언, detector → rewriter → detector 전환에서 판정 역할이 출력 파일을 다시 읽는지, 세션 분할 여부
-- [ ] 2.3 `docs/smoke/oh-my-pi.md`에 smell 절: 공통 절 링크, `task` 호출(`smell-detect`·`smell-rewrite`는 순차라 작업 1개씩), `wait`
-- [ ] 2.4 문서 검사 테스트(`docs-links.test.ts` 등) 통과
-- [ ] 2.5 커밋: `docs(S4-T02): smell smoke checklists`
+- [x] 2.2 `docs/smoke/pi.md`에 L0 smell 절: 공통 절 링크, L0 `[알림]` 문장 출력 여부(S3 이월), `[역할 시작]`/`[역할 종료]` 선언, detector → rewriter → detector 전환에서 판정 역할이 출력 파일을 다시 읽는지, 세션 분할 여부
+- [x] 2.3 `docs/smoke/oh-my-pi.md`에 smell 절: 공통 절 링크, `task` 호출(`smell-detect`·`smell-rewrite`는 순차라 작업 1개씩), `wait`
+- [x] 2.4 문서 검사 테스트(`docs-links.test.ts` 등) 통과
+- [x] 2.5 커밋: `docs(S4-T02): smell smoke checklists`
 
 ## 3. 공통 시드 (Q5)
 
-- [ ] 3.1 `~/novels/ns-sandbox/s4/_seed/`: P4 Claude Code L2 샌드박스에서 설치 파일(`.claude/`, `.novel-studio/`, `AGENTS.md`, `CLAUDE.md`, `WRITING_RULES.md`), `.git/`, `_logs/`를 뺀 프로젝트 파일을 복사한다. P4 샌드박스는 읽기만 한다
-- [ ] 3.2 polish 산출물을 지운다(Q5 목록). 지울 목록은 `core/skills/polish/SKILL.md`의 출력과 P4 `smoke-results.md`의 polish 산출물로 확정해 체크리스트에 적는다
-- [ ] 3.3 시드 검사: 임시로 `install --host claude-code` 후 `verify-project`에서 polish 규칙(V-S7, V-J3, V-J4, polish 그룹 V-B2·V-B3)만 FAIL이고 나머지가 PASS인지 확인한 뒤 설치 파일을 지운다. 시드 파일 목록과 sha256을 `audit/smell-smoke-results.md` 1장에 적는다
+- [x] 3.1 `~/novels/ns-sandbox/s4/_seed/`: P4 Claude Code L2 샌드박스에서 설치 파일(`.claude/`, `.novel-studio/`, `AGENTS.md`, `CLAUDE.md`, `WRITING_RULES.md`), `.git/`, `_logs/`를 뺀 프로젝트 파일을 복사한다. P4 샌드박스는 읽기만 한다
+- [x] 3.2 polish 산출물을 지운다(Q5 목록). 지울 목록은 `core/skills/polish/SKILL.md`의 출력과 P4 `smoke-results.md`의 polish 산출물로 확정해 체크리스트에 적는다
+- [x] 3.3 시드 검사: 임시로 `install --host claude-code` 후 `verify-project`에서 polish 규칙(V-S7, V-J3, V-J4, polish 그룹 V-B2·V-B3)만 FAIL이고 나머지가 PASS인지 확인한 뒤 설치 파일을 지운다. 시드 파일 목록과 sha256을 `audit/smell-smoke-results.md` 1장에 적는다
 
 ## 4. 스모크: Claude Code L2 (S4-T03)
 

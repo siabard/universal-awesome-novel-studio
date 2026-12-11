@@ -160,7 +160,7 @@ flowchart LR
 - [x] **S4-T01** `verify-project`의 smell 산출물 검사
   - DoD: tech_stack 8.2의 구조 검사를 구현한다. `_workspace/smell/`이 없으면 검사를 건너뛴다(N/A). 위반 픽스처(보고서 누락, 첫 줄 형식 오류, 백업 누락)로 실패를 확인한다.
   - 의존: S2-T04
-- [ ] **S4-T02** 스모크 체크리스트
+- [x] **S4-T02** 스모크 체크리스트
   - 산출물: `docs/smoke/{claude-code,pi,oh-my-pi}.md`의 smell 절. 대상은 mini-novel 5화 원고, 순서는 `/ns-smell EP001-EP005 --report` -> `/ns-smell EP001-EP005` -> `/ns-polish`
   - DoD: 단계별 기대 관찰(보고서 첫 줄, 진단 보고서 파일명 `diagnosis-{A}.md`, 백업 파일명, `smell_plan.md` 상태, 재실행 시 이어 가기)이 있다. S3 이월 항목(Claude Code TUI `/ns-sm` 자동완성, Pi L0 `[알림]` 문장 출력)이 해당 호스트 절에 있다.
   - 의존: S4-T01

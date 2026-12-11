@@ -283,3 +283,6 @@ feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 �
 
 - 결과(2026-12-11, S4-T01): `verify-project`에 V-X1(진행 기록), V-X2(진단 보고서), V-X3(교정 산출물)을 더했다. `ported`만, `{W}_workspace/smell/`이 없으면 N/A. 진행 기록 파서는 SKILL.md Step 0.3 형식(괄호 안 `attempt`·`backup`·`report`, 파일 대상 `EPf01`)을 읽는다. `expected.md` 1·3장, 4.4절, tech_stack 5.4 예시(Q13)·8.2를 고쳤다. 기존 P4 샌드박스는 PASS 22에 V-X N/A 3.
 - 결정(2026-12-11, S4-T01): 진행 기록의 `[x]` 대상은 마지막 진단 앞의 진단이 모두 `SMELLY`여야 한다(교정은 SMELLY일 때만 하므로). 재지정으로 덮어쓴 대상의 남은 옛 파일(attempt보다 큰 번호)은 형식만 보고 필수로 보지 않는다.
+- 결과(2026-12-11, S4-T02): `docs/smoke/claude-code.md` 8장에 세 호스트 공통 smell 절차(시드, 단계 S1 ~ S6, 재개, 사본, 사용자 확인 U-S1), `pi.md` 8장·`oh-my-pi.md` 5장에 호스트 차이를 더했다. 기존 P4 절은 바꾸지 않았다.
+- 결정(2026-12-11, S4-T02): 마무리 검사(`verify-project`, 사본)는 polish 직후(S5)에 하고, polish 후 `--report` 진단(S6)은 그 뒤에 기록용으로만 한다. S6은 `[x]` 대상을 다시 지정해 `diagnosis-1`을 덮어쓰기 때문이다.
+- 결과(2026-12-11, plan 3): 공통 시드 `~/novels/ns-sandbox/s4/_seed/`(80개 파일)를 만들었다. polish 산출물은 `fix_plan.md`, `learnings.md`, `alive-tracker.md`, `07_*` 보고서, `polish-p*` 상태·응답 파일이다(`.design-hashes`는 create가 만들므로 남김). 임시 설치 검사에서 polish 규칙만 FAIL. 기록: `audit/smell-smoke-results.md` 1장.

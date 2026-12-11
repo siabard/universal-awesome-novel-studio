@@ -26,10 +26,10 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V2.1 | 공통 절 | `docs/smoke/claude-code.md` smell 절 | 고정 조건, 시드 준비, 단계표(`--report` → 본 실행 → 인자 없는 재실행 → `/ns-polish` → polish 후 `--report`), 단계별 기대 관찰(진단 보고서 첫 줄, `diagnosis-{A}.md`, 백업 파일명, `smell_plan.md` 상태, 재개)이 있음 | |
-| V2.2 | 호스트 절 | `docs/smoke/pi.md`, `oh-my-pi.md` | 공통 절 링크와 호스트 관찰 항목. Pi는 L0 `[알림]`, Claude Code는 TUI 자동완성 사용자 확인(S3 이월) | |
-| V2.3 | 기존 내용 보존 | `git diff BASE -- docs/smoke` | P4 절 줄의 삭제·변경 0 (D6) | |
-| V2.4 | 문서 검사 | `npm test` (`docs-links.test.ts` 등) | 통과 | |
+| V2.1 | 공통 절 | `docs/smoke/claude-code.md` smell 절 | 고정 조건, 시드 준비, 단계표(`--report` → 본 실행 → 인자 없는 재실행 → `/ns-polish` → polish 후 `--report`), 단계별 기대 관찰(진단 보고서 첫 줄, `diagnosis-{A}.md`, 백업 파일명, `smell_plan.md` 상태, 재개)이 있음 | PASS 2026-12-11 |
+| V2.2 | 호스트 절 | `docs/smoke/pi.md`, `oh-my-pi.md` | 공통 절 링크와 호스트 관찰 항목. Pi는 L0 `[알림]`, Claude Code는 TUI 자동완성 사용자 확인(S3 이월) | PASS 2026-12-11 |
+| V2.3 | 기존 내용 보존 | `git diff BASE -- docs/smoke` | P4 절 줄의 삭제·변경 0 (D6) | PASS 2026-12-11 |
+| V2.4 | 문서 검사 | `npm test` (`docs-links.test.ts` 등) | 통과 | PASS 2026-12-11 |
 
 ## V3. 스모크 실행 (S4-T03 ~ T05)
 
