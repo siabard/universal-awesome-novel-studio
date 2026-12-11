@@ -183,3 +183,9 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 
 - 결과(2026-12-11): 기준 `dbe913f`에서 `feature/smell-phase-2-smell-skill` 브랜치를 만들고 S2 명세(`2026-12-11-phase-2-smell-skill/` requirements·plan·validation)를 썼다. 미결 사항 Q1 ~ Q11을 사용자 결정으로 올렸다.
 - 발견(2026-12-11): roadmap S2-T01 DoD·tech_stack 8.1 R11은 "출처 ID가 `PROVENANCE.md` 대응표에 있다"를 요구하지만 S1-T06의 `PROVENANCE.md`에는 ID 표가 없다(Q4). tech_stack 6.1 예시의 출처 필드는 서술형인데 명세는 원천 ID를 쓴다(Q3). 패턴이 둘인 항목(SM-D02, SM-D03)은 6.1 형식에 맞는 표기가 없다(Q2).
+
+## S2 결정사항
+
+- 지시(2026-12-11): Q1 ~ Q8, Q10, Q11은 모두 추천안. "~/doc/novel/sample.md 파일을 사용자 대조문 문단으로 사용하라." 결정을 기록하고 바로 S2 착수.
+- 결정(2026-12-11, Q9): 사용자 대조문은 `~/doc/novel/sample.md`(243줄, 5,934자) 전문. 사용자가 전문 커밋과 Apache-2.0 배포에 동의했다. 저작자 표기 "Yeonho jang <siabard@gmail.com>". 명세 범위(1,500 ~ 3,000자)보다 긴 것은 사용자 지시로 받아들인다. `audit/fixture-sources.md` 원천 승인 완료로 고쳤다.
+- 정정(2026-12-11, Q3): tech_stack 6.1 예시의 출처 필드를 원천 ID 형식(`S-B1 (… 통합)`)으로 고쳤다.

@@ -8,9 +8,9 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V0.1 | 브랜치 기준 | `git merge-base --is-ancestor dbe913f HEAD && echo ok` | `ok` | |
-| V0.2 | 미결 사항 답 | requirements.md 5장, `histories.md` | Q1 ~ Q11에 답과 날짜가 있음 | |
-| V0.3 | 대조문 원천 | `audit/fixture-sources.md` | Q9 답에 맞게 사용자 문단의 승인 또는 이월이 적혀 있음 | |
+| V0.1 | 브랜치 기준 | `git merge-base --is-ancestor dbe913f HEAD && echo ok` | `ok` | PASS 2026-12-11 |
+| V0.2 | 미결 사항 답 | requirements.md 5장, `histories.md` | Q1 ~ Q11에 답과 날짜가 있음 | PASS 2026-12-11 |
+| V0.3 | 대조문 원천 | `audit/fixture-sources.md` | Q9 답에 맞게 사용자 문단의 승인 또는 이월이 적혀 있음 | PASS 2026-12-11: 승인(전문, Apache-2.0) |
 
 ## V1. 카탈로그와 R11 (S2-T01)
 

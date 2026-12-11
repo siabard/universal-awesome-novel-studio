@@ -5,7 +5,7 @@
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) 5 ~ 8장 · [decisions/](../decisions/README.md) (특히 [ADR-0018](../decisions/0018-smell-run-model.md), [ADR-0019](../decisions/0019-detection-catalog-and-search-count.md), [ADR-0020](../decisions/0020-independent-from-polish-and-project-rules.md), [ADR-0021](../decisions/0021-catalog-pattern-grammar-and-dialogue-subtraction.md))
 > 입력: [카탈로그 명세](../audit/smell-catalog-spec.md) · [대응표](../audit/llm-smells-mapping.md) · [픽스처 원천](../audit/fixture-sources.md)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **착수 대기**. 5장의 미결 사항에 사용자 답을 받은 뒤 시작한다.
+> 상태: **진행 중** (2026-12-11). Q1 ~ Q8, Q10, Q11은 추천안, Q9는 (a) 사용자 파일 `~/doc/novel/sample.md`로 확정.
 
 ## 1. 목적
 
@@ -86,6 +86,8 @@ S2에서도 `core/`, `port/`, `upstream/`, `protocol/`, `hosts/*/host.json`은 �
 | D9 | 판정 `CLEAN` = CRITICAL·MAJOR 0건(승격 포함), MINOR 화당 3건 이하. 같은 MINOR 3건 이상은 MAJOR 1건 | 명세 2.2, 3장 |
 
 ## 5. 미결 사항 (사용자 결정 필요)
+
+> 2026-12-11 사용자 결정: Q1 ~ Q8, Q10, Q11은 "추천" 열의 안. Q9는 (a): 사용자가 `~/doc/novel/sample.md`(243줄, 5,934자)를 대조문으로 지정하고 전문 커밋·Apache-2.0 배포에 동의했다(저작자 Yeonho jang <siabard@gmail.com>). 범위(1,500 ~ 3,000자)보다 긴 것은 사용자 지시로 받아들인다. 기록: [histories.md](../histories.md) "S2 결정사항".
 
 | ID | 질문 | 선택지 | 추천 |
 |---|---|---|---|

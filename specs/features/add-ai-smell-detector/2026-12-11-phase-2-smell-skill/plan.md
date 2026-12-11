@@ -21,9 +21,9 @@ flowchart LR
 
 ## 0. 사전 작업
 
-- [ ] 0.1 requirements.md 5장 Q1 ~ Q11의 답을 받아 `histories.md`에 기록한다
-- [ ] 0.2 Q3 (a)면 tech_stack 6.1 예시의 출처 필드를 원천 ID 형식으로 고친다
-- [ ] 0.3 Q9 (a)면 사용자 문단과 배포 동의 문장을 받아 `audit/fixture-sources.md`의 원천 승인을 마친다
+- [x] 0.1 requirements.md 5장 Q1 ~ Q11의 답을 받아 `histories.md`에 기록한다
+- [x] 0.2 Q3 (a)면 tech_stack 6.1 예시의 출처 필드를 원천 ID 형식으로 고친다
+- [x] 0.3 Q9 (a)면 사용자 문단과 배포 동의 문장을 받아 `audit/fixture-sources.md`의 원천 승인을 마친다
 - [ ] 0.4 커밋: `docs(S2): record Q1-Q11 decisions`
 
 ## 1. 카탈로그와 R11 (S2-T01)
