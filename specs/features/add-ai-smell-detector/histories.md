@@ -310,3 +310,10 @@ feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 �
 - 결과(2026-12-11): S5 명세(`2026-12-11-phase-5-docs-release/` requirements·plan·validation)를 썼다. 작업은 진행하지 않았다. 미결 사항 Q1 ~ Q12를 사용자 결정으로 올렸다(requirements.md 5장).
 - 확인(2026-12-11): `master`는 기준 브랜치의 조상이다(fast-forward 가능, 42커밋 차이). 설치본의 명령 파일은 Pi·Oh My Pi 13개(스킬 11개), Claude Code는 스킬 11개와 별칭 명령 2개다. 사용자 문서의 "12개" 표기 7곳과 `index.html`의 명령 수 문구를 S5에서 고친다.
 - 발견(2026-12-11): README 두 벌의 "원본 명령 ↔ ns 명령" 표는 테스트가 모든 행에 원본 명령을 요구해 `/ns-smell` 행을 넣을 수 없다(Q2). 버전을 올리면 `npm run port`가 `core/PORTED_FROM.md`와 `port/upstream.lock.json`의 포크 버전을 다시 쓰므로 S5만 D1 예외로 둔다(Q10, tech_stack 9장).
+
+## S5 결정사항
+
+- 지시(2026-12-11): "Q5에서 Claude Code 지원은 빼라. Oh my pi는 L0로 올린다. 그 외에는 모두 추천을 따른다."
+- 확인(2026-12-11): 두 지시의 뜻을 질문으로 확인했다. 답: Claude Code는 "문서에서 smell 지원 호스트로 적지 않는다(설치되지만 검증하지 않았고 지원 대상 아님). 설치·렌더는 그대로", Oh My Pi는 "어댑터의 기본 능력 수준을 L2에서 L0로 바꾼다(`hosts/oh-my-pi/host.json`, L0 재스모크 필요)".
+- 결정(2026-12-11): Q1 ~ Q4, Q6 ~ Q12는 추천안. Q5는 D6(Claude Code smell 지원 대상 아님, `SMK-2`는 사용자 문서에 싣지 않음). 새 결정 D5와 ADR-0022(Oh My Pi 기본 L0, `maxLevel` L2 유지, 기존 설치본은 설치 기록 수준 유지)와 로드맵 S5-T05(어댑터 변경, 테스트·스냅샷, Oh My Pi L0 smell 스모크와 품질 검토)를 더했다. D1 예외에 `hosts/oh-my-pi/host.json` `defaultLevel` 한 필드를 넣었다. S5-T04 DoD는 "Pi L0·Oh My Pi L0 스모크 PASS"로 바꿨다. mission 4장 표의 Claude Code·Oh My Pi 행을 고쳤다.
+- 결정(2026-12-11): S5 plan에 그룹 1(S5-T05)을 문서 작업 앞에 넣고 뒤 그룹 번호를 하나씩 밀었다. 문서가 Oh My Pi L0 결과를 인용하기 때문이다. validation에 V6(S5-T05)과 V3.6(지원 범위 표기)을 더했다.

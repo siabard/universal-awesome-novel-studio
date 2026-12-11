@@ -199,10 +199,14 @@ flowchart LR
 - [ ] **S5-T03** README와 랜딩 페이지
   - 산출물: `README.md`(영어)·`README_KO.md`(한국어)의 명령 표·확장 소개·출처, `index.html` 명령 목록
   - 의존: S5-T01
+- [ ] **S5-T05** Oh My Pi 기본 능력 수준 L0 (ADR-0022, 2026-12-11 사용자 결정)
+  - 산출물: `hosts/oh-my-pi/host.json` `defaultLevel: "L0"`, 렌더·호스트 테스트와 스냅샷, Oh My Pi L0 smell 스모크(`audit/smell-smoke-results.md`, `examples/mini-novel/_smoke/oh-my-pi-L0-smell/`)
+  - DoD: 기본 설치가 L0로 렌더링된다. 기존 L2 설치본의 `update`는 설치 기록의 수준(L2)을 유지한다. Oh My Pi L0 smell 스모크가 PASS이고 보존 위반 0건이다.
+  - 의존: S4 종료
 - [ ] **S5-T04** 릴리스 0.2.0
   - 산출물: `CHANGELOG.md` 0.2.0, `package.json` 버전, 기준 브랜치 -> `master` 병합, 주석 태그 `v0.2.0` (원격 push는 범위 밖)
-  - DoD: `npm run verify`가 통과하고 S4 스모크가 PASS다. 모든 문서 링크가 유효하다.
-  - 의존: S5-T02, S5-T03
+  - DoD: `npm run verify`가 통과하고 Pi L0·Oh My Pi L0 스모크가 PASS다. 모든 문서 링크가 유효하다.
+  - 의존: S5-T02, S5-T03, S5-T05
 
 **Exit Criteria**: `master`에 병합하고 `v0.2.0` 태그를 만들었다.
 

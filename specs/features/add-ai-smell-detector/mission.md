@@ -44,9 +44,9 @@ llm-smells의 작업 흐름은 **진단(audit) -> 다시 쓰기(rewrite, 단어 
 
 | 호스트 | 등급 | 이 기능의 스모크 |
 |---|---|---|
-| Claude Code | Tier 1 | 설치·렌더 검사만 (원본이 Claude Code용이라 스모크 생략, 2026-12-11 사용자 결정. S3 로드·트리거 실측은 했다) |
+| Claude Code | Tier 1 | smell 지원 대상 아님. 설치·렌더는 되지만 사용자 문서에 지원으로 적지 않는다(원본이 Claude Code용, 2026-12-11 사용자 결정. S3 로드·트리거 실측만 했다) |
 | Pi | Tier 1 | MUST (기본 수준 L0) |
-| Oh My Pi | Tier 2 | MUST (기본 수준 L2) |
+| Oh My Pi | Tier 2 | MUST (S4는 L2로 PASS. 2026-12-11 사용자 결정으로 기본 수준을 L0로 바꾸고 S5에서 L0로 다시 스모크한다, ADR-0022) |
 | Antigravity | Tier 2 | 설치·렌더 검사만. 스모크는 후속 |
 | Generic | Tier 3 | 설치·렌더 검사만 |
 
