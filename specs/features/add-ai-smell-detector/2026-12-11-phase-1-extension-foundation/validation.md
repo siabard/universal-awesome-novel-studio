@@ -26,20 +26,20 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V2.1 | 확장 렌더링 | `node tools/ns.ts build --host pi --out dist/pi` 후 `ls dist/pi/.novel-studio/skills/smell dist/pi/.novel-studio/agents/smell-*` | `SKILL.md`와 역할 2개가 있음 | |
-| V2.2 | core와 같은 렌더링 | S1-T02 스냅샷 테스트 | L0 / L1 / L2마다 확장 호출 블록이 표지 주석, `[역할 정의]` 문단, 출력 지시 문단으로 렌더링되고, 출력 경로가 세 수준에서 같음 | |
-| V2.3 | 위반 픽스처 | S1-T02 테스트 | 레지스트리만 있는 이름, 디렉토리만 있는 이름, core와 같은 이름이 각각 렌더링 오류(파일 경로 포함) | |
-| V2.4 | 확장 없는 렌더링 불변 | 기존 렌더 테스트, 스냅샷 diff | 확장 없는 `Sources`의 결과가 바뀌지 않음. 갱신한 스냅샷의 차이는 확장 관련 줄뿐 | |
+| V2.1 | 확장 렌더링 | `node tools/ns.ts build --host pi --out dist/pi` 후 `ls dist/pi/.novel-studio/skills/smell dist/pi/.novel-studio/agents/smell-*` | `SKILL.md`와 역할 2개가 있음 | PASS 2026-12-11 |
+| V2.2 | core와 같은 렌더링 | S1-T02 스냅샷 테스트 | L0 / L1 / L2마다 확장 호출 블록이 표지 주석, `[역할 정의]` 문단, 출력 지시 문단으로 렌더링되고, 출력 경로가 세 수준에서 같음 | PASS 2026-12-11: extensions.test.ts, 스냅샷 ext-smell.pi.L0~L2 |
+| V2.3 | 위반 픽스처 | S1-T02 테스트 | 레지스트리만 있는 이름, 디렉토리만 있는 이름, core와 같은 이름이 각각 렌더링 오류(파일 경로 포함) | PASS 2026-12-11 |
+| V2.4 | 확장 없는 렌더링 불변 | 기존 렌더 테스트, 스냅샷 diff | 확장 없는 `Sources`의 결과가 바뀌지 않음. 갱신한 스냅샷의 차이는 확장 관련 줄뿐 | PASS 2026-12-11: 기존 스냅샷 갱신 0개. 확장 없는 Sources는 확장 파일 없이 렌더링되고 노출 검사 통과 |
 
 ## V3. 노출 이름과 명령 파일 (S1-T03)
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V3.1 | 호스트별 노출 | 5개 호스트 `node tools/ns.ts build --host <h> --out dist/<h>` 후 `find dist/<h> -path '*ns-smell*'` | requirements 3.3 표와 같음 (Claude Code 스킬만, Pi·Oh My Pi 스킬+명령 파일, Antigravity·Generic 스킬만) | |
-| V3.2 | 명령 표 | `templates/AGENTS.block.md` 열람, `templates.test.ts` | `/ns-smell` 행이 `/ns-rewrite`와 별칭 사이에 있고, 권장 순서가 create -> smell -> polish | |
-| V3.3 | 표 불일치 실패 | S1-T03 위반 픽스처 테스트 | `/ns-smell` 행이 없거나 스킬 칸이 다르면 렌더링 실패 | |
-| V3.4 | 노출 검사 | `render/exposure.test.ts` | `ns-smell`이 기대 집합에 있고, 접두사 없는 확장 스킬은 실패 | |
-| V3.5 | 인자 줄 | `dist/pi/.pi/prompts/ns-smell.md`, `dist/claude-code/.claude/skills/ns-smell/SKILL.md` 열람 | 기존 명령과 같은 인자 전달 줄(`argsToken`, `skillArgsToken`)이 있음 | |
+| V3.1 | 호스트별 노출 | 5개 호스트 `node tools/ns.ts build --host <h> --out dist/<h>` 후 `find dist/<h> -path '*ns-smell*'` | requirements 3.3 표와 같음 (Claude Code 스킬만, Pi·Oh My Pi 스킬+명령 파일, Antigravity·Generic 스킬만) | PASS 2026-12-11: 5개 호스트 build 확인 |
+| V3.2 | 명령 표 | `templates/AGENTS.block.md` 열람, `templates.test.ts` | `/ns-smell` 행이 `/ns-rewrite`와 별칭 사이에 있고, 권장 순서가 create -> smell -> polish | PASS 2026-12-11 |
+| V3.3 | 표 불일치 실패 | S1-T03 위반 픽스처 테스트 | `/ns-smell` 행이 없거나 스킬 칸이 다르면 렌더링 실패 | PASS 2026-12-11: 모르는 행도 실패 |
+| V3.4 | 노출 검사 | `render/exposure.test.ts` | `ns-smell`이 기대 집합에 있고, 접두사 없는 확장 스킬은 실패 | PASS 2026-12-11: 설치된 확장만 기대(installedExtensions) |
+| V3.5 | 인자 줄 | `dist/pi/.pi/prompts/ns-smell.md`, `dist/claude-code/.claude/skills/ns-smell/SKILL.md` 열람 | 기존 명령과 같은 인자 전달 줄(`argsToken`, `skillArgsToken`)이 있음 | PASS 2026-12-11 |
 
 ## V4. 설치 수명주기 (S1-T04)
 

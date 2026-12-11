@@ -4,11 +4,20 @@
 // 스킬 name == 디렉토리 이름, 명령 10개와 별칭 2개가 호스트 방식(host.json commands)대로 빠짐없이 노출.
 // P4-T01의 `ns check --target`이 이 함수를 다시 쓴다.
 
+import { EXTENSION_SKILLS } from '../../../extensions/registry.ts';
 import { ALIASES, COMMANDS, PREFIX } from '../../../port/commands.ts';
 import { parseFrontmatter } from '../frontmatter.ts';
 import type { HostConfig } from './hosts.ts';
 import { findPlaceholders } from './placeholders.ts';
 import type { Tree } from './tree.ts';
+
+/**
+ * 트리에 본문이 들어간 확장 스킬(`.novel-studio/skills/<s>/SKILL.md`). 노출 기대는 이 확장에만 둔다.
+ * 확장 없이 설치한 기존 설치본은 확장 노출을 요구하지 않는다(S1 Q6).
+ */
+export function installedExtensions(tree: ReadonlyMap<string, unknown>): string[] {
+  return EXTENSION_SKILLS.filter((s) => tree.has(`.novel-studio/skills/${s}/SKILL.md`));
+}
 
 /** 노출 이름 위반 목록 (빈 배열이면 통과) */
 export function checkExposure(tree: ReadonlyMap<string, { content: string }>, host: HostConfig): string[] {
@@ -58,7 +67,8 @@ export function checkExposure(tree: ReadonlyMap<string, { content: string }>, ho
 
   const { skillNames, files, aliasSkills } = host.commands;
   const hasCommands = skillNames || files !== 'none';
-  for (const c of COMMANDS) {
+  const exposedSkills = [...COMMANDS, ...installedExtensions(tree)];
+  for (const c of exposedSkills) {
     const exposed = `${PREFIX}${c}`;
     if (!skills.has(exposed)) errors.push(`${skillPrefix}${exposed}/SKILL.md: 스킬 스텁이 없다`);
     if (!hasCommands) continue;
@@ -76,7 +86,7 @@ export function checkExposure(tree: ReadonlyMap<string, { content: string }>, ho
     if (!ok) errors.push(`/${exposed}: 별칭이 노출되지 않는다`);
     if (!aliasSkills && skills.has(exposed)) errors.push(`${skillPrefix}${exposed}: 별칭을 스킬로 만들지 않는 호스트다 (Q5)`);
   }
-  const expectedSkills = new Set([...COMMANDS.map((c) => `${PREFIX}${c}`), ...(aliasSkills ? ALIASES.map((a) => `${PREFIX}${a}`) : [])]);
+  const expectedSkills = new Set([...exposedSkills.map((c) => `${PREFIX}${c}`), ...(aliasSkills ? ALIASES.map((a) => `${PREFIX}${a}`) : [])]);
   for (const s of skills) if (!expectedSkills.has(s)) errors.push(`${skillPrefix}${s}: 예상하지 않은 노출 스킬`);
   return errors;
 }

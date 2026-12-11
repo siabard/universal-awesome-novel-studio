@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { checkExposure, postcheckTree } from '../../lib/render/exposure.ts';
 import { loadHost, type Level } from '../../lib/render/hosts.ts';
 import { renderTree, repoSources, type RenderOptions } from '../../lib/render/tree.ts';
-import { N_EXPOSED, N_SKILLS, REPO_ROOT } from '../helpers.ts';
+import { N_AGENTS, N_EXPOSED, N_SKILLS, REPO_ROOT } from '../helpers.ts';
 import { matchSnapshot } from './helpers.ts';
 
 const src = repoSources(REPO_ROOT);
@@ -46,7 +46,7 @@ test('Pi: 산출물 구조 (V3.1)', () => {
   assert.equal(paths.filter((p) => /^\.pi\/skills\/ns-[a-z-]+\/SKILL\.md$/.test(p)).length, N_SKILLS);
   assert.equal(paths.filter((p) => /^\.pi\/prompts\/ns-[a-z-]+\.md$/.test(p)).length, N_EXPOSED);
   assert.equal(paths.filter((p) => p.startsWith('.pi/')).length, N_SKILLS + N_EXPOSED);
-  assert.equal(paths.filter((p) => p.startsWith('.novel-studio/agents/')).length, 18);
+  assert.equal(paths.filter((p) => p.startsWith('.novel-studio/agents/')).length, N_AGENTS);
   assert.equal(paths.filter((p) => p.startsWith('.novel-studio/protocol/')).length, 5);
   assert.deepEqual(paths.filter((p) => !p.startsWith('.')), ['AGENTS.md', 'WRITING_RULES.md']);
   assert.deepEqual(checkExposure(r.tree, host), []);

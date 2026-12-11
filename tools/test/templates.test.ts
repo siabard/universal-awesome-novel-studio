@@ -40,7 +40,7 @@ test('AGENTS.block.md: 금지 토큰이 없다 (접두사 없는 명령 0건 포
 });
 
 test('AGENTS.block.md: 사용 순서, 프로토콜 읽기 지시, 능력 용어집, 집필 규칙 폴백이 있다', () => {
-  const order = ['/ns-propose', '/ns-design-big', '/ns-design-small', '/ns-create', '/ns-polish'];
+  const order = ['/ns-propose', '/ns-design-big', '/ns-design-small', '/ns-create', '/ns-smell', '/ns-polish'];
   const section = block.slice(block.indexOf('### 권장 순서'), block.indexOf('### 작업 규칙'));
   let last = -1;
   for (const cmd of order) {

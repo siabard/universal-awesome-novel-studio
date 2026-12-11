@@ -147,7 +147,7 @@ test('수준 변경 재설치(L0 -> L2): 렌더링이 바뀌는 파일만 바뀐
   const after = snapshot(target);
   assert.deepEqual([...after.keys()], [...before.keys()]);
   const changed = [...after.keys()].filter((p) => after.get(p) !== before.get(p)).sort();
-  const skillsWithGroups = ['create', 'design-big', 'design-small', 'polish', 'propose', 'rewrite'].map((s) => `.novel-studio/skills/${s}/SKILL.md`);
+  const skillsWithGroups = ['create', 'design-big', 'design-small', 'polish', 'propose', 'rewrite', 'smell'].map((s) => `.novel-studio/skills/${s}/SKILL.md`);
   assert.deepEqual(changed, ['.novel-studio/install.json', '.novel-studio/protocol/capability-levels.md', ...skillsWithGroups, 'AGENTS.md'].sort());
 });
 

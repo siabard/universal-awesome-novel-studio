@@ -16,6 +16,7 @@ import { fillFragment, Fragments, type Fragment } from './fragments.ts';
 import type { HostConfig, Level } from './hosts.ts';
 import { RenderError, type InvokeContext } from './invoke.ts';
 import { fill, NS_ROOT, stripLeadingComment, type InstallValues } from './placeholders.ts';
+import { loadExtensions, REPO_REGISTRY, type ExtensionRegistry } from './extensions.ts';
 import { renderSkill } from './skill.ts';
 
 export type FileKind = 'managed' | 'block' | 'seed';
@@ -38,6 +39,10 @@ export interface Sources {
   hostsDir: string;
   lockFile: string;
   packageFile: string;
+  /** 확장 정본 디렉토리 (ADR-0016). 없거나 디렉토리가 없으면 확장 없음 (S1 D8) */
+  extensionsDir?: string;
+  /** 확장 레지스트리. 기본값은 extensions/registry.ts */
+  extensionRegistry?: ExtensionRegistry;
 }
 
 export function repoSources(root: string): Sources {
@@ -49,6 +54,8 @@ export function repoSources(root: string): Sources {
     hostsDir: path.join(root, 'hosts'),
     lockFile: path.join(root, 'port', 'upstream.lock.json'),
     packageFile: path.join(root, 'package.json'),
+    extensionsDir: path.join(root, 'extensions'),
+    extensionRegistry: REPO_REGISTRY,
   };
 }
 
@@ -140,16 +147,28 @@ export interface CommandEntry {
   alias: boolean;
 }
 
-/** AGENTS.md 블록 템플릿의 명령 표 (명령 10 + 별칭 2). 표와 port/commands.ts가 다르면 오류 */
-export function commandTable(blockTemplate: string): CommandEntry[] {
+/**
+ * AGENTS.md 블록 템플릿의 명령 표 (명령 10 + 확장 + 별칭 2). 표와 port/commands.ts·확장 레지스트리가 다르면 오류.
+ * extensionSkills는 이번 렌더링에 들어가는 확장, registeredExtensions는 표에 있어도 되는 확장 이름(레지스트리)이다.
+ */
+export function commandTable(
+  blockTemplate: string,
+  extensionSkills: readonly string[] = [],
+  registeredExtensions: readonly string[] = extensionSkills,
+): CommandEntry[] {
   const rows = new Map<string, { skill: string; summary: string }>();
   for (const m of blockTemplate.matchAll(/^\| `\/(ns-[a-z-]+)` \| `([a-z-]+)` \| ([^|]+) \|/gm)) {
     rows.set(m[1]!, { skill: m[2]!, summary: m[3]!.trim() });
   }
   const names: { name: string; alias: boolean }[] = [
     ...COMMANDS.map((name) => ({ name, alias: false })),
+    ...extensionSkills.map((name) => ({ name, alias: false })),
     ...ALIASES.map((name) => ({ name, alias: true })),
   ];
+  const known = new Set([...COMMANDS, ...ALIASES, ...registeredExtensions].map((n) => `${PREFIX}${n}`));
+  for (const exposed of rows.keys()) {
+    if (!known.has(exposed)) throw new RenderError(`templates/AGENTS.block.md: 명령 표의 /${exposed}가 port/commands.ts에도 extensions/registry.ts에도 없다`);
+  }
   return names.map(({ name, alias }) => {
     const exposed = `${PREFIX}${name}`;
     const row = rows.get(exposed);
@@ -201,25 +220,32 @@ export function renderTree(src: Sources, opts: RenderOptions): RenderResult {
   };
   const notices: RenderResult['notices'] = {};
 
-  // 1. 역할 정의 18개: 변수 치환만 (D12)
+  const ext = loadExtensions(src.extensionsDir, src.coreDir, src.extensionRegistry);
+
+  // 1. 역할 정의: core 18개 + 확장. 변수 치환만 (D12, ADR-0016)
   const agentsDir = path.join(src.coreDir, 'agents');
-  for (const f of walk(agentsDir)) {
-    if (!f.endsWith('.md')) continue;
-    const p = path.join(agentsDir, f);
+  const agentSources: [string, string][] = walk(agentsDir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => [f, path.join(agentsDir, f)]);
+  for (const a of ext.agents) agentSources.push([`${a}.md`, path.join(ext.dir!, 'agents', `${a}.md`)]);
+  for (const [f, p] of agentSources) {
     put(`${NS_ROOT}/agents/${f}`, fill(readText(p), install, rel(src, p)));
   }
 
-  // 2. 스킬 본문과 references
+  // 2. 스킬 본문과 references: core + 확장 (같은 렌더링 규칙)
   const skillsDir = path.join(src.coreDir, 'skills');
-  const skillNames = fs
+  const coreSkillNames = fs
     .readdirSync(skillsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
     .sort(compareStrings);
+  const skillDirOf = new Map<string, string>(coreSkillNames.map((n) => [n, path.join(skillsDir, n)]));
+  for (const s of ext.skills) skillDirOf.set(s, path.join(ext.dir!, 'skills', s));
+  const skillNames = [...coreSkillNames, ...ext.skills];
   const rendered = new Map<string, { content: string; description: string }>();
-  for (const name of skillNames) {
-    for (const f of walk(path.join(skillsDir, name))) {
-      const p = path.join(skillsDir, name, f);
+  for (const [name, dir] of skillDirOf) {
+    for (const f of walk(dir)) {
+      const p = path.join(dir, f);
       const display = rel(src, p);
       if (f === 'SKILL.md') {
         const r = renderSkill(readText(p), display, ctx);
@@ -241,7 +267,7 @@ export function renderTree(src: Sources, opts: RenderOptions): RenderResult {
   // 4. 호스트 디렉토리: 스킬 스텁, 별칭 스킬, 명령 파일 (D13, D14, Q5)
   const blockTemplatePath = path.join(src.templatesDir, 'AGENTS.block.md');
   const blockTemplate = readText(blockTemplatePath);
-  const table = commandTable(blockTemplate);
+  const table = commandTable(blockTemplate, ext.skills, (src.extensionRegistry ?? REPO_REGISTRY).skills);
   const prefixNote = fillFragment(frags.get('prefix-note.md'), install);
   const argsLineFor = (token: string | null) => (token ? fillFragment(frags.get('args.md'), { ...install, ARGS_TOKEN: token }) : '');
   const argsLine = argsLineFor(host.argsToken);

@@ -50,30 +50,30 @@ flowchart LR
 
 ## 2. 정본 로더 (S1-T02)
 
-- [ ] 2.1 확장 정본 읽기 모듈 `tools/lib/render/extensions.ts`(가칭)를 만든다 (Q1, D4, D5, D7)
+- [x] 2.1 확장 정본 읽기 모듈 `tools/lib/render/extensions.ts`(가칭)를 만든다 (Q1, D4, D5, D7)
   - 입력: 확장 디렉토리, core 디렉토리. 출력: 확장 스킬·역할 목록
   - 검사: 레지스트리 ↔ `extensions/skills/*/`, `extensions/agents/*.md` 1:1. 이름이 core 스킬·역할, `COMMANDS`·`ALIASES`와 겹치지 않음. 어기면 파일 경로와 고칠 곳을 담은 오류
   - 렌더러와 R10이 이 모듈을 함께 쓴다
-- [ ] 2.2 `Sources`에 `extensionsDir?: string`을 더하고 `repoSources`가 `extensions/`로 채운다. 디렉토리가 없거나 값이 없으면 확장 없음(D8)
-- [ ] 2.3 `renderTree` 1·2단계(역할 정의, 스킬 본문)에서 core 목록과 확장 목록을 합쳐 같은 코드로 렌더링한다. 표시 경로(`rel`)는 `extensions/...`로 나온다
-- [ ] 2.4 스냅샷 테스트를 더한다: 확장 `SKILL.md`의 두 호출 블록이 L0 / L1 / L2에서 core와 같은 표지 주석·역할 정의 문단·출력 지시 문단으로 렌더링되고, 출력 경로가 수준과 관계없이 같다
-- [ ] 2.5 위반 픽스처 테스트: 레지스트리에만 있는 이름, 디렉토리에만 있는 이름, core와 같은 이름 → 각각 렌더링 오류
-- [ ] 2.6 확장 없는 `Sources`의 렌더링 결과가 바뀌지 않음을 기존 테스트로 확인한다(D8)
-- [ ] 2.7 커밋: `feat(S1-T02): render extensions with core sources`
+- [x] 2.2 `Sources`에 `extensionsDir?: string`을 더하고 `repoSources`가 `extensions/`로 채운다. 디렉토리가 없거나 값이 없으면 확장 없음(D8)
+- [x] 2.3 `renderTree` 1·2단계(역할 정의, 스킬 본문)에서 core 목록과 확장 목록을 합쳐 같은 코드로 렌더링한다. 표시 경로(`rel`)는 `extensions/...`로 나온다
+- [x] 2.4 스냅샷 테스트를 더한다: 확장 `SKILL.md`의 두 호출 블록이 L0 / L1 / L2에서 core와 같은 표지 주석·역할 정의 문단·출력 지시 문단으로 렌더링되고, 출력 경로가 수준과 관계없이 같다
+- [x] 2.5 위반 픽스처 테스트: 레지스트리에만 있는 이름, 디렉토리에만 있는 이름, core와 같은 이름 → 각각 렌더링 오류
+- [x] 2.6 확장 없는 `Sources`의 렌더링 결과가 바뀌지 않음을 기존 테스트로 확인한다(D8)
+- [x] 2.7 커밋: `feat(S1-T02): render extensions with core sources`
 
 ## 3. 노출 이름과 명령 파일 (S1-T03)
 
-- [ ] 3.1 `templates/AGENTS.block.md`를 고친다 (Q9): 명령 표 `/ns-smell` 행, 권장 순서에 smell 단계
-- [ ] 3.2 `commandTable`이 `COMMANDS`, 확장 스킬, `ALIASES` 순서로 표를 읽게 한다. 확장 스킬의 행이 없거나 스킬 칸이 다르면 오류(D6)
-- [ ] 3.3 `renderTree` 4단계(스텁·명령 파일)가 확장 스킬에도 돈다(그룹 2에서 합친 목록과 3.2의 표를 쓴다)
-- [ ] 3.4 `checkExposure`의 기대 집합과 "스텁·명령 노출" 검사에 확장 스킬을 더한다. I3용 선택 인자(설치 기록에 확장이 없으면 확장 기대를 경고로 낮춤, Q6)는 그룹 5에서 쓴다
-- [ ] 3.5 테스트 갱신
+- [x] 3.1 `templates/AGENTS.block.md`를 고친다 (Q9): 명령 표 `/ns-smell` 행, 권장 순서에 smell 단계
+- [x] 3.2 `commandTable`이 `COMMANDS`, 확장 스킬, `ALIASES` 순서로 표를 읽게 한다. 확장 스킬의 행이 없거나 스킬 칸이 다르면 오류(D6)
+- [x] 3.3 `renderTree` 4단계(스텁·명령 파일)가 확장 스킬에도 돈다(그룹 2에서 합친 목록과 3.2의 표를 쓴다)
+- [x] 3.4 `checkExposure`의 기대 집합과 "스텁·명령 노출" 검사에 확장 스킬을 더한다. I3용 선택 인자(설치 기록에 확장이 없으면 확장 기대를 경고로 낮춤, Q6)는 그룹 5에서 쓴다
+- [x] 3.5 테스트 갱신
   - `templates.test.ts`: 명령 표에 `/ns-smell`, 권장 순서 propose -> design-big -> design-small -> create -> smell -> polish
   - `render/exposure.test.ts`, 호스트별 테스트(`host-*.test.ts`): 5개 호스트의 노출 파일이 requirements 3.3 표와 같다
   - 위반 픽스처: 명령 표에서 `/ns-smell` 행을 지우거나 스킬 칸을 바꾸면 렌더링 실패
   - 스냅샷: 갱신이 필요한 파일은 차이가 확장 관련 줄뿐인지 확인하고 갱신한다
-- [ ] 3.6 `node tools/ns.ts build --host <h>`를 5개 호스트에 돌려 `dist/<h>`에 `ns-smell`이 들어가는지 본다
-- [ ] 3.7 커밋: `feat(S1-T03): expose ns-smell on all hosts`
+- [x] 3.6 `node tools/ns.ts build --host <h>`를 5개 호스트에 돌려 `dist/<h>`에 `ns-smell`이 들어가는지 본다
+- [x] 3.7 커밋: `feat(S1-T03): expose ns-smell on all hosts`
 
 ## 4. 설치 수명주기 (S1-T04)
 

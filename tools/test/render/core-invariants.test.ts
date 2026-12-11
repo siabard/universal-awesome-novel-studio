@@ -11,7 +11,7 @@ import { loadHost, type Level } from '../../lib/render/hosts.ts';
 import { fill } from '../../lib/render/placeholders.ts';
 import { installValues, hostFragments, renderTree, repoSources, type RenderOptions, type RenderResult, type Sources } from '../../lib/render/tree.ts';
 import { ALIASES, COMMANDS } from '../../../port/commands.ts';
-import { N_EXPOSED, N_SKILLS, REPO_ROOT } from '../helpers.ts';
+import { N_AGENTS, N_EXPOSED, N_SKILLS, REPO_ROOT } from '../helpers.ts';
 import { fixtureSources } from './helpers.ts';
 
 const src = fixtureSources();
@@ -246,7 +246,7 @@ for (const v of variants) {
 test('트리 구조: testhost (스텁, 별칭 명령 2개, 에이전트 등록 없음) (V1, V4.1 모양)', () => {
   const r = render(variants.find((v) => v.label === 'testhost L2')!);
   const paths = [...r.tree.keys()];
-  assert.equal(paths.filter((p) => /^\.novel-studio\/agents\/[a-z-]+\.md$/.test(p)).length, 18);
+  assert.equal(paths.filter((p) => /^\.novel-studio\/agents\/[a-z-]+\.md$/.test(p)).length, N_AGENTS);
   assert.equal(paths.filter((p) => /^\.novel-studio\/skills\/[a-z-]+\/SKILL\.md$/.test(p)).length, N_SKILLS);
   assert.equal(paths.filter((p) => /^\.novel-studio\/skills\/[a-z-]+\/references\//.test(p)).length, 10);
   assert.deepEqual(
@@ -259,7 +259,7 @@ test('트리 구조: testhost (스텁, 별칭 명령 2개, 에이전트 등록 �
   assert.equal(r.tree.get('AGENTS.md')!.kind, 'block');
   assert.equal(r.tree.get('WRITING_RULES.md')!.kind, 'seed');
   assert.ok(!paths.includes('.novel-studio/install.json'));
-  assert.equal(paths.length, 18 + N_SKILLS + 10 + 5 + N_SKILLS + 2 + 2);
+  assert.equal(paths.length, N_AGENTS + N_SKILLS + 10 + 5 + N_SKILLS + 2 + 2);
 });
 
 test('트리 구조: testproc (명령 파일 12개, 스킬 이름은 명령이 아님)', () => {

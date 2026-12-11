@@ -61,7 +61,7 @@ export function matchSnapshot(name: string, actual: string): void {
 /** 저장소 모양의 임시 루트: 실제 정본 + 실제 호스트 5개 + 픽스처 호스트 (CLI·설치 테스트용) */
 export function fixtureRoot(): string {
   const root = tmpDir('ns-render-root-');
-  for (const d of ['core', 'protocol', 'templates', 'hosts']) copyDir(path.join(REPO_ROOT, d), path.join(root, d));
+  for (const d of ['core', 'protocol', 'templates', 'hosts', 'extensions']) copyDir(path.join(REPO_ROOT, d), path.join(root, d));
   copyDir(FIXTURE_HOSTS, path.join(root, 'hosts'));
   fs.mkdirSync(path.join(root, 'port'));
   fs.copyFileSync(path.join(REPO_ROOT, 'port', 'upstream.lock.json'), path.join(root, 'port', 'upstream.lock.json'));

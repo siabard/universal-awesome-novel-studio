@@ -28,6 +28,7 @@
 | `/ns-create` | `create` | 설정문서에 따라 에피소드를 순서대로 집필한다 | `/ns-create EP001-EP005` |
 | `/ns-polish` | `polish` | 12축 진단으로 에피소드 문장을 윤문한다 | `/ns-polish EP001` |
 | `/ns-rewrite` | `rewrite` | 설정문서 변경에 맞춰 기존 에피소드를 분석하고 재작성한다 | `/ns-rewrite EP001-EP005` |
+| `/ns-smell` | `smell` | 윤문 전에 원고의 AI 냄새를 진단하고 걷어 낸다 | `/ns-smell EP001-EP005` |
 | `/ns-lint` | `polish` | `/ns-polish`의 별칭 | `/ns-lint` |
 | `/ns-revise` | `rewrite` | `/ns-rewrite`의 별칭 | `/ns-revise` |
 
@@ -39,7 +40,8 @@
 2. `/ns-design-big` — 큰 설계와 `novel-config.md` 생성. 작가가 `novel-config.md`를 검토한다
 3. `/ns-design-small` — 집필할 구간의 세부 설계 (건너뛰면 에피소드별 플롯 비트가 없어 품질이 떨어진다)
 4. `/ns-create` — 에피소드 집필
-5. `/ns-polish` — 윤문
+5. `/ns-smell` — AI 냄새 진단·제거 (선택)
+6. `/ns-polish` — 윤문
 
 설정문서를 바꾸었다면 `/ns-rewrite`를 먼저 실행한 뒤 `/ns-polish`를 실행한다.
 
