@@ -5,7 +5,7 @@
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) 4장 · [ADR-0016](../decisions/0016-extensions-canonical-source.md), [ADR-0018](../decisions/0018-smell-run-model.md)
 > 이전 실측 방법: [p3-host-load.md](../../../archive/2026-11-20-universal/audit/p3-host-load.md) (이전 기능 Phase 3 호스트 로드 실측)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **착수 대기**. 5장의 미결 사항에 사용자 답을 받은 뒤 시작한다.
+> 상태: **진행 중** (2026-12-11). Q1 ~ Q9 모두 추천안으로 확정.
 
 ## 1. 목적
 
@@ -67,6 +67,8 @@ S2까지 만든 smell 스킬이 실제 호스트에서 불리는지 확인한다
 | D4 | 자연어 트리거가 동작하지 않는 호스트는 결함이 아니라 알려진 제약으로 기록한다(roadmap DoD). description 문구를 고쳐 나아지면 고친다 | roadmap S3-T02 |
 
 ## 5. 미결 사항 (사용자 결정 필요)
+
+> 2026-12-11 사용자 결정: Q1 ~ Q9 모두 "추천" 열의 안. 호스트 CLI 실행을 포함해 바로 착수. 기록: [histories.md](../histories.md) "S3 결정사항".
 
 | ID | 질문 | 선택지 | 추천 |
 |---|---|---|---|

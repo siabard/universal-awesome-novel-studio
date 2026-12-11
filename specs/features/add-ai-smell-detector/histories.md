@@ -214,3 +214,7 @@ S0 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-0-audit/` (`re
 
 - 결과(2026-12-11): 기준 `4ae9d69`에서 `feature/smell-phase-3-host-exposure` 브랜치를 만들고 S3 명세(`2026-12-11-phase-3-host-exposure/` requirements·plan·validation)를 썼다. 미결 사항 Q1 ~ Q9를 사용자 결정으로 올렸다.
 - 확인(2026-12-11): 개발 머신에 `claude` 2.1.345, `pi` 1.7.0, `omp` 19.4.11이 있고 Antigravity CLI(`agy`)는 없다. 실측 방법은 이전 기능의 `p3-host-load.md`(도구를 끈 print 실행의 이벤트로 판정)를 따른다.
+
+## S3 결정사항
+
+- 지시(2026-12-11): Q1 ~ Q9 모두 추천안. 결정을 기록하고 호스트 CLI 실행을 포함해 바로 S3 착수.

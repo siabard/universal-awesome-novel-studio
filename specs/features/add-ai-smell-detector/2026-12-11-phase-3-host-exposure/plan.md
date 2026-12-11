@@ -20,8 +20,8 @@ flowchart LR
 
 ## 0. 사전 작업
 
-- [ ] 0.1 requirements.md 5장 Q1 ~ Q9의 답을 받아 `histories.md`에 기록한다
-- [ ] 0.2 커밋: `docs(S3): record Q1-Q9 decisions`
+- [x] 0.1 requirements.md 5장 Q1 ~ Q9의 답을 받아 `histories.md`에 기록한다
+- [x] 0.2 커밋: `docs(S3): record Q1-Q9 decisions`
 
 ## 1. 렌더 결과 검토 (S3-T01)
 
