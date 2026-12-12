@@ -19,7 +19,7 @@ A **converter that lets the AI web novel writing harness [MJbae/awesome-novel-st
 |---|---|---|---|---|---|
 | Claude Code (`claude-code`) | Tier 1 | L2 | L2 | 5 episodes end to end, compared with the original harness | [claude-code.md](docs/hosts/claude-code.md) |
 | Pi (`pi`) | Tier 1 | L0 | L2 | 5 episodes end to end at L0 and at L2 | [pi.md](docs/hosts/pi.md) |
-| Oh My Pi (`oh-my-pi`) | Tier 2 | L2 | L2 | Reduced run (planning + 1 episode written and polished) | [oh-my-pi.md](docs/hosts/oh-my-pi.md) |
+| Oh My Pi (`oh-my-pi`) | Tier 2 | L0 | L2 | Reduced run (planning + 1 episode written and polished) | [oh-my-pi.md](docs/hosts/oh-my-pi.md) |
 | Antigravity (`antigravity`) | Tier 2 | L2 | L2 | Reduced run | none ([host comparison](docs/hosts/README.md)) |
 | Generic (`generic`) | Tier 3 | L0 | L0 | Not guaranteed | none ([host comparison](docs/hosts/README.md)) |
 

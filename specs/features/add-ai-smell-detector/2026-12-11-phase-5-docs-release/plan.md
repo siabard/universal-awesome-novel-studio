@@ -26,11 +26,11 @@ flowchart LR
 
 ## 1. Oh My Pi 기본 수준 L0와 L0 스모크 (S5-T05, D5, ADR-0022)
 
-- [ ] 1.1 `hosts/oh-my-pi/host.json` `defaultLevel`을 `"L0"`로 바꾼다(이 한 필드만, D1 예외)
-- [ ] 1.2 기대값이 바뀌는 테스트(`hosts.test.ts`, `build-cli.test.ts`, `host-oh-my-pi.test.ts` 스냅샷, 설치 수명주기 테스트 중 Oh My Pi 기본 수준을 쓰는 것)를 고치고, L0 렌더링 스냅샷을 더한다. L2 스냅샷은 `--level L2` 렌더링으로 남긴다
-- [ ] 1.3 기존 L2 설치본 `update`가 L2를 유지하는지 테스트로 확인(설치 기록 수준 우선, 기존 규칙)
-- [ ] 1.4 tech_stack 4장 비고, mission 4장 표(이미 갱신), 이전 헌장 호스트 표를 가리키는 문장이 있으면 ADR-0022 링크
-- [ ] 1.5 `npm run verify` 통과. 커밋: `feat(S5-T05): Oh My Pi default capability level L0`
+- [x] 1.1 `hosts/oh-my-pi/host.json` `defaultLevel`을 `"L0"`로 바꾼다(이 한 필드만, D1 예외)
+- [x] 1.2 기대값이 바뀌는 테스트(`hosts.test.ts`, `build-cli.test.ts`, `host-oh-my-pi.test.ts` 스냅샷, 설치 수명주기 테스트 중 Oh My Pi 기본 수준을 쓰는 것)를 고치고, L0 렌더링 스냅샷을 더한다. L2 스냅샷은 `--level L2` 렌더링으로 남긴다
+- [x] 1.3 기존 L2 설치본 `update`가 L2를 유지하는지 테스트로 확인(설치 기록 수준 우선, 기존 규칙)
+- [x] 1.4 tech_stack 4장 비고, mission 4장 표(이미 갱신), 이전 헌장 호스트 표를 가리키는 문장이 있으면 ADR-0022 링크
+- [x] 1.5 `npm run verify` 통과. 커밋: `feat(S5-T05): Oh My Pi default capability level L0`
 - [ ] 1.6 L0 smell 스모크: 공통 시드(`~/novels/ns-sandbox/s4/_seed/`)를 `~/novels/ns-sandbox/s5/oh-my-pi-L0/`에 복사, 기본 설치(`install --host oh-my-pi`, `install.json` `level: L0` 확인), `docs/smoke/claude-code.md` 8장 단계 S1 ~ S6. L0 관찰(저하 알림, 역할 전환 선언, 역할 파일 재읽기)은 `docs/smoke/pi.md` 8장 항목으로 기록
 - [ ] 1.7 S5 검사(`verify-project` FAIL 0, `check --target`, 원고 밖 파일 무변경)와 사본 `examples/mini-novel/_smoke/oh-my-pi-L0-smell/`
 - [ ] 1.8 품질 검토(S4 Q10 방법): `audit/smell-quality-review.md`에 Oh My Pi L0 절, 사용자 EP001 표본 확인. 보존 위반이 있으면 S4-T07처럼 고치고 다시 확인

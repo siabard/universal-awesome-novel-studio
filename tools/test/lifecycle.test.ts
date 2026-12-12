@@ -192,6 +192,27 @@ test('update: 설치 기록의 수준·모델을 그대로 쓴다', async () => 
   assert.ok(read(target, '.novel-studio/skills/polish/SKILL.md').includes('pi -p --no-session --model m1 @"'));
 });
 
+test('update: 기본 수준이 바뀌어도 설치 기록의 수준을 유지한다 (Oh My Pi L2 → 기본 L0, S5-T05, ADR-0022)', async () => {
+  const root = fixtureRoot();
+  const hostFile = path.join(root, 'hosts', 'oh-my-pi', 'host.json');
+  const h = JSON.parse(fs.readFileSync(hostFile, 'utf8'));
+  // 0.1.0 어댑터(기본 L2)로 옵션 없이 설치한 대상
+  fs.writeFileSync(hostFile, JSON.stringify({ ...h, defaultLevel: 'L2' }));
+  const target = tmpDir();
+  writeFiles(target, NOVEL);
+  assert.equal((await ns(root, 'install', '--host', 'oh-my-pi', '--target', target)).code, 0);
+  fs.writeFileSync(hostFile, JSON.stringify({ ...h, defaultLevel: 'L0' }));
+  const r = await ns(root, 'update', '--target', target);
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /\[update\] 호스트 oh-my-pi, 능력 수준 L2/);
+  assert.match(r.out, /새로 만듦 0, 갱신 0/);
+  assert.equal(JSON.parse(read(target, '.novel-studio/install.json')).level, 'L2');
+  // 새 설치는 기본 L0
+  const fresh = tmpDir();
+  assert.equal((await ns(root, 'install', '--host', 'oh-my-pi', '--target', fresh)).code, 0);
+  assert.equal(JSON.parse(read(fresh, '.novel-studio/install.json')).level, 'L0');
+});
+
 test('uninstall: 소설 산출물 해시 무변경, 고친 관리 파일과 seed는 남고, 블록만 지운다 (D20, V10.3 ~ V10.5)', async () => {
   const { root, target } = await installed('claude-code');
   // 사용자 내용이 있는 AGENTS.md (블록 밖 보존), 블록뿐인 CLAUDE.md (파일 삭제)

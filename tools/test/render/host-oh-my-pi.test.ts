@@ -52,15 +52,28 @@ test('Oh My Pi: L2는 task 한 번 호출에 tasks N개, 기본 에이전트 (V6
   assert.ok(l1.includes('한 번의 호출에 여러 역할을 넣지 않는다.'));
 });
 
-test('Oh My Pi: 대표 블록 스냅샷 L2', () => {
-  const r = render('L2');
-  const parts = ['# 스냅샷: Oh My Pi L2 대표 블록 (실제 core/)', ''];
-  for (const [skill, group] of [
-    ['polish', 'polish-p1-ep{NNN}'],
-    ['create', 'create-p1-ep{NNN}'],
-    ['propose', 'propose-research'],
-  ] as const) {
-    parts.push(`## ${skill} / ${group}`, '', section(r.tree.get(`.novel-studio/skills/${skill}/SKILL.md`)!.content, group));
-  }
-  matchSnapshot('oh-my-pi.L2.md', parts.join('\n'));
+test('Oh My Pi: 기본 수준은 L0, L2는 --level L2로 고른다 (S5-T05, ADR-0022)', () => {
+  assert.equal(host.defaultLevel, 'L0');
+  assert.equal(host.maxLevel, 'L2');
+  const l0 = render('L0').tree;
+  const polish = l0.get('.novel-studio/skills/polish/SKILL.md')!.content;
+  assert.ok(polish.includes('[알림] 이 설치는 능력 수준 L0에서 실행한다.'));
+  assert.ok(!section(polish, 'polish-p1-ep{NNN}').includes('`task` 도구'));
+  assert.ok(l0.get('AGENTS.md')!.content.includes('능력 수준: L0'));
 });
+
+// L2 스냅샷은 --level L2 렌더링으로 남긴다 (S5-T05)
+for (const level of ['L0', 'L2'] as const) {
+  test(`Oh My Pi: 대표 블록 스냅샷 ${level}`, () => {
+    const r = render(level);
+    const parts = [`# 스냅샷: Oh My Pi ${level} 대표 블록 (실제 core/)`, ''];
+    for (const [skill, group] of [
+      ['polish', 'polish-p1-ep{NNN}'],
+      ['create', 'create-p1-ep{NNN}'],
+      ['propose', 'propose-research'],
+    ] as const) {
+      parts.push(`## ${skill} / ${group}`, '', section(r.tree.get(`.novel-studio/skills/${skill}/SKILL.md`)!.content, group));
+    }
+    matchSnapshot(`oh-my-pi.${level}.md`, parts.join('\n'));
+  });
+}

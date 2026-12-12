@@ -14,7 +14,7 @@
 |---|---|---|---|---|---|---|---|
 | Claude Code (`claude-code`) | Tier 1 | L2 | L2 | 스킬 이름 `/ns-*` + 별칭 명령 파일 | `WebSearch` (조회 없음 -> `search-only`) | 5화 완주, 원본 기준선 비교 | [claude-code.md](claude-code.md) |
 | Pi (`pi`) | Tier 1 | L0 | L2 | 명령 파일 `.pi/prompts/` 12개 | 없음 -> 질문(수동 리서치 또는 MCP) | L0·L2 각각 5화 완주 | [pi.md](pi.md) |
-| Oh My Pi (`oh-my-pi`) | Tier 2 | L2 | L2 | 명령 파일 `.omp/prompts/` 12개 | `web_search` | 축약(기획 + 1화 집필·윤문) | [oh-my-pi.md](oh-my-pi.md) |
+| Oh My Pi (`oh-my-pi`) | Tier 2 | L0 | L2 | 명령 파일 `.omp/prompts/` 12개 | `web_search` | 축약(기획 + 1화 집필·윤문) | [oh-my-pi.md](oh-my-pi.md) |
 | Antigravity (`antigravity`) | Tier 2 | L2 | L2 | 스킬 이름 + 별칭 스킬 | `search_web` | 축약(기획 + 1화 집필·윤문) | 없음 (아래) |
 | Generic (`generic`) | Tier 3 | L0 | L0 | 없음 (자연어로 요청) | 호스트에 따름 | 없음 (동작 보장 없음) | 없음 (아래) |
 

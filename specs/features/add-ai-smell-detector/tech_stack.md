@@ -69,6 +69,8 @@
 | Antigravity | `.agent/skills/ns-smell/SKILL.md` |
 | Generic | `.agents/skills/ns-smell/SKILL.md` |
 
+- 비고: 노출 파일은 능력 수준과 무관하다. Oh My Pi 어댑터의 기본 수준은 0.2.0부터 L0다(`maxLevel` L2, `install --level L2`로 선택, 기존 설치본은 설치 기록 수준 유지, [ADR-0022](decisions/0022-oh-my-pi-default-level-l0.md)). 이전 헌장 호스트 표의 Oh My Pi 기본 L2는 v0.1.0 기준이다.
+
 - 노출 이름 검사(`tools/lib/render/exposure.ts`)의 기대 집합은 `COMMANDS ∪ ALIASES ∪ EXTENSION_SKILLS`에 `ns-`를 붙인 것이다.
 - `templates/AGENTS.block.md`의 명령 표에 `/ns-smell` 행을 넣고, 표와 레지스트리가 다르면 렌더링이 실패한다(MUST). 권장 순서는 `/ns-create` -> `/ns-smell` -> `/ns-polish`다.
 - `install.json`의 포크 버전은 `0.2.0`이 된다. 확장 파일은 `managed`로 기록되므로 `update`·`uninstall`·사용자 수정 보호(`.new`) 규칙이 그대로 적용된다. `0.1.0` 설치본에 `update`를 실행하면 확장 파일이 더해진다.

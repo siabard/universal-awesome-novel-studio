@@ -38,7 +38,7 @@ test('hosts: 5개 호스트 표 (V1.13, D26)', async () => {
   assert.equal(r.code, 0);
   const lines = r.out.split('\n');
   assert.match(lines[0]!, /^호스트\s+이름\s+등급\s+기본\s+최대\s+스킬 위치\s+명령$/);
-  const rows: [string, string][] = [['antigravity', 'L2 +L2'], ['claude-code', 'L2 +L2'], ['generic', 'L0 +L0'], ['oh-my-pi', 'L2 +L2'], ['pi', 'L0 +L2']];
+  const rows: [string, string][] = [['antigravity', 'L2 +L2'], ['claude-code', 'L2 +L2'], ['generic', 'L0 +L0'], ['oh-my-pi', 'L0 +L2'], ['pi', 'L0 +L2']];
   for (const [id, lv] of rows) {
     assert.ok(lines.some((l) => new RegExp(`^${id} .* ${lv} `).test(l)), id);
   }

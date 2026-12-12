@@ -2,7 +2,7 @@
   "id": "oh-my-pi",
   "name": "Oh My Pi",
   "tier": 2,
-  "defaultLevel": "L2",
+  "defaultLevel": "L0",
   "maxLevel": "L2",
   "skillsDir": ".omp/skills",
   "commands": { "skillNames": true, "filesDir": ".omp/prompts", "files": "all", "aliasSkills": false },

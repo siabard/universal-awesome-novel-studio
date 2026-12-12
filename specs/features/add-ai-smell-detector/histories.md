@@ -317,3 +317,10 @@ feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 �
 - 확인(2026-12-11): 두 지시의 뜻을 질문으로 확인했다. 답: Claude Code는 "문서에서 smell 지원 호스트로 적지 않는다(설치되지만 검증하지 않았고 지원 대상 아님). 설치·렌더는 그대로", Oh My Pi는 "어댑터의 기본 능력 수준을 L2에서 L0로 바꾼다(`hosts/oh-my-pi/host.json`, L0 재스모크 필요)".
 - 결정(2026-12-11): Q1 ~ Q4, Q6 ~ Q12는 추천안. Q5는 D6(Claude Code smell 지원 대상 아님, `SMK-2`는 사용자 문서에 싣지 않음). 새 결정 D5와 ADR-0022(Oh My Pi 기본 L0, `maxLevel` L2 유지, 기존 설치본은 설치 기록 수준 유지)와 로드맵 S5-T05(어댑터 변경, 테스트·스냅샷, Oh My Pi L0 smell 스모크와 품질 검토)를 더했다. D1 예외에 `hosts/oh-my-pi/host.json` `defaultLevel` 한 필드를 넣었다. S5-T04 DoD는 "Pi L0·Oh My Pi L0 스모크 PASS"로 바꿨다. mission 4장 표의 Claude Code·Oh My Pi 행을 고쳤다.
 - 결정(2026-12-11): S5 plan에 그룹 1(S5-T05)을 문서 작업 앞에 넣고 뒤 그룹 번호를 하나씩 밀었다. 문서가 Oh My Pi L0 결과를 인용하기 때문이다. validation에 V6(S5-T05)과 V3.6(지원 범위 표기)을 더했다.
+
+## S5 착수
+
+- 지시(2026-12-12): S5 `plan.md`를 이어 진행한다. 결정사항은 `histories.md`에 기록한다.
+- 확인(2026-12-12): 작업 사본에 `upstream/awesome-novel-studio` 서브모듈과 `node_modules`가 없어 테스트·`tsc`가 실패했다. `git submodule update --init`(lock 커밋 `bb72065`)과 `npm ci`로 환경만 맞췄다. 저장소 파일 변경은 없다.
+- 결과(2026-12-12, S5-T05 1.1 ~ 1.5): `hosts/oh-my-pi/host.json` `defaultLevel`을 `L0`로 바꿨다(한 필드). 기대값을 고친 테스트는 `render/hosts.test.ts`, `render/build-cli.test.ts`(`ns hosts` 표), 사용자 문서 호스트 표 세 곳(`README.md`, `README_KO.md`, `docs/hosts/README.md`의 기본 수준 칸, `user-docs.test.ts`가 코드와 대조)이다. `install.test.ts`의 Oh My Pi 옵션 없는 설치는 build 출력과 비교하므로 기대값이 바뀌지 않았다.
+- 결정(2026-12-12, S5-T05): `host-oh-my-pi.test.ts`에 기본 L0·최대 L2와 L0 렌더링(알림, `task` 없음, AGENTS 블록 수준) 테스트를 더하고, 대표 블록 스냅샷은 L0(`oh-my-pi.L0.md` 새로)·L2(기존, `--level L2` 렌더링) 두 벌로 둔다. 기존 L2 설치본 유지는 `lifecycle.test.ts`에서 픽스처 어댑터를 기본 L2로 설치한 뒤 기본 L0로 바꾸고 `update`해 L2·변경 0을 확인한다. tech_stack 4장에 ADR-0022 비고를 더했다. 결과: `npm run verify` 통과(test 476/476, R1 ~ R11 PASS 11).

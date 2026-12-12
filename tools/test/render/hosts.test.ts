@@ -16,7 +16,7 @@ test('저장소 host.json 5개: 기본·최대 수준과 위치 (D11, ADR-0013)'
     antigravity: [2, 'L2', 'L2', '.agent/skills', false],
     'claude-code': [1, 'L2', 'L2', '.claude/skills', false],
     generic: [3, 'L0', 'L0', '.agents/skills', false],
-    'oh-my-pi': [2, 'L2', 'L2', '.omp/skills', false],
+    'oh-my-pi': [2, 'L0', 'L2', '.omp/skills', false],
     pi: [1, 'L0', 'L2', '.pi/skills', true],
   });
   const by = Object.fromEntries(hosts.map((h) => [h.id, h]));
