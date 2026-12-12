@@ -108,3 +108,63 @@ L2 관찰: smell 그룹마다 `task` 한 번에 작업 1개(`SmellDetectEp00N`, 
 | K-2 | Pi L0 | 한 대화에서 역할을 연기하므로 역할 전환 선언·역할 파일 재읽기가 일부 빠진다(S2: 시작 선언 5/8, 역할 파일 재읽기 3/8). 산출물 형식과 재진단 셈은 지켰다. P4 PL0-2와 같은 제약 | 같음 |
 | K-3 | 공통 | polish가 smell로 걷어 낸 습관을 일부 다시 만든다(S6: Pi 1화, Oh My Pi 3화가 polish 뒤 SMELLY, 주로 SM-B04 문단 끝 경구). polish 본문은 고치지 않는다(ADR-0020) | `docs/smell.md`에 "polish 뒤 `--report --redo`로 확인" 안내. 연동은 S6-T03 |
 | K-4 | Claude Code | 오케스트레이터가 교정 전 백업을 모든 화에 한꺼번에 미리 만들 수 있다(2장). 진행 기록과 백업 이름은 규약대로라 산출물 검사는 통과한다 | 스모크를 뺐으므로 기록만 |
+
+S5-T02 배치(S5 Q7, D6): K-1·K-2는 사용자 문서의 P3-3·PL0-2 행에 덧붙였고, K-3은 `SMK-1`로 `docs/smell.md`, Pi·Oh My Pi 가이드에 넣었다. K-4는 사용자 문서에 싣지 않는다(Claude Code는 smell 지원 대상 아님).
+
+## 7. Oh My Pi L0 (S5-T05, 0.2.0 기본 수준)
+
+> 작업: S5-T05 · 명세: [S5 requirements](../2026-12-11-phase-5-docs-release/requirements.md) D5 · 결정: [ADR-0022](../decisions/0022-oh-my-pi-default-level-l0.md) · 체크리스트: [docs/smoke/oh-my-pi.md](../../../../docs/smoke/oh-my-pi.md) 6장
+
+### 7.1 시드와 환경
+
+이 작업 사본에는 S4 샌드박스(`~/novels/ns-sandbox/s4/`)와 그 원천(P4 샌드박스)이 없다. 저장소 사본으로 S4 원고 5화는 되살릴 수 있지만 설계·집필 산출물이 없어, 저장소 안 완주 프로젝트로 새 시드를 만들었다(histories "S5 착수").
+
+| 항목 | 값 |
+|---|---|
+| 원천 | 저장소 `examples/mini-novel/tutorial-pi-L0/` (0.1.0 Pi L0 튜토리얼 따라 하기 산출물, polish 후 원고) |
+| 위치 | `~/novels/ns-sandbox/s5/_seed/` (2026-12-12 생성). 뺀 것: `MANIFEST.md`, `README.md`, `WRITING_RULES.md`, polish 기록·보고서·블랙보드(체크리스트 8.2와 같음) |
+| 파일 | 77개. 목록 `~/novels/ns-sandbox/s5/_seed.sha256` (sha256 `cb7dbcb95edb7f906fffde0261536754f2639fcf60e634036d616f825e13532f`) |
+| 시드 확인 | 임시 사본에 Oh My Pi 설치 후 `verify-project`: PASS 16, FAIL 6(V-S7, V-S8, V-J3, V-J4, V-B2, V-B3 — 모두 polish 기록), N/A 3 |
+| 원고 | 화당 4,969 ~ 5,251자(`wc -m`). S4 시드(6,736 ~ 8,000자)보다 짧다 |
+| 환경 | `omp` 19.5.1, 모델 `anthropic/claude-opus-5-5`, 수준 L0(`install --host oh-my-pi`, 옵션 없음. `install.json` `level: L0` 확인), 샌드박스 `~/novels/ns-sandbox/s5/oh-my-pi-L0` |
+| 커밋 | 시드+설치 `7f9d39f` → S1 `692f917` → S2 `4841ff7` → S3 `9df17ba` → S4 `f160b99` → S6 `df9d021` |
+| 사본 | [`examples/mini-novel/_smoke/oh-my-pi-L0-smell/`](../../../../examples/mini-novel/_smoke/oh-my-pi-L0-smell/MANIFEST.md) |
+
+### 7.2 단계 결과
+
+| 단계 | 결과 | 관찰 |
+|---|---|---|
+| S1 `--report` | PASS | 5화 모두 SMELLY. 진행 기록 `[ ] … (report SMELLY, attempt 1)`. 원고 무변경. 9분, 4.3 USD |
+| S2 본 실행 | PASS | 진단 1 재사용(다시 쓰지 않음). 화마다 백업 `ep00N.r1.md`(시드 원고와 바이트 일치) → 교정 1 → 진단 2에서 5화 모두 `CLEAN (attempt 2, backup …)`. 변경 보고서 46행, 원고 diff 44문단. 요약에 화 사이 반복 문장(EP002·EP004 같은 문장)과 대사 반복을 작가 확인 항목으로 적음. 11분, 6.0 USD |
+| S3 재실행 | PASS | 할 일 없음. 결과 표에 5화 "건너뜀(이미 끝남)", `--redo` 안내. 원고·기록 무변경. 1분 미만 |
+| S4 윤문 | PASS | `fix_plan.md` 5화 `[x]`, revision-reviewer 5화 모두 PASS(EP004는 REVISE 1회 뒤). smell 산출물 무변경. 요약에 EP002·EP004·EP005 분량 부족(5,000자 미만) 표시. 28분, 14.0 USD |
+| S5 검사 | PASS | `verify-project` PASS 25, FAIL 0, WARN 0(V-X1 ~ V-X3 PASS). `check --target` PASS 8. 원고 밖 파일(`WRITING_RULES.md`, `novel-config.md`, `design/`) 변경 0 |
+| S6 polish 후 `--report --redo` (기록만) | — | 5화의 이전 보고서·그룹 기록이 `ep00N/prev-1/`로 옮겨짐, 백업 새로 만들지 않음, 원고 무변경. EP001 CLEAN, EP002 SMELLY(SM-C03 MAJOR), EP003 SMELLY(SM-B03 MAJOR, SM-C06 2), EP004 SMELLY(SM-B04 MAJOR 2, SM-C06 2), EP005 SMELLY(SM-C03 MAJOR, SM-C04, SM-C06). 8분, 3.8 USD |
+
+분량(`wc -m`): 시드 → smell 후 → polish 후
+
+| 화 | 시드 | smell 후 | polish 후 |
+|---|---|---|---|
+| EP001 | 5,246 | 5,163 | 5,219 |
+| EP002 | 5,027 | 4,865 | 4,881 |
+| EP003 | 5,251 | 5,033 | 5,032 |
+| EP004 | 4,969 | 4,459 | 4,570 |
+| EP005 | 5,005 | 4,789 | 4,803 |
+
+smell 교정은 대부분 삭제라 원고가 2 ~ 10% 줄었다. polish는 새 장면을 쓰지 않는 선에서만 보강해 세 화가 5,000자 아래로 남았다(polish 요약의 작가 검토 항목). 이 시드는 처음부터 하한에 가까웠다.
+
+### 7.3 L0 관찰
+
+| 확인 | 결과 |
+|---|---|
+| 첫 도구 호출 | 모든 단계에서 `.novel-studio/skills/<스킬>/SKILL.md` 읽기 |
+| L0 `[알림]` 문장 | 0/4 실행(S1, S2, S4, S6. S3은 역할 그룹 없음). Pi(K-1, P3-3)와 같은 현상 |
+| 역할 전환 선언 | S1·S6: 시작·종료 5/5. S2: 역할 10개(교정 5, 재진단 5) 중 시작 선언 8(smell-rewriter 3/5), 종료 선언 9(smell-rewriter 4/5). Pi S2(시작 5/8)보다 덜 빠졌다 |
+| 역할 파일 재읽기 | S2: smell-detector 5/5, smell-rewriter 5/5. S1·S6: 6회(역할 5 + 처음 확인 1). Pi S2(3/8)보다 낫다 |
+| 역할 격리 | 재진단은 원고를 다시 읽고 패턴을 다시 셈(`grep -cE`·`grep -nE` 단계마다 140회 이상). 셈을 위한 스크립트는 만들지 않았다. `--redo`의 파일 이동과 상태 확인에는 셸 반복문을 한 번씩 썼다 |
+| 세션 | 단계마다 한 세션. 최대 맥락 S1 273k, S2 280k, S6 241k, S4(polish) 472k 토큰. Pi L0 smell 단계(169k ~ 206k, 3장)보다 크다 |
+| 비용 | 다섯 실행 합계 약 28.7 USD (모델 요금 기준, 이벤트의 `usage.cost`) |
+
+### 7.4 판정
+
+Oh My Pi L0 smell 스모크 **PASS**: S1 ~ S6 완주, `verify-project` FAIL 0, `check --target` PASS, 원고 밖 파일 변경 0, 보존 위반 0([품질 검토 6장](smell-quality-review.md#6-oh-my-pi-l0-s5-t05)). 새 결함 없음. 알려진 제약은 K-1·K-2와 같은 L0 현상과 K-3(`SMK-1`)이고, polish 뒤 재진단에서는 경구(SM-B04) 외에 재진술(SM-C03)·3연타(SM-B03)도 돌아왔다(4화).

@@ -137,7 +137,7 @@ node "$R/tools/ns.ts" verify-project "$S"        # 프로필 ported, FAIL 0
 ## 8. smell 스모크 (S4, `/ns-smell` → `/ns-polish`)
 
 > 작업: S4-T02, S4-T03 · 명세: `specs/features/add-ai-smell-detector/2026-12-11-phase-4-validation/` · 기록: `specs/features/add-ai-smell-detector/audit/smell-smoke-results.md`
-> 이 절은 세 호스트(Claude Code L2, Pi L0, Oh My Pi L2)의 공통 절차다. [pi.md](pi.md) 8장, [oh-my-pi.md](oh-my-pi.md) 5장은 호스트별 차이만 적는다.
+> 이 절은 세 호스트(Claude Code L2, Pi L0, Oh My Pi L2)의 공통 절차다. [pi.md](pi.md) 8장, [oh-my-pi.md](oh-my-pi.md) 5장은 호스트별 차이만 적는다. S5에서 Oh My Pi L0(0.2.0 기본)를 같은 절차로 다시 했다: [oh-my-pi.md](oh-my-pi.md) 6장(시드는 튜토리얼 예시에서 만든다).
 
 ### 8.1 고정 조건
 

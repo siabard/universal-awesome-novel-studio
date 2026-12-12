@@ -52,14 +52,16 @@ omp -p --mode json --session-id <id> "<명령>" > _logs/<단계>-turn1.jsonl
 |---|---|---|---|
 | O1 | `/` 자동완성에 `ns-` 이름이 스킬과 명령 파일로 **두 번** 보이는지, 고르면 어느 쪽이 실행되는지 | 샌드박스에서 `omp` 실행 후 `/ns-` 입력 | |
 
-## 5. smell 스모크 (S4, L2)
+## 5. smell 스모크 (S4, L2 선택)
+
+> 0.2.0부터 Oh My Pi 기본 수준은 L0다([ADR-0022](../../specs/features/add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)). 이 절은 S4에서 L2(당시 기본)로 한 기록이다. 지금 L2로 다시 하려면 `install --host oh-my-pi --level L2 --target .`로 설치한다. L0 기본 절차는 6장.
 
 > 작업: S4-T02, S4-T05 · 공통 절차: [claude-code.md](claude-code.md) 8장 (시드, 단계 S1 ~ S6, 기대 관찰, 사본). 이 절은 Oh My Pi의 차이만 적는다.
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | 실행 전 `omp --version` 기록 (S3 실측 19.4.11) |
-| 능력 수준 | L2 (기본). `install --host oh-my-pi --target .` |
+| 능력 수준 | L2 (S4 당시 기본, 지금은 `--level L2`로 선택) |
 | 샌드박스 | `~/novels/ns-sandbox/s4/oh-my-pi-L2/` |
 | 실행 | `omp -p --mode json "<명령>" > _logs/<단계>.jsonl` (단계마다 새 실행) |
 | 설치 파일 | `.omp/skills/ns-smell/SKILL.md`, `.omp/prompts/ns-smell.md` 포함 |
@@ -73,3 +75,36 @@ L2 관찰 (S1, S2에서):
 | 완료 판정 | 오케스트레이터가 보고서 첫 줄과 응답 파일을 확인한 뒤 다음 단계로 간다 |
 
 자동완성은 S3에서 확인했다(`ns-smell` 한 줄).
+
+## 6. smell 스모크 (S5, L0 기본)
+
+> 작업: S5-T05 · 공통 절차: [claude-code.md](claude-code.md) 8장 (단계 S1 ~ S6, 기대 관찰, 사본). 이 절은 Oh My Pi L0의 차이만 적는다. L0 관찰 항목은 [pi.md](pi.md) 8장과 같다.
+
+| 항목 | 값 |
+|---|---|
+| 호스트 | 실행 전 `omp --version` 기록 |
+| 능력 수준 | L0 (기본). `install --host oh-my-pi --target .` 뒤 `install.json`의 `level`이 `L0`인지 확인 |
+| 샌드박스 | `~/novels/ns-sandbox/s5/oh-my-pi-L0/` |
+| 시드 | `~/novels/ns-sandbox/s5/_seed/`: 저장소 `examples/mini-novel/tutorial-pi-L0/`에서 `MANIFEST.md`, `README.md`, `WRITING_RULES.md`를 빼고 [claude-code.md](claude-code.md) 8.2의 polish 산출물을 지운 사본. 목록은 `~/novels/ns-sandbox/s5/_seed.sha256` |
+| 실행 | `omp -p --mode json "<명령>" > _logs/<단계>.jsonl` (단계마다 새 실행) |
+| 사본 | `examples/mini-novel/_smoke/oh-my-pi-L0-smell/` |
+
+```sh
+SEED=~/novels/ns-sandbox/s5/_seed
+mkdir -p "$SEED"
+rsync -a --exclude=MANIFEST.md --exclude=README.md --exclude=WRITING_RULES.md "$R/examples/mini-novel/tutorial-pi-L0/" "$SEED/"
+cd "$SEED"
+rm -f revision/fix_plan.md revision/learnings.md revision/alive-tracker.md
+rm -f revision/_workspace/07_*.md revision/_workspace/08_*.md revision/_workspace/09_*.md
+rm -rf revision/_workspace/_status/polish-p* revision/_workspace/_replies/polish-p*
+find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > ../_seed.sha256
+```
+
+L0 관찰 (S1, S2, S6에서. [pi.md](pi.md) 8장과 같은 항목):
+
+| 확인 | 기대 |
+|---|---|
+| 저하 알림 | 스킬 시작 때 L0 저하 알림 문장(글자 그대로)을 한 번 출력하는가. 횟수를 기록한다 |
+| 역할 전환 | `[역할 시작] smell-detector (그룹 smell-detect-ep00N, attempt N)` → 역할 파일 읽기 → 보고서 쓰기 → `[역할 종료] smell-detector -> <출력 경로>`. smell-rewriter도 같다. 선언 수와 역할 파일 읽기 수를 역할 수와 비교한다 |
+| 역할 격리 | 재진단이 원고와 카탈로그를 다시 읽고 다시 세는가 |
+| 세션 | 단계마다 최대 맥락(이벤트의 토큰 수)을 기록한다 |
