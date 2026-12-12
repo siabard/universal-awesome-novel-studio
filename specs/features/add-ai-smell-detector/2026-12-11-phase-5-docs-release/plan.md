@@ -68,10 +68,10 @@ flowchart LR
 
 ## 5. CHANGELOG와 버전 (S5-T04, Q9, Q10)
 
-- [ ] 5.1 `CHANGELOG.md` `[0.2.0] - <날짜>` 절(Q9)과 링크 정의
-- [ ] 5.2 `package.json`·`package-lock.json` `0.2.0`, `npm run port`, 바뀐 파일이 D1 예외 4곳(+ `package-lock.json`)뿐인지 `git diff --stat`으로 확인
-- [ ] 5.3 `npm run verify` 통과(R3 포함)
-- [ ] 5.4 커밋: `chore(S5-T04): release 0.2.0`
+- [x] 5.1 `CHANGELOG.md` `[0.2.0] - <날짜>` 절(Q9)과 링크 정의
+- [x] 5.2 `package.json`·`package-lock.json` `0.2.0`, `npm run port`, 바뀐 파일이 D1 예외 4곳(+ `package-lock.json`)뿐인지 `git diff --stat`으로 확인
+- [x] 5.3 `npm run verify` 통과(R3 포함)
+- [x] 5.4 커밋: `chore(S5-T04): release 0.2.0`
 
 ## 6. Exit 확인
 

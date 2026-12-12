@@ -43,9 +43,9 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V4.1 | CHANGELOG | `CHANGELOG.md` | `[0.2.0] - <날짜>` 절이 Q9 구성을 갖고, 검증 범위 표가 S3·S4 기록과 같음 | |
-| V4.2 | 버전 일치 | `npm run check` R3 | `package.json`, `core/PORTED_FROM.md`, `port/upstream.lock.json`이 `0.2.0` | |
-| V4.3 | 버전 커밋 범위 | `git show --stat <release 커밋>` | `package.json`, `package-lock.json`, `core/PORTED_FROM.md`, `port/upstream.lock.json`, (CHANGELOG·명세) 외 변경 없음 | |
+| V4.1 | CHANGELOG | `CHANGELOG.md` | `[0.2.0] - <날짜>` 절이 Q9 구성을 갖고, 검증 범위 표가 S3·S4 기록과 같음 | PASS 2026-12-12. `[0.2.0] - 2026-12-12`: 원본 기준, 추가됨, 변경됨, 검증 범위(S3·S4·S5-T05), 알려진 제약, 출처, 링크 정의 |
+| V4.2 | 버전 일치 | `npm run check` R3 | `package.json`, `core/PORTED_FROM.md`, `port/upstream.lock.json`이 `0.2.0` | PASS 2026-12-12 (`npm run port` 갱신 2개 파일, R3 PASS) |
+| V4.3 | 버전 커밋 범위 | `git show --stat <release 커밋>` | `package.json`, `package-lock.json`, `core/PORTED_FROM.md`, `port/upstream.lock.json`, (CHANGELOG·명세) 외 변경 없음 | PASS 2026-12-12. 릴리스 커밋: 위 4개 + `CHANGELOG.md` + S5 명세·histories |
 
 ## V6. Oh My Pi 기본 수준 L0 (S5-T05)
 
