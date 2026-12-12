@@ -132,6 +132,11 @@ footer p{margin:.3rem 0}
         <p lang="ko">원본은 읽기 전용 git 서브모듈입니다. 업데이트되면 변환을 다시 돌리고, 변환이 원본 변경을 놓치면 파일:줄과 원인을 보고하며 실패합니다.</p>
         <p lang="en">The original is a read-only git submodule. On update the conversion runs again and fails with file:line and the cause if it would miss an upstream change.</p>
       </div>
+      <a class="card" href="docs/smell.md">
+        <h3 lang="ko">윤문 전 AI 냄새 제거 <code>/ns-smell</code></h3><h3 lang="en">AI smell removal <code>/ns-smell</code></h3>
+        <p lang="ko">0.2.0 확장 명령. 원고에서 AI가 쓴 글의 습관 30개 항목(어휘·상투구, 문장 구조, 톤, 구두점)을 진단하고, 백업을 남긴 뒤 짚은 줄만 고칩니다. 대사는 고치지 않습니다. 원본에 없는 명령이라 원본 명령은 그대로입니다. 지원 호스트: Pi, Oh My Pi. 카탈로그 출처: llm-smells(MIT).</p>
+        <p lang="en">0.2.0 extension command. Diagnoses 30 habits of AI-written prose (vocabulary and clichés, sentence structure, tone, punctuation), keeps a backup, and rewrites only the flagged lines. Dialogue is left alone. The original commands are unchanged. Supported hosts: Pi, Oh My Pi. Catalog source: llm-smells (MIT).</p>
+      </a>
     </div>
     <div class="flow" aria-label="data flow">
       <span>upstream/</span><b>-- ns port --&gt;</b><span>core/</span><b>-- ns install --host &lt;h&gt; --&gt;</b><span>&lt;novel&gt;/.novel-studio/</span>
@@ -146,15 +151,15 @@ footer p{margin:.3rem 0}
     <div class="table-wrap">
       <table>
         <thead>
-          <tr lang="ko"><th>호스트</th><th>등급</th><th>기본 수준</th><th>검증 범위</th><th>가이드</th></tr>
-          <tr lang="en"><th>Host</th><th>Tier</th><th>Default level</th><th>Verified</th><th>Guide</th></tr>
+          <tr lang="ko"><th>호스트</th><th>등급</th><th>기본 수준</th><th>검증 범위</th><th>AI 냄새 제거</th><th>가이드</th></tr>
+          <tr lang="en"><th>Host</th><th>Tier</th><th>Default level</th><th>Verified</th><th>AI smell removal</th><th>Guide</th></tr>
         </thead>
         <tbody>
-          <tr><td>Claude Code</td><td class="tier1">Tier 1</td><td>L2</td><td><span lang="ko">5화 완주, 원본 하네스와 비교</span><span lang="en">5 episodes end to end, compared with the original</span></td><td><a href="docs/hosts/claude-code.md">claude-code.md</a></td></tr>
-          <tr><td>Pi</td><td class="tier1">Tier 1</td><td>L0 <span lang="ko">(L2 선택)</span><span lang="en">(L2 optional)</span></td><td><span lang="ko">L0·L2 각각 5화 완주</span><span lang="en">5 episodes at L0 and at L2</span></td><td><a href="docs/hosts/pi.md">pi.md</a></td></tr>
-          <tr><td>Oh My Pi</td><td>Tier 2</td><td>L2</td><td><span lang="ko">축약 (기획 + 1화)</span><span lang="en">Reduced (planning + 1 episode)</span></td><td><a href="docs/hosts/oh-my-pi.md">oh-my-pi.md</a></td></tr>
-          <tr><td>Antigravity</td><td>Tier 2</td><td>L2</td><td><span lang="ko">축약</span><span lang="en">Reduced</span></td><td><a href="docs/hosts/README.md"><span lang="ko">호스트 비교</span><span lang="en">Comparison</span></a></td></tr>
-          <tr><td>Generic (AGENTS.md)</td><td>Tier 3</td><td>L0</td><td><span lang="ko">동작 보장 없음</span><span lang="en">Not guaranteed</span></td><td><a href="docs/hosts/README.md"><span lang="ko">호스트 비교</span><span lang="en">Comparison</span></a></td></tr>
+          <tr><td>Claude Code</td><td class="tier1">Tier 1</td><td>L2</td><td><span lang="ko">5화 완주, 원본 하네스와 비교</span><span lang="en">5 episodes end to end, compared with the original</span></td><td><span lang="ko">지원 대상 아님</span><span lang="en">Not supported</span></td><td><a href="docs/hosts/claude-code.md">claude-code.md</a></td></tr>
+          <tr><td>Pi</td><td class="tier1">Tier 1</td><td>L0 <span lang="ko">(L2 선택)</span><span lang="en">(L2 optional)</span></td><td><span lang="ko">L0·L2 각각 5화 완주</span><span lang="en">5 episodes at L0 and at L2</span></td><td><span lang="ko">지원 (L0)</span><span lang="en">Supported (L0)</span></td><td><a href="docs/hosts/pi.md">pi.md</a></td></tr>
+          <tr><td>Oh My Pi</td><td>Tier 2</td><td>L0 <span lang="ko">(L2 선택)</span><span lang="en">(L2 optional)</span></td><td><span lang="ko">축약 (기획 + 1화)</span><span lang="en">Reduced (planning + 1 episode)</span></td><td><span lang="ko">지원 (L0, L2)</span><span lang="en">Supported (L0, L2)</span></td><td><a href="docs/hosts/oh-my-pi.md">oh-my-pi.md</a></td></tr>
+          <tr><td>Antigravity</td><td>Tier 2</td><td>L2</td><td><span lang="ko">축약</span><span lang="en">Reduced</span></td><td><span lang="ko">미검증</span><span lang="en">Not verified</span></td><td><a href="docs/hosts/README.md"><span lang="ko">호스트 비교</span><span lang="en">Comparison</span></a></td></tr>
+          <tr><td>Generic (AGENTS.md)</td><td>Tier 3</td><td>L0</td><td><span lang="ko">동작 보장 없음</span><span lang="en">Not guaranteed</span></td><td><span lang="ko">미검증</span><span lang="en">Not verified</span></td><td><a href="docs/hosts/README.md"><span lang="ko">호스트 비교</span><span lang="en">Comparison</span></a></td></tr>
         </tbody>
       </table>
     </div>
@@ -202,11 +207,12 @@ cd "$D" &amp;&amp; pi</pre>
           <tr><td><code>/create</code></td><td><code>/ns-create</code></td><td><span lang="ko">에피소드 집필과 품질 검증</span><span lang="en">Episode writing with quality gates</span></td></tr>
           <tr><td><code>/polish</code> (<code>/lint</code>)</td><td><code>/ns-polish</code> (<code>/ns-lint</code>)</td><td><span lang="ko">16축 윤문</span><span lang="en">16-axis polishing</span></td></tr>
           <tr><td><code>/rewrite</code> (<code>/revise</code>)</td><td><code>/ns-rewrite</code> (<code>/ns-revise</code>)</td><td><span lang="ko">설정 변경에 맞춘 재작성</span><span lang="en">Rewrite after design changes</span></td></tr>
+          <tr><td><span lang="ko">확장 (원본에 없음)</span><span lang="en">Extension (not in the original)</span></td><td><code>/ns-smell</code></td><td><span lang="ko">윤문 전 AI 냄새 진단·교정 (Pi, Oh My Pi)</span><span lang="en">AI smell diagnosis and rewrite before polishing (Pi, Oh My Pi)</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:1rem" lang="ko">전체 12개 명령(<code>/ns-design</code>, <code>/ns-bootstrap</code>, <code>/ns-character</code>, <code>/ns-plot-hook</code> 포함)은 <a href="README_KO.md#원본-명령과-ns--명령">README_KO.md</a>에 있습니다.</p>
-    <p style="margin-top:1rem" lang="en">All 12 commands (including <code>/ns-design</code>, <code>/ns-bootstrap</code>, <code>/ns-character</code>, <code>/ns-plot-hook</code>) are listed in <a href="README.md#original-commands-and-ns--commands">README.md</a>.</p>
+    <p style="margin-top:1rem" lang="ko">전체 13개 명령(원본 대응 12개와 확장 <code>/ns-smell</code>. <code>/ns-design</code>, <code>/ns-bootstrap</code>, <code>/ns-character</code>, <code>/ns-plot-hook</code> 포함)은 <a href="README_KO.md#원본-명령과-ns--명령">README_KO.md</a>에 있습니다.</p>
+    <p style="margin-top:1rem" lang="en">All 13 commands (12 mapped from the original plus the extension <code>/ns-smell</code>, including <code>/ns-design</code>, <code>/ns-bootstrap</code>, <code>/ns-character</code>, <code>/ns-plot-hook</code>) are listed in <a href="README.md#original-commands-and-ns--commands">README.md</a>.</p>
   </div>
 </section>
 
@@ -216,9 +222,11 @@ cd "$D" &amp;&amp; pi</pre>
     <h2 lang="ko">더 읽을 거리</h2><h2 lang="en">Further reading (Korean)</h2>
     <div class="grid">
       <a class="card" href="docs/tutorial/mini-novel-5ep.md"><h3 lang="ko">튜토리얼</h3><h3 lang="en">Tutorial</h3><p lang="ko">Pi로 5화 미니 소설 만들기</p><p lang="en">Write a 5-episode mini novel with Pi</p></a>
+      <a class="card" href="docs/smell.md"><h3 lang="ko">AI 냄새 제거 가이드</h3><h3 lang="en">AI smell removal guide</h3><p lang="ko"><code>/ns-smell</code> 사용법, 되돌리기, 작품별 예외 규칙</p><p lang="en"><code>/ns-smell</code> usage, reverting, per-novel exceptions</p></a>
       <a class="card" href="docs/hosts/README.md"><h3 lang="ko">호스트 가이드</h3><h3 lang="en">Host guides</h3><p lang="ko">설치, 능력 수준, 웹 리서치, 알려진 제약</p><p lang="en">Install, capability levels, web research, known limitations</p></a>
       <a class="card" href="docs/upstream-sync.md"><h3 lang="ko">원본 업데이트 절차</h3><h3 lang="en">Upstream update procedure</h3><p lang="ko">유지보수자용</p><p lang="en">For maintainers</p></a>
-      <a class="card" href="specs/archive/2026-11-20-universal/mission.md"><h3 lang="ko">헌장</h3><h3 lang="en">Charter</h3><p lang="ko">목적, 원칙, 기술 결정, 로드맵</p><p lang="en">Mission, principles, technical decisions, roadmap</p></a>
+      <a class="card" href="specs/features/add-ai-smell-detector/mission.md"><h3 lang="ko">헌장 (0.2.0 AI 냄새 제거)</h3><h3 lang="en">Charter (0.2.0 AI smell removal)</h3><p lang="ko">목적, 원칙, 기술 결정, 로드맵</p><p lang="en">Mission, principles, technical decisions, roadmap</p></a>
+      <a class="card" href="specs/archive/2026-11-20-universal/mission.md"><h3 lang="ko">헌장 (v0.1.0)</h3><h3 lang="en">Charter (v0.1.0)</h3><p lang="ko">호스트 중립 포팅의 목적, 원칙, 기술 결정, 로드맵</p><p lang="en">Mission, principles, technical decisions and roadmap of the host-neutral port</p></a>
     </div>
   </div>
 </section>
@@ -229,6 +237,8 @@ cd "$D" &amp;&amp; pi</pre>
     <p lang="en">Original work: <a href="https://github.com/MJbae/awesome-novel-studio">Awesome Novel Studio (novel-studio)</a>, Copyright 2026 baemanjin, Apache License 2.0. The writing methodology belongs to the original.</p>
     <p lang="ko">이 프로젝트: Apache License 2.0 (<a href="LICENSE">LICENSE</a>, <a href="NOTICE">NOTICE</a>). 원본을 수정하지 않은 서브모듈로 포함하고, 변환 도구가 수정한 파생 파일을 배포합니다.</p>
     <p lang="en">This project: Apache License 2.0 (<a href="LICENSE">LICENSE</a>, <a href="NOTICE">NOTICE</a>). It includes the original as an unmodified submodule and distributes derived files modified by its conversion tools.</p>
+    <p lang="ko">AI 냄새 카탈로그: <a href="https://github.com/shitijkarsolia/llm-smells">llm-smells</a>, Copyright (c) 2026 shitijkarsolia, MIT License. 한국어 웹소설용으로 새로 썼고 영어 원문은 싣지 않습니다(<a href="extensions/PROVENANCE.md">PROVENANCE.md</a>, <a href="NOTICE">NOTICE</a>).</p>
+    <p lang="en">AI smell catalog: <a href="https://github.com/shitijkarsolia/llm-smells">llm-smells</a>, Copyright (c) 2026 shitijkarsolia, MIT License. Rewritten in Korean for web novels; the English text is not redistributed (<a href="extensions/PROVENANCE.md">PROVENANCE.md</a>, <a href="NOTICE">NOTICE</a>).</p>
   </div>
 </footer>
 

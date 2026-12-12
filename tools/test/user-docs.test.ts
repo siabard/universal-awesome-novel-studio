@@ -26,6 +26,7 @@ export const USER_DOCS = [
   'docs/hosts/pi.md',
   'docs/hosts/oh-my-pi.md',
   'docs/tutorial/mini-novel-5ep.md',
+  'docs/smell.md',
   'README.md',
   'README_KO.md',
 ];
@@ -34,6 +35,12 @@ export const USER_DOCS = [
 export const COMMAND_TABLE_DOCS: { file: string; heading: RegExp }[] = [
   { file: 'README.md', heading: /Original commands/ },
   { file: 'README_KO.md', heading: /원본 명령과/ },
+];
+
+/** 확장 명령 표(원본에 없는 ns- 명령)를 가진 문서와 표 제목 (S5 Q2) */
+export const EXTENSION_TABLE_DOCS: { file: string; heading: RegExp }[] = [
+  { file: 'README.md', heading: /Extension commands/ },
+  { file: 'README_KO.md', heading: /확장 명령/ },
 ];
 
 /** 호스트 표를 가진 문서와 표 제목 (D6) */
@@ -53,7 +60,7 @@ async function cliSpec(): Promise<CliSpec> {
 const read = (rel: string) => fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8');
 
 test('대상 문서가 모두 있다', () => {
-  const all = [...USER_DOCS, ...COMMAND_TABLE_DOCS.map((x) => x.file), ...HOST_TABLE_DOCS.map((x) => x.file)];
+  const all = [...USER_DOCS, ...COMMAND_TABLE_DOCS.map((x) => x.file), ...EXTENSION_TABLE_DOCS.map((x) => x.file), ...HOST_TABLE_DOCS.map((x) => x.file)];
   assert.deepEqual(all.filter((f) => !fs.existsSync(path.join(REPO_ROOT, f))), []);
 });
 
@@ -107,6 +114,22 @@ export function commandTableProblems(rows: string[][]): string[] {
   return out;
 }
 
+/** 확장 명령 표: ns 명령 집합 == 확장 스킬, 원본 명령(`/<이름>`) 칸이 없다 */
+export function extensionTableProblems(rows: string[][]): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const r of rows.slice(1)) {
+    const ns = r.map(stripCode).find((c) => /^\/ns-[a-z-]+$/.test(c.split(/\s/)[0]!));
+    if (!ns) continue;
+    const name = ns.split(/\s/)[0]!.slice('/ns-'.length);
+    seen.add(name);
+    if (r.some((c) => new RegExp(`(^|[\\s\`(])/${name}(?![\\w-])`).test(c))) out.push(`/ns-${name}: 원본 명령 칸이 있다(확장 명령은 원본에 없다)`);
+  }
+  for (const n of EXTENSION_SKILLS) if (!seen.has(n)) out.push(`/ns-${n} 행이 없다`);
+  for (const n of seen) if (!(EXTENSION_SKILLS as readonly string[]).includes(n)) out.push(`/ns-${n}는 확장 명령이 아니다`);
+  return out;
+}
+
 interface HostJson {
   id: string;
   tier: number;
@@ -149,6 +172,11 @@ test('README·호스트 비교 문서의 명령 대응표와 호스트 표가 �
     const rows = tableAfter(read(file), heading);
     if (!rows) bad.push(`${file}: 표를 찾지 못했다 (${heading})`);
     else for (const p of commandTableProblems(rows)) bad.push(`${file}: ${p}`);
+  }
+  for (const { file, heading } of EXTENSION_TABLE_DOCS) {
+    const rows = tableAfter(read(file), heading);
+    if (!rows) bad.push(`${file}: 표를 찾지 못했다 (${heading})`);
+    else for (const p of extensionTableProblems(rows)) bad.push(`${file}: ${p}`);
   }
   for (const { file, heading } of HOST_TABLE_DOCS) {
     const rows = tableAfter(read(file), heading);
@@ -195,6 +223,12 @@ test('위반 픽스처: 모르는 명령·옵션, 접두사 없는 이름, 표 �
   const bad = table.map((r) => (r[0]!.includes('`pi`') ? [r[0]!, r[1]!, 'L2', r[3]!] : r));
   assert.deepEqual(hostTableProblems(bad, hosts), [`pi: 기본 수준 L2 != ${pi.defaultLevel}`]);
   assert.deepEqual(hostTableProblems(table.filter((r) => !r[0]!.includes('`generic`')), hosts), ['generic 행이 없다']);
+
+  const ext = [['ns', '하는 일'], ...EXTENSION_SKILLS.map((n) => [`\`/ns-${n}\``, '설명'])];
+  assert.deepEqual(extensionTableProblems(ext), []);
+  assert.deepEqual(extensionTableProblems([ext[0]!]), EXTENSION_SKILLS.map((n) => `/ns-${n} 행이 없다`));
+  assert.deepEqual(extensionTableProblems([...ext, ['`/ns-polish`', '윤문']]), ['/ns-polish는 확장 명령이 아니다']);
+  assert.deepEqual(extensionTableProblems([['원본', 'ns'], ['`/smell`', '`/ns-smell`']]), ['/ns-smell: 원본 명령 칸이 있다(확장 명령은 원본에 없다)']);
 });
 
 // ---------------------------------------------------------------- 알려진 제약 이관 (Phase 5 D17, 부록 A, plan 4.6)
@@ -219,6 +253,8 @@ export const KNOWN_LIMITATIONS: Record<string, string[]> = {
   A2: ['docs/hosts/README.md'],
   'R-10': ['docs/upstream-sync.md'],
   'R-11': ['docs/upstream-sync.md'],
+  // S5-T02 (S4 K-3). K-1·K-2는 P3-3·PL0-2 행에 덧붙였고, K-4(SMK-2)는 사용자 문서에 싣지 않는다 (S5 D6)
+  'SMK-1': ['docs/smell.md', 'docs/hosts/pi.md', 'docs/hosts/oh-my-pi.md'],
 };
 
 test('P4 알려진 제약이 배정된 문서에 모두 있다 (D17, V4.3)', () => {
