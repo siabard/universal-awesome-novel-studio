@@ -27,6 +27,7 @@ export const USER_DOCS = [
   'docs/hosts/oh-my-pi.md',
   'docs/tutorial/mini-novel-5ep.md',
   'docs/smell.md',
+  'docs/upgrade.md',
   'README.md',
   'README_KO.md',
 ];

@@ -46,6 +46,8 @@ node "$NS/tools/ns.ts" install --host claude-code --target "$D" --switch-host
 node "$NS/tools/ns.ts" hosts                       # 지원 호스트와 기본 능력 수준
 ```
 
+0.1.0으로 설치한 작품을 0.2.0으로 올리려면 [업그레이드 가이드](docs/upgrade.md)를 본다.
+
 ## 원본 명령과 `ns-` 명령
 
 | 원본 명령 | 이 하네스 | 하는 일 |
@@ -124,6 +126,7 @@ node tools/ns.ts --help
 | [호스트 가이드](docs/hosts/README.md) | 호스트별 설치, 능력 수준, 웹 리서치, 알려진 제약 |
 | [원본 업데이트 절차](docs/upstream-sync.md) | 유지보수자용 |
 | [CHANGELOG.md](CHANGELOG.md) | 릴리스 기록 |
+| [업그레이드 가이드](docs/upgrade.md) | 0.1.0 설치본을 0.2.0으로 올리는 방법 |
 | [extensions/PROVENANCE.md](extensions/PROVENANCE.md) | AI 냄새 카탈로그의 출처(llm-smells)와 항목 대응 |
 | [specs/archive/2026-12-11-add-ai-smell-detector/mission.md](specs/archive/2026-12-11-add-ai-smell-detector/mission.md), [tech_stack.md](specs/archive/2026-12-11-add-ai-smell-detector/tech_stack.md), [roadmap.md](specs/archive/2026-12-11-add-ai-smell-detector/roadmap.md), [decisions/](specs/archive/2026-12-11-add-ai-smell-detector/decisions/README.md) | AI 냄새 제거 기능(0.2.0) 헌장: 목적, 기술 결정, 단계별 계획, 결정 근거(ADR-0016 ~ 0022) |
 | [specs/archive/2026-11-20-universal/mission.md](specs/archive/2026-11-20-universal/mission.md), [tech_stack.md](specs/archive/2026-11-20-universal/tech_stack.md), [roadmap.md](specs/archive/2026-11-20-universal/roadmap.md), [decisions/](specs/archive/2026-11-20-universal/decisions/README.md) | v0.1.0 헌장: 호스트 중립 포팅의 목적, 기술 결정, 단계별 계획, 결정 근거(ADR-0001 ~ 0015) |

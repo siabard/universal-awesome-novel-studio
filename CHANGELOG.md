@@ -32,6 +32,10 @@
 - 설치되는 명령: 원본 명령 10개 + 별칭 2개 + 확장 1개 = 13개(Pi·Oh My Pi 명령 파일 13개·스킬 11개, Claude Code 스킬 11개 + 별칭 명령 파일 2개, Antigravity 스킬 13개, Generic 스킬 11개). `AGENTS.md` 블록의 권장 순서에 `/ns-create` -> `/ns-smell` -> `/ns-polish`
 - README·랜딩 페이지의 저장소 구조·문서 표: 기능별 헌장 `specs/features/`와 이전 헌장 `specs/archive/`
 
+### 업그레이드
+
+- 0.1.0 설치본은 하네스 저장소를 0.2.0으로 바꾼 뒤 `ns update --target <소설 디렉토리>`로 올린다. smell 파일이 더해지고, 직접 고친 설치 파일은 `.new`로 보호되며, 능력 수준은 설치 때 값을 유지한다(Oh My Pi 0.1.0 설치본은 L2). `WRITING_RULES.md`의 AI 냄새 절은 직접 붙인다. 절차: [업그레이드 가이드](docs/upgrade.md)
+
 ### 검증 범위 (`/ns-smell`)
 
 | 호스트 | 범위 | 결과 |

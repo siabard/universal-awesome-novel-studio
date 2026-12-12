@@ -48,6 +48,8 @@ node "$NS/tools/ns.ts" install --host claude-code --target "$D" --switch-host
 node "$NS/tools/ns.ts" hosts                       # supported hosts and default levels
 ```
 
+To move a novel installed with 0.1.0 to 0.2.0, see the [upgrade guide (Korean)](docs/upgrade.md).
+
 The CLI prints its messages in Korean.
 
 ## Original commands and `ns-` commands
@@ -128,6 +130,7 @@ node tools/ns.ts --help
 | [Host guides](docs/hosts/README.md) | Installation, capability levels, web research, known limitations per host |
 | [Upstream update procedure](docs/upstream-sync.md) | For maintainers |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [Upgrade guide](docs/upgrade.md) | Moving a 0.1.0 install to 0.2.0 |
 | [extensions/PROVENANCE.md](extensions/PROVENANCE.md) | Source of the AI smell catalog (llm-smells) and item mapping |
 | [specs/archive/2026-12-11-add-ai-smell-detector/mission.md](specs/archive/2026-12-11-add-ai-smell-detector/mission.md), [tech_stack.md](specs/archive/2026-12-11-add-ai-smell-detector/tech_stack.md), [roadmap.md](specs/archive/2026-12-11-add-ai-smell-detector/roadmap.md), [decisions/](specs/archive/2026-12-11-add-ai-smell-detector/decisions/README.md) | Charter of the AI smell removal feature (0.2.0): goals, technical decisions, roadmap, decision records (ADR-0016 to 0022) |
 | [specs/archive/2026-11-20-universal/mission.md](specs/archive/2026-11-20-universal/mission.md), [tech_stack.md](specs/archive/2026-11-20-universal/tech_stack.md), [roadmap.md](specs/archive/2026-11-20-universal/roadmap.md), [decisions/](specs/archive/2026-11-20-universal/decisions/README.md) | v0.1.0 charter: goals, technical decisions, roadmap and decision records of the host-neutral port (ADR-0001 to 0015) |
