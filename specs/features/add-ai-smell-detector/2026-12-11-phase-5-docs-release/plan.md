@@ -83,8 +83,8 @@ flowchart LR
 
 ## 7. 병합과 태그 (S5-T04, Q11, D4)
 
-- [ ] 7.1 사용자 승인
-- [ ] 7.2 `feature/smell-phase-5-docs-release` → `feature/add-ai-smell-detector` fast-forward
-- [ ] 7.3 `feature/add-ai-smell-detector` → `master` fast-forward, `master`에서 `npm run verify`
-- [ ] 7.4 `master`에 주석 태그 `v0.2.0`. push 없음
-- [ ] 7.5 병합·태그 기록(`histories.md`, roadmap S5 Exit)을 `master` 위 커밋으로 남긴다(v0.1.0의 `4c74147`과 같은 방식)
+- [x] 7.1 사용자 승인 (2026-12-12)
+- [x] 7.2 `feature/smell-phase-5-docs-release` → `feature/add-ai-smell-detector` fast-forward (`adab2ca`. 로컬 기준 브랜치는 `origin/feature/add-ai-smell-detector`에서 만듦)
+- [x] 7.3 `feature/add-ai-smell-detector` → `master` fast-forward, `master`에서 `npm run verify` (`f504427` → `adab2ca`, verify 0)
+- [x] 7.4 `master`에 주석 태그 `v0.2.0`. push 없음 (태그 대상 `adab2ca`)
+- [x] 7.5 병합·태그 기록(`histories.md`, roadmap S5 Exit)을 `master` 위 커밋으로 남긴다(v0.1.0의 `4c74147`과 같은 방식)

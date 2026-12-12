@@ -335,3 +335,8 @@ feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 �
 - 결정(2026-12-12, S5-T02·T03): 호스트 표 세 곳(README 두 벌, `docs/hosts/README.md`)과 랜딩 페이지 호스트 표에 "AI 냄새 제거" 열을 더해 지원 범위(Pi, Oh My Pi 지원 / Claude Code 지원 대상 아님 / Antigravity·Generic 미검증)를 적었다. 호스트 표 검사는 등급·기본·최대 열 이름으로 찾으므로 영향이 없다. Oh My Pi 가이드에는 L0 관찰로 P3-3·PL0-2 행을 더했다(S5 Q7 조건: L0에서 같은 현상이 보이면 Oh My Pi 가이드에도 적는다).
 - 결과(2026-12-12, S5 Exit 6.1 ~ 6.4): `npm run verify` 통과(test 476/476, R1 ~ R11 PASS 11). 5개 호스트 `install` 후 `check --target` 모두 PASS 8, `install.json` 포크 버전 0.2.0(Oh My Pi 기본 L0). 금지 영역 diff는 `core/PORTED_FROM.md`, `port/upstream.lock.json`, `hosts/oh-my-pi/host.json` 각 1줄(D1 예외). roadmap S5-T01·T02·T03·T05 체크, T04는 병합·태그 뒤 체크. 머지 판정은 "머지 가능, 사용자 승인 대기"다.
 - 확인(2026-12-12): 이 작업 사본에는 로컬 `feature/add-ai-smell-detector` 브랜치가 없고 `origin/feature/add-ai-smell-detector`가 `4d0e4e9`(S5 기준)를 가리킨다. 로컬 `master`(= `origin/master`, `f504427`)는 기준 브랜치의 조상이라 fast-forward가 된다. 로컬·원격 모두 태그가 없다(`v0.1.0` 태그는 이전 작업 사본에만 있었다). 병합(plan 7.2)은 `origin/feature/add-ai-smell-detector`에서 로컬 기준 브랜치를 만든 뒤 fast-forward로 한다.
+
+## S5 병합
+
+- 지시(2026-12-12): 병합과 태그를 승인한다(plan 7.1).
+- 결과(2026-12-12): 로컬 `feature/add-ai-smell-detector`를 `origin/feature/add-ai-smell-detector`(`4d0e4e9`)에서 만들고 `feature/smell-phase-5-docs-release`를 fast-forward 병합했다(`adab2ca`). 이어 `master`를 `f504427`에서 `adab2ca`로 fast-forward했다. `master`에서 `npm run verify` 종료 코드 0(test 476/476, R1 ~ R11 PASS 11), 5개 호스트 `check --target` PASS 8, 서브모듈 `bb72065`. 주석 태그 `v0.2.0`을 `adab2ca`에 만들었다(메시지: 요약, 원본 기준, 추가·변경, smell 지원 호스트). push는 하지 않았다. 이 기록은 `master` 위 커밋으로 남긴다(v0.1.0의 `4c74147`과 같은 방식).

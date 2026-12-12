@@ -5,7 +5,7 @@
 > 가이드 문서: [mission.md](../mission.md) · [tech_stack.md](../tech_stack.md) 4장·9장 · [ADR-0018](../decisions/0018-smell-run-model.md), [ADR-0020](../decisions/0020-independent-from-polish-and-project-rules.md)
 > 이전 릴리스 방법: [이전 기능 Phase 5](../../../archive/2026-11-20-universal/2026-11-26-phase-5-docs-release/plan.md) (v0.1.0, 커밋 `21d87cd`, 태그 `v0.1.0`)
 > 관련 문서: [plan.md](plan.md) · [validation.md](validation.md)
-> 상태: **S5-T01 ~ T05 완료, 병합·태그 승인 대기** (2026-12-12). 결정 완료 (2026-12-11). Q5는 "Claude Code는 smell 지원 대상 아님"으로, Q1 ~ Q4·Q6 ~ Q12는 추천안으로 확정. 추가 결정: Oh My Pi 기본 수준 L0(D5, ADR-0022, S5-T05). 기록: [histories.md](../histories.md) "S5 결정사항".
+> 상태: **완료** (2026-12-12). S5-T01 ~ T05 완료, 사용자 승인 뒤 `master` 병합(`adab2ca`)과 주석 태그 `v0.2.0`. 결정 완료 (2026-12-11). Q5는 "Claude Code는 smell 지원 대상 아님"으로, Q1 ~ Q4·Q6 ~ Q12는 추천안으로 확정. 추가 결정: Oh My Pi 기본 수준 L0(D5, ADR-0022, S5-T05). 기록: [histories.md](../histories.md) "S5 결정사항".
 
 ## 1. 목적
 

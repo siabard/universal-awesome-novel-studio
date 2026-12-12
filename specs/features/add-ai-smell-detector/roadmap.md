@@ -204,13 +204,13 @@ flowchart LR
   - DoD: 기본 설치가 L0로 렌더링된다. 기존 L2 설치본의 `update`는 설치 기록의 수준(L2)을 유지한다. Oh My Pi L0 smell 스모크가 PASS이고 보존 위반 0건이다.
   - 결과(2026-12-12): PASS. 시드는 S4 시드가 없어 `examples/mini-novel/tutorial-pi-L0/`로 새로 만들었다(`audit/smell-smoke-results.md` 7장)
   - 의존: S4 종료
-- [ ] **S5-T04** 릴리스 0.2.0
+- [x] **S5-T04** 릴리스 0.2.0
   - 산출물: `CHANGELOG.md` 0.2.0, `package.json` 버전, 기준 브랜치 -> `master` 병합, 주석 태그 `v0.2.0` (원격 push는 범위 밖)
   - DoD: `npm run verify`가 통과하고 Pi L0·Oh My Pi L0 스모크가 PASS다. 모든 문서 링크가 유효하다.
-  - 진행(2026-12-12): 릴리스 커밋 `64139d5`(CHANGELOG, 버전 0.2.0). 병합과 태그는 사용자 승인 뒤
+  - 결과(2026-12-12): 릴리스 커밋 `64139d5`(CHANGELOG, 버전 0.2.0). 사용자 승인 뒤 `master` fast-forward `adab2ca`, 주석 태그 `v0.2.0`. push 없음
   - 의존: S5-T02, S5-T03, S5-T05
 
-**Exit Criteria**: `master`에 병합하고 `v0.2.0` 태그를 만들었다.
+**Exit Criteria**: `master`에 병합하고 `v0.2.0` 태그를 만들었다. — 충족 (2026-12-12, `master` `adab2ca`, 태그 `v0.2.0`)
 
 ---
 
