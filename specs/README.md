@@ -6,10 +6,11 @@
 
 | 경로 | 내용 | 상태 |
 |---|---|---|
-| [features/add-ai-smell-detector/](features/add-ai-smell-detector/mission.md) | AI 냄새 제거 확장 `/ns-smell`: [mission](features/add-ai-smell-detector/mission.md) · [tech_stack](features/add-ai-smell-detector/tech_stack.md) · [roadmap](features/add-ai-smell-detector/roadmap.md) · [ADR 0016~](features/add-ai-smell-detector/decisions/README.md) | 진행 중 |
+| [archive/2026-12-11-add-ai-smell-detector/](archive/2026-12-11-add-ai-smell-detector/mission.md) | AI 냄새 제거 확장 `/ns-smell`: [mission](archive/2026-12-11-add-ai-smell-detector/mission.md) · [tech_stack](archive/2026-12-11-add-ai-smell-detector/tech_stack.md) · [roadmap](archive/2026-12-11-add-ai-smell-detector/roadmap.md) · [ADR 0016~0022](archive/2026-12-11-add-ai-smell-detector/decisions/README.md) · [audit](archive/2026-12-11-add-ai-smell-detector/audit/) | 완료(v0.2.0), 보관 |
 | [archive/2026-11-20-universal/](archive/2026-11-20-universal/mission.md) | 호스트 중립 변환기(v0.1.0): [mission](archive/2026-11-20-universal/mission.md) · [tech_stack](archive/2026-11-20-universal/tech_stack.md) · [roadmap](archive/2026-11-20-universal/roadmap.md) · [ADR 0001~0015](archive/2026-11-20-universal/decisions/README.md) · [audit](archive/2026-11-20-universal/audit/) | 완료, 보관 |
 
-- 새 기능은 `features/<기능>/`에 헌장을 두고, Phase 명세는 그 아래 `YYYY-MM-DD-phase-N-<이름>/`에 둔다.
+- 새 기능은 `features/<기능>/`에 헌장을 두고, Phase 명세는 그 아래 `YYYY-MM-DD-phase-N-<이름>/`에 둔다. 로드맵의 작업이 모두 끝나면 `archive/<헌장 시작일>-<기능>/`로 옮긴다. 지금 진행 중인 기능은 없다.
+- AI 냄새 제거 헌장은 2026-12-12 `features/add-ai-smell-detector/`에서 `archive/2026-12-11-add-ai-smell-detector/`로 옮겼다. 그 안의 문서와 커밋 메시지에 남은 `specs/features/add-ai-smell-detector/`는 새 경로로 읽는다.
 - ADR 번호는 기능이 바뀌어도 이어서 매긴다. 보관한 ADR은 대체하지 않는 한 유효하다.
 
 ## 옛 경로 대응

@@ -3,7 +3,7 @@
 `/ns-smell`은 한국어 웹소설 원고에서 AI가 쓴 글의 습관(어휘·상투구, 문장 구조, 톤, 구두점)을 진단하고 걷어 내는 확장 명령이다. 원본 하네스에는 없는 명령이고, 원본 명령의 동작은 바꾸지 않는다.
 
 > 지원 호스트: **Pi**(L0), **Oh My Pi**(L0 기본, L2 선택). Claude Code·Antigravity·Generic에도 설치되지만 smell 지원 대상이 아니거나 검증하지 않았다(10장).
-> 근거: [smell 스모크 결과](../specs/features/add-ai-smell-detector/audit/smell-smoke-results.md), [품질 검토](../specs/features/add-ai-smell-detector/audit/smell-quality-review.md), 실행 모델 [ADR-0018](../specs/features/add-ai-smell-detector/decisions/0018-smell-run-model.md), polish와의 관계 [ADR-0020](../specs/features/add-ai-smell-detector/decisions/0020-independent-from-polish-and-project-rules.md).
+> 근거: [smell 스모크 결과](../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-smoke-results.md), [품질 검토](../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-quality-review.md), 실행 모델 [ADR-0018](../specs/archive/2026-12-11-add-ai-smell-detector/decisions/0018-smell-run-model.md), polish와의 관계 [ADR-0020](../specs/archive/2026-12-11-add-ai-smell-detector/decisions/0020-independent-from-polish-and-project-rules.md).
 
 ## 1. 언제 쓰는가
 

@@ -22,7 +22,7 @@ AI 웹소설 창작 하네스 [MJbae/awesome-novel-studio](https://github.com/MJ
 | Antigravity (`antigravity`) | Tier 2 | L2 | L2 | 축약 | 미검증 (설치만 됨) | 없음 ([호스트 비교](docs/hosts/README.md)) |
 | Generic (`generic`) | Tier 3 | L0 | L0 | 동작 보장 없음 | 미검증 (설치만 됨) | 없음 ([호스트 비교](docs/hosts/README.md)) |
 
-Generic은 `AGENTS.md`와 `.agents/skills/`를 읽는 다른 에이전트(OpenCode 등)용 범용 설치다. Oh My Pi의 기본 수준은 0.2.0부터 L0다(0.1.0은 L2. `--level L2`로 고를 수 있고, 기존 설치본은 `update`해도 설치 때 수준을 유지한다). 실측 기록은 [v0.1.0 스모크 결과](specs/archive/2026-11-20-universal/audit/smoke-results.md)와 [smell 스모크 결과](specs/features/add-ai-smell-detector/audit/smell-smoke-results.md)에 있다.
+Generic은 `AGENTS.md`와 `.agents/skills/`를 읽는 다른 에이전트(OpenCode 등)용 범용 설치다. Oh My Pi의 기본 수준은 0.2.0부터 L0다(0.1.0은 L2. `--level L2`로 고를 수 있고, 기존 설치본은 `update`해도 설치 때 수준을 유지한다). 실측 기록은 [v0.1.0 스모크 결과](specs/archive/2026-11-20-universal/audit/smoke-results.md)와 [smell 스모크 결과](specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-smoke-results.md)에 있다.
 
 ## 빠른 시작
 
@@ -94,7 +94,7 @@ templates/                       설치 템플릿 (AGENTS.md 블록, WRITING_RUL
 tools/                           ns CLI (TypeScript, 런타임 의존 0) 와 테스트
 examples/mini-novel/             5화 골든 프로젝트, 기준선, 튜토리얼 예시
 docs/                            튜토리얼, 호스트 가이드, 원본 업데이트 절차, 스모크 체크리스트
-specs/                           기능별 헌장 features/<기능>/ (mission, tech_stack, roadmap, ADR, Phase 명세, 감사 기록), 이전 헌장 archive/
+specs/                           헌장(mission, tech_stack, roadmap, ADR, Phase 명세, 감사 기록): 진행 중인 기능은 features/<기능>/, 끝난 기능은 archive/
 ```
 
 데이터 흐름: `upstream/` --(`ns port`)--> `core/` --(`ns install --host <h>`, `extensions/`와 함께)--> `<소설 디렉토리>/.novel-studio/`
@@ -125,7 +125,7 @@ node tools/ns.ts --help
 | [원본 업데이트 절차](docs/upstream-sync.md) | 유지보수자용 |
 | [CHANGELOG.md](CHANGELOG.md) | 릴리스 기록 |
 | [extensions/PROVENANCE.md](extensions/PROVENANCE.md) | AI 냄새 카탈로그의 출처(llm-smells)와 항목 대응 |
-| [specs/features/add-ai-smell-detector/mission.md](specs/features/add-ai-smell-detector/mission.md), [tech_stack.md](specs/features/add-ai-smell-detector/tech_stack.md), [roadmap.md](specs/features/add-ai-smell-detector/roadmap.md), [decisions/](specs/features/add-ai-smell-detector/decisions/README.md) | AI 냄새 제거 기능(0.2.0) 헌장: 목적, 기술 결정, 단계별 계획, 결정 근거(ADR-0016 ~ 0022) |
+| [specs/archive/2026-12-11-add-ai-smell-detector/mission.md](specs/archive/2026-12-11-add-ai-smell-detector/mission.md), [tech_stack.md](specs/archive/2026-12-11-add-ai-smell-detector/tech_stack.md), [roadmap.md](specs/archive/2026-12-11-add-ai-smell-detector/roadmap.md), [decisions/](specs/archive/2026-12-11-add-ai-smell-detector/decisions/README.md) | AI 냄새 제거 기능(0.2.0) 헌장: 목적, 기술 결정, 단계별 계획, 결정 근거(ADR-0016 ~ 0022) |
 | [specs/archive/2026-11-20-universal/mission.md](specs/archive/2026-11-20-universal/mission.md), [tech_stack.md](specs/archive/2026-11-20-universal/tech_stack.md), [roadmap.md](specs/archive/2026-11-20-universal/roadmap.md), [decisions/](specs/archive/2026-11-20-universal/decisions/README.md) | v0.1.0 헌장: 호스트 중립 포팅의 목적, 기술 결정, 단계별 계획, 결정 근거(ADR-0001 ~ 0015) |
 
 ## 출처와 라이선스

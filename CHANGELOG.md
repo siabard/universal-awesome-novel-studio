@@ -28,7 +28,7 @@
 
 ### 변경됨
 
-- **Oh My Pi 기본 능력 수준 L2 → L0** ([ADR-0022](specs/features/add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)). 최대 수준은 L2 그대로이고 `install --level L2`로 고를 수 있다. 기존 설치본은 `update`해도 설치 기록의 수준을 유지한다
+- **Oh My Pi 기본 능력 수준 L2 → L0** ([ADR-0022](specs/archive/2026-12-11-add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)). 최대 수준은 L2 그대로이고 `install --level L2`로 고를 수 있다. 기존 설치본은 `update`해도 설치 기록의 수준을 유지한다
 - 설치되는 명령: 원본 명령 10개 + 별칭 2개 + 확장 1개 = 13개(Pi·Oh My Pi 명령 파일 13개·스킬 11개, Claude Code 스킬 11개 + 별칭 명령 파일 2개, Antigravity 스킬 13개, Generic 스킬 11개). `AGENTS.md` 블록의 권장 순서에 `/ns-create` -> `/ns-smell` -> `/ns-polish`
 - README·랜딩 페이지의 저장소 구조·문서 표: 기능별 헌장 `specs/features/`와 이전 헌장 `specs/archive/`
 
@@ -42,7 +42,7 @@
 | Claude Code 2.1.345 | S3: 로드·인자·자연어 트리거·실행 시작만 | 지원 대상 아님(원본 하네스가 Claude Code용) |
 | Antigravity, Generic | 렌더·설치 검사만 | 미검증 |
 
-기록: [smell 스모크 결과](specs/features/add-ai-smell-detector/audit/smell-smoke-results.md), [품질 검토](specs/features/add-ai-smell-detector/audit/smell-quality-review.md), [호스트 로드 확인](specs/features/add-ai-smell-detector/audit/smell-host-load.md)
+기록: [smell 스모크 결과](specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-smoke-results.md), [품질 검토](specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-quality-review.md), [호스트 로드 확인](specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-host-load.md)
 
 ### 알려진 제약
 

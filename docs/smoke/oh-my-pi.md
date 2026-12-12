@@ -54,7 +54,7 @@ omp -p --mode json --session-id <id> "<명령>" > _logs/<단계>-turn1.jsonl
 
 ## 5. smell 스모크 (S4, L2 선택)
 
-> 0.2.0부터 Oh My Pi 기본 수준은 L0다([ADR-0022](../../specs/features/add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)). 이 절은 S4에서 L2(당시 기본)로 한 기록이다. 지금 L2로 다시 하려면 `install --host oh-my-pi --level L2 --target .`로 설치한다. L0 기본 절차는 6장.
+> 0.2.0부터 Oh My Pi 기본 수준은 L0다([ADR-0022](../../specs/archive/2026-12-11-add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)). 이 절은 S4에서 L2(당시 기본)로 한 기록이다. 지금 L2로 다시 하려면 `install --host oh-my-pi --level L2 --target .`로 설치한다. L0 기본 절차는 6장.
 
 > 작업: S4-T02, S4-T05 · 공통 절차: [claude-code.md](claude-code.md) 8장 (시드, 단계 S1 ~ S6, 기대 관찰, 사본). 이 절은 Oh My Pi의 차이만 적는다.
 

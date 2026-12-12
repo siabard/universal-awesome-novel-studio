@@ -35,7 +35,7 @@ test('문서의 상대 링크와 앵커가 모두 실존한다 (D3, V2.1)', () =
     'docs/upstream-sync.md',
     'specs/README.md',
     'specs/archive/2026-11-20-universal/roadmap.md',
-    'specs/features/add-ai-smell-detector/roadmap.md',
+    'specs/archive/2026-12-11-add-ai-smell-detector/roadmap.md',
     'examples/mini-novel/tutorial-pi-L0/README.md',
     'extensions/PROVENANCE.md',
   ]) {

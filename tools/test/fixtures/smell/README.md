@@ -1,6 +1,6 @@
 # AI 냄새 패턴 픽스처
 
-S2-T06. 카탈로그(`extensions/skills/smell/references/smell-catalog.md`)의 `count`·`screen` 패턴을 고정한다. 원칙은 [픽스처 원천](../../../../specs/features/add-ai-smell-detector/audit/fixture-sources.md) 7장이다.
+S2-T06. 카탈로그(`extensions/skills/smell/references/smell-catalog.md`)의 `count`·`screen` 패턴을 고정한다. 원칙은 [픽스처 원천](../../../../specs/archive/2026-12-11-add-ai-smell-detector/audit/fixture-sources.md) 7장이다.
 
 ## 파일
 
@@ -32,4 +32,4 @@ S2-T06. 카탈로그(`extensions/skills/smell/references/smell-catalog.md`)의 `
 | `control-user.md` | Yeonho jang <siabard@gmail.com> | 사용자 제공 `sample.md` 전문 (2026-12-11) | 저작자가 이 저장소의 Apache-2.0 라이선스로 배포하는 데 동의 |
 
 - 대조문은 발췌한 문장을 고치지 않았다. 파일 머리 주석에 출처를 적었다. 테스트는 머리 주석을 셈에서 뺀다.
-- 저작권 판단 근거는 [픽스처 원천](../../../../specs/features/add-ai-smell-detector/audit/fixture-sources.md) 1 ~ 2장이다.
+- 저작권 판단 근거는 [픽스처 원천](../../../../specs/archive/2026-12-11-add-ai-smell-detector/audit/fixture-sources.md) 1 ~ 2장이다.

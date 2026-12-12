@@ -1,8 +1,8 @@
 # 호스트 가이드: Oh My Pi
 
 > 등급: **Tier 2**. **기획·설계·집필 경로의 검증 범위는 축약 스모크다**: 0.1.0(기본 L2)에서 기획(`/ns-propose`)과, Claude Code 실행의 설계 산출물 위에서 1화 집필(`/ns-create EP001`)·윤문(`/ns-polish EP001`)만 실행했다. 실측: Oh My Pi 19.1.1 (2026-11-24, 2026-11-26 버전 같음). AI 냄새 제거(`/ns-smell`)는 L0·L2 각각 5화 윤문까지 완주했다(9장).
-> 0.2.0부터 **기본 능력 수준은 L0**다([ADR-0022](../../specs/features/add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)). L2는 `--level L2`로 고른다(4.2).
-> 근거: [smoke-results.md 4장](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#4-oh-my-pi-l2-tier-2-축약), [smell-smoke-results.md](../../specs/features/add-ai-smell-detector/audit/smell-smoke-results.md), [docs/smoke/oh-my-pi.md](../smoke/oh-my-pi.md), [p3-host-load.md](../../specs/archive/2026-11-20-universal/audit/p3-host-load.md). 다른 호스트: [호스트 비교](README.md)
+> 0.2.0부터 **기본 능력 수준은 L0**다([ADR-0022](../../specs/archive/2026-12-11-add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)). L2는 `--level L2`로 고른다(4.2).
+> 근거: [smoke-results.md 4장](../../specs/archive/2026-11-20-universal/audit/smoke-results.md#4-oh-my-pi-l2-tier-2-축약), [smell-smoke-results.md](../../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-smoke-results.md), [docs/smoke/oh-my-pi.md](../smoke/oh-my-pi.md), [p3-host-load.md](../../specs/archive/2026-11-20-universal/audit/p3-host-load.md). 다른 호스트: [호스트 비교](README.md)
 
 ## 1. 요약
 
@@ -121,7 +121,7 @@ node "$NS/tools/ns.ts" install --host pi --target "$D" --switch-host
 | `verify-project` | PASS 25, FAIL 0 | PASS 25, FAIL 0 |
 | polish 뒤 `--report --redo` | 4화 다시 `SMELLY`(SM-C03, SM-B04, SM-B03) | 3화 다시 `SMELLY`(SM-B04 등) |
 
-근거: [smell 스모크 결과](../../specs/features/add-ai-smell-detector/audit/smell-smoke-results.md), [품질 검토](../../specs/features/add-ai-smell-detector/audit/smell-quality-review.md). 예시 산출물: [L0](../../examples/mini-novel/_smoke/oh-my-pi-L0-smell/MANIFEST.md), [L2](../../examples/mini-novel/_smoke/oh-my-pi-L2-smell/MANIFEST.md).
+근거: [smell 스모크 결과](../../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-smoke-results.md), [품질 검토](../../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-quality-review.md). 예시 산출물: [L0](../../examples/mini-novel/_smoke/oh-my-pi-L0-smell/MANIFEST.md), [L2](../../examples/mini-novel/_smoke/oh-my-pi-L2-smell/MANIFEST.md).
 
 - L0에서는 저하 알림과 일부 역할 선언이 빠질 수 있다(7장 P3-3, PL0-2). 진행은 `smell_plan.md`와 `ep{NNN}/` 보고서로 확인한다.
 - L2에서는 진단·교정 역할이 `task` 작업 하나씩으로 돌고 `wait`로 기다린다(S4).

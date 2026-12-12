@@ -29,7 +29,7 @@ test('카탈로그: 30개 항목, 범주·방식·등급 수 (V1.1)', () => {
 
 /** 명세 7장 표의 행 (`\|`는 칸 안의 `|`) */
 function specRows(): Record<string, string>[] {
-  const spec = fs.readFileSync(path.join(REPO_ROOT, 'specs/features/add-ai-smell-detector/audit/smell-catalog-spec.md'), 'utf8');
+  const spec = fs.readFileSync(path.join(REPO_ROOT, 'specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-catalog-spec.md'), 'utf8');
   const sec = spec.split('## 7. 항목')[1]!.split('## 8.')[0]!;
   const keys = ['id', 'name', 'grade', 'method', 'pattern', 'crit', 'sample', 'source', 'axis', 'conflict', 'judge', 'fix'];
   return sec

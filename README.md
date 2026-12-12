@@ -24,7 +24,7 @@ A **converter that lets the AI web novel writing harness [MJbae/awesome-novel-st
 | Antigravity (`antigravity`) | Tier 2 | L2 | L2 | Reduced run | Not verified (installed only) | none ([host comparison](docs/hosts/README.md)) |
 | Generic (`generic`) | Tier 3 | L0 | L0 | Not guaranteed | Not verified (installed only) | none ([host comparison](docs/hosts/README.md)) |
 
-Generic is a general install for other agents that read `AGENTS.md` and `.agents/skills/` (OpenCode etc.). The Oh My Pi default level is L0 from 0.2.0 (L2 in 0.1.0; choose it with `--level L2`, and existing installs keep their recorded level on `update`). Test records: [v0.1.0 smoke results](specs/archive/2026-11-20-universal/audit/smoke-results.md) and [smell smoke results](specs/features/add-ai-smell-detector/audit/smell-smoke-results.md).
+Generic is a general install for other agents that read `AGENTS.md` and `.agents/skills/` (OpenCode etc.). The Oh My Pi default level is L0 from 0.2.0 (L2 in 0.1.0; choose it with `--level L2`, and existing installs keep their recorded level on `update`). Test records: [v0.1.0 smoke results](specs/archive/2026-11-20-universal/audit/smoke-results.md) and [smell smoke results](specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-smoke-results.md).
 
 ## Quick start
 
@@ -98,7 +98,7 @@ templates/                       install templates (AGENTS.md block, WRITING_RUL
 tools/                           ns CLI (TypeScript, zero runtime dependencies) and tests
 examples/mini-novel/             5-episode golden project, baseline, tutorial example
 docs/                            tutorial, host guides, upstream update procedure, smoke checklists
-specs/                           per-feature charters in features/<feature>/ (mission, tech_stack, roadmap, ADR, phase specs, audit records); earlier charter in archive/
+specs/                           charters (mission, tech_stack, roadmap, ADR, phase specs, audit records): in-progress features in features/<feature>/, finished ones in archive/
 ```
 
 Data flow: `upstream/` --(`ns port`)--> `core/` --(`ns install --host <h>`, together with `extensions/`)--> `<novel directory>/.novel-studio/`
@@ -129,7 +129,7 @@ node tools/ns.ts --help
 | [Upstream update procedure](docs/upstream-sync.md) | For maintainers |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [extensions/PROVENANCE.md](extensions/PROVENANCE.md) | Source of the AI smell catalog (llm-smells) and item mapping |
-| [specs/features/add-ai-smell-detector/mission.md](specs/features/add-ai-smell-detector/mission.md), [tech_stack.md](specs/features/add-ai-smell-detector/tech_stack.md), [roadmap.md](specs/features/add-ai-smell-detector/roadmap.md), [decisions/](specs/features/add-ai-smell-detector/decisions/README.md) | Charter of the AI smell removal feature (0.2.0): goals, technical decisions, roadmap, decision records (ADR-0016 to 0022) |
+| [specs/archive/2026-12-11-add-ai-smell-detector/mission.md](specs/archive/2026-12-11-add-ai-smell-detector/mission.md), [tech_stack.md](specs/archive/2026-12-11-add-ai-smell-detector/tech_stack.md), [roadmap.md](specs/archive/2026-12-11-add-ai-smell-detector/roadmap.md), [decisions/](specs/archive/2026-12-11-add-ai-smell-detector/decisions/README.md) | Charter of the AI smell removal feature (0.2.0): goals, technical decisions, roadmap, decision records (ADR-0016 to 0022) |
 | [specs/archive/2026-11-20-universal/mission.md](specs/archive/2026-11-20-universal/mission.md), [tech_stack.md](specs/archive/2026-11-20-universal/tech_stack.md), [roadmap.md](specs/archive/2026-11-20-universal/roadmap.md), [decisions/](specs/archive/2026-11-20-universal/decisions/README.md) | v0.1.0 charter: goals, technical decisions, roadmap and decision records of the host-neutral port (ADR-0001 to 0015) |
 
 ## Attribution and license

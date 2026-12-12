@@ -3,7 +3,7 @@
 작품: 「동백꽃」 (1936)
 판본: 위키문헌 현대 표기 전사본 https://ko.wikisource.org/w/index.php?title=동백꽃&oldid=465103
 발췌: 본문 1 ~ 60줄. 문장은 고치지 않았다.
-라이선스: 저작재산권 보호기간 만료(저작자 1937년 사망, 위키문헌 틀 PD-old-70). 근거: specs/features/add-ai-smell-detector/audit/fixture-sources.md
+라이선스: 저작재산권 보호기간 만료(저작자 1937년 사망, 위키문헌 틀 PD-old-70). 근거: specs/archive/2026-12-11-add-ai-smell-detector/audit/fixture-sources.md
 -->
 오늘도 또 우리 수탉이 막 쫓기었다. 내가 점심을 먹고 나무를 하러 갈 양으로 나올 때이었다. 산으로 올라서려니까 등뒤에서 푸드득푸드득, 하고 닭의 횃소리가 야단이다. 깜짝 놀라서 고개를 돌려보니 아니나다르랴, 두 놈이 또 얼리었다.
 

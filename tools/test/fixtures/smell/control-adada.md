@@ -3,7 +3,7 @@
 작품: 「백치 아다다」 (1935)
 판본: 위키문헌 현대 표기 전사본 https://ko.wikisource.org/w/index.php?title=백치_아다다&oldid=290982
 발췌: 본문 1 ~ 60줄. 문장은 고치지 않았다.
-라이선스: 저작재산권 보호기간 만료(저작자 1961년 사망, 위키문헌 틀 PD-old-50). 근거: specs/features/add-ai-smell-detector/audit/fixture-sources.md
+라이선스: 저작재산권 보호기간 만료(저작자 1961년 사망, 위키문헌 틀 PD-old-50). 근거: specs/archive/2026-12-11-add-ai-smell-detector/audit/fixture-sources.md
 -->
 질그릇이 땅에 부딪치는 소리가 났다고 들렸는데 마당엔 아무도 없다. 부엌에 쥐가 들었나? 샛문을 열어 보려니까,
 

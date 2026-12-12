@@ -6,7 +6,7 @@
 
 - **처음이면 Pi(L0) 또는 Claude Code.** 둘 다 골든 경로(기획 -> 큰 설계 -> 작은 설계 -> 5화 집필 -> 윤문)를 끝까지 실측했다. Pi로 처음부터 따라 하려면 [5화 미니 소설 튜토리얼](../tutorial/mini-novel-5ep.md)을 본다.
 - Pi는 웹 검색 도구가 없어 리서치 자료를 직접 넣거나(수동 리서치) 검색 MCP 서버를 등록한다. Claude Code와 Oh My Pi는 내장 웹 검색이 있다.
-- 서브에이전트를 병렬로 쓰는 L2가 기본인 호스트(Claude Code, Antigravity)는 역할마다 맥락이 분리된다. Pi와 Oh My Pi의 기본 L0는 한 대화가 역할을 차례로 수행한다(결과 파일과 판정 기준은 같다). Oh My Pi는 0.2.0부터 기본이 L0이고, `--level L2`로 `task` 서브에이전트를 쓸 수 있다([ADR-0022](../../specs/features/add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)).
+- 서브에이전트를 병렬로 쓰는 L2가 기본인 호스트(Claude Code, Antigravity)는 역할마다 맥락이 분리된다. Pi와 Oh My Pi의 기본 L0는 한 대화가 역할을 차례로 수행한다(결과 파일과 판정 기준은 같다). Oh My Pi는 0.2.0부터 기본이 L0이고, `--level L2`로 `task` 서브에이전트를 쓸 수 있다([ADR-0022](../../specs/archive/2026-12-11-add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)).
 - **AI 냄새 제거(`/ns-smell`)를 쓰려면 Pi나 Oh My Pi.** 이 두 호스트만 smell 지원 대상이다([AI 냄새 제거 가이드](../smell.md)).
 
 ## 호스트 비교

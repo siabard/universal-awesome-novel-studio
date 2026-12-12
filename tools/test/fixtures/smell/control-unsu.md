@@ -3,7 +3,7 @@
 작품: 「운수 좋은 날」 (1924)
 판본: 위키문헌 현대 표기 전사본 https://ko.wikisource.org/w/index.php?title=운수_좋은_날&oldid=468924
 발췌: 본문 3 ~ 61줄. 문장은 고치지 않았다.
-라이선스: 저작재산권 보호기간 만료(저작자 1943년 사망, 위키문헌 틀 PD-old-50). 근거: specs/features/add-ai-smell-detector/audit/fixture-sources.md
+라이선스: 저작재산권 보호기간 만료(저작자 1943년 사망, 위키문헌 틀 PD-old-50). 근거: specs/archive/2026-12-11-add-ai-smell-detector/audit/fixture-sources.md
 -->
 새침하게 흐린 품이 눈이 올 듯하더니 눈은 아니 오고 얼다가 만 비가 추적추적 내리었다.
 

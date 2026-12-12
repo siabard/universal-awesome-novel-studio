@@ -276,7 +276,7 @@ pi
 - 대사는 고치지 않는다(캐릭터 보이스가 정본). 원고 밖의 파일(`WRITING_RULES.md`, 설계 문서)도 고치지 않는다.
 - 묻는 질문은 없다. 화마다 판정 한 줄이 나오고, 끝에 결과 표(대상, 판정, 남은 검출, 백업)와 "다음 단계는 `/ns-polish`다" 안내가 나온다.
 
-기대 관찰(S4 Pi L0 실측, 다른 5화 원고, [스모크 결과](../../specs/features/add-ai-smell-detector/audit/smell-smoke-results.md#3-pi-l0)): 진단만 7분, 4화 `SMELLY`·1화 `CLEAN`. 본 실행 5분, `SMELLY` 4화를 교정 1회로 모두 `CLEAN`으로 바꿨고 바뀐 문단은 15개였다. 진행 기록 `revision/_workspace/smell/smell_plan.md`는 이렇게 끝난다:
+기대 관찰(S4 Pi L0 실측, 다른 5화 원고, [스모크 결과](../../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-smoke-results.md#3-pi-l0)): 진단만 7분, 4화 `SMELLY`·1화 `CLEAN`. 본 실행 5분, `SMELLY` 4화를 교정 1회로 모두 `CLEAN`으로 바꿨고 바뀐 문단은 15개였다. 진행 기록 `revision/_workspace/smell/smell_plan.md`는 이렇게 끝난다:
 
 ```markdown
 - [x] EP001 CLEAN (attempt 2, backup ep001.r1.md)

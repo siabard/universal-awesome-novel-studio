@@ -15,11 +15,11 @@
 
 ### 수용 방식
 
-[ADR-0017](../specs/features/add-ai-smell-detector/decisions/0017-llm-smells-korean-catalog.md)을 따른다.
+[ADR-0017](../specs/archive/2026-12-11-add-ai-smell-detector/decisions/0017-llm-smells-korean-catalog.md)을 따른다.
 
 - 영어 원문을 저장소에 넣지 않는다. 원천 항목을 한국어 웹소설 원고 기준으로 다시 판정해 한국어 카탈로그를 직접 쓴다.
-- 원천 항목과 카탈로그 항목의 대응은 [`llm-smells-mapping.md`](../specs/features/add-ai-smell-detector/audit/llm-smells-mapping.md)에 고정한다. 기준 커밋을 바꾸면 대응표를 다시 만든다.
-- 카탈로그 명세는 [`smell-catalog-spec.md`](../specs/features/add-ai-smell-detector/audit/smell-catalog-spec.md)에 있다.
+- 원천 항목과 카탈로그 항목의 대응은 [`llm-smells-mapping.md`](../specs/archive/2026-12-11-add-ai-smell-detector/audit/llm-smells-mapping.md)에 고정한다. 기준 커밋을 바꾸면 대응표를 다시 만든다.
+- 카탈로그 명세는 [`smell-catalog-spec.md`](../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-catalog-spec.md)에 있다.
 
 ### 대응표 요약
 
@@ -40,7 +40,7 @@
 
 ### 원천 ID → 카탈로그 항목
 
-카탈로그(`skills/smell/references/smell-catalog.md`) 항목의 "출처" 필드에서 괄호 밖 원천 ID가 이 표에 있어야 하고, 표의 항목 ID는 카탈로그에 있어야 한다(`ns check` R11). 통합 행(괄호 안)은 대상 행을 따른다. `S-…`는 원천 `SKILL.md` 체크리스트, `D-…`는 원천 디렉토리 표 행, `N..`은 이 저장소가 S0 감사에서 더한 후보(원천에 없음)다. 원천 ID 규칙은 [대응표](../specs/features/add-ai-smell-detector/audit/llm-smells-mapping.md) 1장, 이 표의 근거는 [카탈로그 명세](../specs/features/add-ai-smell-detector/audit/smell-catalog-spec.md) 8장이다.
+카탈로그(`skills/smell/references/smell-catalog.md`) 항목의 "출처" 필드에서 괄호 밖 원천 ID가 이 표에 있어야 하고, 표의 항목 ID는 카탈로그에 있어야 한다(`ns check` R11). 통합 행(괄호 안)은 대상 행을 따른다. `S-…`는 원천 `SKILL.md` 체크리스트, `D-…`는 원천 디렉토리 표 행, `N..`은 이 저장소가 S0 감사에서 더한 후보(원천에 없음)다. 원천 ID 규칙은 [대응표](../specs/archive/2026-12-11-add-ai-smell-detector/audit/llm-smells-mapping.md) 1장, 이 표의 근거는 [카탈로그 명세](../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-catalog-spec.md) 8장이다.
 
 | 원천 ID | 처리 | 항목 |
 |---|---|---|

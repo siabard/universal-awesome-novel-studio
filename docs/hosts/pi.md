@@ -208,12 +208,12 @@ node "$NS/tools/ns.ts" install --host claude-code --target "$D" --switch-host   
 /ns-polish EP001-EP005
 ```
 
-S4 실측 (Pi 1.7.0, 모델 `anthropic/claude-opus-5-5`, L0, 0.1.0 Claude Code 스모크로 쓴 5화 원고(화당 약 7,500자), [스모크 결과 3장](../../specs/features/add-ai-smell-detector/audit/smell-smoke-results.md#3-pi-l0)):
+S4 실측 (Pi 1.7.0, 모델 `anthropic/claude-opus-5-5`, L0, 0.1.0 Claude Code 스모크로 쓴 5화 원고(화당 약 7,500자), [스모크 결과 3장](../../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-smoke-results.md#3-pi-l0)):
 
 | 단계 | 결과 |
 |---|---|
 | `--report` | 4화 `SMELLY`, 1화 `CLEAN`. 원고 무변경. 7분 |
-| 본 실행 | 진단 1을 다시 하지 않고 이어 씀. `SMELLY` 4화를 교정 1회로 모두 `CLEAN`. 바뀐 문단 15개, 보존 위반 0([품질 검토](../../specs/features/add-ai-smell-detector/audit/smell-quality-review.md)). 5분 |
+| 본 실행 | 진단 1을 다시 하지 않고 이어 씀. `SMELLY` 4화를 교정 1회로 모두 `CLEAN`. 바뀐 문단 15개, 보존 위반 0([품질 검토](../../specs/archive/2026-12-11-add-ai-smell-detector/audit/smell-quality-review.md)). 5분 |
 | 인자 없이 다시 실행 | 할 일 없음 |
 | `/ns-polish EP001-EP005` | 5화 완주. smell 산출물은 그대로 |
 | `verify-project` | FAIL 0 (smell 규칙 V-X1 ~ V-X3 PASS) |

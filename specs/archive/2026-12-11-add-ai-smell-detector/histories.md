@@ -340,3 +340,9 @@ feature/add-ai-smell-detector 브랜치를 기준으로 새로운 브랜치를 �
 
 - 지시(2026-12-12): 병합과 태그를 승인한다(plan 7.1).
 - 결과(2026-12-12): 로컬 `feature/add-ai-smell-detector`를 `origin/feature/add-ai-smell-detector`(`4d0e4e9`)에서 만들고 `feature/smell-phase-5-docs-release`를 fast-forward 병합했다(`adab2ca`). 이어 `master`를 `f504427`에서 `adab2ca`로 fast-forward했다. `master`에서 `npm run verify` 종료 코드 0(test 476/476, R1 ~ R11 PASS 11), 5개 호스트 `check --target` PASS 8, 서브모듈 `bb72065`. 주석 태그 `v0.2.0`을 `adab2ca`에 만들었다(메시지: 요약, 원본 기준, 추가·변경, smell 지원 호스트). push는 하지 않았다. 이 기록은 `master` 위 커밋으로 남긴다(v0.1.0의 `4c74147`과 같은 방식).
+
+# 보관
+
+- 지시(2026-12-12): roadmap의 모든 작업이 끝났으면 `specs/features/add-ai-smell-detector/`를 `specs/archive/`로 옮긴다.
+- 확인(2026-12-12): S0 ~ S5의 작업과 Exit Criteria가 모두 체크되어 있다(S4-T03은 사용자 결정으로 뺌, 기록됨). S6은 범위 밖 백로그라 완료 대상이 아니다.
+- 결정(2026-12-12): 이전 헌장(`archive/2026-11-20-universal/`)처럼 헌장 시작일을 붙여 `specs/archive/2026-12-11-add-ai-smell-detector/`로 옮겼다(`git mv`). 빈 `specs/features/`는 지웠다. S0-T01과 같은 원칙으로 보관한 문서의 본문은 바꾸지 않았다. 문서 안의 `specs/features/add-ai-smell-detector/` 문자열은 `specs/README.md`의 안내대로 새 경로로 읽는다. 디렉토리 깊이가 같아 보관 문서 안의 상대 링크는 그대로 유효하다. 밖에서 이 헌장을 가리키는 링크와 경로(README 두 벌, `index.html`, CHANGELOG, `docs/`, `extensions/PROVENANCE.md`, 테스트와 smell 픽스처 머리 주석, `specs/README.md`)는 새 경로로 고쳤다.
