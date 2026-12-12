@@ -8,8 +8,8 @@
 | 항목 | 값 |
 |---|---|
 | 기본 능력 수준 | **L2** (Agent 도구의 범용 서브에이전트를 병렬로 호출). L1·L0로 낮출 수 있다 |
-| 스킬 | `.claude/skills/ns-<이름>/SKILL.md` 10개 (스킬 이름이 곧 명령) |
-| 명령 | `/ns-propose` 등 10개 + 별칭 `/ns-lint`, `/ns-revise`(`.claude/commands/`) |
+| 스킬 | `.claude/skills/ns-<이름>/SKILL.md` 11개 (스킬 이름이 곧 명령. 원본 명령 10개와 확장 `ns-smell`) |
+| 명령 | `/ns-propose` 등 11개 + 별칭 `/ns-lint`, `/ns-revise`(`.claude/commands/`) |
 | 컨텍스트 파일 | `CLAUDE.md` 블록(`@AGENTS.md` 한 줄) + `AGENTS.md` 블록. Claude Code는 `AGENTS.md`를 직접 읽지 않아 `CLAUDE.md`가 불러온다 |
 | 웹 검색·조회 | `WebSearch` 있음, 웹 조회 도구 없음 -> 리서치 모드 `search-only` (2.1.322·2.1.330 실측) |
 | 검증 범위 | L2로 골든 경로 5화 완주, `verify-project` PASS. 원본 하네스 기준선과 판정·산출물 구조 비교, `rewrite` 비교 |
@@ -24,7 +24,7 @@ node "$NS/tools/ns.ts" install --host claude-code --target "$D"
 node "$NS/tools/ns.ts" check --target "$D"       # 합계: PASS 8, FAIL 0
 ```
 
-생기는 파일: `.novel-studio/`, `.claude/skills/ns-*` 10개, `.claude/commands/ns-lint.md`·`ns-revise.md`, `CLAUDE.md`, `AGENTS.md`, `WRITING_RULES.md`. 역할을 Claude Code 서브에이전트로 등록하지 않으므로 `.claude/agents/`는 만들지 않는다(ADR-0014).
+생기는 파일: `.novel-studio/`, `.claude/skills/ns-*` 11개, `.claude/commands/ns-lint.md`·`ns-revise.md`, `CLAUDE.md`, `AGENTS.md`, `WRITING_RULES.md`. 역할을 Claude Code 서브에이전트로 등록하지 않으므로 `.claude/agents/`는 만들지 않는다(ADR-0014).
 
 **기존 `CLAUDE.md`가 있을 때** ([ADR-0013](../../specs/archive/2026-11-20-universal/decisions/0013-install-layout-single-host.md)):
 
@@ -33,7 +33,9 @@ node "$NS/tools/ns.ts" check --target "$D"       # 합계: PASS 8, FAIL 0
 
 ## 3. 처음 실행
 
-소설 디렉토리에서 `claude`를 실행하고 `/ns-`를 입력하면 12개가 보인다(P4 사용자 확인 U1). 명령 뒤에 인자를 붙인다: `/ns-create EP001-EP005`.
+소설 디렉토리에서 `claude`를 실행하고 `/ns-`를 입력하면 명령이 보인다. 0.2.0 설치 파일 기준 13개다(원본 명령 10개, 별칭 2개, 확장 `/ns-smell`). P4 사용자 확인 U1은 0.1.0의 12개였고, 0.2.0 자동완성 화면은 확인하지 않았다. 명령 뒤에 인자를 붙인다: `/ns-create EP001-EP005`.
+
+**`/ns-smell`은 설치되지만 이 하네스의 smell 지원 대상이 아니다.** 원본 하네스가 Claude Code용이라 Claude Code에서의 AI 냄새 제거는 검증하지 않았다. S3에서 스킬 로드, 인자 전달, 자연어 트리거, 실행 시작만 확인했고 5화 완주 스모크는 하지 않았다. smell은 [Pi](pi.md#9-ai-냄새-제거-ns-smell)나 [Oh My Pi](oh-my-pi.md#9-ai-냄새-제거-ns-smell)에서 쓴다([AI 냄새 제거 가이드](../smell.md)).
 
 ## 4. 능력 수준과 저하 동작
 

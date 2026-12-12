@@ -9,11 +9,11 @@
 |---|---|
 | 기본 능력 수준 | **L0** (서브에이전트 없이 Pi 한 대화가 역할을 차례로 수행). 최대 L2 |
 | L1·L2 | 선택 사항. 역할마다 `pi -p` 자식 프로세스를 띄운다(4장) |
-| 스킬 | `.pi/skills/ns-<이름>/SKILL.md` 10개 (본문은 `.novel-studio/skills/`를 가리키는 스텁) |
-| 명령 | `.pi/prompts/ns-<이름>.md` 12개 -> `/ns-propose` 등 명령 10개 + 별칭 `/ns-lint`, `/ns-revise`. `/skill:ns-<이름>`으로도 실행된다 |
+| 스킬 | `.pi/skills/ns-<이름>/SKILL.md` 11개 (본문은 `.novel-studio/skills/`를 가리키는 스텁) |
+| 명령 | `.pi/prompts/ns-<이름>.md` 13개 -> `/ns-propose` 등 원본 명령 10개 + 별칭 `/ns-lint`, `/ns-revise` + 확장 `/ns-smell`(9장). `/skill:ns-<이름>`으로도 실행된다 |
 | 컨텍스트 파일 | `AGENTS.md` (마커 블록 안에 하네스 안내) |
 | 웹 검색·조회 | 내장 도구 없음 -> 리서치 질문이 나온다(5장) |
-| 검증 범위 | L0·L2 각각 5화 완주(골든 경로), `verify-project` PASS |
+| 검증 범위 | L0·L2 각각 5화 완주(골든 경로), `verify-project` PASS. AI 냄새 제거(`/ns-smell`)는 L0로 5화 완주(9장) |
 
 ## 2. 설치
 
@@ -32,7 +32,7 @@ node "$NS/tools/ns.ts" check --target "$D"       # 합계: PASS 8, FAIL 0
 | 경로 | 내용 |
 |---|---|
 | `.novel-studio/` | 렌더링된 스킬·에이전트·프로토콜, `install.json`(설치 기록과 파일 해시) |
-| `.pi/skills/ns-*` (10개), `.pi/prompts/ns-*.md` (12개) | 스킬 스텁과 명령 파일 |
+| `.pi/skills/ns-*` (11개), `.pi/prompts/ns-*.md` (13개) | 스킬 스텁과 명령 파일 |
 | `AGENTS.md` | 마커 블록 `<!-- novel-studio:begin -->` ~ `end`. 블록 밖의 내용은 보존된다 |
 | `WRITING_RULES.md` | 집필 규칙 템플릿 (없을 때만 만든다. 설계 뒤 채운다) |
 
@@ -45,7 +45,7 @@ node "$NS/tools/ns.ts" check --target "$D"       # 합계: PASS 8, FAIL 0
 Pi는 신뢰하지 않은 디렉토리의 프로젝트 스킬(`.pi/skills/`)과 명령(`.pi/prompts/`)을 불러오지 않는다. `AGENTS.md`는 신뢰 없이도 읽힌다.
 
 1. 소설 디렉토리에서 `pi`를 실행하면 신뢰 확인 화면이 나온다. 승인한다(승인은 Pi 사용자 설정 `~/.pi/agent/trust.json`에 남는다).
-2. `/ns-`를 입력해 명령 12개가 보이는지 확인한다(P4 실측 U2: 승인 후 12개).
+2. `/ns-`를 입력해 명령 13개가 보이는지 확인한다(P4 실측 U2: 0.1.0에서 승인 후 12개. S3에서 `/ns-smell` 명령과 `skill:ns-smell` 스킬이 함께 보임을 확인).
 3. 한 번만 신뢰하고 실행하려면 `pi -a`를 쓴다.
 
 **주의 (PL2-2)**: 신뢰하기 전에 `/ns-propose ...`를 입력하면 명령이 아니라 평문으로 전달된다. P4에서는 모델이 신뢰 승인을 권하지 않고 그대로 웹소설 기획을 시작했다(하네스 절차 밖에서 진행됨). `/ns-`가 자동완성에 보이는지 먼저 확인한다.
@@ -173,8 +173,9 @@ node "$NS/tools/ns.ts" install --host claude-code --target "$D" --switch-host   
 
 | ID | 증상 | 원인 | 영향 | 대응 |
 |---|---|---|---|---|
-| P3-3 | L0 알림이 나오지 않거나 다른 말로 나온다 | 오케스트레이터가 스킬 머리의 알림을 자주 건너뛴다 | L0로 돈다는 사실을 모를 수 있다 | 4.1. 결과 파일·상태 파일로 확인 |
-| PL0-2 | L0에서 회차가 거듭되면 역할 파일 재읽기·역할 시작 선언이 빠진다 | 한 대화에서 역할을 연기하는 L0의 구조 | 역할 격리가 L2보다 약하다 | 회차 단위로 세션을 나눈다(4.1) |
+| P3-3 | L0 알림이 나오지 않거나 다른 말로 나온다 | 오케스트레이터가 스킬 머리의 알림을 자주 건너뛴다 | L0로 돈다는 사실을 모를 수 있다 | 4.1. 결과 파일·상태 파일로 확인. `/ns-smell`에서도 같다(S4: 4회 실행 중 0회) |
+| PL0-2 | L0에서 회차가 거듭되면 역할 파일 재읽기·역할 시작 선언이 빠진다 | 한 대화에서 역할을 연기하는 L0의 구조 | 역할 격리가 L2보다 약하다 | 회차 단위로 세션을 나눈다(4.1). `/ns-smell`에서도 같다(S4 본 실행: 역할 8개 중 시작 선언 5, 역할 파일 재읽기 3. 산출물 형식과 재진단 셈은 지켰다) |
+| SMK-1 | `/ns-polish`가 `/ns-smell`로 걷어 낸 습관(문단 끝 경구 SM-B04, 재진술 SM-C03 등)을 일부 다시 만든다 | polish 교정문이 새 문장을 쓴다. 두 명령은 서로의 산출물을 읽지 않는다 | S4: polish 뒤 5화 중 1화가 다시 `SMELLY` | polish 뒤 `/ns-smell EP001-EP005 --report --redo`로 확인([smell 가이드 8장](../smell.md#8-polish와의-관계)) |
 | PL2-1 | L2 자식 프로세스가 모델 이름 모호로 실패 | provider가 여럿 인증된 환경에서 `--model <id>` | 역할이 하나도 돌지 않는다 | `--model <provider>/<id>`로 설치(4.2). `.log` 확인 |
 | PL2-2 | 신뢰 전 `/ns-*` 입력이 평문으로 처리된다 | 신뢰 전에는 명령 파일을 불러오지 않는다 | 하네스 절차 밖에서 산출물이 만들어질 수 있다 | 3장. `/ns-` 자동완성 확인 후 시작 |
 | PL2-3 | 웹 검색 MCP의 검색이 차단된다 | P4에서 쓴 서버가 검색 결과 페이지를 읽는 방식이라 봇 차단에 걸렸다 | 리서치 출처가 좁아진다 | 다른 검색 서버 사용, 또는 수동 리서치(5장) |
@@ -196,3 +197,28 @@ node "$NS/tools/ns.ts" install --host claude-code --target "$D" --switch-host   
 | L2 실행을 멈추고 싶다 | `lsof -d cwd \| grep <소설 디렉토리>` | 찾은 `pi` 프로세스의 pid를 종료하고, 남은 프로세스가 없는지 다시 확인한 뒤 다시 시작한다. `pkill -f <명령줄>`은 잡지 못한다 |
 | 리서치 모드를 바꾸고 싶다 | `_workspace/00_research/_status.md` | 그 파일을 지우고 다음 리서치 단계에서 다시 답한다 |
 | 결과가 맞는지 모르겠다 | - | `node "$NS/tools/ns.ts" verify-project "$D"` (기본 5화, `--episodes N`) |
+
+## 9. AI 냄새 제거 (`/ns-smell`)
+
+윤문 전에 원고의 AI 문체 습관을 진단하고 걷어 내는 확장 명령이다. 쓰는 법은 [AI 냄새 제거 가이드](../smell.md)에 있다. Pi는 smell 지원 호스트이고 L0(기본)로 실측했다.
+
+```
+/ns-smell EP001-EP005 --report     ← 진단만
+/ns-smell EP001-EP005              ← 진단 → 교정 → 재진단
+/ns-polish EP001-EP005
+```
+
+S4 실측 (Pi 1.7.0, 모델 `anthropic/claude-opus-5-5`, L0, 0.1.0 Claude Code 스모크로 쓴 5화 원고(화당 약 7,500자), [스모크 결과 3장](../../specs/features/add-ai-smell-detector/audit/smell-smoke-results.md#3-pi-l0)):
+
+| 단계 | 결과 |
+|---|---|
+| `--report` | 4화 `SMELLY`, 1화 `CLEAN`. 원고 무변경. 7분 |
+| 본 실행 | 진단 1을 다시 하지 않고 이어 씀. `SMELLY` 4화를 교정 1회로 모두 `CLEAN`. 바뀐 문단 15개, 보존 위반 0([품질 검토](../../specs/features/add-ai-smell-detector/audit/smell-quality-review.md)). 5분 |
+| 인자 없이 다시 실행 | 할 일 없음 |
+| `/ns-polish EP001-EP005` | 5화 완주. smell 산출물은 그대로 |
+| `verify-project` | FAIL 0 (smell 규칙 V-X1 ~ V-X3 PASS) |
+
+- L0 알림과 역할 전환 선언은 이 명령에서도 빠질 수 있다(7장 P3-3, PL0-2). 진행은 `smell_plan.md`와 `ep{NNN}/` 보고서로 확인한다.
+- 단계마다 맥락이 17만 ~ 21만 토큰까지 쌓였다. 화가 많으면 `/ns-smell EP001-EP003`, 새 세션에서 `/ns-smell EP004-EP005`처럼 나눈다. 같은 명령을 다시 보내도 끝낸 화는 건너뛴다.
+- polish 뒤 냄새가 일부 돌아올 수 있다(7장 `SMK-1`).
+- 예시 산출물: [examples/mini-novel/_smoke/pi-L0-smell/](../../examples/mini-novel/_smoke/pi-L0-smell/MANIFEST.md)

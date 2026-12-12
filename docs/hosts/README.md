@@ -6,17 +6,18 @@
 
 - **처음이면 Pi(L0) 또는 Claude Code.** 둘 다 골든 경로(기획 -> 큰 설계 -> 작은 설계 -> 5화 집필 -> 윤문)를 끝까지 실측했다. Pi로 처음부터 따라 하려면 [5화 미니 소설 튜토리얼](../tutorial/mini-novel-5ep.md)을 본다.
 - Pi는 웹 검색 도구가 없어 리서치 자료를 직접 넣거나(수동 리서치) 검색 MCP 서버를 등록한다. Claude Code와 Oh My Pi는 내장 웹 검색이 있다.
-- 서브에이전트를 병렬로 쓰는 L2가 기본인 호스트(Claude Code, Oh My Pi)는 역할마다 맥락이 분리된다. Pi 기본 L0는 한 대화가 역할을 차례로 수행한다(결과 파일과 판정 기준은 같다).
+- 서브에이전트를 병렬로 쓰는 L2가 기본인 호스트(Claude Code, Antigravity)는 역할마다 맥락이 분리된다. Pi와 Oh My Pi의 기본 L0는 한 대화가 역할을 차례로 수행한다(결과 파일과 판정 기준은 같다). Oh My Pi는 0.2.0부터 기본이 L0이고, `--level L2`로 `task` 서브에이전트를 쓸 수 있다([ADR-0022](../../specs/features/add-ai-smell-detector/decisions/0022-oh-my-pi-default-level-l0.md)).
+- **AI 냄새 제거(`/ns-smell`)를 쓰려면 Pi나 Oh My Pi.** 이 두 호스트만 smell 지원 대상이다([AI 냄새 제거 가이드](../smell.md)).
 
 ## 호스트 비교
 
-| 호스트 | 등급 | 기본 수준 | 최대 수준 | 명령 | 웹 검색 | 검증 범위 | 가이드 |
-|---|---|---|---|---|---|---|---|
-| Claude Code (`claude-code`) | Tier 1 | L2 | L2 | 스킬 이름 `/ns-*` + 별칭 명령 파일 | `WebSearch` (조회 없음 -> `search-only`) | 5화 완주, 원본 기준선 비교 | [claude-code.md](claude-code.md) |
-| Pi (`pi`) | Tier 1 | L0 | L2 | 명령 파일 `.pi/prompts/` 12개 | 없음 -> 질문(수동 리서치 또는 MCP) | L0·L2 각각 5화 완주 | [pi.md](pi.md) |
-| Oh My Pi (`oh-my-pi`) | Tier 2 | L0 | L2 | 명령 파일 `.omp/prompts/` 12개 | `web_search` | 축약(기획 + 1화 집필·윤문) | [oh-my-pi.md](oh-my-pi.md) |
-| Antigravity (`antigravity`) | Tier 2 | L2 | L2 | 스킬 이름 + 별칭 스킬 | `search_web` | 축약(기획 + 1화 집필·윤문) | 없음 (아래) |
-| Generic (`generic`) | Tier 3 | L0 | L0 | 없음 (자연어로 요청) | 호스트에 따름 | 없음 (동작 보장 없음) | 없음 (아래) |
+| 호스트 | 등급 | 기본 수준 | 최대 수준 | 명령 | 웹 검색 | 검증 범위 | AI 냄새 제거 (`/ns-smell`) | 가이드 |
+|---|---|---|---|---|---|---|---|---|
+| Claude Code (`claude-code`) | Tier 1 | L2 | L2 | 스킬 이름 `/ns-*` 11개 + 별칭 명령 파일 2개 | `WebSearch` (조회 없음 -> `search-only`) | 5화 완주, 원본 기준선 비교 | 지원 대상 아님. 설치되고 로드·트리거만 확인(S3) | [claude-code.md](claude-code.md) |
+| Pi (`pi`) | Tier 1 | L0 | L2 | 명령 파일 `.pi/prompts/` 13개 | 없음 -> 질문(수동 리서치 또는 MCP) | L0·L2 각각 5화 완주 | 지원. L0 5화 완주(S4) | [pi.md](pi.md) |
+| Oh My Pi (`oh-my-pi`) | Tier 2 | L0 | L2 | 명령 파일 `.omp/prompts/` 13개 | `web_search` | 축약(기획 + 1화 집필·윤문, 0.1.0 L2) | 지원. L0 5화 완주(S5), L2 5화 완주(S4) | [oh-my-pi.md](oh-my-pi.md) |
+| Antigravity (`antigravity`) | Tier 2 | L2 | L2 | 스킬 이름 + 별칭 스킬 (합계 13개) | `search_web` | 축약(기획 + 1화 집필·윤문) | 미검증. 설치만 된다 | 없음 (아래) |
+| Generic (`generic`) | Tier 3 | L0 | L0 | 없음 (자연어로 요청, 스킬 11개) | 호스트에 따름 | 없음 (동작 보장 없음) | 미검증. 설치만 된다 | 없음 (아래) |
 
 - 설치 명령은 모두 같다: `node "$NS/tools/ns.ts" install --host <호스트> --target <소설 디렉토리>`. `NS`는 하네스 저장소 사본의 경로다. 지원 호스트 목록은 `node "$NS/tools/ns.ts" hosts`.
 - 한 소설 디렉토리에는 호스트 하나만 설치한다. 바꾸려면 `install --host <다른 호스트> --switch-host`. 원고·설계·`_workspace/`는 그대로다.

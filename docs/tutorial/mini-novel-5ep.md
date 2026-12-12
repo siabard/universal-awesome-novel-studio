@@ -9,7 +9,7 @@
 ## 0. 이 튜토리얼로 만드는 것
 
 - 장편(300화 규모)으로 **설계**하고, 그중 **처음 5화만 집필**한다. 기획과 설계는 원본 하네스 그대로 장편 기준이다. 5화는 무료 구간의 첫머리(프롤로그와 첫 아크 도입부)에 해당한다.
-- 결과물: 기획 제안서, 설계 문서 5종(부트스트랩, 캐릭터시트, 플롯훅가이드, 1~25화 세부 캐릭터시트·세부 플롯훅가이드), `novel-config.md`, 에피소드 5편(`episode/ep001.md` ~ `ep005.md`), 집필·윤문 판정 기록.
+- 결과물: 기획 제안서, 설계 문서 5종(부트스트랩, 캐릭터시트, 플롯훅가이드, 1~25화 세부 캐릭터시트·세부 플롯훅가이드), `novel-config.md`, 에피소드 5편(`episode/ep001.md` ~ `ep005.md`), 집필·윤문 판정 기록. 선택 단계(11장)를 하면 AI 냄새 진단·변경 보고서와 교정 전 원고 백업도 생긴다.
 - 입력(이 튜토리얼의 예): 장르 **회귀 + 전문가물**, 플랫폼 **문피아**, 컨셉 **"회귀한 지방 소도시 약사가 동네 약국을 살린다"**. 다른 작품을 쓰고 싶으면 바꿔도 된다. 그러면 화면과 결과가 예시와 달라진다.
 
 단계 지도:
@@ -21,6 +21,7 @@
 | 큰 설계 | `/ns-design-big` | 21분 | 컨셉 확인, 자료 넣기, `novel-config.md`·`WRITING_RULES.md` 확인 |
 | 작은 설계 | `/ns-design-small` | 19분 | 아크 개요 확인, 자료 넣기 |
 | 집필 | `/ns-create EP001-EP005` | 27분 | 기다린다 |
+| (선택) AI 냄새 제거 | `/ns-smell EP001-EP005` | 5 ~ 7분 (S4 실측) | 기다린다. 교정 결과를 볼지 정한다 |
 | 윤문 | `/ns-polish start` | 27분 | 기다린다 |
 
 P4 실측은 모델 `anthropic/claude-opus-5-5`(thinking medium)로 합계 약 1시간 40분, 비용 약 40 USD였다(모델·요금제에 따라 다르다). 따라 하기도 약 2시간이 걸렸다(부록). 리서치 자료를 준비하는 시간은 따로 든다(5장).
@@ -82,7 +83,7 @@ pi
 ```
 
 1. 처음 실행하면 이 디렉토리를 신뢰할지 묻는 화면이 나온다. **승인한다.** 신뢰하지 않으면 Pi가 하네스의 스킬과 명령을 불러오지 않는다.
-2. 입력란에 `/ns-`를 입력한다. `/ns-propose`, `/ns-design-big`, `/ns-design-small`, `/ns-create`, `/ns-polish` 등 **12개**가 보이면 준비가 끝났다.
+2. 입력란에 `/ns-`를 입력한다. `/ns-propose`, `/ns-design-big`, `/ns-design-small`, `/ns-create`, `/ns-polish`, `/ns-smell` 등 **13개**가 보이면 준비가 끝났다(0.1.0은 12개).
 
 - `/ns-` 명령이 안 보이면 [FAQ 1](#faq-1-ns--명령이-안-보인다)을 본다. 명령이 안 보이는 상태에서 `/ns-propose ...`를 입력하면 평문으로 처리되어 하네스 절차 없이 진행될 수 있다.
 - 신뢰를 남기지 않고 이번 실행만 허용하려면 `pi -a`로 실행한다.
@@ -100,7 +101,7 @@ pi
 [역할 종료] <role> -> <outputs 경로 목록>
 ```
 
-각 단계(5, 6, 9, 10, 11장)는 **새 세션**에서 시작하기를 권한다. Pi 입력란에 `/new`를 입력하거나(1.6.1), Pi를 끝내고 같은 디렉토리에서 다시 `pi`를 실행한다. 이전 단계의 결과는 파일로 남아 있다. 한 세션에서 여러 단계를 이어 해도 동작은 한다(따라 하기에서는 기획·큰 설계·작은 설계를 한 세션, 집필·윤문을 다른 세션에서 했다). 다만 맥락이 길어질수록 역할 격리가 약해진다.
+각 단계(5, 6, 9, 10, 11, 12장)는 **새 세션**에서 시작하기를 권한다. Pi 입력란에 `/new`를 입력하거나(1.6.1), Pi를 끝내고 같은 디렉토리에서 다시 `pi`를 실행한다. 이전 단계의 결과는 파일로 남아 있다. 한 세션에서 여러 단계를 이어 해도 동작은 한다(따라 하기에서는 기획·큰 설계·작은 설계를 한 세션, 집필·윤문을 다른 세션에서 했다). 다만 맥락이 길어질수록 역할 격리가 약해진다.
 
 ## 5. 기획: `/ns-propose`
 
@@ -256,7 +257,47 @@ pi
 | `revision/_workspace/04_quality-verifier_verdict_EP00N.md` (판정) | [EP001 판정](../../examples/mini-novel/tutorial-pi-L0/revision/_workspace/04_quality-verifier_verdict_EP001.md) |
 | `revision/.design-hashes`, `learnings.md`, `alive-tracker.md` | 설정 변경 감지 기준, 집필 중 배운 점, 생동감 추적 |
 
-## 11. 윤문: `/ns-polish start`
+## 11. (선택) AI 냄새 제거: `/ns-smell EP001-EP005`
+
+윤문 전에 원고에서 AI가 쓴 글의 습관(근거 없는 강조어, 문단 끝 경구, "X가 아니었다. Y였다" 같은 대비 부정, 서술 줄표 등)을 진단하고 걷어 낸다. 원본 하네스에 없는 확장 명령이고, 건너뛰어도 윤문은 그대로 된다. 자세한 사용법은 [AI 냄새 제거 가이드](../smell.md)에 있다. 새 세션에서:
+
+```
+/ns-smell EP001-EP005 --report
+```
+
+먼저 진단만 한다(원고는 그대로다). 결과를 보고 고치기로 하면:
+
+```
+/ns-smell EP001-EP005
+```
+
+- 화마다 진단(smell-detector) -> 교정(smell-rewriter) -> 재진단을 돈다. 처음부터 깨끗한 화(`CLEAN`)는 고치지 않는다. 교정은 화당 최대 2회다.
+- 앞에서 진단만 해 두었으면 그 진단을 다시 하지 않고 이어 쓴다. 중간에 끊겨도 같은 명령을 다시 보내면 끝낸 화는 건너뛴다.
+- 대사는 고치지 않는다(캐릭터 보이스가 정본). 원고 밖의 파일(`WRITING_RULES.md`, 설계 문서)도 고치지 않는다.
+- 묻는 질문은 없다. 화마다 판정 한 줄이 나오고, 끝에 결과 표(대상, 판정, 남은 검출, 백업)와 "다음 단계는 `/ns-polish`다" 안내가 나온다.
+
+기대 관찰(S4 Pi L0 실측, 다른 5화 원고, [스모크 결과](../../specs/features/add-ai-smell-detector/audit/smell-smoke-results.md#3-pi-l0)): 진단만 7분, 4화 `SMELLY`·1화 `CLEAN`. 본 실행 5분, `SMELLY` 4화를 교정 1회로 모두 `CLEAN`으로 바꿨고 바뀐 문단은 15개였다. 진행 기록 `revision/_workspace/smell/smell_plan.md`는 이렇게 끝난다:
+
+```markdown
+- [x] EP001 CLEAN (attempt 2, backup ep001.r1.md)
+- [x] EP002 CLEAN (attempt 1)
+- [x] EP003 CLEAN (attempt 2, backup ep003.r1.md)
+```
+
+이 튜토리얼 예시의 원고(0.1.0으로 윤문까지 마친 원고)로는 Oh My Pi L0에서 실행해 봤다(S5, [예시 산출물](../../examples/mini-novel/_smoke/oh-my-pi-L0-smell/MANIFEST.md)): 5화 모두 `SMELLY`, 교정 1회 뒤 모두 `CLEAN`, 바뀐 문단 44개(대부분 문단 끝 경구·반복·해설 삭제). 원고가 화당 2 ~ 10% 짧아져 네 화가 5,000자 아래가 됐다. 윤문이 분량을 보지만 새 장면을 쓰지는 않으므로, 분량이 하한에 가까우면 교정 결과(변경 보고서)를 먼저 본다.
+
+생기는 파일 (예시는 S4 Pi L0 스모크 사본 [examples/mini-novel/_smoke/pi-L0-smell/](../../examples/mini-novel/_smoke/pi-L0-smell/MANIFEST.md)):
+
+| 파일 | 예시 |
+|---|---|
+| `revision/_workspace/smell/smell_plan.md` (진행 기록) | [smell_plan.md](../../examples/mini-novel/_smoke/pi-L0-smell/revision/_workspace/smell/smell_plan.md) |
+| `revision/_workspace/smell/ep00N/diagnosis-1.md` (진단 보고서) | [EP001 진단 1](../../examples/mini-novel/_smoke/pi-L0-smell/revision/_workspace/smell/ep001/diagnosis-1.md) |
+| `revision/_workspace/smell/ep00N/changes-1.md` (변경 보고서) | [EP001 변경 1](../../examples/mini-novel/_smoke/pi-L0-smell/revision/_workspace/smell/ep001/changes-1.md) |
+| `revision/_workspace/smell/backup/ep00N.r1.md` (교정 전 원고) | 되돌리기: [가이드 5장](../smell.md#5-되돌리기) |
+
+교정이 마음에 들지 않으면 백업으로 되돌린다: `cp revision/_workspace/smell/backup/ep001.r1.md episode/ep001.md`. 윤문은 smell이 걷어 낸 습관을 일부 다시 만들 수 있다. 윤문 뒤에 확인하려면 `/ns-smell EP001-EP005 --report --redo`([가이드 8장](../smell.md#8-polish와의-관계)).
+
+## 12. 윤문: `/ns-polish start`
 
 16축(12축 진단 + ALIVE 4축)으로 문장을 다듬는다. 새 세션에서:
 
@@ -270,7 +311,7 @@ pi
 
 생기는 파일: [fix_plan.md](../../examples/mini-novel/tutorial-pi-L0/revision/fix_plan.md), `revision/_workspace/07_*_report_ep00N.md`(진단 보고서), `revision/_workspace/_replies/polish-*/`(교정·검토 응답). 에피소드 파일은 윤문된 내용으로 바뀐다.
 
-## 12. 결과 확인
+## 13. 결과 확인
 
 Pi를 끝내고 터미널에서:
 
@@ -278,7 +319,7 @@ Pi를 끝내고 터미널에서:
 node "$NS/tools/ns.ts" verify-project "$D"
 ```
 
-마지막 줄이 `합계: PASS 22, FAIL 0, ...`이면 산출물 구조와 판정 기록이 기대와 같다. 이 검사는 파일 구조와 판정 기록을 보고, 문장 품질은 보지 않는다. FAIL이 있으면 [FAQ 10](#faq-10-verify-project가-fail이다).
+마지막 줄이 `합계: PASS 22, FAIL 0, WARN 0, N/A 3`이면 산출물 구조와 판정 기록이 기대와 같다. 11장(AI 냄새 제거)을 했으면 smell 규칙 3개(V-X1 ~ V-X3)도 검사해 `PASS 25`다. 하지 않았으면 그 3개가 `N/A`다. 이 검사는 파일 구조와 판정 기록을 보고, 문장 품질은 보지 않는다. FAIL이 있으면 [FAQ 10](#faq-10-verify-project가-fail이다).
 
 파일 지도:
 
@@ -288,21 +329,22 @@ node "$NS/tools/ns.ts" verify-project "$D"
 ├── novel-config.md, WRITING_RULES.md
 ├── design/        설계 문서 5종
 ├── episode/       ep001.md ~ ep005.md  <- 원고
-├── revision/      create-plan.md, fix_plan.md, 판정·진단 보고서(_workspace/)
+├── revision/      create-plan.md, fix_plan.md, 판정·진단 보고서(_workspace/), AI 냄새 보고서·백업(_workspace/smell/)
 └── _workspace/    리서치 자료, 역할 사이의 기록(_handoff/, _status/)
 ```
 
 예시와 비교할 때는 같은 파일이 같은 자리에 있는지, `create-plan.md`·`fix_plan.md`의 판정이 모두 끝났는지를 본다. 문장과 줄거리는 실행마다 다르다.
 
-## 13. 다음 단계
+## 14. 다음 단계
 
 - **6화 이후 집필**: `/ns-create EP006-EP010`. 26화부터는 먼저 `/ns-design-small 26~50화(EP026~EP050) ...`으로 다음 구간을 설계한다.
 - **설정을 바꿨을 때**: 설계 문서를 고친 뒤 `/ns-rewrite EP001-EP005`로 영향받은 화를 다시 쓰고, 그다음 `/ns-polish`.
+- **새로 쓴 화의 AI 냄새 제거**: `/ns-create EP006-EP010` 다음 `/ns-smell EP006-EP010`, 그다음 `/ns-polish`. 작품에서 일부러 쓰는 표현은 `WRITING_RULES.md`의 "AI 냄새 예외·추가 규칙" 절에 적는다([가이드 6장](../smell.md#6-작품별-예외추가-규칙)).
 - **하네스 업데이트**: 하네스 저장소 사본을 새 버전으로 바꾼 뒤 `node "$NS/tools/ns.ts" update --target "$D"`. 고친 설치 파일은 덮어쓰지 않고 `.new`로 남긴다. 연재 중이면 새 버전을 바로 쓰지 말고 변경 내용을 먼저 본다.
 - **제거**: `node "$NS/tools/ns.ts" uninstall --target "$D"`. 설치 파일만 지우고 원고·설계·`WRITING_RULES.md`는 그대로 둔다.
 - 능력 수준 L2(역할마다 별도 프로세스)로 바꾸는 방법과 전제는 [Pi 가이드 4.2](../hosts/pi.md#42-l2-선택-역할마다-자식-프로세스).
 
-## 14. 자주 막히는 지점 (FAQ)
+## 15. 자주 막히는 지점 (FAQ)
 
 ### FAQ 1. `/ns-` 명령이 안 보인다
 
@@ -310,7 +352,7 @@ node "$NS/tools/ns.ts" verify-project "$D"
 
 ### FAQ 2. 중간에 멈췄다 (오류, 네트워크, 창을 닫음)
 
-같은 명령을 다시 실행한다. 끝난 역할과 화는 파일로 남아 있어 건너뛰고 이어 간다(그 사실을 한 줄로 알린다). `/ns-create`는 멈춘 화부터, `/ns-polish`는 인자 없이 실행해도 이어 간다.
+같은 명령을 다시 실행한다. 끝난 역할과 화는 파일로 남아 있어 건너뛰고 이어 간다(그 사실을 한 줄로 알린다). `/ns-create`는 멈춘 화부터, `/ns-polish`는 인자 없이 실행해도 이어 간다. `/ns-smell`은 같은 명령을 다시 보내면 끝낸 화를 건너뛰고, 끝낸 화를 다시 하려면 `--redo`를 붙인다.
 
 ### FAQ 3. 실행을 멈추고 싶다
 

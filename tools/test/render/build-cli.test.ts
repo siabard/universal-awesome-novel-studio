@@ -42,6 +42,8 @@ test('hosts: 5개 호스트 표 (V1.13, D26)', async () => {
   for (const [id, lv] of rows) {
     assert.ok(lines.some((l) => new RegExp(`^${id} .* ${lv} `).test(l)), id);
   }
+  // 명령 파일 수 = 원본 명령 10 + 별칭 2 + 확장 1 (S5, 설치 결과와 같다)
+  for (const id of ['pi', 'oh-my-pi']) assert.ok(lines.some((l) => l.startsWith(`${id} `) && l.endsWith('(13개)')), id);
 });
 
 test('build: 출력은 install.json 포함, 두 번 해도 바이트가 같다 (D1, V1.12)', async () => {
