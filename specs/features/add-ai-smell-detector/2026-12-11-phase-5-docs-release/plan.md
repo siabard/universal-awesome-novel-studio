@@ -75,11 +75,11 @@ flowchart LR
 
 ## 6. Exit 확인
 
-- [ ] 6.1 `npm run verify` 통과
-- [ ] 6.2 5개 호스트 `install` 후 `check --target` 통과, 설치 기록의 포크 버전 `0.2.0`
-- [ ] 6.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 D1 예외 세 파일(`core/PORTED_FROM.md`, `port/upstream.lock.json`, `hosts/oh-my-pi/host.json`)뿐이다
-- [ ] 6.4 roadmap.md S5 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
-- [ ] 6.5 커밋: `docs(S5): mark S5 done and record exit checks`
+- [x] 6.1 `npm run verify` 통과
+- [x] 6.2 5개 호스트 `install` 후 `check --target` 통과, 설치 기록의 포크 버전 `0.2.0`
+- [x] 6.3 `git diff --stat feature/add-ai-smell-detector -- core port upstream protocol hosts`가 D1 예외 세 파일(`core/PORTED_FROM.md`, `port/upstream.lock.json`, `hosts/oh-my-pi/host.json`)뿐이다
+- [x] 6.4 roadmap.md S5 체크, requirements 상태, validation 결과·머지 판정, `histories.md` 갱신
+- [x] 6.5 커밋: `docs(S5): mark S5 done and record exit checks`
 
 ## 7. 병합과 태그 (S5-T04, Q11, D4)
 

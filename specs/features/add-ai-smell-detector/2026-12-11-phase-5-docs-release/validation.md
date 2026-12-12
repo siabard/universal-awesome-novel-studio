@@ -62,14 +62,14 @@
 
 | ID | 확인 내용 | 방법 | 기대 결과 | 결과 |
 |---|---|---|---|---|
-| V5.1 | 전체 검증 | `npm run verify` | 통과 | |
-| V5.2 | 설치 검사 | 5개 호스트 `install` 후 `check --target` | 5개 모두 PASS, `install.json` 포크 버전 `0.2.0` | |
-| V5.3 | 금지 영역 | `git diff --stat BASE -- core port upstream protocol hosts` | `core/PORTED_FROM.md`, `port/upstream.lock.json`, `hosts/oh-my-pi/host.json`만 (D1 예외) | |
-| V5.4 | 로드맵 | roadmap.md S5 | S5-T01 ~ S5-T05 `- [x]` | |
+| V5.1 | 전체 검증 | `npm run verify` | 통과 | PASS 2026-12-12 (test 476/476, port dry-run 재현성, R1 ~ R11 PASS 11) |
+| V5.2 | 설치 검사 | 5개 호스트 `install` 후 `check --target` | 5개 모두 PASS, `install.json` 포크 버전 `0.2.0` | PASS 2026-12-12. 5개 모두 PASS 8, 포크 버전 0.2.0, 수준: Claude Code L2, Pi L0, Oh My Pi L0, Antigravity L2, Generic L0 |
+| V5.3 | 금지 영역 | `git diff --stat BASE -- core port upstream protocol hosts` | `core/PORTED_FROM.md`, `port/upstream.lock.json`, `hosts/oh-my-pi/host.json`만 (D1 예외) | PASS 2026-12-12. 세 파일, 각 1줄. 이 작업 사본에는 로컬 기준 브랜치가 없어 `BASE`를 `4d0e4e9`(= `origin/feature/add-ai-smell-detector`)로 비교 |
+| V5.4 | 로드맵 | roadmap.md S5 | S5-T01 ~ S5-T05 `- [x]` | PASS 2026-12-12 (T01·T02·T03·T05. T04는 병합·태그 단계를 남겨 7.5에서 체크) |
 | V5.5 | 병합과 태그 | `git log master`, `git tag -n v0.2.0` | `master`가 기준 브랜치와 같은 커밋을 포함, `v0.2.0` 주석 태그. push 없음 | |
 
 **머지 가능 조건**: V0 ~ V4, V6, V5.1 ~ V5.4가 모두 PASS 또는 사유가 적힌 N/A이고, 사용자가 승인했다. 조건을 만족하면 plan 7장 순서로 병합하고 태그를 만든 뒤 V5.5를 기록한다.
 
 | 판정 | 날짜 | 메모 |
 |---|---|---|
-| | | |
+| 머지 가능, 사용자 승인 대기 | 2026-12-12 | V0 ~ V4, V6, V5.1 ~ V5.4 PASS. Oh My Pi L0 스모크는 S4 시드 대신 튜토리얼 예시로 만든 S5 시드를 썼다(V6.3) |
